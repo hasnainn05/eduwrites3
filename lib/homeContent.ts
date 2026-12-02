@@ -13,42 +13,36 @@ export const homeServices = [
     slug: "essay",
     description:
       "Argumentative, analytical and reflective essays for every level and subject.",
-    from: "From $100",
   },
   {
     title: "Assignment Writing",
     slug: "assignment",
     description:
       "Coursework, case studies and problem sets answered to your rubric.",
-    from: "From $100",
   },
   {
     title: "Research Papers",
     slug: "research",
     description:
       "Literature reviews, methodology and analysis built on peer-reviewed sources.",
-    from: "From $250",
   },
   {
     title: "Thesis Writing",
     slug: "thesis",
     description:
       "Structured support from proposal to final chapter, with drafts along the way.",
-    from: "From $450",
   },
   {
     title: "Dissertation Writing",
     slug: "dissertation",
     description:
       "Chapter-by-chapter writing with room for your supervisor's feedback.",
-    from: "From $450",
   },
   {
     title: "Proofreading & Editing",
     slug: "proofreading",
     description:
       "Grammar, clarity, structure and citation checks on work you've already written.",
-    from: "From $50",
   },
 ];
 

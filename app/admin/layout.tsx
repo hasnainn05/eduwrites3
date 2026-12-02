@@ -45,7 +45,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             className="flex items-center gap-2 flex-shrink-0"
           >
             <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F360dd9d64b604bb58688c9e51710ce3e%2F118b262353ba4908905314ab922751d3?format=webp&width=800"
+              src="/logo.webp"
               alt="EduWrites Logo"
               className="w-8 h-8 rounded"
             />

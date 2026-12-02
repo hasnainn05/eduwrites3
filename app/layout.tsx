@@ -5,7 +5,6 @@ import SchemaScript from "@/components/SchemaScript";
 import {
   organizationSchema,
   websiteSchema,
-  aggregateOfferSchema,
 } from "@/lib/schema";
 import "./globals.css";
 import UserContextProvider from "../context/UserContextProvider";
@@ -40,8 +39,11 @@ export const metadata: Metadata = {
   ],
   metadataBase: new URL("https://eduwrites.com"),
   icons: {
-    icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/favicon.png" }],
-    apple: "/favicon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
   openGraph: {
     title: "Academic Writing Services | EduWrites",
@@ -51,10 +53,13 @@ export const metadata: Metadata = {
     url: "https://eduwrites.com",
     siteName: "EduWrites",
     locale: "en_US",
-    images: [{ url: "/ew-logo.webp", alt: "EduWrites" }],
+    images: [
+      { url: "/og-image.jpg", width: 1200, height: 630, alt: "EduWrites" },
+    ],
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/og-image.jpg"],
     title: "EduWrites - Academic Writing Services",
     description:
       "Professional academic writing help for students. Essays, theses, dissertations, research papers.",
@@ -95,7 +100,6 @@ export default function RootLayout({
         {/* JSON-LD Schema Markup for SEO */}
         <SchemaScript schema={organizationSchema} />
         <SchemaScript schema={websiteSchema} />
-        <SchemaScript schema={aggregateOfferSchema()} />
       </head>
       <body
         className={`${inter.className} overflow-x-hidden`}

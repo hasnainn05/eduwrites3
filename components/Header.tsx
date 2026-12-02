@@ -97,7 +97,7 @@ export default function Header() {
         {/* Logo */}
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="EduWrites home">
           <Image
-            src="/ew-logo.webp"
+            src="/logo.webp"
             alt=""
             width={34}
             height={34}

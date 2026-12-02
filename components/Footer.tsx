@@ -38,7 +38,7 @@ export default function Footer() {
           <div>
             <Link href="/" className="flex items-center gap-2.5" aria-label="EduWrites home">
               <span className="flex h-10 w-10 items-center justify-center rounded-md bg-white">
-                <Image src="/ew-logo.webp" alt="" width={30} height={30} />
+                <Image src="/logo.webp" alt="" width={30} height={30} />
               </span>
               <span className="font-serif text-2xl font-semibold">EduWrites</span>
             </Link>

@@ -6,7 +6,7 @@ export const organizationSchema = {
   "@type": "Organization",
   name: "EduWrites",
   url: "https://eduwrites.com",
-  logo: "https://cdn.builder.io/api/v1/image/assets%2F360dd9d64b604bb58688c9e51710ce3e%2F118b262353ba4908905314ab922751d3?format=webp&width=800",
+  logo: "https://eduwrites.com/logo.png",
   description:
     "Professional academic writing services including essays, research papers, theses, and dissertations. 50,000+ satisfied students worldwide.",
   sameAs: [
@@ -162,60 +162,7 @@ export const articleSchema = (
     name: "EduWrites",
     logo: {
       "@type": "ImageObject",
-      url: "https://cdn.builder.io/api/v1/image/assets%2F360dd9d64b604bb58688c9e51710ce3e%2F118b262353ba4908905314ab922751d3?format=webp&width=800",
+      url: "https://eduwrites.com/logo.png",
     },
   },
-});
-
-export const aggregateOfferSchema = () => ({
-  "@context": "https://schema.org",
-  "@type": "AggregateOffer",
-  priceCurrency: "USD",
-  lowPrice: "100",
-  highPrice: "500",
-  offerCount: "6",
-  offers: [
-    {
-      "@type": "Offer",
-      name: "Essay Writing",
-      price: "100",
-      priceCurrency: "USD",
-      url: "https://eduwrites.com/services/essay",
-    },
-    {
-      "@type": "Offer",
-      name: "Assignment Writing",
-      price: "120",
-      priceCurrency: "USD",
-      url: "https://eduwrites.com/services/assignment",
-    },
-    {
-      "@type": "Offer",
-      name: "Thesis Writing",
-      price: "200",
-      priceCurrency: "USD",
-      url: "https://eduwrites.com/services/thesis",
-    },
-    {
-      "@type": "Offer",
-      name: "Research Paper Writing",
-      price: "150",
-      priceCurrency: "USD",
-      url: "https://eduwrites.com/services/research",
-    },
-    {
-      "@type": "Offer",
-      name: "Proofreading & Editing",
-      price: "80",
-      priceCurrency: "USD",
-      url: "https://eduwrites.com/services/proofreading",
-    },
-    {
-      "@type": "Offer",
-      name: "Dissertation Writing",
-      price: "300",
-      priceCurrency: "USD",
-      url: "https://eduwrites.com/services/dissertation",
-    },
-  ],
 });

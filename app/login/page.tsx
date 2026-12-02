@@ -195,8 +195,15 @@ export default function Login() {
           <div className="w-full max-w-xs mx-auto lg:mx-0">
             {/* Logo */}
             <div className="text-center mb-5">
-              <Link href="/" className="inline-block">
-                <h2 className="text-2xl font-bold bg-gradient-to-r from-purple-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent font-poppins">
+              <Link href="/" className="inline-flex flex-col items-center">
+                <img
+                  src="/logo.webp"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="mb-2 h-16 w-16"
+                />
+                <h2 className="font-serif text-2xl font-semibold text-ink">
                   EduWrites
                 </h2>
                 <p className="text-foreground/60 text-xs mt-0.5">

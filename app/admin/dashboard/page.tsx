@@ -76,7 +76,7 @@ export default function AdminDashboard() {
     },
     {
       date: "Yesterday, 10:20 AM",
-      action: "New package inquiry received",
+      action: "New quote request received",
       type: "inquiry",
     },
   ];
@@ -199,20 +199,6 @@ export default function AdminDashboard() {
               <ArrowRight size={16} className="text-slate-400 group-hover:text-indigo-600 flex-shrink-0 transition-colors" />
             </Link>
 
-            <Link
-              href="/admin/packages"
-              className="flex items-center justify-between p-3 rounded-lg bg-slate-50 hover:bg-purple-50 transition-all group border border-slate-100 hover:border-purple-200"
-            >
-              <div>
-                <p className="font-semibold text-slate-900 text-sm">
-                  Package Pricing
-                </p>
-                <p className="text-xs text-slate-600">
-                  Update details & pricing
-                </p>
-              </div>
-              <ArrowRight size={16} className="text-slate-400 group-hover:text-purple-600 flex-shrink-0 transition-colors" />
-            </Link>
 
             <Link
               href="/admin/reviews"

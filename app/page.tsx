@@ -4,7 +4,6 @@ import { ArrowRight, Check, Plus, Star } from "lucide-react";
 import SchemaScript from "@/components/SchemaScript";
 import { WhatsAppButton } from "@/components/WhatsAppIcon";
 import PriceCalculator from "@/components/home/PriceCalculator";
-import PricingPlans from "@/components/home/PricingPlans";
 import { faqSchema } from "@/lib/schema";
 import {
   citationStyles,
@@ -109,7 +108,7 @@ export default function Home() {
               ))}
             </dl>
           </div>
-          <div className="min-w-0">
+          <div id="pricing" className="min-w-0 scroll-mt-24">
             <PriceCalculator />
           </div>
         </div>
@@ -150,8 +149,7 @@ export default function Home() {
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {service.description}
                 </p>
-                <div className="mt-5 flex items-center justify-between text-sm">
-                  <span className="font-semibold text-gold">{service.from}</span>
+                <div className="mt-5 flex items-center justify-end text-sm">
                   <span className="inline-flex items-center gap-1 font-semibold text-ink">
                     Learn more
                     <ArrowRight
@@ -189,21 +187,6 @@ export default function Home() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* Pricing */}
-      <section id="pricing" className="border-y border-border bg-secondary py-16 sm:py-24">
-        <div className={container}>
-          <SectionHeading
-            eyebrow="Pricing"
-            title="Clear packages, no hidden fees"
-            intro="Every package includes unlimited revisions. Need something different? Use the calculator above or request a custom quote."
-            center
-          />
-          <div className="mt-10">
-            <PricingPlans />
-          </div>
         </div>
       </section>
 

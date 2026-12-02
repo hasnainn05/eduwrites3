@@ -4,8 +4,7 @@ import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 
-// Per-word rates match the published packages in lib/pricing.ts
-// (writing: $100 / 2,000 words, proofreading: $50 / 2,000 words).
+// Guide per-word rates: writing $0.05, proofreading $0.025.
 const SERVICES = [
   { slug: "essay", label: "Essay or assignment", rate: 0.05 },
   { slug: "research", label: "Research paper", rate: 0.05 },
@@ -152,7 +151,7 @@ export default function PriceCalculator() {
       </p>
 
       <Link
-        href={`/order?service=${SERVICES[service].slug}`}
+        href={`/order?service=${SERVICES[service].slug}&words=${words}&budget=${price}`}
         className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-soft"
       >
         Continue to order <ArrowRight size={16} aria-hidden />

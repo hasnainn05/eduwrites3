@@ -3,14 +3,14 @@
 import { useState, useEffect } from "react";
 import { ArrowRight, Upload, X } from "lucide-react";
 import { saveOrder, generateOrderId } from "@/lib/orderStorage";
-import { getServicePricing, getPackageDetails } from "@/lib/pricing";
 import type { Order } from "@/app/admin/orders/page";
 import { useUserContext } from "@/context/useUserContext"
 import { toast } from "react-toastify";
 
 interface OrderFormProps {
   preSelectedService?: string;
-  preSelectedPackage?: string;
+  preSelectedWords?: string;
+  preSelectedBudget?: string;
   onSuccess?: () => void;
 }
 
@@ -25,7 +25,8 @@ export const serviceTypes = [
 
 export default function OrderForm({
   preSelectedService,
-  preSelectedPackage,
+  preSelectedWords,
+  preSelectedBudget,
   onSuccess,
 }: OrderFormProps) {
   const [formData, setFormData] = useState({
@@ -33,10 +34,9 @@ export default function OrderForm({
     email: "",
     whatsapp: "",
     serviceType: preSelectedService || "essay",
-    packageType: preSelectedPackage || "basic",
-    wordCount: "",
+    wordCount: preSelectedWords || "",
     deadline: "",
-    budget: "",
+    budget: preSelectedBudget || "",
     academicLevel: "undergraduate",
     subject: "",
     description: "",
@@ -45,7 +45,6 @@ export default function OrderForm({
 
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [fileName, setFileName] = useState("");
-  const [isBudgetLocked, setIsBudgetLocked] = useState(true);
   const [loading, setLoading] = useState(false);
 
   const context = useUserContext()
@@ -67,22 +66,6 @@ export default function OrderForm({
     { value: "phd", label: "PhD Level" },
   ];
 
-  // Update budget and word count when service or package changes
-  useEffect(() => {
-    const service = getServicePricing(formData.serviceType);
-    const pkg = getPackageDetails(formData.serviceType, formData.packageType);
-
-    if (pkg) {
-      setFormData((prev) => ({
-        ...prev,
-        wordCount: pkg.words > 0 ? pkg.words.toString() : "",
-        budget: pkg.price > 0 ? pkg.price.toString() : "",
-      }));
-      // Lock budget unless custom package
-      setIsBudgetLocked(formData.packageType !== "custom");
-    }
-  }, [formData.serviceType, formData.packageType]);
-
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -93,13 +76,6 @@ export default function OrderForm({
       const file = (e.target as HTMLInputElement).files?.[0] || null;
       setFormData((prev) => ({ ...prev, attachments: file }));
       setFileName(file ? file.name : "");
-    } else if (name === "packageType") {
-      setFormData((prev) => ({
-        ...prev,
-        packageType: value,
-      }));
-      // Update lock state
-      setIsBudgetLocked(value !== "custom");
     } else {
       setFormData((prev) => ({
         ...prev,
@@ -344,29 +320,6 @@ export default function OrderForm({
             </select>
           </div>
 
-          {/* Package Type */}
-          <div>
-            <label className="block text-xs font-bold text-foreground/95 mb-1">
-              Package *
-            </label>
-            <select
-              name="packageType"
-              value={formData.packageType}
-              onChange={handleChange}
-              className="w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary focus:border-2 transition-colors font-medium"
-            >
-              {getServicePricing(formData.serviceType)?.packages.map((pkg) => (
-                <option
-                  key={pkg.id}
-                  value={pkg.id}
-                  className="bg-slate-900 text-white"
-                >
-                  {pkg.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
           {/* Word Count */}
           <div>
             <label className="block text-xs font-bold text-foreground/95 mb-1">
@@ -377,19 +330,14 @@ export default function OrderForm({
               name="wordCount"
               value={formData.wordCount}
               onChange={handleChange}
-              disabled={formData.packageType !== "custom"}
-              placeholder="e.g., 5000"
-              className={`w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder-foreground/50 focus:outline-none focus:border-primary focus:border-2 transition-colors font-medium ${
-                formData.packageType !== "custom"
-                  ? "opacity-75 cursor-not-allowed"
-                  : ""
-              }`}
+              required
+              min={1}
+              placeholder="e.g., 2000"
+              className="w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder-foreground/50 focus:outline-none focus:border-primary focus:border-2 transition-colors font-medium"
             />
-            {formData.packageType !== "custom" && (
-              <p className="text-[10px] text-foreground/50 mt-0.5 font-medium">
-                Auto-set based on package
-              </p>
-            )}
+            <p className="text-[11px] text-foreground/60 mt-0.5">
+              About 275 words per page
+            </p>
           </div>
 
           {/* Deadline */}
@@ -417,18 +365,14 @@ export default function OrderForm({
               name="budget"
               value={formData.budget}
               onChange={handleChange}
-              disabled={isBudgetLocked}
               required
+              min={1}
               placeholder="e.g., 100"
-              className={`w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder-foreground/50 focus:outline-none focus:border-primary focus:border-2 transition-colors font-medium ${
-                isBudgetLocked ? "opacity-75 cursor-not-allowed" : ""
-              }`}
+              className="w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder-foreground/50 focus:outline-none focus:border-primary focus:border-2 transition-colors font-medium"
             />
-            {isBudgetLocked && (
-              <p className="text-[10px] text-foreground/50 mt-0.5 font-medium">
-                Auto-set based on package
-              </p>
-            )}
+            <p className="text-[11px] text-foreground/60 mt-0.5">
+              We confirm the final price after reviewing your brief
+            </p>
           </div>
         </div>
       </div>

@@ -20,13 +20,8 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { useScrollAnimation } from "@/client/hooks/useScrollAnimation";
-import { TiltCard } from "@/client/components/TiltCard";
 import SupportModal from "@/components/SupportModal";
-import {
-  GENERAL_PRICING_PLANS,
-  PROOFREADING_PRICING_PLANS,
-} from "@/lib/pricing";
-import type { PricingPackage } from "@/lib/pricing";
+import PriceCalculator from "@/components/home/PriceCalculator";
 
 interface ServiceData {
   title: string;
@@ -35,7 +30,6 @@ interface ServiceData {
   Icon: LucideIcon;
   aboutTitle: string;
   aboutContent: string;
-  pricingPackages: PricingPackage[];
   reviews: {
     author: string;
     avatar: string;
@@ -55,7 +49,6 @@ const servicesData: Record<string, ServiceData> = {
     aboutTitle: "About Our Professional Essay Writing Service",
     aboutContent:
       "Our professional essay writing service provides high-quality, plagiarism-free essays for all academic levels, from high school to graduate programs. We understand the pressure students face when juggling multiple assignments, and our expert essay writing team is here to help you succeed. Our professional essay writers have advanced degrees across various disciplines and specialize in crafting compelling, original essays that showcase your academic potential. Whether you need help with argumentative essays, analytical papers, narrative compositions, or research-based essays, our professional writers have the expertise to deliver work that exceeds expectations and demonstrates deep understanding of your subject matter. With fast essay writing turnaround times and affordable essay writing rates, we make professional academic support accessible to all students seeking essay help online.",
-    pricingPackages: GENERAL_PRICING_PLANS,
     reviews: [
       {
         author: "Sarah Mitchell",
@@ -115,7 +108,6 @@ const servicesData: Record<string, ServiceData> = {
     aboutTitle: "About Our Professional Assignment Writing Service",
     aboutContent:
       "Our comprehensive assignment writing service provides complete assignment solutions for all types of academic assignments. Whether you need assignment help with essays, reports, projects, case studies, or problem sets, our experienced assignment writers deliver high-quality work that meets your assignment specifications and academic standards. We handle assignments across all disciplines and academic levels, ensuring that each assignment is original, plagiarism-free, well-researched, and tailored to your specific assignment requirements. Our assignment help experts work closely with you to understand the assignment guidelines and deliver assignment solutions that demonstrate your understanding of the subject matter. Get affordable assignment writing help online today with guaranteed on-time delivery.",
-    pricingPackages: GENERAL_PRICING_PLANS,
     reviews: [
       {
         author: "Lisa Thompson",
@@ -176,7 +168,6 @@ const servicesData: Record<string, ServiceData> = {
     aboutTitle: "About Our Professional Research Paper Writing Service",
     aboutContent:
       "Our professional research paper writing service specializes in comprehensive academic research projects that require rigorous investigation and scholarly analysis. We provide expert research paper help with experienced research writers who have expertise across all major academic disciplines including sciences, humanities, social sciences, business, and technology. Our research paper writing process involves conducting extensive literature reviews using peer-reviewed sources, developing original research arguments, and presenting well-structured research analyses. Each research paper is meticulously documented with proper citations and references, whether you require APA, MLA, Chicago, or any other format. We excel at identifying credible research sources, synthesizing complex research information, and producing research papers that demonstrate advanced critical thinking and original contribution to your field of study. Get professional research paper help online with affordable research paper writing services.",
-    pricingPackages: GENERAL_PRICING_PLANS,
     reviews: [
       {
         author: "Ahmed Hassan",
@@ -236,7 +227,6 @@ const servicesData: Record<string, ServiceData> = {
     aboutTitle: "About Our Professional Thesis Writing Service",
     aboutContent:
       "Our professional thesis writing service provides comprehensive, end-to-end thesis support for graduate-level research projects at Master's and PhD levels. We understand that thesis writing represents a culmination of your academic journey and requires exceptional quality, originality, and depth. Our team of experienced thesis writers and researchers work closely with you throughout every stage of the thesis writing process, from initial research design and literature review through data analysis, thesis writing, comprehensive editing, and defense preparation. We provide detailed thesis feedback, chapter-by-chapter thesis guidance, and ensure your thesis meets all institutional requirements while maintaining the highest standards of academic integrity. Whether you need professional help developing your research methodology, analyzing complex data, writing specific thesis chapters, preparing your thesis defense, or getting comprehensive thesis editing, our thesis help experts are committed to your success with affordable thesis writing services.",
-    pricingPackages: GENERAL_PRICING_PLANS,
     reviews: [
       {
         author: "James Chen",
@@ -296,7 +286,6 @@ const servicesData: Record<string, ServiceData> = {
     aboutTitle: "About Our Professional Dissertation Writing Service",
     aboutContent:
       "Our professional dissertation writing service provides expert dissertation support for doctoral candidates pursuing PhD and professional doctorates. We understand the complexity and challenges involved in dissertation research and dissertation writing. Our team of experienced dissertation writers and academic researchers works with you at every stage of the dissertation process: from research proposal development and literature review through data collection analysis, dissertation writing, comprehensive dissertation editing, and final submission. We provide comprehensive dissertation help that maintains academic integrity while ensuring your dissertation meets the highest scholarly standards. Our dissertation writing expertise spans multiple disciplines and we have successfully supported hundreds of doctoral candidates in completing their dissertations with professional dissertation assistance and advancing their academic careers. Get professional dissertation writing help online with affordable dissertation services.",
-    pricingPackages: GENERAL_PRICING_PLANS,
     reviews: [
       {
         author: "Dr. Eleanor White",
@@ -356,7 +345,6 @@ const servicesData: Record<string, ServiceData> = {
     aboutTitle: "About Our Professional Essay Proofreading and Editing Service",
     aboutContent:
       "Our professional proofreading and editing services help polish your essay to perfection. We provide comprehensive editing services that include grammar correction, punctuation refinement, style improvement, clarity enhancement, and proofreading. Our experienced proofreading editors review your essay for consistency, flow, and academic tone while preserving your unique voice and original ideas. Whether you need professional proofreading services, professional editing services, or comprehensive proofreading and editing, our proofreading experts ensure your essay meets the highest professional standards. We provide proofreading help and editing support for essays to ensure they are polished and ready for submission. Get affordable proofreading and editing services online with quick turnaround times.",
-    pricingPackages: PROOFREADING_PRICING_PLANS,
     reviews: [
       {
         author: "Victoria Scott",
@@ -418,7 +406,6 @@ const servicesData: Record<string, ServiceData> = {
       "About Our Professional Assignment Proofreading and Editing Service",
     aboutContent:
       "Our professional proofreading and editing services help polish your assignment to perfection. We provide comprehensive editing services that include grammar correction, punctuation refinement, style improvement, clarity enhancement, and proofreading. Our experienced proofreading editors review your assignment for consistency, flow, and academic tone while preserving your unique voice and original ideas. Whether you need professional proofreading services, professional editing services, or comprehensive proofreading and editing, our proofreading experts ensure your assignment meets the highest professional standards. We provide proofreading help and editing support for assignments to ensure they are polished and ready for submission. Get affordable proofreading and editing services online with quick turnaround times.",
-    pricingPackages: PROOFREADING_PRICING_PLANS,
     reviews: [
       {
         author: "Victoria Scott",
@@ -480,7 +467,6 @@ const servicesData: Record<string, ServiceData> = {
       "About Our Professional Thesis Proofreading and Editing Service",
     aboutContent:
       "Our professional proofreading and editing services help polish your thesis to perfection. We provide comprehensive editing services that include grammar correction, punctuation refinement, style improvement, clarity enhancement, and proofreading. Our experienced proofreading editors review your thesis for consistency, flow, and academic tone while preserving your unique voice and original ideas. Whether you need professional proofreading services, professional editing services, or comprehensive proofreading and editing, our proofreading experts ensure your thesis meets the highest professional standards. We provide proofreading help and editing support for theses to ensure they are polished and ready for submission. Get affordable proofreading and editing services online with quick turnaround times.",
-    pricingPackages: PROOFREADING_PRICING_PLANS,
     reviews: [
       {
         author: "Victoria Scott",
@@ -542,7 +528,6 @@ const servicesData: Record<string, ServiceData> = {
       "About Our Professional Research Paper Proofreading and Editing Service",
     aboutContent:
       "Our professional proofreading and editing services help polish your research paper to perfection. We provide comprehensive editing services that include grammar correction, punctuation refinement, style improvement, clarity enhancement, and proofreading. Our experienced proofreading editors review your research paper for consistency, flow, and academic tone while preserving your unique voice and original ideas. Whether you need professional proofreading services, professional editing services, or comprehensive proofreading and editing, our proofreading experts ensure your research paper meets the highest professional standards. We provide proofreading help and editing support for research papers to ensure they are polished and ready for submission. Get affordable proofreading and editing services online with quick turnaround times.",
-    pricingPackages: PROOFREADING_PRICING_PLANS,
     reviews: [
       {
         author: "Victoria Scott",
@@ -604,7 +589,6 @@ const servicesData: Record<string, ServiceData> = {
       "About Our Professional Dissertation Proofreading and Editing Service",
     aboutContent:
       "Our professional proofreading and editing services help polish your dissertation to perfection. We provide comprehensive editing services that include grammar correction, punctuation refinement, style improvement, clarity enhancement, and proofreading. Our experienced proofreading editors review your dissertation for consistency, flow, and academic tone while preserving your unique voice and original ideas. Whether you need professional proofreading services, professional editing services, or comprehensive proofreading and editing, our proofreading experts ensure your dissertation meets the highest professional standards. We provide proofreading help and editing support for dissertations to ensure they are polished and ready for submission. Get affordable proofreading and editing services online with quick turnaround times.",
-    pricingPackages: PROOFREADING_PRICING_PLANS,
     reviews: [
       {
         author: "Victoria Scott",
@@ -664,7 +648,6 @@ const servicesData: Record<string, ServiceData> = {
     aboutTitle: "About Our Professional Proofreading and Editing Services",
     aboutContent:
       "Our professional proofreading and editing services help polish your academic work to perfection. We provide comprehensive editing services that include grammar correction, punctuation refinement, style improvement, clarity enhancement, and proofreading. Our experienced proofreading editors review your work for consistency, flow, and academic tone while preserving your unique voice and original ideas. Whether you need professional proofreading services, professional editing services, or comprehensive proofreading and editing, our proofreading experts ensure your document meets the highest professional standards. We provide proofreading help and editing support for essays, research papers, theses, dissertations, and any other academic documents to ensure they are polished and ready for submission. Get affordable proofreading and editing services online with quick turnaround times.",
-    pricingPackages: PROOFREADING_PRICING_PLANS,
     reviews: [
       {
         author: "Victoria Scott",
@@ -761,8 +744,8 @@ export default function ServiceDetail() {
   const [isSupportModalOpen, setIsSupportModalOpen] = useState(false);
   const [expandedFAQ, setExpandedFAQ] = useState<number | null>(null);
 
-  const handleOrderNow = (packageId: string) => {
-    router.push(`/order?service=${slug}&package=${packageId}`);
+  const handleOrderNow = () => {
+    router.push(`/order?service=${slug}`);
   };
 
   const faqs = [
@@ -888,7 +871,7 @@ export default function ServiceDetail() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <button
                   onClick={() =>
-                    handleOrderNow(service.pricingPackages[0]?.id || "basic")
+                    handleOrderNow()
                   }
                   className="inline-flex items-center justify-center gap-2 bg-primary text-white px-6 py-2.5 rounded-lg font-semibold text-sm hover:bg-primary/90 transition-all duration-300 transform hover:scale-105"
                 >
@@ -1010,106 +993,27 @@ export default function ServiceDetail() {
       </section>
 
       {/* Pricing Section */}
-      <section
-        id="pricing"
-        className="relative py-10 sm:py-16 lg:py-20 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 bg-gradient-to-b from-white/50 to-white/30 scroll-animate scroll-delay-300"
-      >
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="text-accent font-semibold mb-2 uppercase tracking-wider text-xs">
-              PRICING
+      <section id="pricing" className="relative scroll-mt-24 py-10 sm:py-16 lg:py-20">
+        <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-2">
+          <div>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-gold">
+              Pricing
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-3 font-poppins">
-              Transparent, Affordable Pricing
+            <h2 className="font-serif text-3xl font-medium leading-tight text-ink sm:text-4xl">
+              Priced for your paper, not a package
             </h2>
-            <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
-              Choose the perfect plan for your{" "}
-              {service.serviceTitle.toLowerCase()}
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              Your price depends on length, academic level and deadline. Use
+              the calculator for a guide price, then send us your brief and
+              we&apos;ll confirm the exact cost before any work starts.
             </p>
+            <ul className="mt-6 space-y-2 text-sm text-foreground/80">
+              <li>Unlimited free revisions</li>
+              <li>Plagiarism-free, written from scratch</li>
+              <li>No hidden fees</li>
+            </ul>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {service.pricingPackages.map((plan, index) => (
-              <TiltCard key={plan.id} className="h-full">
-                <div
-                  className={`relative rounded-lg overflow-hidden border scroll-animate hover-pop ${
-                    index === 0
-                      ? "scroll-delay-100"
-                      : index === 1
-                        ? "scroll-delay-200"
-                        : index === 2
-                          ? "scroll-delay-300"
-                          : "scroll-delay-400"
-                  } ${
-                    plan.highlighted
-                      ? "bg-primary text-white border-primary scale-105 shadow-xl"
-                      : "bg-white border-border"
-                  } h-full`}
-                >
-                  <div className="relative z-10 p-5 h-full flex flex-col">
-                    {plan.highlighted && (
-                      <div className="mb-3">
-                        <span className="bg-accent text-primary px-3 py-1 rounded-full text-xs font-bold inline-block">
-                          ⭐ Most Popular
-                        </span>
-                      </div>
-                    )}
-
-                    <h3
-                      className={`text-lg font-bold mb-1 ${
-                        plan.highlighted ? "text-white" : "text-foreground"
-                      }`}
-                    >
-                      {plan.name}
-                    </h3>
-
-                    <div className="mb-5">
-                      <span
-                        className={`text-3xl font-bold ${
-                          plan.highlighted ? "text-accent" : "text-primary"
-                        }`}
-                      >
-                        ${plan.price}
-                      </span>
-                    </div>
-
-                    <ul className="space-y-1.5 mb-5 flex-grow">
-                      {plan.features.map((feature, index) => (
-                        <li key={index} className="flex items-start gap-2">
-                          <CheckCircle
-                            className={`flex-shrink-0 mt-0.5 w-3 h-3 ${
-                              plan.highlighted ? "text-accent" : "text-primary"
-                            }`}
-                            size={12}
-                          />
-                          <span
-                            className={
-                              plan.highlighted
-                                ? "text-white/90 text-xs"
-                                : "text-foreground/80 text-xs"
-                            }
-                          >
-                            {feature}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <button
-                      onClick={() => handleOrderNow(plan.id)}
-                      className={`w-full py-2.5 rounded-lg font-bold text-sm transition-all ${
-                        plan.highlighted
-                          ? "bg-accent text-primary hover:bg-accent/90"
-                          : "bg-primary text-white hover:bg-primary/90"
-                      }`}
-                    >
-                      Order Now
-                    </button>
-                  </div>
-                </div>
-              </TiltCard>
-            ))}
-          </div>
+          <PriceCalculator />
         </div>
       </section>
 

@@ -6,7 +6,8 @@ import { useSearchParams } from "next/navigation";
 export function OrderClient() {
   const searchParams = useSearchParams();
   let service = searchParams.get("service");
-  const pkg = searchParams.get("package");
+  const words = searchParams.get("words");
+  const budget = searchParams.get("budget");
 
   // Map proofreading variants to main proofreading service
   if (service && service.includes("-proofreading")) {
@@ -17,7 +18,8 @@ export function OrderClient() {
     <div className="card-bg rounded-lg border-2 border-border p-5 sm:p-8 shadow-sm">
       <OrderForm
         preSelectedService={service || undefined}
-        preSelectedPackage={pkg || undefined}
+        preSelectedWords={words || undefined}
+        preSelectedBudget={budget || undefined}
         onSuccess={() => {
           // Optional: handle post-submission
         }}

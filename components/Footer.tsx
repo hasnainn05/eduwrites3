@@ -1,190 +1,123 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Facebook, Twitter, Linkedin, Instagram, Mail } from "lucide-react";
-import { WhatsAppLink } from "./WhatsAppIcon";
+import { Mail } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
+import { serviceGroups } from "@/lib/headerData";
+
+const company = [
+  { label: "About us", href: "/about" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+];
+
+const legal = [
+  { label: "Privacy policy", href: "/privacy" },
+  { label: "Terms of service", href: "/terms" },
+];
 
 export default function Footer() {
   const pathname = usePathname();
-  const currentYear = new Date().getFullYear();
 
-  // Hide footer on admin and profile pages
   if (pathname.startsWith("/admin") || pathname.startsWith("/profile")) {
     return null;
   }
 
-  const services = [
-    { label: "Essay Writing", path: "/services/essay" },
-    { label: "Assignment Writing", path: "/services/assignment" },
-    { label: "Thesis Writing", path: "/services/thesis" },
-    { label: "Research Paper", path: "/services/research" },
-    { label: "Proofreading & Editing", path: "/services/proofreading" },
-    { label: "Dissertation Writing", path: "/services/dissertation" },
-  ];
-
-  const company = [
-    { label: "About Us", path: "/about" },
-    { label: "Pricing", path: "/#pricing" },
-  ];
-
-  const legal = [
-    { label: "Privacy Policy", path: "/privacy" },
-    { label: "Terms of Service", path: "/terms" },
-    { label: "Contact", path: "/contact" },
-  ];
+  const linkClass = "text-sm text-white/70 transition-colors hover:text-white";
+  const headingClass =
+    "mb-4 text-xs font-bold uppercase tracking-[0.14em] text-gold";
 
   return (
-    <footer className="bg-card/95 backdrop-blur-sm border-t border-border text-foreground mt-12 sm:mt-16 md:mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-5 mb-5">
-          {/* Brand Section */}
-          <div className="col-span-1 flex flex-col items-start">
-            <Link href="/" className="flex items-center gap-1.5 mb-3">
-              <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F360dd9d64b604bb58688c9e51710ce3e%2F118b262353ba4908905314ab922751d3?format=webp&width=800"
-                alt="EduWrites Logo"
-                className="w-[32px] h-[32px] sm:w-[36px] sm:h-[36px] flex-shrink-0"
-              />
-              <span className="font-bold text-xs text-primary">EduWrites</span>
+    <footer className="bg-ink pb-20 text-white md:pb-0">
+      <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <Link href="/" className="flex items-center gap-2.5" aria-label="EduWrites home">
+              <span className="flex h-10 w-10 items-center justify-center rounded-md bg-white">
+                <Image src="/ew-logo.webp" alt="" width={30} height={30} />
+              </span>
+              <span className="font-serif text-2xl font-semibold">EduWrites</span>
             </Link>
-            <p className="text-foreground/70 text-[10px] mb-3">
-              Professional academic writing services trusted by 50,000+
-              students.
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
+              Academic writing and editing by subject specialists, trusted by
+              more than 50,000 students.
             </p>
-            <div className="flex gap-2">
-              <a
-                href="#"
-                className="text-foreground/60 hover:text-primary transition-colors"
-              >
-                <Facebook size={16} />
-              </a>
-              <a
-                href="#"
-                className="text-foreground/60 hover:text-primary transition-colors"
-              >
-                <Twitter size={16} />
-              </a>
-              <a
-                href="#"
-                className="text-foreground/60 hover:text-primary transition-colors"
-              >
-                <Linkedin size={16} />
-              </a>
-              <a
-                href="#"
-                className="text-foreground/60 hover:text-primary transition-colors"
-              >
-                <Instagram size={16} />
-              </a>
-            </div>
+            <ul className="mt-6 space-y-2 text-sm text-white/80">
+              <li className="flex items-center gap-2">
+                <Mail size={15} aria-hidden className="text-gold" />
+                <a href="mailto:info@eduwrites.com" className="hover:text-white">
+                  info@eduwrites.com
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
+                <WhatsAppIcon size={15} />
+                <a
+                  href="https://wa.me/13658291551"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white"
+                >
+                  +1 365 829 1551
+                </a>
+              </li>
+            </ul>
           </div>
 
-          {/* Services */}
           <div>
-            <h4 className="font-semibold mb-2 text-xs text-foreground">
-              Services
-            </h4>
-            <ul className="space-y-1">
-              {services.map((item) => (
-                <li key={item.path}>
-                  <Link
-                    href={item.path}
-                    className="text-foreground/70 hover:text-primary transition-colors text-xs"
-                  >
-                    {item.label}
+            <p className={headingClass}>Writing</p>
+            <ul className="space-y-2.5">
+              {serviceGroups.writing.services.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services/${s.slug}`} className={linkClass}>
+                    {s.title}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Company */}
           <div>
-            <h4 className="font-semibold mb-2 text-xs text-foreground">
-              Company
-            </h4>
-            <ul className="space-y-1">
+            <p className={headingClass}>Proofreading</p>
+            <ul className="space-y-2.5">
+              {serviceGroups.proofreading.services.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services/${s.slug}`} className={linkClass}>
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className={headingClass}>Company</p>
+            <ul className="space-y-2.5">
               {company.map((item) => (
-                <li key={item.path}>
-                  <Link
-                    href={item.path}
-                    className="text-foreground/70 hover:text-primary transition-colors text-xs"
-                  >
+                <li key={item.href}>
+                  <Link href={item.href} className={linkClass}>
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Legal */}
-          <div>
-            <h4 className="font-semibold mb-2 text-xs text-foreground">
-              Legal
-            </h4>
-            <ul className="space-y-1">
-              {legal.map((item) => (
-                <li key={item.path}>
-                  <Link
-                    href={item.path}
-                    className="text-foreground/70 hover:text-primary transition-colors text-xs"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="font-semibold mb-2 text-xs text-foreground">
-              Contact
-            </h4>
-            <div className="space-y-1.5 text-foreground/70 text-[10px]">
-              <div className="flex items-start gap-1.5">
-                <Mail size={12} className="mt-0.5 flex-shrink-0 text-primary" />
-                <span>info@eduwrites.com</span>
-              </div>
-              <div className="flex items-start gap-1.5">
-                <WhatsAppLink
-                  phoneNumber="13658291551"
-                  className="flex items-center gap-1.5 hover:text-[#25D366] transition-colors"
-                  iconSize={12}
-                />
-              </div>
-            </div>
           </div>
         </div>
 
-        {/* Bottom Section */}
-        <div className="border-t border-border pt-4 mt-4">
-          <div className="flex flex-col items-center justify-center gap-2">
-            <p className="text-foreground/70 text-xs text-center">
-              &copy; {currentYear} EduWrites. All rights reserved.
-            </p>
-            <div className="flex gap-3 justify-center">
-              <a
-                href="#"
-                className="text-foreground/70 hover:text-primary text-xs transition-colors"
-              >
-                Status
-              </a>
-              <a
-                href="#"
-                className="text-foreground/70 hover:text-primary text-xs transition-colors"
-              >
-                Support
-              </a>
-              <a
-                href="#"
-                className="text-foreground/70 hover:text-primary text-xs transition-colors"
-              >
-                Feedback
-              </a>
-            </div>
-          </div>
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} EduWrites. All rights reserved.</p>
+          <ul className="flex gap-6">
+            {legal.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="hover:text-white">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

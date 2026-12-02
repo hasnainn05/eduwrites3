@@ -51,8 +51,9 @@ export default function LiveChat() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-24 md:bottom-6 right-4 md:right-6 z-30 w-11 h-11 sm:w-10 sm:h-10 gradient-primary rounded-full shadow-lg flex items-center justify-center hover:shadow-glow transition-all transform hover:scale-110 animate-bounce"
+          className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-6 right-4 md:right-6 z-30 w-12 h-12 bg-ink text-white ring-2 ring-gold rounded-full shadow-lg flex items-center justify-center transition-transform hover:scale-105"
           title="Get Support"
+          aria-label="Open live chat"
         >
           <MessageCircle size={20} className="text-white sm:w-4 sm:h-4" />
         </button>
@@ -64,7 +65,7 @@ export default function LiveChat() {
           <div className="bg-white rounded-lg p-4 sm:p-5 max-w-sm w-full max-h-[85vh] overflow-y-auto border-2 border-border shadow-lg animate-in fade-in scale-in">
             <div className="flex justify-between items-center mb-3">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-lg flex items-center justify-center">
+                <div className="w-8 h-8 bg-ink rounded-lg flex items-center justify-center">
                   <MessageCircle size={16} className="text-white" />
                 </div>
                 <div>
@@ -181,7 +182,7 @@ export default function LiveChat() {
 
                 <button
                   type="submit"
-                  className="w-full gradient-primary text-white py-2 rounded-lg font-bold text-xs hover:shadow-glow transition-all transform hover:scale-105 duration-300 flex items-center justify-center gap-1"
+                  className="w-full bg-ink text-white py-2.5 rounded-md font-semibold text-sm hover:bg-ink-soft transition-colors flex items-center justify-center gap-1"
                 >
                   Send Message <Send size={12} />
                 </button>

@@ -1,121 +1,77 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { Mail, User, ChevronDown, LogOut } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { serviceGroups, fieldsOfStudy } from "@/lib/headerData";
-import { WhatsAppIcon, WhatsAppLink, WhatsAppButton } from "./WhatsAppIcon";
+import { usePathname, useRouter } from "next/navigation";
 import axios from "axios";
-import { useUserContext } from "@/context/useUserContext";
 import { toast } from "react-toastify";
+import {
+  ChevronDown,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  User,
+  X,
+} from "lucide-react";
+import { serviceGroups } from "@/lib/headerData";
+import { useUserContext } from "@/context/useUserContext";
 
-// type TUser = {
-//   _id: string;
-//   role: string;
-//   name: string;
-//   email: string;
-//   createdAt: string;
-// }
+const navLinks = [
+  { label: "Pricing", href: "/#pricing" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const [isAdminMode, setIsAdminMode] = useState(false);
-  const detailsRef = useRef<HTMLDetailsElement>(null);
-  const userMenuRef = useRef<HTMLDivElement>(null);
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(false);
-  // const [user, setUser] = useState<TUser | null>(null);
+  const userMenuRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-
+  const pathname = usePathname();
   const { user, setUser } = useUserContext();
 
   useEffect(() => {
-  const fetchMe = async () => {
-    try {
-      const res = await axios("/api/auth/me");      
-      setUser(res.data?.user);
-      console.log("Response  : : ", res)
-    } catch (err: any) {
-      // toast.error(err?.message || err?.response?.data?.message)
-      setUser(null);
-    } 
-  };
+    const fetchMe = async () => {
+      try {
+        const res = await axios("/api/auth/me");
+        setUser(res.data?.user);
+      } catch {
+        setUser(null);
+      }
+    };
+    fetchMe();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  fetchMe();
-}, []);
-
-  // Close user menu when clicking outside
+  // Close menus on navigation
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        userMenuRef.current &&
-        !userMenuRef.current.contains(event.target as Node)
-      ) {
+    setMenuOpen(false);
+    setUserMenuOpen(false);
+  }, [pathname]);
+
+  // Close the account menu when clicking outside it
+  useEffect(() => {
+    if (!userMenuOpen) return;
+    const onClick = (e: MouseEvent) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
         setUserMenuOpen(false);
       }
     };
-
-    if (userMenuOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-      return () => {
-        document.removeEventListener("mousedown", handleClickOutside);
-      };
-    }
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
   }, [userMenuOpen]);
 
-  // Close mobile menu when clicking outside
+  // Lock page scroll while the mobile menu is open
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        mobileMenuRef.current &&
-        !mobileMenuRef.current.contains(event.target as Node)
-      ) {
-        setMenuOpen(false);
-      }
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
     };
-
-    if (menuOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-      return () => {
-        document.removeEventListener("mousedown", handleClickOutside);
-      };
-    }
   }, [menuOpen]);
-
-  // Close mobile menu when scrolling
-  useEffect(() => {
-    const handleScroll = () => {
-      if (menuOpen) {
-        setMenuOpen(false);
-      }
-    };
-
-    if (menuOpen) {
-      window.addEventListener("scroll", handleScroll);
-      return () => {
-        window.removeEventListener("scroll", handleScroll);
-      };
-    }
-  }, [menuOpen]);
-
-  console.log("user : ", user)
-
-  const handleSwitchToAdmin = () => {
-    setIsAdminMode(true);
-    setUserMenuOpen(false);
-    router.push("/admin/dashboard");
-  };
-
-  // const handleLogout = () => {
-  //   localStorage.removeItem("isLoggedIn");
-  //   localStorage.removeItem("userEmail");
-  //   setMenuOpen(false);
-  //   setUserMenuOpen(false);
-  //   router.push("/login");
-  // };
 
   const handleLogout = async () => {
     try {
@@ -124,336 +80,257 @@ export default function Header() {
       setUser(null);
       router.replace("/login");
     } catch (err: any) {
-      console.log("Error : ", err)
-      toast.error(err?.response?.data?.message || err?.message)
+      toast.error(err?.response?.data?.message || err?.message);
     } finally {
       setLoading(false);
-    }  
-  };
-
-  const navItems = [{ label: "Home", path: "/" }];
-
-  const footerNavItems = [
-    { label: "Contact Us", path: "/contact" },
-    { label: "About Us", path: "/about" },
-  ];
-
-  const closeMenu = () => {
-    setMenuOpen(false);
-    if (detailsRef.current) {
-      detailsRef.current.open = false;
+      setUserMenuOpen(false);
+      setMenuOpen(false);
     }
   };
 
+  const isLoggedIn = Boolean(user?._id);
+  const isAdmin = user?.role === "admin";
+
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-border bg-card shadow-sm">
-      {/* Main Header */}
-      <div className="px-3 sm:px-4 md:px-6 py-2.5 sm:py-3 lg:py-3.5">
-        <div className="max-w-5xl mx-auto w-full flex items-center justify-between gap-2 sm:gap-3 md:gap-4">
-          {/* Left: Logo and Branding */}
-          <Link
-            href="/"
-            className="flex-shrink-0 hover:opacity-85 transition-opacity duration-200 flex items-center gap-2 sm:gap-2.5 md:gap-3"
-          >
-            <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F360dd9d64b604bb58688c9e51710ce3e%2F118b262353ba4908905314ab922751d3?format=webp&width=800"
-              alt="EduWrites Logo"
-              className="w-[18px] h-[18px] sm:w-[20px] sm:h-[20px] md:w-[22px] md:h-[22px] flex-shrink-0"
-            />
-            <div className="min-w-0">
-              <h1 className="text-[10px] sm:text-xs md:text-sm lg:text-base font-bold font-poppins leading-tight whitespace-nowrap tracking-tight">
-                <span className="text-primary">Edu</span>
-                <span className="text-accent">Writes</span>
-              </h1>
-              <p className="text-foreground/60 text-[5px] sm:text-[6px] md:text-[7px] mt-0.5 font-medium whitespace-nowrap tracking-wide">
-                We Write, You Shine
-              </p>
-            </div>
-          </Link>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-white">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 sm:px-6 lg:px-8">
+        {/* Logo */}
+        <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="EduWrites home">
+          <Image
+            src="/ew-logo.webp"
+            alt=""
+            width={34}
+            height={34}
+            priority
+            className="h-[34px] w-[34px]"
+          />
+          <span className="font-serif text-xl font-semibold tracking-tight text-ink">
+            EduWrites
+          </span>
+        </Link>
 
-          {/* Center: Navigation Menu */}
-          <nav className="hidden md:flex items-center gap-2 lg:gap-4 flex-1 justify-center">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                href={item.path}
-                className="text-[9px] lg:text-[10px] font-medium text-foreground hover:text-primary transition-colors relative group whitespace-nowrap"
-              >
-                {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"></span>
-              </Link>
-            ))}
-
-            {/* Services Dropdown */}
-            <div className="relative group">
-              <button className="text-[9px] lg:text-[10px] font-medium text-foreground hover:text-primary transition-colors relative whitespace-nowrap flex items-center gap-1 py-2">
-                Services
-                <ChevronDown
-                  size={12}
-                  className="transform group-hover:rotate-180 transition-transform"
-                />
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"></span>
-              </button>
-              <div className="absolute left-0 mt-2 bg-white border border-border rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 shadow-lg min-w-max">
-                <div className="grid grid-cols-2 gap-0">
-                  {/* Writing Services Section */}
-                  <div className="px-5 py-4 border-r border-border">
-                    <h3 className="text-[9px] lg:text-[10px] font-bold text-primary mb-2.5 uppercase tracking-wider">
-                      {serviceGroups.writing.label}
-                    </h3>
-                    {serviceGroups.writing.services.map((service) => (
-                      <Link
-                        key={service.id}
-                        href={`/services/${service.slug}`}
-                        className="block px-3 py-1.5 text-[8px] lg:text-[9px] text-foreground hover:text-primary hover:bg-primary/5 transition-colors whitespace-nowrap rounded-md"
-                      >
-                        {service.description}
-                      </Link>
-                    ))}
-                  </div>
-
-                  {/* Proofreading Services Section */}
-                  <div className="px-5 py-4">
-                    <h3 className="text-[9px] lg:text-[10px] font-bold text-primary mb-2.5 uppercase tracking-wider">
-                      {serviceGroups.proofreading.label}
-                    </h3>
-                    {serviceGroups.proofreading.services.map((service) => (
-                      <Link
-                        key={service.id}
-                        href={`/services/${service.slug}`}
-                        className="block px-3 py-1.5 text-[8px] lg:text-[9px] text-foreground hover:text-primary hover:bg-primary/5 transition-colors whitespace-nowrap rounded-md"
-                      >
-                        {service.description}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Pricing Link */}
-            <a
-              href="/#pricing"
-              className="text-[9px] lg:text-[10px] font-medium text-foreground hover:text-primary transition-colors relative group whitespace-nowrap"
+        {/* Desktop navigation */}
+        <nav aria-label="Main" className="hidden flex-1 items-center gap-1 lg:flex">
+          <div className="group relative">
+            <button
+              type="button"
+              className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-ink group-focus-within:text-ink"
+              aria-haspopup="true"
             >
-              Pricing
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"></span>
-            </a>
-
-            {/* Fields of Study Dropdown */}
-            <div className="relative group">
-              <button className="text-[9px] lg:text-[10px] font-medium text-foreground hover:text-primary transition-colors relative whitespace-nowrap flex items-center gap-1 py-2">
-                Fields of Study
-                <ChevronDown
-                  size={10}
-                  className="transform group-hover:rotate-180 transition-transform"
-                />
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"></span>
-              </button>
-              <div className="absolute left-0 mt-0 w-max bg-white border border-border rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 py-1.5 z-50 shadow-lg max-w-xs">
-                {fieldsOfStudy.map((field, idx) => (
-                  <div
-                    key={idx}
-                    className="block w-full text-left px-3 py-1 text-[8px] lg:text-[9px] text-foreground whitespace-nowrap hover:text-primary hover:bg-primary/5"
-                  >
-                    <span className="mr-1.5">{field.icon}</span>
-                    {field.category}
+              Services
+              <ChevronDown size={14} aria-hidden className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+            </button>
+            <div className="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <div className="grid w-[540px] grid-cols-2 gap-6 rounded-lg border border-border bg-white p-6 shadow-[0_18px_40px_-12px_rgba(19,37,74,0.25)]">
+                {[serviceGroups.writing, serviceGroups.proofreading].map((group) => (
+                  <div key={group.label}>
+                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-gold">
+                      {group.label}
+                    </p>
+                    <ul className="space-y-0.5">
+                      {group.services.map((service) => (
+                        <li key={service.id}>
+                          <Link
+                            href={`/services/${service.slug}`}
+                            className="block rounded px-2 py-1.5 text-sm text-foreground/80 transition-colors hover:bg-secondary hover:text-ink"
+                          >
+                            {service.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 ))}
               </div>
             </div>
-
-            {/* Blog Link */}
+          </div>
+          {navLinks.map((link) => (
             <Link
-              href="/blog"
-              className="text-[9px] lg:text-[10px] font-medium text-foreground hover:text-primary transition-colors relative group whitespace-nowrap"
+              key={link.href}
+              href={link.href}
+              className="rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-ink"
             >
-              Blog
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"></span>
+              {link.label}
             </Link>
+          ))}
+        </nav>
 
-            {/* Footer Navigation Items */}
-            {footerNavItems.map((item) => (
-              <Link
-                key={item.path}
-                href={item.path}
-                className="text-[9px] lg:text-[10px] font-medium text-foreground hover:text-primary transition-colors relative group whitespace-nowrap"
+        {/* Right side */}
+        <div className="ml-auto flex items-center gap-2">
+          {isLoggedIn ? (
+            <div className="relative hidden sm:block" ref={userMenuRef}>
+              <button
+                type="button"
+                onClick={() => setUserMenuOpen((o) => !o)}
+                aria-expanded={userMenuOpen}
+                aria-haspopup="menu"
+                className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-secondary"
               >
-                {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"></span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white">
+                  {(user?.name || "U").charAt(0).toUpperCase()}
+                </span>
+                <span className="hidden max-w-[120px] truncate xl:inline">
+                  {user?.name}
+                </span>
+                <ChevronDown size={14} aria-hidden />
+              </button>
+              {userMenuOpen && (
+                <div
+                  role="menu"
+                  className="absolute right-0 mt-2 w-52 overflow-hidden rounded-lg border border-border bg-white py-1 shadow-lg"
+                >
+                  <Link
+                    href="/profile"
+                    role="menuitem"
+                    className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground hover:bg-secondary"
+                  >
+                    <User size={15} aria-hidden /> My profile
+                  </Link>
+                  {isAdmin && (
+                    <Link
+                      href="/admin/dashboard"
+                      role="menuitem"
+                      className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground hover:bg-secondary"
+                    >
+                      <LayoutDashboard size={15} aria-hidden /> Admin dashboard
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={handleLogout}
+                    className="flex w-full items-center gap-2 border-t border-border px-4 py-2.5 text-left text-sm text-destructive hover:bg-red-50"
+                  >
+                    <LogOut size={15} aria-hidden />
+                    {loading ? "Signing out…" : "Sign out"}
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className="hidden rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-secondary sm:inline-flex"
+            >
+              Log in
+            </Link>
+          )}
+          <Link
+            href="/order"
+            className="hidden rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-ink-soft sm:inline-flex"
+          >
+            Order now
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="rounded-md p-2 text-ink hover:bg-secondary lg:hidden"
+          >
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile menu */}
+      {menuOpen && (
+        <div
+          id="mobile-menu"
+          className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-white lg:hidden"
+        >
+          <nav aria-label="Mobile" className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+            <details className="group border-b border-border py-2">
+              <summary className="flex cursor-pointer list-none items-center justify-between py-2 text-base font-medium text-ink [&::-webkit-details-marker]:hidden">
+                Services
+                <ChevronDown size={18} aria-hidden className="transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="grid gap-5 pb-3 pt-2 sm:grid-cols-2">
+                {[serviceGroups.writing, serviceGroups.proofreading].map((group) => (
+                  <div key={group.label}>
+                    <p className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-gold">
+                      {group.label}
+                    </p>
+                    <ul>
+                      {group.services.map((service) => (
+                        <li key={service.id}>
+                          <Link
+                            href={`/services/${service.slug}`}
+                            onClick={() => setMenuOpen(false)}
+                            className="block py-1.5 text-sm text-foreground/80"
+                          >
+                            {service.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </details>
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="block border-b border-border py-4 text-base font-medium text-ink"
+              >
+                {link.label}
               </Link>
             ))}
-          </nav>
 
-          {/* Right: Contact Info and Profile */}
-          <div className="flex items-center gap-1 sm:gap-1.5 md:gap-2 flex-shrink-0">
-            <div className="hidden lg:flex flex-col gap-1 text-[9px]">
-              <div className="flex items-center gap-1 text-foreground/80 hover:text-primary transition-colors">
-                <Mail size={12} />
-                <a
-                  href="mailto:info@eduwrites.com"
-                  className="whitespace-nowrap font-medium"
-                >
-                  info@eduwrites.com
-                </a>
-              </div>
-              <div className="flex items-center gap-1 text-foreground/80 hover:text-[#25D366] transition-colors">
-                <WhatsAppLink
-                  phoneNumber="13658291551"
-                  className="flex items-center gap-1 whitespace-nowrap font-medium"
-                />
-              </div>
-            </div>
-
-            {/* Auth Buttons and WhatsApp */}
-            <div className="hidden sm:flex gap-0.5 items-center">
-              {user?._id ? (
-                <>                
-                  {/* User Profile Dropdown */}
-                  <div className="relative" ref={userMenuRef}>
-                    <button
-                      onClick={() => setUserMenuOpen(!userMenuOpen)}
-                      className="p-1 border-2 border-primary text-primary rounded-md hover:bg-primary/5 transition-all hover:scale-105 flex-shrink-0"
-                      title="User Menu"
+            <div className="mt-6 grid gap-3">
+              <Link
+                href="/order"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-md bg-ink px-4 py-3 text-center text-sm font-semibold text-white"
+              >
+                Order now
+              </Link>
+              {isLoggedIn ? (
+                <>
+                  <Link
+                    href="/profile"
+                    onClick={() => setMenuOpen(false)}
+                    className="rounded-md border border-ink px-4 py-3 text-center text-sm font-semibold text-ink"
+                  >
+                    My profile
+                  </Link>
+                  {isAdmin && (
+                    <Link
+                      href="/admin/dashboard"
+                      onClick={() => setMenuOpen(false)}
+                      className="rounded-md border border-border px-4 py-3 text-center text-sm font-semibold text-ink"
                     >
-                      <User size={14} />
-                    </button>
-
-                    {userMenuOpen && (
-                      <div className="absolute right-0 mt-1 w-48 bg-white border-2 border-border rounded-lg shadow-lg z-50 overflow-hidden">
-                        <Link
-                          href="/profile"
-                          onClick={() => setUserMenuOpen(false)}
-                          className="block w-full text-left px-3 py-2 text-sm text-foreground hover:bg-primary/10 transition-colors border-b border-border font-medium flex items-center gap-2"
-                        >
-                          <User size={14} />
-                          My Profile
-                        </Link>
-                        {user?.role === "admin" && (
-                          <button
-                            onClick={handleSwitchToAdmin}
-                            className="w-full text-left px-3 py-2 text-sm text-foreground hover:bg-accent/10 transition-colors border-b border-border font-medium flex items-center gap-2"
-                          >
-                            <LogOut size={14} />
-                            Switch to Admin
-                          </button>
-                        )}
-
-                        <button
-                          onClick={() => {
-                            setUserMenuOpen(false);
-                            handleLogout()
-                            // Handle logout logic here
-                          }}
-                          className="w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors font-medium flex items-center gap-2"
-                        >
-                          <LogOut size={14} />
-                          {loading ? "Signing Out ..." : "Sign Out"}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </>  
+                      Admin dashboard
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="rounded-md px-4 py-3 text-sm font-semibold text-destructive"
+                  >
+                    {loading ? "Signing out…" : "Sign out"}
+                  </button>
+                </>
               ) : (
                 <Link
                   href="/login"
-                  className="px-1.5 sm:px-2 py-0.5 border-2 border-primary text-primary hover:bg-primary/5 transition-all text-[8px] sm:text-[9px] font-medium hover:scale-105 whitespace-nowrap flex items-center gap-1"
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-md border border-ink px-4 py-3 text-center text-sm font-semibold text-ink"
                 >
-                  <span>Login</span>
-                  <User size={10} />
+                  Log in
                 </Link>
               )}
-
             </div>
-          </div>
 
-          {/* Mobile: Menu Button + Login (visible only on very small screens) */}
-          <div className="sm:hidden flex items-center gap-0.5">
-            {/* Mobile Login Button */}
-            <Link
-              href="/login"
-              className="px-1 py-0.5 border-2 border-primary text-primary hover:bg-primary/5 transition-all text-[7px] font-medium flex items-center gap-0.5 flex-shrink-0"
-            >
-              <span>Login</span>
-              <User size={8} />
-            </Link>
-
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="cursor-pointer text-foreground hover:text-primary transition-colors flex-shrink-0 p-1 rounded-md hover:bg-primary/5"
-              title="Menu"
-            >
-              <svg
-                className="w-2.5 h-2.5 sm:w-3 sm:h-3"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
-            </button>
-
-            {menuOpen && (
-              <div
-                ref={mobileMenuRef}
-                className="absolute top-full right-0 mt-1 bg-white border border-border rounded-lg p-1 space-y-0.5 min-w-max z-50 shadow-lg"
-              >
-                {/* My Account */}
-                <Link
-                  href="/profile"
-                  onClick={closeMenu}
-                  className="block text-[8px] font-medium text-foreground hover:text-primary transition-colors py-0.5 px-2 flex items-center gap-1"
-                >
-                  <User size={10} />
-                  My Account
-                </Link>
-
-                {/* Divider */}
-                <div className="border-t border-border my-0.5"></div>
-
-                {/* Switch to Admin */}
-                {user?.role === "admin" && (
-                  <button
-                    onClick={() => {
-                      handleSwitchToAdmin();
-                      closeMenu();
-                    }}
-                    className="block w-full text-left text-[8px] font-medium text-foreground hover:text-accent transition-colors py-0.5 px-2"
-                  >
-                    Switch to Admin
-                  </button>
-                )}
-
-                {/* Contact Us */}
-                <Link
-                  href="/contact"
-                  onClick={closeMenu}
-                  className="block text-[8px] font-medium text-foreground hover:text-primary transition-colors py-0.5 px-2"
-                >
-                  Contact Us
-                </Link>
-
-                {/* Divider */}
-                <div className="border-t border-border my-0.5"></div>
-
-                {/* Logout */}
-                <button
-                  onClick={handleLogout}
-                  className="block w-full text-left text-[8px] font-medium text-red-600 hover:text-red-700 transition-colors py-0.5 px-2 flex items-center gap-1"
-                >
-                  <LogOut size={10} />
-                  {loading ? "Signing Out ..." : "Sign Out"}
-                </button>
-              </div>
-            )}
-          </div>
+            <p className="mt-6 text-center text-sm text-muted-foreground">
+              info@eduwrites.com · WhatsApp +1 365 829 1551
+            </p>
+          </nav>
         </div>
-      </div>
+      )}
     </header>
   );
 }

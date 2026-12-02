@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { ReactNode } from "react";
+import { serviceGroups } from "@/lib/headerData";
 import SchemaScript from "@/components/SchemaScript";
 import { serviceSchema, breadcrumbSchema } from "@/lib/schema";
 
@@ -44,6 +46,45 @@ const serviceMetadata: Record<
   },
 };
 
+const allServices = [
+  ...serviceGroups.writing.services,
+  ...serviceGroups.proofreading.services,
+];
+
+function getServiceMeta(slug: string) {
+  if (serviceMetadata[slug]) return serviceMetadata[slug];
+  const fromMenu = allServices.find((s) => s.slug === slug);
+  if (fromMenu) {
+    return {
+      title: `${fromMenu.description} | EduWrites`,
+      description: `${fromMenu.description} by experienced academic editors. Clearer arguments, correct grammar and consistent citations, with fast turnaround and free revisions.`,
+      h1: fromMenu.description,
+    };
+  }
+  return serviceMetadata.essay;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const meta = getServiceMeta(slug);
+  const url = `https://eduwrites.com/services/${slug}`;
+  return {
+    title: meta.title,
+    description: meta.description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: meta.title,
+      description: meta.description,
+      url,
+      type: "website",
+    },
+  };
+}
+
 export default async function ServiceLayout({
   children,
   params,
@@ -66,7 +107,7 @@ function ServiceSchemaInjector({
   slug: string;
   children: ReactNode;
 }) {
-  const meta = serviceMetadata[slug] || serviceMetadata.essay;
+  const meta = getServiceMeta(slug);
 
   const serviceData = serviceSchema(slug, meta.h1, meta.description);
   const breadcrumbData = breadcrumbSchema([

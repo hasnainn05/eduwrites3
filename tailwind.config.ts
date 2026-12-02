@@ -7,15 +7,26 @@ const config = {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./client/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       fontFamily: {
         sans: ["var(--font-inter)", ...defaultTheme.fontFamily.sans],
-        poppins: ["Poppins", ...defaultTheme.fontFamily.sans],
+        serif: ["var(--font-serif)", "Georgia", ...defaultTheme.fontFamily.serif],
+        // Legacy alias: older pages use font-poppins for headings; it now maps to the serif display face.
+        poppins: ["var(--font-serif)", "Georgia", ...defaultTheme.fontFamily.serif],
       },
       colors: {
         background: "hsl(var(--background))",
+        ink: {
+          DEFAULT: "hsl(var(--primary))",
+          soft: "hsl(var(--ink-soft))",
+        },
+        gold: {
+          DEFAULT: "hsl(var(--accent))",
+          soft: "hsl(var(--gold-soft))",
+        },
         foreground: "hsl(var(--foreground))",
         card: "hsl(var(--card))",
         "card-foreground": "hsl(var(--card-foreground))",

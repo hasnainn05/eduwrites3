@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import LayoutClient from "./LayoutClient";
 import SchemaScript from "@/components/SchemaScript";
 import {
@@ -11,11 +11,17 @@ import "./globals.css";
 import UserContextProvider from "../context/UserContextProvider";
 import { ToastContainer } from "react-toastify";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-poppins",
+  variable: "--font-inter",
+  display: "swap",
+});
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -33,11 +39,9 @@ export const metadata: Metadata = {
     "plagiarism-free essays",
   ],
   metadataBase: new URL("https://eduwrites.com"),
-  alternates: {
-    canonical: "https://eduwrites.com",
-  },
   icons: {
-    icon: "https://cdn.builder.io/api/v1/image/assets%2F360dd9d64b604bb58688c9e51710ce3e%2F118b262353ba4908905314ab922751d3?format=webp&width=800",
+    icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/favicon.png" }],
+    apple: "/favicon.png",
   },
   openGraph: {
     title: "Academic Writing Services | EduWrites",
@@ -47,6 +51,7 @@ export const metadata: Metadata = {
     url: "https://eduwrites.com",
     siteName: "EduWrites",
     locale: "en_US",
+    images: [{ url: "/ew-logo.webp", alt: "EduWrites" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -57,9 +62,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    "max-image-preview": "large",
-    "max-snippet": -1,
-    "max-video-preview": -1,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -68,6 +77,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
+  themeColor: "#13254a",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -78,45 +89,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${poppins.variable} overflow-x-hidden`}
+      className={`${inter.variable} ${newsreader.variable} overflow-x-hidden`}
     >
       <head>
-        {/* SEO Meta Tags */}
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta httpEquiv="x-ua-compatible" content="IE=edge" />
-        <meta name="color-scheme" content="light" />
-        <link rel="canonical" href="https://eduwrites.com" />
-
-        {/* Verification Tags */}
-        <meta
-          name="google-site-verification"
-          content="YOUR_GOOGLE_VERIFICATION_CODE"
-        />
-        <meta name="msvalidate.01" content="YOUR_BING_VERIFICATION_CODE" />
-
-        {/* Additional SEO Meta Tags */}
-        <meta name="theme-color" content="#3B82F6" />
-        <meta
-          name="description"
-          content="Professional academic writing services. PhD experts write essays, research papers, theses & dissertations. 100% original, plagiarism-free."
-        />
-
-        {/* Preload critical resources for Core Web Vitals optimization */}
-        <link
-          rel="preload"
-          as="image"
-          href="https://cdn.builder.io/api/v1/image/assets%2F360dd9d64b604bb58688c9e51710ce3e%2F118b262353ba4908905314ab922751d3?format=webp&width=800"
-          type="image/webp"
-        />
-
-        {/* Resource Hints */}
-        <link rel="dns-prefetch" href="https://cdn.builder.io" />
-        <link rel="preconnect" href="https://cdn.builder.io" />
-
-        {/* Alternate Links for Multi-language Support (if applicable) */}
-        <link rel="alternate" hrefLang="en-US" href="https://eduwrites.com" />
-
         {/* JSON-LD Schema Markup for SEO */}
         <SchemaScript schema={organizationSchema} />
         <SchemaScript schema={websiteSchema} />

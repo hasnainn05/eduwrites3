@@ -1,33 +1,36 @@
 "use client";
 
-import OrderForm from "@/components/OrderForm";
 import { useSearchParams } from "next/navigation";
+import OrderForm, { type OrderFormDefaults } from "@/components/OrderForm";
+
+// Older links use ?service=<slug> (e.g. "thesis" or "thesis-proofreading").
+const SERVICE_TO_PAPER: Record<string, string> = {
+  essay: "essay",
+  assignment: "assignment",
+  research: "research-paper",
+  thesis: "thesis",
+  dissertation: "dissertation",
+};
 
 export function OrderClient() {
-  const searchParams = useSearchParams();
-  let service = searchParams.get("service");
-  const words = searchParams.get("words");
-  const budget = searchParams.get("budget");
+  const params = useSearchParams();
+  const defaults: OrderFormDefaults = {};
 
-  // Map proofreading variants to main proofreading service
-  if (service && service.includes("-proofreading")) {
-    service = "proofreading";
+  const type = params.get("type");
+  if (type === "writing" || type === "editing") defaults.type = type;
+  defaults.paper = params.get("paper") ?? undefined;
+  defaults.level = params.get("level") ?? undefined;
+  defaults.deadline = params.get("deadline") ?? undefined;
+  const pages = Number(params.get("pages"));
+  if (pages > 0) defaults.pages = pages;
+
+  const service = params.get("service");
+  if (service && !defaults.type) {
+    const isEditing = service.includes("proofreading") || service.includes("editing");
+    defaults.type = isEditing ? "editing" : "writing";
+    const base = service.replace(/-?(proofreading|editing)$/, "");
+    defaults.paper = SERVICE_TO_PAPER[base] ?? (isEditing ? "essay" : undefined);
   }
 
-  return (
-    <div className="card-bg rounded-lg border-2 border-border p-5 sm:p-8 shadow-sm">
-      <OrderForm
-        preSelectedService={service || undefined}
-        preSelectedWords={words || undefined}
-        preSelectedBudget={budget || undefined}
-        onSuccess={() => {
-          // Optional: handle post-submission
-        }}
-      />
-      <p className="text-center text-xs text-foreground/60 mt-3">
-        * Required fields. We'll contact you within 1 hour to confirm your
-        order.
-      </p>
-    </div>
-  );
+  return <OrderForm defaults={defaults} />;
 }

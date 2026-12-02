@@ -1,473 +1,874 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { ArrowRight, Upload, X } from "lucide-react";
-import { saveOrder, generateOrderId } from "@/lib/orderStorage";
-import type { Order } from "@/app/admin/orders/page";
-import { useUserContext } from "@/context/useUserContext"
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  FileText,
+  Minus,
+  Plus,
+  Upload,
+  X,
+} from "lucide-react";
+import { useUserContext } from "@/context/useUserContext";
+import { cn } from "@/lib/utils";
+import {
+  DEADLINES,
+  FIRST_ORDER_DISCOUNT,
+  LEVELS,
+  MAX_PAGES,
+  ORDER_TYPES,
+  PAPER_TYPES,
+  POPULAR_PAPER_TYPES,
+  POPULAR_SUBJECTS,
+  SUBJECTS,
+  calculatePrice,
+  deadlineFactorForHours,
+  findPaperType,
+  formatMoney,
+  wordsFor,
+  type OrderType,
+} from "@/lib/orderPricing";
 
-interface OrderFormProps {
-  preSelectedService?: string;
-  preSelectedWords?: string;
-  preSelectedBudget?: string;
-  onSuccess?: () => void;
+export interface OrderFormDefaults {
+  type?: OrderType;
+  paper?: string;
+  pages?: number;
+  level?: string;
+  deadline?: string;
 }
 
-export const serviceTypes = [
-  { value: "essay", label: "Essay Writing" },
-  { value: "assignment", label: "Assignment Writing" },
-  { value: "research", label: "Research Paper Writing" },
-  { value: "thesis", label: "Thesis Writing" },
-  { value: "dissertation", label: "Dissertation Writing" },
-  { value: "proofreading", label: "Proofreading and Editing of Document" },
-];
+const STEPS = ["Requirements", "Paper details", "Your details"] as const;
+const DRAFT_KEY = "eduwrites-order-draft";
+const MAX_FILE_MB = 10;
 
-export default function OrderForm({
-  preSelectedService,
-  preSelectedWords,
-  preSelectedBudget,
-  onSuccess,
-}: OrderFormProps) {
-  const [formData, setFormData] = useState({
+type Draft = {
+  type: OrderType;
+  paper: string;
+  subject: string;
+  level: string;
+  pages: number;
+  singleSpaced: boolean;
+  deadlinePreset: string;
+  deadlineAt: string; // value for <input type="datetime-local">
+  topic: string;
+  instructions: string;
+  fullName: string;
+  email: string;
+  whatsapp: string;
+};
+
+function toLocalInput(date: Date) {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(
+    date.getHours(),
+  )}:${pad(date.getMinutes())}`;
+}
+
+function hoursFromNow(hours: number) {
+  return toLocalInput(new Date(Date.now() + hours * 3600_000));
+}
+
+const inputClass =
+  "w-full rounded-md border border-input bg-white px-3.5 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15";
+const labelClass = "text-sm font-semibold text-ink";
+
+function Chip({
+  active,
+  onClick,
+  children,
+}: {
+  active?: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        "rounded px-2.5 py-1 text-xs font-medium transition-colors",
+        active ? "bg-ink text-white" : "bg-secondary text-ink hover:bg-gold-soft",
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefaults }) {
+  const { user, isLoading } = useUserContext();
+  const topRef = useRef<HTMLDivElement>(null);
+
+  const initialType: OrderType = defaults.type === "editing" ? "editing" : "writing";
+  const initialPreset = DEADLINES.find((d) => d.value === defaults.deadline)?.value ?? "7d";
+
+  const [step, setStep] = useState(0);
+  const [form, setForm] = useState<Draft>({
+    type: initialType,
+    paper: findPaperType(initialType, defaults.paper).value,
+    subject: "",
+    level: LEVELS.some((l) => l.value === defaults.level) ? defaults.level! : "undergraduate",
+    pages: Math.min(Math.max(defaults.pages || 1, 1), MAX_PAGES),
+    singleSpaced: false,
+    deadlinePreset: initialPreset,
+    deadlineAt: "",
+    topic: "",
+    instructions: "",
     fullName: "",
     email: "",
     whatsapp: "",
-    serviceType: preSelectedService || "essay",
-    wordCount: preSelectedWords || "",
-    deadline: "",
-    budget: preSelectedBudget || "",
-    academicLevel: "undergraduate",
-    subject: "",
-    description: "",
-    attachments: null as File | null,
   });
+  const [file, setFile] = useState<File | null>(null);
+  const [agreed, setAgreed] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState<{ id: string } | null>(null);
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [fileName, setFileName] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  const context = useUserContext()
-
-  // const serviceTypes = [
-  //   { value: "Essay Writing", label: "Essay Writing" },
-  //   { value: "Assignment Writing", label: "Assignment Writing" },
-  //   { value: "Research Paper Writing", label: "Research Paper Writing" },
-  //   { value: "Thesis Writing", label: "Thesis Writing" },
-  //   { value: "Dissertation Writing", label: "Dissertation Writing" },
-  //   { value: "Proofreading and Editing of Document", label: "Proofreading and Editing of Document" },
-  // ];
-  
-
-  const academicLevels = [
-    { value: "high-school", label: "High School" },
-    { value: "undergraduate", label: "Undergraduate" },
-    { value: "masters", label: "Master's Level" },
-    { value: "phd", label: "PhD Level" },
-  ];
-
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >,
-  ) => {
-    const { name, value } = e.target;
-    if (name === "attachments") {
-      const file = (e.target as HTMLInputElement).files?.[0] || null;
-      setFormData((prev) => ({ ...prev, attachments: file }));
-      setFileName(file ? file.name : "");
-    } else {
-      setFormData((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
-    }
+  const update = <K extends keyof Draft>(key: K, value: Draft[K]) => {
+    setForm((f) => ({ ...f, [key]: value }));
+    setErrors((e) => {
+      if (!e[key as string]) return e;
+      const rest = { ...e };
+      delete rest[key as string];
+      return rest;
+    });
   };
 
-  // const handleSubmit = async (e: React.FormEvent) => {
-  //   e.preventDefault();
-
-  //   const serviceTypeMap: { [key: string]: string } = {
-  //     essay: "Essay Writing",
-  //     assignment: "Assignment Writing",
-  //     research: "Research Paper Writing",
-  //     thesis: "Thesis Writing",
-  //     dissertation: "Dissertation Writing",
-  //     proofreading: "Proofreading and Editing of Document",
-  //   };
-
-  //   const paperTypeMap: { [key: string]: string } = {
-  //     essay: "Essay",
-  //     assignment: "Assignment",
-  //     research: "Research Paper",
-  //     thesis: "Thesis",
-  //     dissertation: "Dissertation",
-  //     proofreading: "Edited Document",
-  //   };
-
-  //   const newOrder: Order = {
-  //     id: generateOrderId(),
-  //     fullName: formData.fullName,
-  //     email: formData.email,
-  //     service: serviceTypeMap[formData.serviceType] || formData.serviceType,
-  //     deadline: formData.deadline,
-  //     wordCount: parseInt(formData.wordCount) || 0,
-  //     academicLevel: formData.academicLevel,
-  //     subject: formData.subject,
-  //     paperType: paperTypeMap[formData.serviceType] || "Assignment",
-  //     status: "pending",
-  //     submittedDate: new Date().toISOString().split("T")[0],
-  //     description: formData.assignmentDetails,
-  //     attachments: formData.attachments ? [formData.attachments.name] : [],
-  //     price: parseInt(formData.budget) || 0,
-  //   };
-
-  //   saveOrder(newOrder);
-  //   setIsSubmitted(true);
-
-  //   setTimeout(() => {
-  //     setFormData({
-  //       fullName: "",
-  //       email: "",
-  //       whatsapp: "",
-  //       serviceType: preSelectedService || "essay",
-  //       packageType: preSelectedPackage || "basic",
-  //       wordCount: "",
-  //       deadline: "",
-  //       budget: "",
-  //       academicLevel: "undergraduate",
-  //       subject: "",
-  //       assignmentDetails: "",
-  //       attachments: null as File | null,
-  //     });
-  //     setFileName("");
-  //     setIsSubmitted(false);
-  //     setIsBudgetLocked(true);
-  //     onSuccess?.();
-  //   }, 3000);
-  // };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if(!context?.user?.email && !context?.isLoading){
-      toast.warn("Login first to place order!")
-      return
+  // Set the deadline on the client (it depends on the current time) and restore
+  // any unsent draft, unless the visitor arrived with fresh calculator choices.
+  useEffect(() => {
+    const fromCalculator = Boolean(defaults.type || defaults.paper || defaults.pages);
+    let restored: Partial<Draft> | null = null;
+    if (!fromCalculator) {
+      try {
+        const raw = sessionStorage.getItem(DRAFT_KEY);
+        if (raw) restored = JSON.parse(raw);
+      } catch {
+        /* storage unavailable */
+      }
     }
+    setForm((f) => {
+      const next = { ...f, ...(restored || {}) };
+      if (!next.deadlineAt || new Date(next.deadlineAt).getTime() < Date.now()) {
+        const preset = DEADLINES.find((d) => d.value === next.deadlinePreset) ?? DEADLINES[1];
+        next.deadlineAt = hoursFromNow(preset.hours);
+      }
+      return next;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Pre-fill contact details for signed-in users
+  useEffect(() => {
+    if (!user) return;
+    setForm((f) => ({
+      ...f,
+      fullName: f.fullName || user.name || "",
+      email: f.email || user.email || "",
+    }));
+  }, [user]);
+
+  // Keep an unsent draft so nothing is lost if the visitor leaves to log in.
+  useEffect(() => {
+    if (submitted) return;
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(form));
+    } catch {
+      /* storage unavailable */
+    }
+  }, [form, submitted]);
+
+  const paperType = findPaperType(form.type, form.paper);
+  const typeLabel = ORDER_TYPES.find((t) => t.value === form.type)?.label ?? "";
+  const levelLabel = LEVELS.find((l) => l.value === form.level)?.label ?? "";
+  const hoursLeft = form.deadlineAt
+    ? (new Date(form.deadlineAt).getTime() - Date.now()) / 3600_000
+    : DEADLINES[1].hours;
+  const deadlineFactor = deadlineFactorForHours(Math.max(hoursLeft, 0));
+  const words = wordsFor(form.pages, form.singleSpaced);
+  const pagesLabel = `${form.pages} ${form.pages === 1 ? "page" : "pages"}`;
+
+  const { full, price } = useMemo(
+    () =>
+      calculatePrice({
+        type: form.type,
+        level: form.level,
+        pages: form.pages,
+        singleSpaced: form.singleSpaced,
+        deadlineFactor,
+      }),
+    [form.type, form.level, form.pages, form.singleSpaced, deadlineFactor],
+  );
+
+  const switchType = (next: OrderType) => {
+    setForm((f) => ({
+      ...f,
+      type: next,
+      paper: PAPER_TYPES[next].some((p) => p.value === f.paper) ? f.paper : PAPER_TYPES[next][0].value,
+    }));
+  };
+
+  const setPreset = (value: string) => {
+    const preset = DEADLINES.find((d) => d.value === value);
+    if (!preset) return;
+    setForm((f) => ({ ...f, deadlinePreset: value, deadlineAt: hoursFromNow(preset.hours) }));
+    setErrors((e) => {
+      const rest = { ...e };
+      delete rest.deadlineAt;
+      return rest;
+    });
+  };
+
+  const validate = (s: number) => {
+    const e: Record<string, string> = {};
+    if (s === 0) {
+      if (!form.subject) e.subject = "Choose the subject area of your paper.";
+      if (!form.deadlineAt || hoursLeft < 12) e.deadlineAt = "Choose a deadline at least 12 hours from now.";
+    }
+    if (s === 1) {
+      if (!form.topic.trim()) e.topic = "Add a topic, or let the writer choose one.";
+      if (form.instructions.trim().length < 20)
+        e.instructions = "Describe what you need in at least a sentence or two.";
+    }
+    if (s === 2) {
+      if (!form.fullName.trim()) e.fullName = "Enter your name.";
+      if (!/^\S+@\S+\.\S+$/.test(form.email)) e.email = "Enter a valid email address.";
+      if (!agreed) e.agreed = "Please accept the terms to continue.";
+    }
+    setErrors(e);
+    return Object.keys(e).length === 0;
+  };
+
+  const goTo = (s: number) => {
+    setStep(s);
+    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const next = () => {
+    if (validate(step)) goTo(step + 1);
+  };
+
+  const onFile = (f: File | null) => {
+    if (f && f.size > MAX_FILE_MB * 1024 * 1024) {
+      toast.error(`Files must be ${MAX_FILE_MB} MB or smaller.`);
+      return;
+    }
+    setFile(f);
+  };
+
+  const submit = async () => {
+    if (!validate(2)) return;
+    if (!user?.email && !isLoading) {
+      toast.warn("Please log in to place your order. Your details are saved.");
+      return;
+    }
+
+    const description = [
+      `Topic: ${form.topic.trim()}`,
+      `Order type: ${typeLabel}`,
+      `Length: ${pagesLabel} (${words.toLocaleString("en-US")} words, ${
+        form.singleSpaced ? "single" : "double"
+      }-spaced)`,
+      "",
+      form.instructions.trim(),
+    ].join("\n");
 
     const fd = new FormData();
-    Object.entries(formData).forEach(([key, value]) => {
-      if (value) fd.append(key, value as any);
-    });
-
-    if (formData.attachments) {
-      fd.append("attachment", formData.attachments);
-    }
+    fd.append("fullName", form.fullName.trim());
+    fd.append("email", form.email.trim());
+    if (form.whatsapp.trim()) fd.append("whatsapp", form.whatsapp.trim());
+    fd.append("serviceType", paperType.service);
+    fd.append("paperType", paperType.label);
+    fd.append("academicLevel", form.level);
+    fd.append("subject", form.subject);
+    fd.append("wordCount", String(words));
+    fd.append("deadline", new Date(form.deadlineAt).toISOString());
+    fd.append("budget", String(price));
+    fd.append("description", description);
+    if (file) fd.append("attachment", file);
 
     try {
-      setLoading(true);
-      const res = await fetch("/api/orders", {
-        method: "POST",
-        body: fd,
-      });
-  
-      if (!res.ok) {
-        alert("Failed to submit order");
-        return;
+      setSubmitting(true);
+      const res = await fetch("/api/orders", { method: "POST", body: fd });
+      if (!res.ok) throw new Error("We couldn't submit your order. Please try again.");
+      const order = await res.json().catch(() => ({}));
+      try {
+        sessionStorage.removeItem(DRAFT_KEY);
+      } catch {
+        /* ignore */
       }
+      setSubmitted({ id: String(order?._id || "").slice(-8).toUpperCase() });
+      topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || err?.messasge)
+      toast.error(err?.message || "Something went wrong. Please try again.");
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
-
-    setIsSubmitted(true);
   };
 
+  const deadlineText = form.deadlineAt
+    ? new Date(form.deadlineAt).toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+      })
+    : "";
 
-  if (isSubmitted) {
+  const fieldError = (key: string) =>
+    errors[key] ? <p className="mt-1.5 text-xs font-medium text-destructive">{errors[key]}</p> : null;
+
+  if (submitted) {
     return (
-      <div className="glass p-6 rounded-lg text-center">
-        <div className="text-5xl mb-4">✓</div>
-        <h2 className="text-lg font-bold text-foreground mb-2 font-poppins">
-          Order Submitted Successfully!
-        </h2>
-        <p className="text-xs text-foreground/80 mb-4">
-          Thank you for your order! We've received your request and will contact
-          you shortly to confirm the details.
+      <div
+        ref={topRef}
+        className="mx-auto max-w-xl scroll-mt-24 rounded-lg border border-border bg-white p-8 text-center sm:p-10"
+      >
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold-soft text-ink">
+          <Check size={28} aria-hidden />
+        </span>
+        <h1 className="mt-5 font-serif text-3xl font-medium text-ink">Order received</h1>
+        <p className="mt-3 text-muted-foreground">
+          Thank you. We&apos;re matching you with a writer and will contact you at{" "}
+          <span className="font-medium text-ink">{form.email}</span> within an hour to confirm the
+          details and price.
         </p>
-        <div className="bg-white/10 rounded-lg p-3 text-left">
-          <p className="text-xs text-foreground/70 mb-1">
-            <span className="font-semibold">Order ID:</span>{" "}
-            {Math.random().toString(36).substr(2, 9).toUpperCase()}
-          </p>
-          <p className="text-xs text-foreground/70">
-            <span className="font-semibold">Email:</span> {formData.email}
-          </p>
+        <dl className="mt-6 grid gap-2 rounded-md bg-secondary p-5 text-left text-sm">
+          {submitted.id && (
+            <div className="flex justify-between gap-3">
+              <dt className="text-muted-foreground">Order number</dt>
+              <dd className="font-semibold text-ink">#{submitted.id}</dd>
+            </div>
+          )}
+          <div className="flex justify-between gap-3">
+            <dt className="text-muted-foreground">Paper</dt>
+            <dd className="text-ink">
+              {paperType.label}, {pagesLabel}
+            </dd>
+          </div>
+          <div className="flex justify-between gap-3">
+            <dt className="text-muted-foreground">Due</dt>
+            <dd className="text-ink">{deadlineText}</dd>
+          </div>
+          <div className="flex justify-between gap-3">
+            <dt className="text-muted-foreground">Estimated total</dt>
+            <dd className="font-semibold text-ink">{formatMoney(price)}</dd>
+          </div>
+        </dl>
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <Link href="/orders" className="rounded-md bg-ink px-5 py-3 text-sm font-semibold text-white hover:bg-ink-soft">
+            View my orders
+          </Link>
+          <Link href="/" className="rounded-md border border-ink px-5 py-3 text-sm font-semibold text-ink hover:bg-secondary">
+            Back to home
+          </Link>
         </div>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      {/* Personal Information Section */}
-      <div>
-        <h2 className="text-sm font-bold text-foreground mb-4 font-poppins uppercase tracking-wider">
-          Personal Information
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {/* Full Name */}
-          <div>
-            <label className="block text-xs font-bold text-foreground/95 mb-1">
-              Full Name *
-            </label>
-            <input
-              type="text"
-              name="fullName"
-              value={formData.fullName}
-              onChange={handleChange}
-              required
-              placeholder="John Doe"
-              className="w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder-foreground/50 focus:outline-none focus:border-primary focus:border-2 transition-colors font-medium"
-            />
-          </div>
-
-          {/* Email */}
-          <div>
-            <label className="block text-xs font-bold text-foreground/95 mb-1">
-              Email Address *
-            </label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              placeholder="john@example.com"
-              className="w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder-foreground/50 focus:outline-none focus:border-primary focus:border-2 transition-colors font-medium"
-            />
-          </div>
-
-          {/* WhatsApp Number */}
-          <div>
-            <label className="block text-xs font-bold text-foreground/95 mb-1">
-              WhatsApp Number (Optional)
-            </label>
-            <input
-              type="tel"
-              name="whatsapp"
-              value={formData.whatsapp}
-              onChange={handleChange}
-              placeholder="+1 (555) 000-0000"
-              className="w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder-foreground/50 focus:outline-none focus:border-primary focus:border-2 transition-colors font-medium"
-            />
-          </div>
-
-          {/* Academic Level */}
-          <div>
-            <label className="block text-xs font-bold text-foreground/95 mb-1">
-              Academic Level *
-            </label>
-            <select
-              name="academicLevel"
-              value={formData.academicLevel}
-              onChange={handleChange}
-              className="w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary focus:border-2 transition-colors font-medium"
+    <div ref={topRef} className="scroll-mt-24">
+      {/* Step indicator */}
+      <ol className="mb-6 flex flex-wrap items-center gap-2 sm:gap-3">
+        {STEPS.map((label, i) => (
+          <li key={label} className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => i < step && goTo(i)}
+              disabled={i > step}
+              aria-current={i === step ? "step" : undefined}
+              className={cn(
+                "flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors",
+                i === step
+                  ? "border-ink bg-white text-ink shadow-sm"
+                  : i < step
+                    ? "border-border bg-white text-ink hover:border-ink"
+                    : "border-border text-muted-foreground",
+              )}
             >
-              {academicLevels.map((level) => (
-                <option
-                  key={level.value}
-                  value={level.value}
-                  className="bg-slate-900 text-white"
+              <span
+                className={cn(
+                  "flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold",
+                  i === step ? "bg-ink text-white" : i < step ? "bg-gold text-ink" : "bg-secondary text-muted-foreground",
+                )}
+              >
+                {i < step ? <Check size={13} aria-hidden /> : i + 1}
+              </span>
+              <span className={i === step ? "" : "hidden sm:inline"}>{label}</span>
+            </button>
+            {i < STEPS.length - 1 && <span className="hidden h-px w-6 bg-border sm:block" aria-hidden />}
+          </li>
+        ))}
+      </ol>
+
+      <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+        <div className="min-w-0 rounded-lg border border-border bg-white p-5 shadow-sm sm:p-8">
+          {step === 0 && (
+            <div className="grid gap-6">
+              <h1 className="font-serif text-3xl font-medium text-ink">Order requirements</h1>
+
+              <div>
+                <p className={labelClass}>Type of order</p>
+                <div
+                  role="tablist"
+                  aria-label="Type of order"
+                  className="mt-2 inline-flex rounded-md border border-border bg-secondary p-1"
                 >
-                  {level.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-      </div>
+                  {ORDER_TYPES.map((t) => (
+                    <button
+                      key={t.value}
+                      type="button"
+                      role="tab"
+                      aria-selected={form.type === t.value}
+                      onClick={() => switchType(t.value)}
+                      className={cn(
+                        "rounded px-5 py-2 text-sm font-semibold transition-colors",
+                        form.type === t.value ? "bg-ink text-white shadow" : "text-muted-foreground hover:text-ink",
+                      )}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-      {/* Service Details Section */}
-      <div className="border-t-2 border-border pt-5">
-        <h2 className="text-sm font-bold text-foreground mb-4 font-poppins uppercase tracking-wider">
-          Service Details
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {/* Service Type */}
-          <div>
-            <label className="block text-xs font-bold text-foreground/95 mb-1">
-              Service Type *
-            </label>
-            <select
-              name="serviceType"
-              value={formData.serviceType}
-              onChange={handleChange}
-              className="w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary focus:border-2 transition-colors font-medium"
-            >
-              {serviceTypes.map((service) => (
-                <option
-                  key={service.value}
-                  value={service.value}
-                  className="bg-slate-900 text-white"
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label htmlFor="order-paper" className={labelClass}>
+                    Type of paper
+                  </label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {POPULAR_PAPER_TYPES.filter((v) => PAPER_TYPES[form.type].some((p) => p.value === v)).map(
+                      (v) => (
+                        <Chip key={v} active={form.paper === v} onClick={() => update("paper", v)}>
+                          {findPaperType(form.type, v).label}
+                        </Chip>
+                      ),
+                    )}
+                  </div>
+                </div>
+                <select
+                  id="order-paper"
+                  className={cn(inputClass, "mt-2")}
+                  value={form.paper}
+                  onChange={(e) => update("paper", e.target.value)}
                 >
-                  {service.label}
-                </option>
-              ))}
-            </select>
-          </div>
+                  {PAPER_TYPES[form.type].map((p) => (
+                    <option key={p.value} value={p.value}>
+                      {p.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-          {/* Word Count */}
-          <div>
-            <label className="block text-xs font-bold text-foreground/95 mb-1">
-              Word Count *
-            </label>
-            <input
-              type="number"
-              name="wordCount"
-              value={formData.wordCount}
-              onChange={handleChange}
-              required
-              min={1}
-              placeholder="e.g., 2000"
-              className="w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder-foreground/50 focus:outline-none focus:border-primary focus:border-2 transition-colors font-medium"
-            />
-            <p className="text-[11px] text-foreground/60 mt-0.5">
-              About 275 words per page
-            </p>
-          </div>
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label htmlFor="order-subject" className={labelClass}>
+                    Subject
+                  </label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {POPULAR_SUBJECTS.map((s) => (
+                      <Chip key={s} active={form.subject === s} onClick={() => update("subject", s)}>
+                        {s.split(" & ")[0]}
+                      </Chip>
+                    ))}
+                  </div>
+                </div>
+                <select
+                  id="order-subject"
+                  className={cn(inputClass, "mt-2", !form.subject && "text-muted-foreground")}
+                  value={form.subject}
+                  onChange={(e) => update("subject", e.target.value)}
+                  aria-invalid={Boolean(errors.subject)}
+                >
+                  <option value="" disabled>
+                    Select your subject area
+                  </option>
+                  {SUBJECTS.map((s) => (
+                    <option key={s} value={s} className="text-foreground">
+                      {s}
+                    </option>
+                  ))}
+                </select>
+                {fieldError("subject")}
+              </div>
 
-          {/* Deadline */}
-          <div>
-            <label className="block text-xs font-bold text-foreground/95 mb-1">
-              Deadline *
-            </label>
-            <input
-              type="date"
-              name="deadline"
-              value={formData.deadline}
-              onChange={handleChange}
-              required
-              className="w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary focus:border-2 transition-colors font-medium"
-            />
-          </div>
+              <div>
+                <label htmlFor="order-level" className={labelClass}>
+                  Academic level
+                </label>
+                <select
+                  id="order-level"
+                  className={cn(inputClass, "mt-2")}
+                  value={form.level}
+                  onChange={(e) => update("level", e.target.value)}
+                >
+                  {LEVELS.map((l) => (
+                    <option key={l.value} value={l.value}>
+                      {l.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-          {/* Budget */}
-          <div>
-            <label className="block text-xs font-bold text-foreground/95 mb-1">
-              Budget ($) *
-            </label>
-            <input
-              type="number"
-              name="budget"
-              value={formData.budget}
-              onChange={handleChange}
-              required
-              min={1}
-              placeholder="e.g., 100"
-              className="w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder-foreground/50 focus:outline-none focus:border-primary focus:border-2 transition-colors font-medium"
-            />
-            <p className="text-[11px] text-foreground/60 mt-0.5">
-              We confirm the final price after reviewing your brief
-            </p>
-          </div>
-        </div>
-      </div>
+              <div>
+                <p className={labelClass}>Number of pages</p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <div className="flex items-center rounded-md border border-input">
+                    <button
+                      type="button"
+                      aria-label="Fewer pages"
+                      onClick={() => update("pages", Math.max(1, form.pages - 1))}
+                      disabled={form.pages <= 1}
+                      className="px-3.5 py-3 text-ink hover:bg-secondary disabled:opacity-40"
+                    >
+                      <Minus size={16} />
+                    </button>
+                    <input
+                      id="order-pages"
+                      type="number"
+                      inputMode="numeric"
+                      min={1}
+                      max={MAX_PAGES}
+                      aria-label="Number of pages"
+                      value={form.pages}
+                      onChange={(e) =>
+                        update("pages", Math.min(MAX_PAGES, Math.max(1, Number(e.target.value) || 1)))
+                      }
+                      className="w-16 border-x border-input py-3 text-center text-sm font-semibold text-ink tabular-nums [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
+                    />
+                    <button
+                      type="button"
+                      aria-label="More pages"
+                      onClick={() => update("pages", Math.min(MAX_PAGES, form.pages + 1))}
+                      className="px-3.5 py-3 text-ink hover:bg-secondary"
+                    >
+                      <Plus size={16} />
+                    </button>
+                  </div>
+                  <span className="text-sm text-muted-foreground tabular-nums">
+                    = {words.toLocaleString("en-US")} words
+                  </span>
+                  <div className="flex items-center gap-2 text-sm" role="radiogroup" aria-label="Spacing">
+                    {(
+                      [
+                        [false, "Double-spaced"],
+                        [true, "Single-spaced"],
+                      ] as const
+                    ).map(([value, label]) => (
+                      <button
+                        key={label}
+                        type="button"
+                        role="radio"
+                        aria-checked={form.singleSpaced === value}
+                        onClick={() => update("singleSpaced", value)}
+                        className={cn(
+                          "rounded-full border px-3 py-1.5 transition-colors",
+                          form.singleSpaced === value
+                            ? "border-ink bg-ink text-white"
+                            : "border-border text-muted-foreground hover:border-ink hover:text-ink",
+                        )}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
-      {/* Assignment Details Section */}
-      <div className="border-t-2 border-border pt-5">
-        <h2 className="text-sm font-bold text-foreground mb-4 font-poppins uppercase tracking-wider">
-          Assignment Details
-        </h2>
-
-        <div className="space-y-4">
-          {/* Subject */}
-          <div>
-            <label className="block text-xs font-bold text-foreground/95 mb-1">
-              Subject/Topic *
-            </label>
-            <input
-              type="text"
-              name="subject"
-              value={formData.subject}
-              onChange={handleChange}
-              required
-              placeholder="e.g., Shakespeare's Impact on Modern Literature"
-              className="w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder-foreground/50 focus:outline-none focus:border-primary focus:border-2 transition-colors font-medium"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-foreground/95 mb-1">
-              Assignment Details & Requirements *
-            </label>
-            <textarea
-              name="description"
-              value={formData.description}
-              onChange={handleChange}
-              required
-              placeholder="Describe your assignment, requirements, guidelines, and any specific instructions..."
-              rows={4}
-              className="w-full bg-white border-2 border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder-foreground/50 focus:outline-none focus:border-primary focus:border-2 transition-colors resize-none font-medium"
-            />
-          </div>
-
-          {/* File Upload */}
-          <div>
-            <label className="block text-xs font-bold text-foreground/95 mb-1">
-              Upload Files (Optional)
-            </label>
-            <div className="relative">
-              <input
-                type="file"
-                name="attachments"
-                onChange={handleChange}
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-              />
-              <div className="w-full bg-white border-2 border-dashed border-border rounded-lg px-3 py-4 text-center hover:border-primary hover:bg-primary/5 transition-all cursor-pointer">
-                <Upload size={20} className="mx-auto mb-2 text-accent" />
-                <p className="text-xs font-bold text-foreground mb-1">
-                  {fileName || "Click to upload or drag and drop"}
-                </p>
-                <p className="text-[10px] text-foreground/60 font-medium">
-                  PDF, DOC, DOCX, or TXT (Max 10MB)
-                </p>
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label htmlFor="order-deadline" className={labelClass}>
+                    Deadline
+                  </label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[...DEADLINES].reverse().map((d) => (
+                      <Chip key={d.value} active={form.deadlinePreset === d.value} onClick={() => setPreset(d.value)}>
+                        {d.label}
+                      </Chip>
+                    ))}
+                  </div>
+                </div>
+                <input
+                  id="order-deadline"
+                  type="datetime-local"
+                  className={cn(inputClass, "mt-2")}
+                  value={form.deadlineAt}
+                  onChange={(e) => {
+                    update("deadlineAt", e.target.value);
+                    update("deadlinePreset", "");
+                  }}
+                  aria-invalid={Boolean(errors.deadlineAt)}
+                />
+                {fieldError("deadlineAt")}
               </div>
             </div>
-            {fileName && (
-              <div className="mt-2 flex items-center gap-2 bg-white border-2 border-border p-2 rounded-lg">
-                <span className="text-xs font-bold text-foreground flex-1">
-                  {fileName}
-                </span>
+          )}
+
+          {step === 1 && (
+            <div className="grid gap-6">
+              <h1 className="font-serif text-3xl font-medium text-ink">Paper details</h1>
+              <div>
+                <label htmlFor="order-topic" className={labelClass}>
+                  Topic
+                </label>
+                <input
+                  id="order-topic"
+                  className={cn(inputClass, "mt-2")}
+                  placeholder="e.g. The impact of social media on adolescent mental health"
+                  value={form.topic}
+                  onChange={(e) => update("topic", e.target.value)}
+                  aria-invalid={Boolean(errors.topic)}
+                />
                 <button
                   type="button"
-                  onClick={() => {
-                    setFormData((prev) => ({ ...prev, attachments: null }));
-                    setFileName("");
-                  }}
-                  className="p-0.5 hover:bg-primary/10 rounded transition-colors"
+                  onClick={() => update("topic", "Writer's choice")}
+                  className="mt-1.5 text-xs font-semibold text-ink underline underline-offset-4"
                 >
-                  <X size={16} className="text-foreground/70" />
+                  Let the writer choose a topic
                 </button>
+                {fieldError("topic")}
               </div>
-            )}
+              <div>
+                <label htmlFor="order-instructions" className={labelClass}>
+                  Instructions
+                </label>
+                <textarea
+                  id="order-instructions"
+                  rows={7}
+                  className={cn(inputClass, "mt-2 resize-y")}
+                  placeholder="What does your tutor expect? Include the question or prompt, required structure, citation style, number of sources, and anything to avoid."
+                  value={form.instructions}
+                  onChange={(e) => update("instructions", e.target.value)}
+                  aria-invalid={Boolean(errors.instructions)}
+                />
+                {fieldError("instructions")}
+              </div>
+              <div>
+                <p className={labelClass}>Files (optional)</p>
+                <label
+                  htmlFor="order-file"
+                  className="mt-2 flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md border-2 border-dashed border-border px-4 py-7 text-center transition-colors hover:border-ink hover:bg-secondary"
+                >
+                  <Upload size={20} className="text-gold" aria-hidden />
+                  <span className="text-sm font-semibold text-ink">Upload your rubric, readings or notes</span>
+                  <span className="text-xs text-muted-foreground">
+                    PDF, Word, PowerPoint, Excel or text, up to {MAX_FILE_MB} MB
+                  </span>
+                  <input
+                    id="order-file"
+                    type="file"
+                    accept=".pdf,.doc,.docx,.txt,.ppt,.pptx,.xls,.xlsx"
+                    className="sr-only"
+                    onChange={(e) => onFile(e.target.files?.[0] ?? null)}
+                  />
+                </label>
+                {file && (
+                  <div className="mt-2 flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm">
+                    <FileText size={16} className="text-muted-foreground" aria-hidden />
+                    <span className="min-w-0 flex-1 truncate text-ink">{file.name}</span>
+                    <button
+                      type="button"
+                      onClick={() => setFile(null)}
+                      aria-label="Remove file"
+                      className="rounded p-1 hover:bg-secondary"
+                    >
+                      <X size={15} />
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {step === 2 && (
+            <div className="grid gap-6">
+              <h1 className="font-serif text-3xl font-medium text-ink">Your details</h1>
+              {!user && !isLoading && (
+                <div className="rounded-md border border-gold/40 bg-gold-soft px-4 py-3 text-sm text-ink">
+                  You need an account to place an order.{" "}
+                  <Link href="/login" className="font-semibold underline underline-offset-4">
+                    Log in
+                  </Link>{" "}
+                  or{" "}
+                  <Link href="/signup" className="font-semibold underline underline-offset-4">
+                    create an account
+                  </Link>
+                  . Your order details stay saved on this device.
+                </div>
+              )}
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="order-name" className={labelClass}>
+                    Full name
+                  </label>
+                  <input
+                    id="order-name"
+                    autoComplete="name"
+                    className={cn(inputClass, "mt-2")}
+                    value={form.fullName}
+                    onChange={(e) => update("fullName", e.target.value)}
+                    aria-invalid={Boolean(errors.fullName)}
+                  />
+                  {fieldError("fullName")}
+                </div>
+                <div>
+                  <label htmlFor="order-email" className={labelClass}>
+                    Email
+                  </label>
+                  <input
+                    id="order-email"
+                    type="email"
+                    autoComplete="email"
+                    className={cn(inputClass, "mt-2")}
+                    value={form.email}
+                    onChange={(e) => update("email", e.target.value)}
+                    aria-invalid={Boolean(errors.email)}
+                  />
+                  {fieldError("email")}
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="order-whatsapp" className={labelClass}>
+                    WhatsApp number <span className="font-normal text-muted-foreground">(optional)</span>
+                  </label>
+                  <input
+                    id="order-whatsapp"
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder="+1 555 000 0000"
+                    className={cn(inputClass, "mt-2")}
+                    value={form.whatsapp}
+                    onChange={(e) => update("whatsapp", e.target.value)}
+                  />
+                  <p className="mt-1.5 text-xs text-muted-foreground">For faster updates from your writer.</p>
+                </div>
+              </div>
+              <div>
+                <label className="flex items-start gap-3 text-sm text-muted-foreground">
+                  <input
+                    type="checkbox"
+                    checked={agreed}
+                    onChange={(e) => setAgreed(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 accent-[hsl(var(--primary))]"
+                  />
+                  <span>
+                    I agree to the{" "}
+                    <Link href="/terms" className="font-medium text-ink underline underline-offset-4">
+                      Terms of service
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/privacy" className="font-medium text-ink underline underline-offset-4">
+                      Privacy policy
+                    </Link>
+                    .
+                  </span>
+                </label>
+                {fieldError("agreed")}
+              </div>
+            </div>
+          )}
+
+          {/* Price and navigation */}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+            <div>
+              <p className="text-xs uppercase tracking-wide text-muted-foreground">Estimated total</p>
+              <p className="font-serif text-3xl font-medium text-ink tabular-nums">
+                {formatMoney(price)}
+                {full !== price && (
+                  <span className="ml-2 text-base text-muted-foreground line-through">{formatMoney(full)}</span>
+                )}
+              </p>
+            </div>
+            <div className="flex gap-3">
+              {step > 0 && (
+                <button
+                  type="button"
+                  onClick={() => goTo(step - 1)}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border px-4 py-3 text-sm font-semibold text-ink hover:bg-secondary"
+                >
+                  <ArrowLeft size={16} aria-hidden /> Back
+                </button>
+              )}
+              {step < STEPS.length - 1 ? (
+                <button
+                  type="button"
+                  onClick={next}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-gold px-6 py-3 text-sm font-bold text-ink hover:bg-gold/90"
+                >
+                  Next step <ArrowRight size={16} aria-hidden />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={submit}
+                  disabled={submitting}
+                  className="inline-flex items-center gap-2 rounded-md bg-gold px-6 py-3 text-sm font-bold text-ink hover:bg-gold/90 disabled:opacity-60"
+                >
+                  {submitting && (
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink/30 border-t-ink" aria-hidden />
+                  )}
+                  {submitting ? "Placing order…" : "Place order"}
+                </button>
+              )}
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Submit Button */}
-      <div className="border-t-2 border-border pt-5">
-        <button
-          type="submit"
-          className="w-full bg-primary text-white font-bold py-2.5 rounded-lg text-sm hover:bg-primary/90 hover:shadow-glow transition-all transform hover:scale-105 duration-300 flex items-center justify-center gap-2 animate-pulse-bounce"
-        >
-          {loading && <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>}
-          Submit Order <ArrowRight size={16} />
-        </button>
+        {/* Order summary */}
+        <aside className="rounded-lg border border-border bg-white lg:sticky lg:top-24">
+          <div className="flex items-center justify-between rounded-t-lg border-b border-border bg-secondary px-6 py-4">
+            <h2 className="font-semibold text-ink">Your order summary</h2>
+            <FileText size={18} className="text-muted-foreground" aria-hidden />
+          </div>
+          <div className="px-6 py-5">
+            <div className="space-y-1.5 text-sm text-muted-foreground">
+              <p>{typeLabel}</p>
+              <p className="font-medium text-ink">{paperType.label}</p>
+              {form.subject && <p>{form.subject}</p>}
+              <p>
+                {levelLabel} · {pagesLabel} ({words.toLocaleString("en-US")} words)
+              </p>
+              {deadlineText && <p>Due {deadlineText}</p>}
+            </div>
+            <ul className="mt-5 space-y-2.5 border-t border-border pt-5 text-sm">
+              {[
+                ["Price", formatMoney(full)],
+                ["Plagiarism check", "Free"],
+                ["Formatting & references", "Free"],
+                ["Unlimited revisions", "Free"],
+              ].map(([label, value]) => (
+                <li key={label} className="flex items-center justify-between gap-3">
+                  <span className="text-muted-foreground">{label}</span>
+                  <span className="flex items-center gap-1.5 font-medium text-ink">
+                    {value}
+                    <Check size={14} className="text-gold" aria-hidden />
+                  </span>
+                </li>
+              ))}
+              {full !== price && (
+                <li className="flex items-center justify-between gap-3">
+                  <span className="text-muted-foreground">
+                    First-order discount ({Math.round(FIRST_ORDER_DISCOUNT * 100)}%)
+                  </span>
+                  <span className="font-medium text-ink">−{formatMoney(full - price)}</span>
+                </li>
+              )}
+            </ul>
+            <div className="mt-5 flex items-baseline justify-between border-t border-dashed border-border pt-5">
+              <span className="text-sm text-muted-foreground">Estimated total</span>
+              <span className="font-serif text-3xl font-medium text-ink tabular-nums">{formatMoney(price)}</span>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              No payment now. We confirm the final price with you before work starts.
+            </p>
+          </div>
+        </aside>
       </div>
-    </form>
+    </div>
   );
 }

@@ -71,18 +71,6 @@ export const serviceGroups = {
   },
 };
 
-export const fieldsOfStudy = [
-  { category: "Computer Science & IT", icon: "💻" },
-  { category: "Business & Finance", icon: "💼" },
-  { category: "Engineering", icon: "⚙️" },
-  { category: "Medicine & Healthcare", icon: "🏥" },
-  { category: "Law & Legal Studies", icon: "⚖️" },
-  { category: "Psychology & Social Sciences", icon: "🧠" },
-  { category: "Environmental Science", icon: "🌍" },
-  { category: "Humanities & Literature", icon: "📚" },
-  { category: "Arts & Design", icon: "🎨" },
-];
-
 export const languages = [
   { lang: "English (US)", flag: "🇺🇸" },
   { lang: "English (UK)", flag: "🇬🇧" },

@@ -692,11 +692,11 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               {!user && !isLoading && (
                 <div className="rounded-md border border-gold/40 bg-gold-soft px-4 py-3 text-sm text-ink">
                   You need an account to place an order.{" "}
-                  <Link href="/login" className="font-semibold underline underline-offset-4">
+                  <Link href="/login?next=/order" className="font-semibold underline underline-offset-4">
                     Log in
                   </Link>{" "}
                   or{" "}
-                  <Link href="/signup" className="font-semibold underline underline-offset-4">
+                  <Link href="/signup?next=/order" className="font-semibold underline underline-offset-4">
                     create an account
                   </Link>
                   . Your order details stay saved on this device.

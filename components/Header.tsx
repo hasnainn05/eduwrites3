@@ -20,7 +20,6 @@ import { useUserContext } from "@/context/useUserContext";
 const navLinks = [
   { label: "Pricing", href: "/#pricing" },
   { label: "How it works", href: "/#how-it-works" },
-  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

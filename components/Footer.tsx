@@ -11,7 +11,6 @@ const company = [
   { label: "About us", href: "/about" },
   { label: "Pricing", href: "/#pricing" },
   { label: "How it works", href: "/#how-it-works" },
-  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 

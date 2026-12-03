@@ -18,7 +18,6 @@ import { SERVICES } from "@/lib/services";
 import { useUserContext } from "@/context/useUserContext";
 
 const navLinks = [
-  { label: "Pricing", href: "/#pricing" },
   { label: "How it works", href: "/#how-it-works" },
   { label: "Reviews", href: "/#reviews" },
   { label: "About", href: "/about" },

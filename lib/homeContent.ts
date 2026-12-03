@@ -130,6 +130,114 @@ export const testimonials = [
     content:
       "My writer clearly knew my field. Working with them on the research paper felt like collaborating with a colleague.",
   },
+  {
+    name: "Olivia Bennett",
+    role: "Undergraduate student",
+    paper: "Assignment",
+    service: "assignment",
+    rating: 5,
+    content:
+      "I was drowning in deadlines and they turned my assignment around in two days. Clear structure and exactly what the brief asked for.",
+  },
+  {
+    name: "Mohammed Al-Farsi",
+    role: "Master's student",
+    paper: "Case study",
+    service: "assignment",
+    rating: 5,
+    content:
+      "The case study analysis was sharp and well referenced. My professor singled it out as one of the strongest in the cohort.",
+  },
+  {
+    name: "Chloe Martin",
+    role: "College student",
+    paper: "Essay",
+    service: "essay",
+    rating: 4,
+    content:
+      "Really solid essay and a fair price. Needed one small revision and the team sorted it the same day without any fuss.",
+  },
+  {
+    name: "Liam O'Connor",
+    role: "PhD candidate",
+    paper: "Literature review",
+    service: "research",
+    rating: 5,
+    content:
+      "The literature review saved me weeks. Sources were current, relevant and synthesised far better than my own first draft.",
+  },
+  {
+    name: "Aisha Khan",
+    role: "Graduate student",
+    paper: "Dissertation",
+    service: "dissertation",
+    rating: 5,
+    content:
+      "Supportive from the proposal right through to the final chapter. The methodology section finally held together properly.",
+  },
+  {
+    name: "Noah Williams",
+    role: "Undergraduate student",
+    paper: "Report",
+    service: "assignment",
+    rating: 5,
+    content:
+      "Professional lab report with every section where it should be. The data analysis was explained so clearly I actually learned from it.",
+  },
+  {
+    name: "Sofia Rossi",
+    role: "Master's student",
+    paper: "Thesis",
+    service: "thesis",
+    rating: 5,
+    content:
+      "My thesis writer was patient with every round of feedback. The argument is tighter now than I could ever have made it alone.",
+  },
+  {
+    name: "Ethan Clark",
+    role: "College student",
+    paper: "Essay",
+    service: "essay",
+    rating: 4,
+    content:
+      "Good writing, delivered ahead of the deadline. Communication through the dashboard was quick and easy the whole way.",
+  },
+  {
+    name: "Priya Nair",
+    role: "PhD researcher",
+    paper: "Research paper",
+    service: "research",
+    rating: 5,
+    content:
+      "They handled a complex quantitative paper with real confidence. The results were presented clearly and the citations were spot on.",
+  },
+  {
+    name: "Lucas Silva",
+    role: "Undergraduate student",
+    paper: "Assignment",
+    service: "assignment",
+    rating: 5,
+    content:
+      "Fair pricing, no hidden fees and a writer who actually read my instructions. I've already placed my second order.",
+  },
+  {
+    name: "Hannah Schmidt",
+    role: "Master's student",
+    paper: "Proofreading",
+    service: "proofreading",
+    rating: 5,
+    content:
+      "Flawless proofreading. They caught inconsistencies I'd missed for weeks and kept my voice intact throughout.",
+  },
+  {
+    name: "Daniel Okafor",
+    role: "PhD candidate",
+    paper: "Research proposal",
+    service: "research",
+    rating: 5,
+    content:
+      "My research proposal was accepted on the first submission. The framing of the research gap was exactly what my committee wanted to see.",
+  },
 ];
 
 export const faqs = [

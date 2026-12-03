@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, Check, ChevronRight, PenLine, Plus, Star } from "lucide-react";
 import { WhatsAppButton } from "@/components/WhatsAppIcon";
 import PriceCalculator from "@/components/home/PriceCalculator";
+import ReviewsGrid from "@/components/home/ReviewsGrid";
 import type { OrderType } from "@/lib/orderPricing";
 import { SERVICES, type Service } from "@/lib/services";
 import {
@@ -342,39 +343,7 @@ export default function LandingPage({
               </p>
             </div>
           </div>
-          <div className={`mt-12 grid gap-6 md:grid-cols-2 ${reviews.length % 3 === 0 ? "lg:grid-cols-3" : ""}`}>
-            {reviews.map((t) => (
-              <figure key={t.name} className="flex flex-col rounded-lg border border-border bg-white p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex gap-0.5" aria-label={`${t.rating} out of 5 stars`}>
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        size={15}
-                        aria-hidden
-                        className={i < t.rating ? "fill-gold text-gold" : "text-border"}
-                      />
-                    ))}
-                  </div>
-                  <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-ink">
-                    {t.paper}
-                  </span>
-                </div>
-                <blockquote className="mt-4 flex-1 font-serif text-lg italic leading-snug text-ink">
-                  &ldquo;{t.content}&rdquo;
-                </blockquote>
-                <figcaption className="mt-5 flex items-center gap-3 border-t border-border pt-4 text-sm">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white" aria-hidden>
-                    {t.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}
-                  </span>
-                  <span>
-                    <span className="block font-semibold text-ink">{t.name}</span>
-                    <span className="text-muted-foreground">{t.role}</span>
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <ReviewsGrid reviews={reviews} />
         </div>
       </section>
 

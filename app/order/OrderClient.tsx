@@ -14,6 +14,7 @@ export function OrderClient() {
   defaults.level = params.get("level") ?? undefined;
   defaults.language = params.get("language") ?? undefined;
   defaults.deadline = params.get("deadline") ?? undefined;
+  defaults.deadlineAt = params.get("due") ?? undefined;
   const pages = Number(params.get("pages"));
   if (pages > 0) defaults.pages = pages;
   defaults.singleSpaced = params.get("spacing") === "single";

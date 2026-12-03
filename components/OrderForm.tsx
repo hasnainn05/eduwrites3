@@ -43,6 +43,8 @@ export interface OrderFormDefaults {
   level?: string;
   language?: string;
   deadline?: string;
+  /** A concrete due date/time (datetime-local string) from the calculator. */
+  deadlineAt?: string;
   singleSpaced?: boolean;
 }
 
@@ -150,7 +152,9 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   // Set the deadline on the client (it depends on the current time) and restore
   // any unsent draft, unless the visitor arrived with fresh calculator choices.
   useEffect(() => {
-    const fromCalculator = Boolean(defaults.type || defaults.paper || defaults.pages);
+    const fromCalculator = Boolean(
+      defaults.type || defaults.paper || defaults.pages || defaults.deadlineAt,
+    );
     let restored: Partial<Draft> | null = null;
     if (!fromCalculator) {
       try {
@@ -162,7 +166,10 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     }
     setForm((f) => {
       const next = { ...f, ...(restored || {}) };
-      if (!next.deadlineAt || new Date(next.deadlineAt).getTime() < Date.now()) {
+      // A calendar date passed from the price calculator wins.
+      if (defaults.deadlineAt && new Date(defaults.deadlineAt).getTime() > Date.now()) {
+        next.deadlineAt = defaults.deadlineAt;
+      } else if (!next.deadlineAt || new Date(next.deadlineAt).getTime() < Date.now()) {
         const preset = DEADLINES.find((d) => d.value === next.deadlinePreset) ?? DEADLINES[1];
         next.deadlineAt = hoursFromNow(preset.hours);
       }

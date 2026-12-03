@@ -59,7 +59,7 @@ export default function Contact() {
       />
 
       <section className="border-b border-border bg-secondary/60">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-[1fr_1.25fr] lg:px-8">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-16 pt-9 sm:px-6 md:pb-20 md:pt-12 lg:grid-cols-[1fr_1.25fr] lg:px-8">
           {/* Intro + channels */}
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold">Contact us</p>

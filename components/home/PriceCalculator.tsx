@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { ArrowRight, Calculator, Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
-  DEADLINES,
   DEFAULT_LANGUAGE,
   FIRST_ORDER_DISCOUNT,
   LANGUAGES,
@@ -14,11 +13,18 @@ import {
   ORDER_TYPES,
   PAPER_TYPES,
   calculatePrice,
+  deadlineFactorForHours,
   formatMoney,
   groupedPaperTypes,
   wordsFor,
   type OrderType,
 } from "@/lib/orderPricing";
+
+// yyyy-mm-dd for a native <input type="date"> (local time).
+function toDateInput(d: Date) {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
 
 export default function PriceCalculator({
   defaultType = "writing",
@@ -38,18 +44,27 @@ export default function PriceCalculator({
   const [singleSpaced, setSingleSpaced] = useState(false);
   const [level, setLevel] = useState("undergraduate");
   const [language, setLanguage] = useState(DEFAULT_LANGUAGE);
-  const [deadline, setDeadline] = useState("7d");
+  // Pick any future date from the calendar. Defaults to 7 days out; set on
+  // mount so server and client first render the same (no hydration mismatch).
+  const [dueDate, setDueDate] = useState("");
+  const [minDate, setMinDate] = useState("");
+
+  useEffect(() => {
+    const now = Date.now();
+    setDueDate(toDateInput(new Date(now + 7 * 86_400_000)));
+    setMinDate(toDateInput(new Date(now + 86_400_000)));
+  }, []);
+
+  const deadlineFactor = useMemo(() => {
+    const hours = dueDate
+      ? (new Date(`${dueDate}T23:59`).getTime() - Date.now()) / 3_600_000
+      : 168; // default: 7 days
+    return deadlineFactorForHours(Math.max(hours, 1));
+  }, [dueDate]);
 
   const { full, price } = useMemo(
-    () =>
-      calculatePrice({
-        type,
-        level,
-        pages,
-        singleSpaced,
-        deadlineFactor: DEADLINES.find((d) => d.value === deadline)?.factor ?? 1,
-      }),
-    [type, level, pages, singleSpaced, deadline],
+    () => calculatePrice({ type, level, pages, singleSpaced, deadlineFactor }),
+    [type, level, pages, singleSpaced, deadlineFactor],
   );
 
   const switchType = (next: OrderType) => {
@@ -66,7 +81,7 @@ export default function PriceCalculator({
     pages: String(pages),
     level,
     language,
-    deadline,
+    ...(dueDate ? { due: `${dueDate}T23:59` } : {}),
     ...(singleSpaced ? { spacing: "single" } : {}),
   }).toString()}`;
 
@@ -239,19 +254,17 @@ export default function PriceCalculator({
             ))}
           </select>
 
-          <label className="sr-only" htmlFor={`${id}-deadline`}>Deadline</label>
-          <select
+          <label htmlFor={`${id}-deadline`} className="text-sm font-medium text-ink">
+            Deadline
+          </label>
+          <input
             id={`${id}-deadline`}
-            className={selectClass}
-            value={deadline}
-            onChange={(e) => setDeadline(e.target.value)}
-          >
-            {DEADLINES.map((d) => (
-              <option key={d.value} value={d.value}>
-                {d.label}
-              </option>
-            ))}
-          </select>
+            type="date"
+            className="-mt-1 w-full rounded-md border border-input bg-white px-3.5 py-3 text-sm text-foreground focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15"
+            value={dueDate}
+            min={minDate || undefined}
+            onChange={(e) => setDueDate(e.target.value || minDate)}
+          />
         </div>
 
         {FIRST_ORDER_DISCOUNT > 0 && (

@@ -21,7 +21,7 @@ export default function ReviewsGrid({ reviews }: { reviews: Review[] }) {
 
   return (
     <>
-      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
         {visible.map((t) => (
           <figure
             key={t.name}
@@ -68,7 +68,7 @@ export default function ReviewsGrid({ reviews }: { reviews: Review[] }) {
             onClick={() => setExpanded(true)}
             className="inline-flex items-center gap-2 rounded-md border border-border bg-white px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-secondary"
           >
-            See more reviews ({hiddenCount})
+            See more reviews
             <ChevronDown size={16} aria-hidden />
           </button>
         </div>

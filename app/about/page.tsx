@@ -53,7 +53,7 @@ export default function About() {
     <>
       {/* Hero */}
       <section className="border-b border-border bg-secondary/60">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:px-8">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-16 pt-9 sm:px-6 md:pb-24 md:pt-14 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:px-8">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold">About EduWrites</p>
             <h1 className="mt-3 font-serif text-4xl font-medium leading-[1.1] text-ink sm:text-5xl lg:text-6xl">

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import Order from "@/models/order-model";
-import { getUserFromToken } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 
 const ALLOWED_STATUSES = [
   "pending",
@@ -16,12 +16,12 @@ export async function PATCH(
 ) {
   try {
     const { id } = await context.params;
-    const user = await getUserFromToken();
+    const admin = await requireAdmin();
 
-    if (!user) {
+    if (!admin) {
       return NextResponse.json(
-        { message: "Unauthorized" },
-        { status: 401 }
+        { message: "Forbidden" },
+        { status: 403 }
       );
     }
 

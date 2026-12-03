@@ -3,7 +3,7 @@ import {
   ShoppingBag,
   Inbox,
   Star,
-  Wrench,
+  Tags,
   Settings,
 } from "lucide-react";
 
@@ -12,6 +12,6 @@ export const ADMIN_NAV = [
   { label: "Orders", href: "/admin/orders", icon: ShoppingBag },
   { label: "Messages", href: "/admin/quote-requests", icon: Inbox },
   { label: "Reviews", href: "/admin/reviews", icon: Star },
-  { label: "Services", href: "/admin/services", icon: Wrench },
+  { label: "Services & Pricing", href: "/admin/services", icon: Tags },
   { label: "Settings", href: "/admin/settings", icon: Settings },
 ] as const;

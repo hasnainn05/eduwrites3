@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import Order from "@/models/order-model";
-import { getUserFromToken } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 
 export async function GET() {
   await connectDB();
 
-  const user = await getUserFromToken();
-  if (!user || user?.role !== "admin") {
+  const admin = await requireAdmin();
+  if (!admin) {
     return NextResponse.json({ message: "Forbidden" }, { status: 403 });
   }
 

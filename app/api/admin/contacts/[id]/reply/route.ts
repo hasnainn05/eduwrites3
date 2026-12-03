@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import Contact from "@/models/contact-model";
 import nodemailer from "nodemailer";
+import { requireAdmin, forbidden } from "@/lib/auth";
 
 export async function POST(
   req: Request,
@@ -9,6 +10,9 @@ export async function POST(
 ) {
   const { id } = await context.params;
   try {
+    const admin = await requireAdmin();
+    if (!admin) return forbidden();
+
     const { message } = await req.json();
 
     // console.log("Message : ", message);

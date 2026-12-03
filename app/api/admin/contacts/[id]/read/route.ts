@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import Contact from "@/models/contact-model";
+import { requireAdmin, forbidden } from "@/lib/auth";
 
 export async function PATCH(
   _req: Request,
@@ -8,6 +9,9 @@ export async function PATCH(
 ) {
   const { id } = await context.params;
   try {
+    const admin = await requireAdmin();
+    if (!admin) return forbidden();
+
     await connectDB();
 
     await Contact.findByIdAndUpdate(id, {

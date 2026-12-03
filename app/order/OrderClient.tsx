@@ -12,6 +12,7 @@ export function OrderClient() {
   if (type === "writing" || type === "editing") defaults.type = type;
   defaults.paper = params.get("paper") ?? undefined;
   defaults.level = params.get("level") ?? undefined;
+  defaults.language = params.get("language") ?? undefined;
   defaults.deadline = params.get("deadline") ?? undefined;
   const pages = Number(params.get("pages"));
   if (pages > 0) defaults.pages = pages;

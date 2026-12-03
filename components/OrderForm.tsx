@@ -17,7 +17,9 @@ import { useUserContext } from "@/context/useUserContext";
 import { cn } from "@/lib/utils";
 import {
   DEADLINES,
+  DEFAULT_LANGUAGE,
   FIRST_ORDER_DISCOUNT,
+  LANGUAGES,
   LEVELS,
   MAX_PAGES,
   ORDER_TYPES,
@@ -39,6 +41,7 @@ export interface OrderFormDefaults {
   paper?: string;
   pages?: number;
   level?: string;
+  language?: string;
   deadline?: string;
   singleSpaced?: boolean;
 }
@@ -52,6 +55,7 @@ type Draft = {
   paper: string;
   subject: string;
   level: string;
+  language: string;
   pages: number;
   singleSpaced: boolean;
   deadlinePreset: string;
@@ -114,6 +118,9 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     paper: findPaperType(initialType, defaults.paper).value,
     subject: "",
     level: LEVELS.some((l) => l.value === defaults.level) ? defaults.level! : "undergraduate",
+    language: LANGUAGES.some((l) => l.value === defaults.language)
+      ? defaults.language!
+      : DEFAULT_LANGUAGE,
     pages: Math.min(Math.max(defaults.pages || 1, 1), MAX_PAGES),
     singleSpaced: Boolean(defaults.singleSpaced),
     deadlinePreset: initialPreset,
@@ -286,6 +293,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     fd.append("serviceType", paperType.service);
     fd.append("paperType", paperType.label);
     fd.append("academicLevel", form.level);
+    fd.append("language", form.language);
     fd.append("subject", form.subject);
     fd.append("wordCount", String(words));
     fd.append("deadline", new Date(form.deadlineAt).toISOString());
@@ -523,6 +531,24 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   onChange={(e) => update("level", e.target.value)}
                 >
                   {LEVELS.map((l) => (
+                    <option key={l.value} value={l.value}>
+                      {l.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="order-language" className={labelClass}>
+                  Language
+                </label>
+                <select
+                  id="order-language"
+                  className={cn(inputClass, "mt-2")}
+                  value={form.language}
+                  onChange={(e) => update("language", e.target.value)}
+                >
+                  {LANGUAGES.map((l) => (
                     <option key={l.value} value={l.value}>
                       {l.label}
                     </option>

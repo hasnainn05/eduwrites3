@@ -55,6 +55,7 @@ export async function POST(req: Request) {
     deadline: formData.get("deadline"),
     budget: Number(formData.get("budget")),
     academicLevel: formData.get("academicLevel"),
+    language: formData.get("language"),
     subject: formData.get("subject"),
     paperType: formData.get("paperType"),
     description: formData.get("description"),

@@ -6,7 +6,9 @@ import { ArrowRight, Calculator, Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   DEADLINES,
+  DEFAULT_LANGUAGE,
   FIRST_ORDER_DISCOUNT,
+  LANGUAGES,
   LEVELS,
   MAX_PAGES,
   ORDER_TYPES,
@@ -35,6 +37,7 @@ export default function PriceCalculator({
   const [pages, setPages] = useState(1);
   const [singleSpaced, setSingleSpaced] = useState(false);
   const [level, setLevel] = useState("undergraduate");
+  const [language, setLanguage] = useState(DEFAULT_LANGUAGE);
   const [deadline, setDeadline] = useState("7d");
 
   const { full, price } = useMemo(
@@ -62,6 +65,7 @@ export default function PriceCalculator({
     paper,
     pages: String(pages),
     level,
+    language,
     deadline,
     ...(singleSpaced ? { spacing: "single" } : {}),
   }).toString()}`;
@@ -221,6 +225,20 @@ export default function PriceCalculator({
             ))}
           </select>
 
+          <label className="sr-only" htmlFor={`${id}-language`}>Language</label>
+          <select
+            id={`${id}-language`}
+            className={selectClass}
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+          >
+            {LANGUAGES.map((l) => (
+              <option key={l.value} value={l.value}>
+                {l.label}
+              </option>
+            ))}
+          </select>
+
           <label className="sr-only" htmlFor={`${id}-deadline`}>Deadline</label>
           <select
             id={`${id}-deadline`}
@@ -264,7 +282,7 @@ export default function PriceCalculator({
           href={orderHref}
           className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-gold px-5 py-3.5 text-sm font-bold text-ink transition-colors hover:bg-gold/90"
         >
-          {type === "writing" ? "Write my paper" : "Edit my paper"}
+          Proceed
           <ArrowRight size={16} aria-hidden />
         </Link>
         <p className="mt-3 text-center text-xs text-muted-foreground">

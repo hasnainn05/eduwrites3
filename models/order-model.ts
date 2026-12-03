@@ -19,6 +19,7 @@ const OrderSchema = new Schema(
     budget: Number,
 
     academicLevel: String,
+    language: String,
     subject: String,
     paperType: String,
 

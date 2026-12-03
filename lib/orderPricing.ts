@@ -132,6 +132,20 @@ export const POPULAR_SUBJECTS = [
   "Education",
 ];
 
+// Languages the paper can be written in. English is the default.
+export const LANGUAGES = [
+  { value: "english", label: "English" },
+  { value: "french", label: "French" },
+  { value: "german", label: "German" },
+  { value: "spanish", label: "Spanish" },
+  { value: "italian", label: "Italian" },
+  { value: "portuguese", label: "Portuguese" },
+  { value: "dutch", label: "Dutch" },
+  { value: "other", label: "Other" },
+];
+
+export const DEFAULT_LANGUAGE = "english";
+
 export const MAX_PAGES = 200;
 
 export function wordsFor(pages: number, singleSpaced = false) {

@@ -3,9 +3,7 @@
 import { ReactNode, useEffect } from "react";
 import { AdminSidebar } from "@/client/components/AdminSidebar";
 import { AdminMobileNav } from "@/client/components/AdminMobileNav";
-import { AdminMobileMenu } from "@/client/components/AdminMobileMenu";
-import Image from "next/image";
-import Link from "next/link";
+import { AdminTopbar } from "@/client/components/AdminTopbar";
 import { useRouter } from "next/navigation";
 import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
 
@@ -24,7 +22,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           return;
         }
         const data = await res.json();
-        if (data?.user?.role !== "admin") {
+        if (data?.user?.role !== "admin" && data?.user?.role !== "super_admin") {
           router.replace("/login");
         }
       } catch (error) {
@@ -36,38 +34,28 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   }, [router]);
 
   return (
-    <div className="fixed inset-0 flex flex-col bg-slate-50">
-      {/* Top bar */}
-      <header className="flex h-16 flex-shrink-0 items-center border-b border-slate-200 bg-white px-4 sm:px-6">
-        <div className="flex w-full items-center justify-between">
-          <Link href="/admin/dashboard" className="flex items-center gap-2.5">
-            <Image src="/logo.webp" alt="" width={32} height={32} className="h-8 w-8" />
-            <span className="flex items-baseline gap-1.5">
-              <span className="font-serif text-lg font-semibold text-ink">EduWrites</span>
-              <span className="rounded bg-gold-soft px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ink">
-                Admin
-              </span>
-            </span>
-          </Link>
+    <div className="min-h-screen bg-slate-200/70 sm:p-4 lg:p-5">
+      {/* Rounded dark frame */}
+      <div className="h-screen bg-[#0b1020] sm:h-[calc(100vh-2rem)] sm:rounded-[28px] sm:p-2.5 sm:shadow-2xl lg:h-[calc(100vh-2.5rem)]">
+        <div className="flex h-full overflow-hidden bg-slate-50 sm:rounded-[20px]">
+          {/* Sidebar */}
+          <aside className="hidden w-64 flex-shrink-0 flex-col overflow-y-auto border-r border-slate-100 bg-white md:flex">
+            <AdminSidebar />
+          </aside>
 
-          {DEMO_BYPASS_AUTH && (
-            <span className="hidden rounded-full border border-dashed border-gold bg-gold-soft px-3 py-1 text-xs font-semibold text-ink sm:inline">
-              Demo mode — no login required
-            </span>
-          )}
+          {/* Main column */}
+          <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+            <AdminTopbar />
 
-          <AdminMobileMenu />
+            {DEMO_BYPASS_AUTH && (
+              <div className="flex-shrink-0 border-b border-amber-100 bg-amber-50 px-4 py-1.5 text-center text-xs font-medium text-amber-700 sm:px-6">
+                Demo mode — no login required
+              </div>
+            )}
+
+            <main className="flex-1 overflow-y-auto bg-slate-50 pb-20 md:pb-6">{children}</main>
+          </div>
         </div>
-      </header>
-
-      <div className="flex flex-1 overflow-hidden">
-        <aside className="hidden w-64 flex-shrink-0 flex-col overflow-y-auto border-r border-slate-200 bg-white md:flex">
-          <AdminSidebar />
-        </aside>
-
-        <main className="w-full flex-1 overflow-y-auto bg-slate-50 pb-20 md:pb-0">
-          {children}
-        </main>
       </div>
 
       <AdminMobileNav />

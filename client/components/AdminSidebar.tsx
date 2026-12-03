@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { Home, LogOut } from "lucide-react";
+import { ExternalLink, LogOut } from "lucide-react";
 import { ADMIN_NAV } from "@/client/components/admin/nav";
 
 export function AdminSidebar() {
@@ -23,40 +24,54 @@ export function AdminSidebar() {
     }
   };
 
-  const linkClass = (active: boolean) =>
-    `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-      active ? "bg-ink text-white" : "text-slate-600 hover:bg-slate-100 hover:text-ink"
-    }`;
+  const isActive = (href: string) =>
+    href === "/admin/services" ? pathname.startsWith(href) : pathname === href;
 
   return (
     <div className="flex h-full w-full flex-col bg-white">
-      <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3">
+      {/* Logo */}
+      <div className="flex items-center gap-2.5 px-5 py-5">
+        <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-blue-600">
+          <Image src="/logo.webp" alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+        </span>
+        <span className="text-lg font-bold tracking-tight text-slate-800">EduWrites</span>
+      </div>
+
+      {/* Nav */}
+      <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-2">
         {ADMIN_NAV.map((item) => {
           const Icon = item.icon;
-          const active = pathname === item.href;
+          const active = isActive(item.href);
           return (
-            <Link key={item.href} href={item.href} className={linkClass(active)}>
-              <Icon size={18} className={active ? "text-gold" : ""} />
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                active
+                  ? "bg-blue-50 text-blue-700"
+                  : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"
+              }`}
+            >
+              <Icon size={19} className={active ? "text-blue-600" : "text-slate-400"} />
               <span>{item.label}</span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="flex-shrink-0 space-y-1 border-t border-slate-200 p-3">
+      {/* Footer */}
+      <div className="flex-shrink-0 space-y-2 p-4">
         <Link
           href="/"
-          className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink"
+          className="flex items-center justify-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
         >
-          <Home size={18} />
-          <span>Back to site</span>
+          <ExternalLink size={16} /> Go to Homepage
         </Link>
         <button
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
+          className="flex w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600"
         >
-          <LogOut size={18} />
-          <span>{loading ? "Logging out…" : "Log out"}</span>
+          <LogOut size={16} /> {loading ? "Logging out…" : "Log out"}
         </button>
       </div>
     </div>

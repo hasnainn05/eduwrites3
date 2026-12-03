@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { serviceGroups } from "@/lib/headerData";
+import { SERVICES } from "@/lib/services";
 
 const BASE_URL = "https://eduwrites.com";
 
@@ -14,10 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/terms`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const services: MetadataRoute.Sitemap = [
-    ...serviceGroups.writing.services,
-    ...serviceGroups.proofreading.services,
-  ].map((service) => ({
+  const services: MetadataRoute.Sitemap = SERVICES.map((service) => ({
     url: `${BASE_URL}/services/${service.slug}`,
     changeFrequency: "monthly",
     priority: 0.8,

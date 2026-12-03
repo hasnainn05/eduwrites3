@@ -7,45 +7,6 @@ export const stats = [
   { value: "98%", label: "satisfaction rate" },
 ];
 
-export const homeServices = [
-  {
-    title: "Essay Writing",
-    slug: "essay",
-    description:
-      "Argumentative, analytical and reflective essays for every level and subject.",
-  },
-  {
-    title: "Assignment Writing",
-    slug: "assignment",
-    description:
-      "Coursework, case studies and problem sets answered to your rubric.",
-  },
-  {
-    title: "Research Papers",
-    slug: "research",
-    description:
-      "Literature reviews, methodology and analysis built on peer-reviewed sources.",
-  },
-  {
-    title: "Thesis Writing",
-    slug: "thesis",
-    description:
-      "Structured support from proposal to final chapter, with drafts along the way.",
-  },
-  {
-    title: "Dissertation Writing",
-    slug: "dissertation",
-    description:
-      "Chapter-by-chapter writing with room for your supervisor's feedback.",
-  },
-  {
-    title: "Proofreading & Editing",
-    slug: "proofreading",
-    description:
-      "Grammar, clarity, structure and citation checks on work you've already written.",
-  },
-];
-
 export const steps = [
   {
     title: "Send your brief",
@@ -128,28 +89,44 @@ export const languages = [
   "Dutch",
 ];
 
+// Customer reviews shown on the home page and every service page.
+// Add real reviews here (name, what they ordered, rating, their words).
+// `category` matches lib/services.ts so service pages show the most
+// relevant reviews first.
 export const testimonials = [
   {
     name: "Sarah Johnson",
     role: "Master's student",
+    paper: "Dissertation",
+    category: "thesis",
+    rating: 5,
     content:
       "The dissertation support was exceptional. My writer understood the academic standards my department expects and the structure finally made sense.",
   },
   {
     name: "Jamie Rodriguez",
     role: "Graduate student",
+    paper: "Thesis",
+    category: "thesis",
+    rating: 5,
     content:
       "Outstanding thesis help. The team understood my research question immediately and the literature review was thorough and well cited.",
   },
   {
     name: "Emily Watson",
     role: "College student",
+    paper: "Essay",
+    category: "essays",
+    rating: 5,
     content:
       "Quick turnaround, professional quality and a support team that actually replies. It helped me keep my GPA up during a hard semester.",
   },
   {
     name: "David Kumar",
     role: "PhD researcher",
+    paper: "Research paper",
+    category: "research",
+    rating: 5,
     content:
       "My writer clearly knew my field. Working with them on the research paper felt like collaborating with a colleague.",
   },

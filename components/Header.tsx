@@ -14,12 +14,13 @@ import {
   User,
   X,
 } from "lucide-react";
-import { serviceGroups } from "@/lib/headerData";
+import { CATEGORIES, servicesIn } from "@/lib/services";
 import { useUserContext } from "@/context/useUserContext";
 
 const navLinks = [
   { label: "Pricing", href: "/#pricing" },
   { label: "How it works", href: "/#how-it-works" },
+  { label: "Reviews", href: "/#reviews" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -110,30 +111,33 @@ export default function Header() {
 
         {/* Desktop navigation */}
         <nav aria-label="Main" className="hidden flex-1 items-center gap-1 lg:flex">
-          <div className="group relative">
+          {/* The panel is positioned against the fixed header, so it spans the full width. */}
+          <div className="group flex h-16 items-center">
             <button
               type="button"
-              className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-ink group-focus-within:text-ink"
+              className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-ink group-focus-within:text-ink group-hover:text-ink"
               aria-haspopup="true"
             >
               Services
               <ChevronDown size={14} aria-hidden className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
             </button>
-            <div className="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <div className="grid w-[540px] grid-cols-2 gap-6 rounded-lg border border-border bg-white p-6 shadow-[0_18px_40px_-12px_rgba(19,37,74,0.25)]">
-                {[serviceGroups.writing, serviceGroups.proofreading].map((group) => (
-                  <div key={group.label}>
+            <div className="invisible absolute inset-x-0 top-full z-50 border-y border-border bg-white opacity-0 shadow-[0_24px_40px_-20px_rgba(19,37,74,0.25)] transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <div className="mx-auto grid max-w-6xl grid-cols-5 gap-6 px-4 py-8 sm:px-6 lg:px-8">
+                {CATEGORIES.map((cat) => (
+                  <div key={cat.id}>
                     <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-gold">
-                      {group.label}
+                      {cat.label}
                     </p>
                     <ul className="space-y-0.5">
-                      {group.services.map((service) => (
-                        <li key={service.id}>
+                      {servicesIn(cat.id).map((service) => (
+                        <li key={service.slug}>
                           <Link
                             href={`/services/${service.slug}`}
-                            className="block rounded px-2 py-1.5 text-sm text-foreground/80 transition-colors hover:bg-secondary hover:text-ink"
+                            className={`-mx-2 block rounded px-2 py-1.5 text-sm transition-colors hover:bg-secondary hover:text-ink ${
+                              pathname === `/services/${service.slug}` ? "font-semibold text-ink" : "text-foreground/80"
+                            }`}
                           >
-                            {service.title}
+                            {service.name}
                           </Link>
                         </li>
                       ))}
@@ -245,21 +249,21 @@ export default function Header() {
                 Services
                 <ChevronDown size={18} aria-hidden className="transition-transform group-open:rotate-180" />
               </summary>
-              <div className="grid gap-5 pb-3 pt-2 sm:grid-cols-2">
-                {[serviceGroups.writing, serviceGroups.proofreading].map((group) => (
-                  <div key={group.label}>
+              <div className="grid gap-6 pb-4 pt-2 sm:grid-cols-2">
+                {CATEGORIES.map((cat) => (
+                  <div key={cat.id}>
                     <p className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-gold">
-                      {group.label}
+                      {cat.label}
                     </p>
                     <ul>
-                      {group.services.map((service) => (
-                        <li key={service.id}>
+                      {servicesIn(cat.id).map((service) => (
+                        <li key={service.slug}>
                           <Link
                             href={`/services/${service.slug}`}
                             onClick={() => setMenuOpen(false)}
                             className="block py-1.5 text-sm text-foreground/80"
                           >
-                            {service.title}
+                            {service.name}
                           </Link>
                         </li>
                       ))}

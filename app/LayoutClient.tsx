@@ -14,7 +14,9 @@ export default function LayoutClient({
   const pathname = usePathname();
   const isAdminRoute = pathname.startsWith("/admin");
   // These pages are built from full-width bands, so they manage their own width.
-  const isFullBleed = ["/", "/about", "/contact", "/login", "/signup"].includes(pathname);
+  const isFullBleed =
+    ["/", "/about", "/contact", "/login", "/signup"].includes(pathname) ||
+    pathname.startsWith("/services/");
 
   return (
     <div className="flex min-h-screen flex-col bg-background">

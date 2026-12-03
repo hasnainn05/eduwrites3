@@ -1,0 +1,435 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { ArrowRight, Check, ChevronRight, Plus, Star } from "lucide-react";
+import { WhatsAppButton } from "@/components/WhatsAppIcon";
+import PriceCalculator from "@/components/home/PriceCalculator";
+import type { OrderType } from "@/lib/orderPricing";
+import {
+  CATEGORIES,
+  FEATURED_SLUGS,
+  SERVICES,
+  getService,
+  type Service,
+} from "@/lib/services";
+import {
+  citationStyles,
+  faqs,
+  fields,
+  guarantees,
+  languages,
+  levels,
+  stats,
+  steps,
+  testimonials,
+} from "@/lib/homeContent";
+
+const container = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
+
+function SectionHeading({
+  eyebrow,
+  title,
+  intro,
+  center = false,
+}: {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  center?: boolean;
+}) {
+  return (
+    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+      <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-gold">
+        {eyebrow}
+      </p>
+      <h2 className="font-serif text-3xl font-medium leading-tight text-ink sm:text-4xl">
+        {title}
+      </h2>
+      {intro && (
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+          {intro}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function ServiceCard({ service }: { service: Service }) {
+  return (
+    <Link
+      href={`/services/${service.slug}`}
+      className="group flex flex-col rounded-lg border border-border bg-white p-6 transition-shadow hover:shadow-[0_12px_30px_-12px_rgba(19,37,74,0.25)]"
+    >
+      <h3 className="font-serif text-xl font-medium text-ink">{service.name}</h3>
+      <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+        {service.intro}
+      </p>
+      <span className="mt-5 inline-flex items-center justify-end gap-1 self-end text-sm font-semibold text-ink">
+        Learn more
+        <ArrowRight size={15} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+      </span>
+    </Link>
+  );
+}
+
+/**
+ * The full marketing page. The home page renders it with the general hero;
+ * each service page renders it with its own heading, intro and calculator
+ * preset, and everything below the hero stays the same.
+ */
+export default function LandingPage({
+  eyebrow,
+  title,
+  intro,
+  calculator,
+  service,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  intro: string;
+  calculator?: { type: OrderType; paper: string };
+  /** Set on service pages: adds a breadcrumb and related services. */
+  service?: Service;
+}) {
+  const categoryLabel = service
+    ? CATEGORIES.find((c) => c.id === service.category)?.label
+    : undefined;
+
+  const shownServices = service
+    ? SERVICES.filter((s) => s.category === service.category && s.slug !== service.slug).slice(0, 6)
+    : FEATURED_SLUGS.map((slug) => getService(slug)!).filter(Boolean);
+
+  // Reviews about this kind of paper first.
+  const reviews = service
+    ? [...testimonials].sort(
+        (a, b) => Number(b.category === service.category) - Number(a.category === service.category),
+      )
+    : testimonials;
+
+  return (
+    <>
+      {/* Hero */}
+      <section className="border-b border-border bg-background">
+        <div
+          className={`${container} grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-24`}
+        >
+          <div className="min-w-0">
+            {service ? (
+              <nav aria-label="Breadcrumb" className="mb-5">
+                <ol className="flex flex-wrap items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em]">
+                  <li>
+                    <Link href="/" className="text-muted-foreground hover:text-ink">Home</Link>
+                  </li>
+                  <li aria-hidden><ChevronRight size={12} className="text-muted-foreground" /></li>
+                  <li className="text-muted-foreground">{categoryLabel}</li>
+                  <li aria-hidden><ChevronRight size={12} className="text-muted-foreground" /></li>
+                  <li className="text-gold" aria-current="page">{service.name}</li>
+                </ol>
+              </nav>
+            ) : (
+              <p className="mb-5 text-xs font-bold uppercase tracking-[0.14em] text-gold">
+                {eyebrow}
+              </p>
+            )}
+            <h1 className="font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
+              {title}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              {intro}
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href={
+                  calculator
+                    ? `/order?type=${calculator.type}&paper=${calculator.paper}`
+                    : "/order"
+                }
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-ink px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-soft"
+              >
+                Start your order <ArrowRight size={16} aria-hidden />
+              </Link>
+              <WhatsAppButton
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-ink px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
+                iconSize={16}
+              >
+                Message us on WhatsApp
+              </WhatsAppButton>
+            </div>
+            <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd className="font-serif text-2xl font-medium text-ink tabular-nums">
+                    {s.value}
+                  </dd>
+                  <dd className="text-sm text-muted-foreground">{s.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div id="pricing" className="min-w-0 scroll-mt-24">
+            <PriceCalculator
+              key={service?.slug ?? "home"}
+              defaultType={calculator?.type}
+              defaultPaper={calculator?.paper}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Citation styles strip */}
+      <section aria-label="Citation styles we write in" className="bg-white">
+        <div
+          className={`${container} flex flex-wrap items-center justify-center gap-x-8 gap-y-2 py-5 text-sm text-muted-foreground`}
+        >
+          <span className="font-semibold text-ink">Every citation style:</span>
+          {citationStyles.map((style) => (
+            <span key={style} className="font-serif text-base text-ink/80">
+              {style}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="border-y border-border bg-secondary py-16 sm:py-24">
+        <div className={container}>
+          <SectionHeading
+            eyebrow={service ? "Related services" : "What we write"}
+            title={
+              service
+                ? `More ${categoryLabel?.toLowerCase()} help`
+                : "Support for every kind of academic paper"
+            }
+            intro="Each order goes to a writer who has studied your subject at your level or above."
+          />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {shownServices.map((s) => (
+              <ServiceCard key={s.slug} service={s} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section id="how-it-works" className="py-16 sm:py-24">
+        <div className={container}>
+          <SectionHeading
+            eyebrow="How it works"
+            title="From brief to finished paper in three steps"
+          />
+          <ol className="mt-12 grid gap-8 md:grid-cols-3">
+            {steps.map((step, i) => (
+              <li key={step.title} className="border-t-2 border-ink pt-5">
+                <span className="font-serif text-4xl font-medium leading-none text-gold">
+                  {i + 1}
+                </span>
+                <h3 className="mt-3 text-lg font-semibold text-ink">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {step.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Guarantees */}
+      <section id="guarantees" className="py-16 sm:py-24">
+        <div className={`${container} grid gap-12 lg:grid-cols-[0.8fr_1.2fr]`}>
+          <SectionHeading
+            eyebrow="Why EduWrites"
+            title="What we promise on every order"
+            intro="Expertise you can trust, and a service that keeps its word."
+          />
+          <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+            {guarantees.map((g) => (
+              <div key={g.title} className="flex gap-3">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink">
+                  <Check size={14} aria-hidden />
+                </span>
+                <div>
+                  <h3 className="font-semibold text-ink">{g.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    {g.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Expertise */}
+      <section id="subjects" className="border-y border-border bg-secondary py-16 sm:py-24">
+        <div className={container}>
+          <SectionHeading
+            eyebrow="Expertise"
+            title="Every level, every discipline"
+            intro="From a high-school essay to a doctoral dissertation, there is a writer on our team who has done the same work."
+          />
+
+          <div className="mt-12 overflow-x-auto rounded-lg border border-border bg-white">
+            <table className="w-full min-w-[520px] text-left text-sm">
+              <caption className="sr-only">Academic levels we support</caption>
+              <thead>
+                <tr className="border-b border-border text-xs uppercase tracking-wide text-muted-foreground">
+                  <th scope="col" className="px-5 py-3 font-semibold">Level</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Typical work</th>
+                </tr>
+              </thead>
+              <tbody>
+                {levels.map((l) => (
+                  <tr key={l.level} className="border-b border-border last:border-0">
+                    <th scope="row" className="px-5 py-3.5 font-serif text-base font-medium text-ink">
+                      {l.level}
+                    </th>
+                    <td className="px-5 py-3.5 text-muted-foreground">{l.work}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-12 grid gap-10 md:grid-cols-[1.4fr_1fr]">
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-ink">Fields of study</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {fields.map((f) => (
+                  <li key={f} className="rounded-full border border-border bg-white px-3.5 py-1.5 text-sm text-foreground">
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm text-muted-foreground">
+                Don&apos;t see your field?{" "}
+                <Link href="/contact" className="font-semibold text-ink underline underline-offset-4">
+                  Ask us
+                </Link>
+                . We very likely cover it.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-wide text-ink">Languages</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {languages.map((l) => (
+                  <li key={l} className="rounded-full border border-border bg-white px-3.5 py-1.5 text-sm text-foreground">
+                    {l}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Reviews */}
+      <section id="reviews" className="py-16 sm:py-24">
+        <div className={container}>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading eyebrow="Reviews" title="What students say about us" />
+            <div className="flex items-center gap-3">
+              <div className="flex gap-0.5" aria-hidden>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} size={18} className="fill-gold text-gold" />
+                ))}
+              </div>
+              <p className="text-sm text-muted-foreground">
+                <span className="font-semibold text-ink">4.9 / 5</span> from 15,000+ reviews
+              </p>
+            </div>
+          </div>
+          <div className={`mt-12 grid gap-6 md:grid-cols-2 ${reviews.length % 3 === 0 ? "lg:grid-cols-3" : ""}`}>
+            {reviews.map((t) => (
+              <figure key={t.name} className="flex flex-col rounded-lg border border-border bg-white p-6">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex gap-0.5" aria-label={`${t.rating} out of 5 stars`}>
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        size={15}
+                        aria-hidden
+                        className={i < t.rating ? "fill-gold text-gold" : "text-border"}
+                      />
+                    ))}
+                  </div>
+                  <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-ink">
+                    {t.paper}
+                  </span>
+                </div>
+                <blockquote className="mt-4 flex-1 font-serif text-lg italic leading-snug text-ink">
+                  &ldquo;{t.content}&rdquo;
+                </blockquote>
+                <figcaption className="mt-5 flex items-center gap-3 border-t border-border pt-4 text-sm">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white" aria-hidden>
+                    {t.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}
+                  </span>
+                  <span>
+                    <span className="block font-semibold text-ink">{t.name}</span>
+                    <span className="text-muted-foreground">{t.role}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="border-t border-border bg-secondary py-16 sm:py-24">
+        <div className={`${container} grid gap-12 lg:grid-cols-[0.8fr_1.2fr]`}>
+          <div>
+            <SectionHeading eyebrow="Questions" title="Frequently asked questions" />
+            <p className="mt-4 text-sm text-muted-foreground">
+              Something else on your mind?{" "}
+              <Link href="/contact" className="font-semibold text-ink underline underline-offset-4">
+                Contact our support team
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="divide-y divide-border rounded-lg border border-border bg-white">
+            {faqs.map((faq) => (
+              <details key={faq.question} className="group px-6 py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                  {faq.question}
+                  <Plus size={18} aria-hidden className="shrink-0 text-gold transition-transform group-open:rotate-45" />
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="bg-ink text-white">
+        <div
+          className={`${container} flex flex-col items-start justify-between gap-8 py-14 sm:py-16 md:flex-row md:items-center`}
+        >
+          <div className="max-w-xl">
+            <h2 className="font-serif text-3xl font-medium leading-tight sm:text-4xl">
+              Ready when your deadline is.
+            </h2>
+            <p className="mt-3 text-white/75">
+              Tell us what you need and get matched with a writer in your field today.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/order"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-gold/90"
+            >
+              Start your order <ArrowRight size={16} aria-hidden />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-md border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              Talk to us first
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

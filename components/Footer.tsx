@@ -5,7 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail } from "lucide-react";
 import { WhatsAppIcon } from "./WhatsAppIcon";
-import { serviceGroups } from "@/lib/headerData";
+import { getService, servicesIn } from "@/lib/services";
+
+const writingLinks = ["essay", "assignment", "research", "literature-review", "thesis", "dissertation"];
 
 const company = [
   { label: "About us", href: "/about" },
@@ -69,10 +71,10 @@ export default function Footer() {
           <div>
             <p className={headingClass}>Writing</p>
             <ul className="space-y-2.5">
-              {serviceGroups.writing.services.map((s) => (
+              {writingLinks.map((slug) => getService(slug)!).map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}`} className={linkClass}>
-                    {s.title}
+                    {s.name}
                   </Link>
                 </li>
               ))}
@@ -80,12 +82,12 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className={headingClass}>Proofreading</p>
+            <p className={headingClass}>Editing</p>
             <ul className="space-y-2.5">
-              {serviceGroups.proofreading.services.map((s) => (
+              {servicesIn("editing").map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}`} className={linkClass}>
-                    {s.title}
+                    {s.name}
                   </Link>
                 </li>
               ))}

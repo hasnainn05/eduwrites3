@@ -18,10 +18,20 @@ import {
 
 const PAGE_OPTIONS = Array.from({ length: 60 }, (_, i) => i + 1);
 
-export default function PriceCalculator() {
+export default function PriceCalculator({
+  defaultType = "writing",
+  defaultPaper,
+}: {
+  defaultType?: OrderType;
+  defaultPaper?: string;
+} = {}) {
   const id = useId();
-  const [type, setType] = useState<OrderType>("writing");
-  const [paper, setPaper] = useState(PAPER_TYPES.writing[0].value);
+  const [type, setType] = useState<OrderType>(defaultType);
+  const [paper, setPaper] = useState(
+    PAPER_TYPES[defaultType].some((p) => p.value === defaultPaper)
+      ? defaultPaper!
+      : PAPER_TYPES[defaultType][0].value,
+  );
   const [pages, setPages] = useState(1);
   const [level, setLevel] = useState("undergraduate");
   const [deadline, setDeadline] = useState("7d");

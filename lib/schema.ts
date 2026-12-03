@@ -48,70 +48,20 @@ export const serviceSchema = (
   slug: string,
   serviceName: string,
   description: string,
-  price: string = "100"
 ) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   name: serviceName,
+  serviceType: serviceName,
   url: `https://eduwrites.com/services/${slug}`,
-  description: description,
+  description,
   provider: {
     "@type": "Organization",
     name: "EduWrites",
     url: "https://eduwrites.com",
   },
-  priceRange: `$${price}-$500`,
-  areaServed: {
-    "@type": "Country",
-    name: "Worldwide",
-  },
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: `${serviceName} Packages`,
-    itemListElement: [
-      {
-        "@type": "Offer",
-        name: "Basic",
-        price: price,
-        priceCurrency: "USD",
-      },
-      {
-        "@type": "Offer",
-        name: "Standard",
-        price: (Number(price) * 2.5).toFixed(0),
-        priceCurrency: "USD",
-      },
-      {
-        "@type": "Offer",
-        name: "Premium",
-        price: (Number(price) * 4).toFixed(0),
-        priceCurrency: "USD",
-      },
-    ],
-  },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.8",
-    reviewCount: "450",
-  },
+  areaServed: { "@type": "Place", name: "Worldwide" },
 });
-
-export const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "EduWrites",
-  description: "Professional academic writing services",
-  url: "https://eduwrites.com",
-  telephone: "+1-365-829-1551",
-  email: "info@eduwrites.com",
-  sameAs: ["https://www.facebook.com/eduwrites", "https://www.twitter.com/eduwrites"],
-  priceRange: "$$$",
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.8",
-    reviewCount: "450",
-  },
-};
 
 export const breadcrumbSchema = (items: Array<{ name: string; url: string }>) => ({
   "@context": "https://schema.org",

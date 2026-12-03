@@ -91,14 +91,14 @@ export const languages = [
 
 // Customer reviews shown on the home page and every service page.
 // Add real reviews here (name, what they ordered, rating, their words).
-// `category` matches lib/services.ts so service pages show the most
-// relevant reviews first.
+// `service` is a slug from lib/services.ts; a service page shows its own
+// reviews first.
 export const testimonials = [
   {
     name: "Sarah Johnson",
     role: "Master's student",
     paper: "Dissertation",
-    category: "thesis",
+    service: "dissertation",
     rating: 5,
     content:
       "The dissertation support was exceptional. My writer understood the academic standards my department expects and the structure finally made sense.",
@@ -107,7 +107,7 @@ export const testimonials = [
     name: "Jamie Rodriguez",
     role: "Graduate student",
     paper: "Thesis",
-    category: "thesis",
+    service: "thesis",
     rating: 5,
     content:
       "Outstanding thesis help. The team understood my research question immediately and the literature review was thorough and well cited.",
@@ -116,7 +116,7 @@ export const testimonials = [
     name: "Emily Watson",
     role: "College student",
     paper: "Essay",
-    category: "essays",
+    service: "essay",
     rating: 5,
     content:
       "Quick turnaround, professional quality and a support team that actually replies. It helped me keep my GPA up during a hard semester.",
@@ -125,7 +125,7 @@ export const testimonials = [
     name: "David Kumar",
     role: "PhD researcher",
     paper: "Research paper",
-    category: "research",
+    service: "research",
     rating: 5,
     content:
       "My writer clearly knew my field. Working with them on the research paper felt like collaborating with a colleague.",

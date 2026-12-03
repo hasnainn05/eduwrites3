@@ -6,6 +6,14 @@ const nextConfig: NextConfig = {
     return [
       { source: "/blog", destination: "/", permanent: true },
       { source: "/blog/:path*", destination: "/", permanent: true },
+      // Proofreading pages were folded into the Editing tab of each service.
+      { source: "/services/proofreading", destination: "/order?type=editing", permanent: true },
+      ...["essay", "assignment", "thesis", "dissertation"].map((s) => ({
+        source: `/services/${s}-proofreading`,
+        destination: `/services/${s}`,
+        permanent: true,
+      })),
+      { source: "/services/research-proofreading", destination: "/services/research", permanent: true },
     ];
   },
 };

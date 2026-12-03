@@ -15,6 +15,7 @@ export function OrderClient() {
   defaults.deadline = params.get("deadline") ?? undefined;
   const pages = Number(params.get("pages"));
   if (pages > 0) defaults.pages = pages;
+  defaults.singleSpaced = params.get("spacing") === "single";
 
   // Older links use ?service=<slug>, e.g. "thesis" or "thesis-proofreading".
   const service = getService(params.get("service") ?? "");

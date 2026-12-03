@@ -14,7 +14,7 @@ import {
   User,
   X,
 } from "lucide-react";
-import { CATEGORIES, servicesIn } from "@/lib/services";
+import { SERVICES } from "@/lib/services";
 import { useUserContext } from "@/context/useUserContext";
 
 const navLinks = [
@@ -111,8 +111,7 @@ export default function Header() {
 
         {/* Desktop navigation */}
         <nav aria-label="Main" className="hidden flex-1 items-center gap-1 lg:flex">
-          {/* The panel is positioned against the fixed header, so it spans the full width. */}
-          <div className="group flex h-16 items-center">
+          <div className="group relative flex h-16 items-center">
             <button
               type="button"
               className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-ink group-focus-within:text-ink group-hover:text-ink"
@@ -121,29 +120,29 @@ export default function Header() {
               Services
               <ChevronDown size={14} aria-hidden className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
             </button>
-            <div className="invisible absolute inset-x-0 top-full z-50 border-y border-border bg-white opacity-0 shadow-[0_24px_40px_-20px_rgba(19,37,74,0.25)] transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <div className="mx-auto grid max-w-6xl grid-cols-5 gap-6 px-4 py-8 sm:px-6 lg:px-8">
-                {CATEGORIES.map((cat) => (
-                  <div key={cat.id}>
-                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-gold">
-                      {cat.label}
-                    </p>
-                    <ul className="space-y-0.5">
-                      {servicesIn(cat.id).map((service) => (
-                        <li key={service.slug}>
-                          <Link
-                            href={`/services/${service.slug}`}
-                            className={`-mx-2 block rounded px-2 py-1.5 text-sm transition-colors hover:bg-secondary hover:text-ink ${
-                              pathname === `/services/${service.slug}` ? "font-semibold text-ink" : "text-foreground/80"
-                            }`}
-                          >
-                            {service.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+            <div className="invisible absolute left-0 top-full z-50 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <div className="w-[480px] rounded-lg border border-border bg-white p-4 shadow-[0_18px_40px_-12px_rgba(19,37,74,0.25)]">
+                <ul className="grid grid-cols-2 gap-0.5">
+                  {SERVICES.map((service) => (
+                    <li key={service.slug}>
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className={`block rounded px-3 py-2 text-sm transition-colors hover:bg-secondary hover:text-ink ${
+                          pathname === `/services/${service.slug}` ? "font-semibold text-ink" : "text-foreground/80"
+                        }`}
+                      >
+                        {service.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/order?type=editing"
+                  className="mt-3 flex items-center justify-between rounded-md bg-secondary px-3 py-2.5 text-sm font-semibold text-ink hover:bg-gold-soft"
+                >
+                  Editing &amp; proofreading for any paper
+                  <span aria-hidden>→</span>
+                </Link>
               </div>
             </div>
           </div>
@@ -249,28 +248,28 @@ export default function Header() {
                 Services
                 <ChevronDown size={18} aria-hidden className="transition-transform group-open:rotate-180" />
               </summary>
-              <div className="grid gap-6 pb-4 pt-2 sm:grid-cols-2">
-                {CATEGORIES.map((cat) => (
-                  <div key={cat.id}>
-                    <p className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-gold">
-                      {cat.label}
-                    </p>
-                    <ul>
-                      {servicesIn(cat.id).map((service) => (
-                        <li key={service.slug}>
-                          <Link
-                            href={`/services/${service.slug}`}
-                            onClick={() => setMenuOpen(false)}
-                            className="block py-1.5 text-sm text-foreground/80"
-                          >
-                            {service.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              <ul className="grid gap-x-6 pb-3 pt-1 sm:grid-cols-2">
+                {SERVICES.map((service) => (
+                  <li key={service.slug}>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      onClick={() => setMenuOpen(false)}
+                      className="block py-2 text-sm text-foreground/80"
+                    >
+                      {service.name}
+                    </Link>
+                  </li>
                 ))}
-              </div>
+                <li>
+                  <Link
+                    href="/order?type=editing"
+                    onClick={() => setMenuOpen(false)}
+                    className="block py-2 text-sm font-semibold text-ink"
+                  >
+                    Editing &amp; proofreading
+                  </Link>
+                </li>
+              </ul>
             </details>
             {navLinks.map((link) => (
               <Link

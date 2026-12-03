@@ -2,21 +2,21 @@
 
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
-import { ArrowRight, Calculator } from "lucide-react";
+import { ArrowRight, Calculator, Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   DEADLINES,
   FIRST_ORDER_DISCOUNT,
   LEVELS,
+  MAX_PAGES,
   ORDER_TYPES,
   PAPER_TYPES,
   calculatePrice,
   formatMoney,
+  groupedPaperTypes,
   wordsFor,
   type OrderType,
 } from "@/lib/orderPricing";
-
-const PAGE_OPTIONS = Array.from({ length: 60 }, (_, i) => i + 1);
 
 export default function PriceCalculator({
   defaultType = "writing",
@@ -33,6 +33,7 @@ export default function PriceCalculator({
       : PAPER_TYPES[defaultType][0].value,
   );
   const [pages, setPages] = useState(1);
+  const [singleSpaced, setSingleSpaced] = useState(false);
   const [level, setLevel] = useState("undergraduate");
   const [deadline, setDeadline] = useState("7d");
 
@@ -42,9 +43,10 @@ export default function PriceCalculator({
         type,
         level,
         pages,
+        singleSpaced,
         deadlineFactor: DEADLINES.find((d) => d.value === deadline)?.factor ?? 1,
       }),
-    [type, level, pages, deadline],
+    [type, level, pages, singleSpaced, deadline],
   );
 
   const switchType = (next: OrderType) => {
@@ -61,7 +63,10 @@ export default function PriceCalculator({
     pages: String(pages),
     level,
     deadline,
+    ...(singleSpaced ? { spacing: "single" } : {}),
   }).toString()}`;
+
+  const clampPages = (n: number) => Math.min(MAX_PAGES, Math.max(1, Math.round(n) || 1));
 
   const selectClass =
     "w-full appearance-none rounded-md border border-input bg-white bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%235a6378%22 stroke-width=%222.5%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:14px] bg-[right_12px_center] bg-no-repeat px-3.5 py-3 pr-9 text-sm text-foreground focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15";
@@ -105,26 +110,102 @@ export default function PriceCalculator({
             value={paper}
             onChange={(e) => setPaper(e.target.value)}
           >
-            {PAPER_TYPES[type].map((p) => (
-              <option key={p.value} value={p.value}>
-                {p.label}
-              </option>
-            ))}
+            {groupedPaperTypes(type).map((g) =>
+              g.label ? (
+                <optgroup key={g.label} label={g.label}>
+                  {g.items.map((p) => (
+                    <option key={p.value} value={p.value}>
+                      {p.label}
+                    </option>
+                  ))}
+                </optgroup>
+              ) : (
+                g.items.map((p) => (
+                  <option key={p.value} value={p.value}>
+                    {p.label}
+                  </option>
+                ))
+              ),
+            )}
           </select>
 
-          <label className="sr-only" htmlFor={`${id}-pages`}>Length</label>
-          <select
-            id={`${id}-pages`}
-            className={selectClass}
-            value={pages}
-            onChange={(e) => setPages(Number(e.target.value))}
-          >
-            {PAGE_OPTIONS.map((n) => (
-              <option key={n} value={n}>
-                {n} {n === 1 ? "page" : "pages"} / {wordsFor(n).toLocaleString("en-US")} words
-              </option>
-            ))}
-          </select>
+          {/* Pages + spacing */}
+          <div className="rounded-md border border-input p-3">
+            <div className="flex items-center justify-between gap-3">
+              <label htmlFor={`${id}-pages`} className="text-sm font-medium text-ink">
+                Pages
+              </label>
+              <div className="flex items-center overflow-hidden rounded-md border border-input">
+                <button
+                  type="button"
+                  aria-label="Fewer pages"
+                  onClick={() => setPages((n) => clampPages(n - 1))}
+                  disabled={pages <= 1}
+                  className="px-3 py-2 text-ink hover:bg-secondary disabled:opacity-40"
+                >
+                  <Minus size={15} />
+                </button>
+                <input
+                  id={`${id}-pages`}
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={MAX_PAGES}
+                  value={pages}
+                  onChange={(e) => setPages(clampPages(Number(e.target.value)))}
+                  className="w-14 border-x border-input py-2 text-center text-sm font-semibold text-ink tabular-nums [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
+                />
+                <button
+                  type="button"
+                  aria-label="More pages"
+                  onClick={() => setPages((n) => clampPages(n + 1))}
+                  disabled={pages >= MAX_PAGES}
+                  className="px-3 py-2 text-ink hover:bg-secondary disabled:opacity-40"
+                >
+                  <Plus size={15} />
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <span className="text-xs text-muted-foreground tabular-nums">
+                {wordsFor(pages, singleSpaced).toLocaleString("en-US")} words
+              </span>
+              <div
+                role="radiogroup"
+                aria-label="Line spacing"
+                className="relative grid grid-cols-2 rounded-full bg-secondary p-1 text-xs font-semibold"
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-ink shadow transition-transform duration-200",
+                    singleSpaced && "translate-x-full",
+                  )}
+                />
+                {(
+                  [
+                    [false, "Double"],
+                    [true, "Single"],
+                  ] as const
+                ).map(([value, label]) => (
+                  <button
+                    key={label}
+                    type="button"
+                    role="radio"
+                    aria-checked={singleSpaced === value}
+                    onClick={() => setSingleSpaced(value)}
+                    className={cn(
+                      "relative z-10 rounded-full px-3.5 py-1.5 transition-colors",
+                      singleSpaced === value ? "text-white" : "text-muted-foreground hover:text-ink",
+                    )}
+                  >
+                    {label} spacing
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
 
           <label className="sr-only" htmlFor={`${id}-level`}>Academic level</label>
           <select
@@ -166,6 +247,10 @@ export default function PriceCalculator({
             <p className="text-xs uppercase tracking-wide text-muted-foreground">Estimated price</p>
             <p className="font-serif text-4xl font-medium text-ink tabular-nums" aria-live="polite">
               {formatMoney(price)}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground tabular-nums">
+              {pages} {pages === 1 ? "page" : "pages"} × {formatMoney(price / pages)} per{" "}
+              {singleSpaced ? "single" : "double"}-spaced page
             </p>
           </div>
           {full !== price && (

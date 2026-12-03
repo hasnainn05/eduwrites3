@@ -22,6 +22,7 @@ import {
   MAX_PAGES,
   ORDER_TYPES,
   PAPER_TYPES,
+  groupedPaperTypes,
   POPULAR_PAPER_TYPES,
   POPULAR_SUBJECTS,
   SUBJECTS,
@@ -39,6 +40,7 @@ export interface OrderFormDefaults {
   pages?: number;
   level?: string;
   deadline?: string;
+  singleSpaced?: boolean;
 }
 
 const STEPS = ["Requirements", "Paper details", "Your details"] as const;
@@ -113,7 +115,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     subject: "",
     level: LEVELS.some((l) => l.value === defaults.level) ? defaults.level! : "undergraduate",
     pages: Math.min(Math.max(defaults.pages || 1, 1), MAX_PAGES),
-    singleSpaced: false,
+    singleSpaced: Boolean(defaults.singleSpaced),
     deadlinePreset: initialPreset,
     deadlineAt: "",
     topic: "",
@@ -458,11 +460,23 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   value={form.paper}
                   onChange={(e) => update("paper", e.target.value)}
                 >
-                  {PAPER_TYPES[form.type].map((p) => (
-                    <option key={p.value} value={p.value}>
-                      {p.label}
-                    </option>
-                  ))}
+                  {groupedPaperTypes(form.type).map((g) =>
+                    g.label ? (
+                      <optgroup key={g.label} label={g.label}>
+                        {g.items.map((p) => (
+                          <option key={p.value} value={p.value}>
+                            {p.label}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ) : (
+                      g.items.map((p) => (
+                        <option key={p.value} value={p.value}>
+                          {p.label}
+                        </option>
+                      ))
+                    ),
+                  )}
                 </select>
               </div>
 

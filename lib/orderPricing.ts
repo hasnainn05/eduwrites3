@@ -23,47 +23,68 @@ export const ORDER_TYPES: { value: OrderType; label: string }[] = [
   { value: "editing", label: "Editing" },
 ];
 
-// `service` matches the service slugs used across the site and stored on orders.
-export const PAPER_TYPES: Record<
-  OrderType,
-  { value: string; label: string; service: string }[]
-> = {
-  writing: [
-    { value: "essay", label: "Essay", service: "essay" },
-    { value: "admission-essay", label: "Admission / scholarship essay", service: "essay" },
-    { value: "personal-statement", label: "Personal statement", service: "essay" },
-    { value: "research-paper", label: "Research paper", service: "research" },
-    { value: "assignment", label: "Assignment", service: "assignment" },
-    { value: "coursework", label: "Coursework", service: "assignment" },
-    { value: "homework", label: "Homework", service: "assignment" },
-    { value: "case-study", label: "Case study", service: "assignment" },
-    { value: "discussion-post", label: "Discussion post", service: "assignment" },
-    { value: "lab-report", label: "Lab report", service: "assignment" },
-    { value: "capstone-project", label: "Capstone project", service: "assignment" },
-    { value: "speech", label: "Speech / presentation", service: "assignment" },
-    { value: "report", label: "Report", service: "research" },
-    { value: "book-report", label: "Book report / review", service: "research" },
-    { value: "annotated-bibliography", label: "Annotated bibliography", service: "research" },
-    { value: "literature-review", label: "Literature review", service: "research" },
-    { value: "methodology", label: "Methodology", service: "research" },
-    { value: "research-proposal", label: "Research proposal", service: "research" },
-    { value: "term-paper", label: "Term paper", service: "research" },
-    { value: "thesis", label: "Thesis", service: "thesis" },
-    { value: "dissertation", label: "Dissertation", service: "dissertation" },
-    { value: "dissertation-chapter", label: "Dissertation chapter", service: "dissertation" },
-    { value: "other", label: "Other", service: "essay" },
-  ],
-  editing: [
-    { value: "essay", label: "Essay", service: "proofreading" },
-    { value: "research-paper", label: "Research paper", service: "proofreading" },
-    { value: "assignment", label: "Assignment", service: "proofreading" },
-    { value: "thesis", label: "Thesis", service: "proofreading" },
-    { value: "dissertation", label: "Dissertation", service: "proofreading" },
-    { value: "other", label: "Other", service: "proofreading" },
-  ],
+export interface PaperType {
+  value: string;
+  label: string;
+  /** Stored on the order; one of the base service slugs. */
+  service: string;
+  /** Shown as an <optgroup> in the paper-type dropdowns. */
+  group?: string;
+}
+
+const CHAPTERS = [
+  ["introduction", "Introduction"],
+  ["literature-review", "Literature review"],
+  ["methodology", "Methodology"],
+  ["results", "Results"],
+  ["discussion", "Discussion"],
+  ["conclusion", "Conclusion"],
+] as const;
+
+const chapters = (doc: "thesis" | "dissertation", docLabel: string): PaperType[] =>
+  CHAPTERS.map(([value, label]) => ({
+    value: `${doc}-${value}`,
+    label: `${docLabel}: ${label}`,
+    service: doc,
+    group: `${docLabel} chapters`,
+  }));
+
+const WRITING_PAPERS: PaperType[] = [
+  { value: "essay", label: "Essay", service: "essay" },
+  { value: "assignment", label: "Assignment", service: "assignment" },
+  { value: "research-proposal", label: "Research proposal", service: "research" },
+  { value: "report", label: "Report", service: "assignment" },
+  { value: "research-paper", label: "Research paper", service: "research" },
+  { value: "research-publication", label: "Research paper for publication", service: "research" },
+  { value: "case-study", label: "Case study", service: "assignment" },
+  { value: "literature-review", label: "Literature review", service: "research" },
+  { value: "article", label: "Article", service: "research" },
+  { value: "thesis", label: "Thesis (full)", service: "thesis" },
+  { value: "dissertation", label: "Dissertation (full)", service: "dissertation" },
+  ...chapters("thesis", "Thesis"),
+  ...chapters("dissertation", "Dissertation"),
+  { value: "other", label: "Other", service: "essay" },
+];
+
+// Editing covers the same documents; every editing order is "proofreading".
+export const PAPER_TYPES: Record<OrderType, PaperType[]> = {
+  writing: WRITING_PAPERS,
+  editing: WRITING_PAPERS.map((p) => ({ ...p, service: "proofreading" })),
 };
 
-export const POPULAR_PAPER_TYPES = ["essay", "research-paper", "assignment", "dissertation"];
+/** Paper types split into ungrouped items and named groups, for <optgroup>. */
+export function groupedPaperTypes(type: OrderType) {
+  const groups: { label: string | null; items: PaperType[] }[] = [];
+  for (const p of PAPER_TYPES[type]) {
+    const label = p.group ?? null;
+    const last = groups[groups.length - 1];
+    if (last && last.label === label) last.items.push(p);
+    else groups.push({ label, items: [p] });
+  }
+  return groups;
+}
+
+export const POPULAR_PAPER_TYPES = ["essay", "assignment", "research-paper", "dissertation"];
 
 export const LEVELS = [
   { value: "high-school", label: "High school", factor: 0.9 },

@@ -1,16 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, Check, ChevronRight, Plus, Star } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, PenLine, Plus, Star } from "lucide-react";
 import { WhatsAppButton } from "@/components/WhatsAppIcon";
 import PriceCalculator from "@/components/home/PriceCalculator";
 import type { OrderType } from "@/lib/orderPricing";
-import {
-  CATEGORIES,
-  FEATURED_SLUGS,
-  SERVICES,
-  getService,
-  type Service,
-} from "@/lib/services";
+import { SERVICES, type Service } from "@/lib/services";
 import {
   citationStyles,
   faqs,
@@ -53,13 +47,23 @@ function SectionHeading({
   );
 }
 
-function ServiceCard({ service }: { service: Service }) {
+function ServiceCard({ service, current }: { service: Service; current?: boolean }) {
   return (
     <Link
       href={`/services/${service.slug}`}
-      className="group flex flex-col rounded-lg border border-border bg-white p-6 transition-shadow hover:shadow-[0_12px_30px_-12px_rgba(19,37,74,0.25)]"
+      aria-current={current ? "page" : undefined}
+      className={`group flex flex-col rounded-lg border bg-white p-6 transition-shadow hover:shadow-[0_12px_30px_-12px_rgba(19,37,74,0.25)] ${
+        current ? "border-gold ring-1 ring-gold" : "border-border"
+      }`}
     >
-      <h3 className="font-serif text-xl font-medium text-ink">{service.name}</h3>
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="font-serif text-xl font-medium text-ink">{service.name}</h3>
+        {current && (
+          <span className="shrink-0 rounded-full bg-gold-soft px-2.5 py-0.5 text-xs font-semibold text-ink">
+            You&apos;re here
+          </span>
+        )}
+      </div>
       <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
         {service.intro}
       </p>
@@ -90,18 +94,10 @@ export default function LandingPage({
   /** Set on service pages: adds a breadcrumb and related services. */
   service?: Service;
 }) {
-  const categoryLabel = service
-    ? CATEGORIES.find((c) => c.id === service.category)?.label
-    : undefined;
-
-  const shownServices = service
-    ? SERVICES.filter((s) => s.category === service.category && s.slug !== service.slug).slice(0, 6)
-    : FEATURED_SLUGS.map((slug) => getService(slug)!).filter(Boolean);
-
-  // Reviews about this kind of paper first.
+  // Reviews about this service first.
   const reviews = service
     ? [...testimonials].sort(
-        (a, b) => Number(b.category === service.category) - Number(a.category === service.category),
+        (a, b) => Number(b.service === service.slug) - Number(a.service === service.slug),
       )
     : testimonials;
 
@@ -119,8 +115,6 @@ export default function LandingPage({
                   <li>
                     <Link href="/" className="text-muted-foreground hover:text-ink">Home</Link>
                   </li>
-                  <li aria-hidden><ChevronRight size={12} className="text-muted-foreground" /></li>
-                  <li className="text-muted-foreground">{categoryLabel}</li>
                   <li aria-hidden><ChevronRight size={12} className="text-muted-foreground" /></li>
                   <li className="text-gold" aria-current="page">{service.name}</li>
                 </ol>
@@ -194,18 +188,28 @@ export default function LandingPage({
       <section id="services" className="border-y border-border bg-secondary py-16 sm:py-24">
         <div className={container}>
           <SectionHeading
-            eyebrow={service ? "Related services" : "What we write"}
-            title={
-              service
-                ? `More ${categoryLabel?.toLowerCase()} help`
-                : "Support for every kind of academic paper"
-            }
-            intro="Each order goes to a writer who has studied your subject at your level or above."
+            eyebrow="Our services"
+            title="Support for every kind of academic paper"
+            intro="Each order goes to a writer who has studied your subject at your level or above. Thesis and dissertation orders can be the full document or any single chapter."
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {shownServices.map((s) => (
-              <ServiceCard key={s.slug} service={s} />
+            {SERVICES.map((s) => (
+              <ServiceCard key={s.slug} service={s} current={s.slug === service?.slug} />
             ))}
+            <Link
+              href="/order?type=editing"
+              className="group flex flex-col rounded-lg bg-ink p-6 text-white transition-colors hover:bg-ink-soft"
+            >
+              <PenLine size={22} className="text-gold" aria-hidden />
+              <h3 className="mt-3 font-serif text-xl font-medium">Editing &amp; proofreading</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-white/75">
+                Already written it? Our editors polish any of the papers above for grammar, clarity and referencing.
+              </p>
+              <span className="mt-5 inline-flex items-center justify-end gap-1 self-end text-sm font-semibold text-gold">
+                Get it edited
+                <ArrowRight size={15} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
           </div>
         </div>
       </section>

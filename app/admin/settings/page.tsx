@@ -43,11 +43,9 @@ export default function AdminSettings() {
     <div className="p-3 sm:p-4 md:p-6 max-w-4xl mx-auto space-y-4 sm:space-y-6">
           {/* Page Header */}
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 font-poppins">
-              Settings
-            </h1>
-            <p className="text-slate-600 text-sm mt-1">
-              Manage your platform settings and information
+            <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Settings</h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Your company details and the numbers shown across the site.
             </p>
           </div>
 
@@ -62,8 +60,8 @@ export default function AdminSettings() {
           {/* Company Information */}
           <div className="bg-white rounded-lg border border-slate-200 p-6">
             <div className="flex items-center gap-3 mb-6">
-              <SettingsIcon className="w-6 h-6 text-blue-600" />
-              <h2 className="text-xl font-bold text-slate-900">
+              <SettingsIcon className="h-5 w-5 text-gold" />
+              <h2 className="font-serif text-lg font-medium text-ink">
                 Company Information
               </h2>
             </div>
@@ -78,7 +76,7 @@ export default function AdminSettings() {
                   type="text"
                   value={settings.companyName}
                   onChange={(e) => handleChange("companyName", e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
                 />
               </div>
 
@@ -92,7 +90,7 @@ export default function AdminSettings() {
                   type="email"
                   value={settings.email}
                   onChange={(e) => handleChange("email", e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
                 />
               </div>
 
@@ -106,7 +104,7 @@ export default function AdminSettings() {
                   type="tel"
                   value={settings.phone}
                   onChange={(e) => handleChange("phone", e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
                 />
               </div>
 
@@ -120,7 +118,7 @@ export default function AdminSettings() {
                   type="text"
                   value={settings.website}
                   onChange={(e) => handleChange("website", e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
                 />
               </div>
 
@@ -134,7 +132,7 @@ export default function AdminSettings() {
                   type="text"
                   value={settings.address}
                   onChange={(e) => handleChange("address", e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
                 />
               </div>
 
@@ -146,7 +144,7 @@ export default function AdminSettings() {
                 <textarea
                   value={settings.description}
                   onChange={(e) => handleChange("description", e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all resize-none"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all resize-none"
                   rows={4}
                 />
               </div>
@@ -156,8 +154,8 @@ export default function AdminSettings() {
           {/* Statistics & Metrics */}
           <div className="bg-white rounded-lg border border-slate-200 p-6">
             <div className="flex items-center gap-3 mb-6">
-              <TrendingUp className="w-6 h-6 text-blue-600" />
-              <h2 className="text-xl font-bold text-slate-900">
+              <TrendingUp className="h-5 w-5 text-gold" />
+              <h2 className="font-serif text-lg font-medium text-ink">
                 Statistics & Metrics
               </h2>
             </div>
@@ -175,7 +173,7 @@ export default function AdminSettings() {
                   onChange={(e) =>
                     handleChange("totalStudents", parseInt(e.target.value))
                   }
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
                 />
               </div>
 
@@ -190,7 +188,7 @@ export default function AdminSettings() {
                   onChange={(e) =>
                     handleChange("projectsCompleted", parseInt(e.target.value))
                   }
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
                 />
               </div>
 
@@ -205,7 +203,7 @@ export default function AdminSettings() {
                   onChange={(e) =>
                     handleChange("expertWriters", parseInt(e.target.value))
                   }
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
                 />
               </div>
 
@@ -222,7 +220,7 @@ export default function AdminSettings() {
                   onChange={(e) =>
                     handleChange("satisfactionRate", parseInt(e.target.value))
                   }
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
                 />
               </div>
             </div>
@@ -235,7 +233,7 @@ export default function AdminSettings() {
             </button>
             <button
               onClick={handleSave}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-all"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-ink hover:bg-ink-soft text-white font-semibold transition-all"
             >
               <Save size={18} />
               Save Changes

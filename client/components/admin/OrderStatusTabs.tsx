@@ -47,17 +47,17 @@ export function OrderStatusTabs({
                   tab.id as "pending" | "in-progress" | "completed" | "cancelled",
                 )
               }
-              className={`px-1 sm:px-2 py-4 border-b-2 transition-all text-sm font-semibold whitespace-nowrap ${
+              className={`whitespace-nowrap border-b-2 px-2 py-4 text-sm font-semibold transition-all sm:px-3 ${
                 isActive
-                  ? "border-b-blue-600 text-blue-600"
-                  : "border-b-transparent text-slate-600 hover:text-slate-900 hover:border-b-slate-300"
+                  ? "border-b-gold text-ink"
+                  : "border-b-transparent text-slate-500 hover:border-b-slate-300 hover:text-ink"
               }`}
               aria-pressed={isActive}
             >
-              <span className="text-slate-900 font-semibold">{tab.label}</span>
-              <span className={`ml-2 px-2 py-0.5 rounded-full text-xs font-bold ${
+              <span>{tab.label}</span>
+              <span className={`ml-2 rounded-full px-2 py-0.5 text-xs font-bold ${
                 isActive
-                  ? "bg-blue-100 text-blue-700"
+                  ? "bg-gold-soft text-ink"
                   : "bg-slate-100 text-slate-600"
               }`}>
                 {tab.count}

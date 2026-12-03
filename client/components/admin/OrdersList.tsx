@@ -63,7 +63,7 @@ export function OrdersList({
   if (orders.length === 0) {
     return (
       <div className="p-6 sm:p-8 text-center">
-        <p className="text-foreground/60 text-xs sm:text-sm">
+        <p className="text-sm text-muted-foreground">
           No orders in this status.
         </p>
       </div>
@@ -79,11 +79,11 @@ export function OrdersList({
           return (
             <div
               key={order._id}
-              className="border-2 border-border rounded-lg bg-white hover:shadow-md transition-all overflow-hidden"
+              className="overflow-hidden rounded-lg border border-border bg-white transition-all hover:shadow-md"
             >
               {/* Card Header */}
               <div
-                className="p-2 sm:p-3 cursor-pointer hover:bg-primary/5 transition-colors active:bg-primary/5"
+                className="p-2 sm:p-3 cursor-pointer transition-colors hover:bg-secondary"
                 onClick={() => toggleExpand(order._id)}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -93,19 +93,23 @@ export function OrdersList({
                         #{order._id.split("-").pop()}
                       </span>
                       <span
-                        className={`inline-block px-2 py-0.5 rounded text-xs font-bold flex-shrink-0 ${
+                        className={`inline-block flex-shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ring-1 ring-inset ${
                           order.status === "pending"
-                            ? "bg-green-100 text-green-700"
+                            ? "bg-amber-50 text-amber-700 ring-amber-200"
                             : order.status === "in-progress"
-                              ? "bg-yellow-100 text-yellow-700"
-                              : "bg-blue-100 text-blue-700"
+                              ? "bg-blue-50 text-blue-700 ring-blue-200"
+                              : order.status === "completed"
+                                ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
+                                : "bg-red-50 text-red-700 ring-red-200"
                         }`}
                       >
                         {order.status === "pending"
                           ? "Pending"
                           : order.status === "in-progress"
                             ? "In Progress"
-                            : "Completed"}
+                            : order.status === "completed"
+                              ? "Completed"
+                              : "Cancelled"}
                       </span>
                     </div>
                     <h3 className="text-foreground font-semibold text-xs sm:text-sm truncate">
@@ -266,14 +270,14 @@ export function OrdersList({
                     <div className="border-t-2 border-border pt-3 flex gap-2 justify-end">
                       <button
                         onClick={() => handleApprove(order._id)}
-                        className="px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold"
+                        className="rounded-md bg-ink px-4 py-2 text-xs font-bold text-white hover:bg-ink-soft"
                       >
                         ▶ In Progress
                       </button>
 
                       <button
                         onClick={() => handleReject(order._id)}
-                        className="px-4 py-1.5 rounded-lg border-2 border-red-500 text-red-600 text-xs font-bold"
+                        className="rounded-md border border-red-500 px-4 py-2 text-xs font-bold text-red-600 hover:bg-red-50"
                       >
                         ✕ Reject
                       </button>
@@ -284,7 +288,7 @@ export function OrdersList({
                     <div className="border-t-2 border-border pt-3 flex justify-end">
                       <button
                         onClick={() => handleComplete(order._id)}
-                        className="px-4 py-1.5 rounded-lg bg-green-600 text-white text-xs font-bold"
+                        className="rounded-md bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700"
                       >
                         ✓ Mark Completed
                       </button>

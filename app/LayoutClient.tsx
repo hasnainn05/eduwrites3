@@ -2,7 +2,6 @@
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import LiveChat from "@/components/LiveChat";
 import MobileBottomNav from "@/client/components/MobileBottomNav";
 import { usePathname } from "next/navigation";
 
@@ -32,7 +31,6 @@ export default function LayoutClient({
       </main>
       {!isAdminRoute && <Footer />}
       {!isAdminRoute && <MobileBottomNav />}
-      {!isAdminRoute && <LiveChat />}
     </div>
   );
 }

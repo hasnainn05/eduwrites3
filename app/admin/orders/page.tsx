@@ -5,6 +5,7 @@ import { OrderStatusTabs } from "@/client/components/admin/OrderStatusTabs";
 import { OrdersList } from "@/client/components/admin/OrdersList";
 import { getOrders } from "@/lib/orderStorage";
 import { useRouter } from "next/navigation";
+import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
 type TAttachment = {
   public_id: string;
   url: string;
@@ -190,6 +191,7 @@ export default function AdminOrders() {
         });
 
         if (res.status === 401) {
+          if (DEMO_BYPASS_AUTH) return;
           router.replace("/login");
           return;
         }

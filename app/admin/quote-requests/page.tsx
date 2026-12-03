@@ -10,6 +10,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
 
 // const msgs = [
 //     {
@@ -99,6 +100,7 @@ export default function AdminQuoteRequests() {
         });
 
         if (res.status === 401) {
+          if (DEMO_BYPASS_AUTH) return;
           router.replace("/login");
           return;
         }

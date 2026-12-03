@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, FileText, Clock, Eye, Filter } from "lucide-react";
 import { Canvas3DWrapper } from "@/client/components/Canvas3DWrapper";
 import { useRouter } from "next/navigation";
+import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
 import { formatDate, getServiceType } from "@/lib/utils";
 
 interface Order {
@@ -31,6 +32,7 @@ export default function Orders() {
           });
   
           if (res.status === 401) {
+            if (DEMO_BYPASS_AUTH) return;
             router.replace("/login");
             return;
           }

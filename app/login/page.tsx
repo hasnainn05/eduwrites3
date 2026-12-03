@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
+import { DEMO_ADMIN, DEMO_BYPASS_AUTH, DEMO_USER } from "@/lib/demoAuth";
 import AuthShell, {
   GoogleButton,
   OrDivider,
@@ -25,6 +26,14 @@ export default function Login() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+
+    // TEMPORARY DEMO MODE: open the profile without checking the password.
+    if (DEMO_BYPASS_AUTH) {
+      setUser(DEMO_USER);
+      router.push(safeNext() ?? "/profile");
+      return;
+    }
+
     setIsLoading(true);
     try {
       const res = await fetch("/api/auth/login", {
@@ -69,6 +78,20 @@ export default function Login() {
         </>
       }
     >
+      {DEMO_BYPASS_AUTH && (
+        <button
+          type="button"
+          onClick={() => {
+            setUser(DEMO_ADMIN);
+            router.push("/admin/dashboard");
+          }}
+          className="mb-4 flex w-full items-center justify-center gap-2 rounded-md border border-dashed border-gold bg-gold-soft px-4 py-3 text-sm font-semibold text-ink hover:bg-gold-soft/70"
+        >
+          Open admin panel (demo, no password)
+          <ArrowRight size={15} aria-hidden />
+        </button>
+      )}
+
       <GoogleButton onClick={() => (window.location.href = "/api/auth/google")} disabled={isLoading} />
       <OrDivider />
 

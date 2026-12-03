@@ -21,6 +21,7 @@ import { formatDate, getAvatar, getServiceType } from "@/lib/utils";
 import { log } from "console";
 import { ProfileSkeleton } from "@/components/ProfileSkeleton";
 import { useUserContext } from "@/context/useUserContext";
+import { DEMO_BYPASS_AUTH, DEMO_USER } from "@/lib/demoAuth";
 
 interface Order {
   _id: string;
@@ -127,6 +128,10 @@ export default function Profile() {
         });
 
         if (res.status === 401) {
+          if (DEMO_BYPASS_AUTH) {
+            setOrders([]);
+            return;
+          }
           router.replace("/login");
           return;
         }
@@ -152,6 +157,10 @@ export default function Profile() {
         });
 
         if (res.status === 401) {
+          if (DEMO_BYPASS_AUTH) {
+            setUserDetail(DEMO_USER);
+            return;
+          }
           router.replace("/login");
           return;
         }

@@ -6,11 +6,15 @@ import { AdminMobileNav } from "@/client/components/AdminMobileNav";
 import { AdminMobileMenu } from "@/client/components/AdminMobileMenu";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
-  
+
   useEffect(() => {
+    // TEMPORARY DEMO MODE: let the admin panel open without logging in.
+    if (DEMO_BYPASS_AUTH) return;
+
     const fetchUser = async () => {
       try {
         const res = await fetch("/api/auth/me", {

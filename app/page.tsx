@@ -6,9 +6,9 @@ import { faqs } from "@/lib/homeContent";
 
 export const metadata: Metadata = {
   title:
-    "Academic Writing Services | EduWrites - Essays, Theses, Dissertations",
+    "Academic Writing Services for Every Subject & Level | EduWrites",
   description:
-    "Essays, research papers, theses and dissertations written by subject specialists with master's and PhD degrees. Original, properly cited, delivered on time, with unlimited revisions.",
+    "EduWrites is an academic writing service providing custom essays, assignments, research papers, theses and dissertations by master's- and PhD-qualified experts — original, fully cited, plagiarism-free and delivered on time, with unlimited revisions.",
   alternates: { canonical: "https://eduwrites.com" },
 };
 
@@ -17,14 +17,14 @@ export default function Home() {
     <>
       <SchemaScript schema={faqSchema(faqs)} />
       <LandingPage
-        eyebrow="Academic writing and editing by subject specialists"
+        eyebrow="Academic writing services for every subject and level"
         title={
           <>
-            Research-grade writing,{" "}
-            <em className="text-ink-soft">by people who&apos;ve earned the degree.</em>
+            Academic writing services{" "}
+            <em className="text-ink-soft">for every subject and level.</em>
           </>
         }
-        intro="Essays, research papers, theses and dissertations written by writers with master's and PhD degrees in your field. Every paper is original, cited in your style, and revised until it's right."
+        intro="EduWrites is an academic writing service offering essays, assignments, research papers, theses and dissertations — written from scratch by master's- and PhD-qualified experts, cited in any style, plagiarism-free and delivered on time."
       />
     </>
   );

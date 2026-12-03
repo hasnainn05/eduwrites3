@@ -107,7 +107,7 @@ export default function LandingPage({
       {/* Hero */}
       <section className="border-b border-border bg-background">
         <div
-          className={`${container} grid items-center gap-12 pb-14 pt-8 sm:pb-20 sm:pt-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-24 lg:pt-14`}
+          className={`${container} grid items-center gap-12 pb-14 pt-3 sm:pb-20 sm:pt-5 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-24 lg:pt-6`}
         >
           <div className="min-w-0">
             {service ? (

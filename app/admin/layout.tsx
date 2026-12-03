@@ -34,30 +34,25 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   }, [router]);
 
   return (
-    // Fixed, full-viewport app shell — the page itself never scrolls.
-    <div className="fixed inset-0 bg-[#eef1f6] md:p-4 lg:p-5">
-      {/* Rounded dark frame */}
-      <div className="flex h-full w-full overflow-hidden bg-[#0b1020] md:rounded-[28px] md:p-2.5 md:shadow-2xl">
-        <div className="flex h-full w-full overflow-hidden bg-[#f6f8fb] md:rounded-[20px]">
-          {/* Sidebar — scrolls on its own */}
-          <aside className="hidden w-64 flex-shrink-0 overflow-hidden border-r border-slate-100 bg-white md:block">
-            <AdminSidebar />
-          </aside>
+    // Fixed, full-screen app shell — no frame; the page itself never scrolls.
+    <div className="fixed inset-0 flex bg-[#f6f8fb]">
+      {/* Dark sidebar — scrolls on its own */}
+      <aside className="hidden w-64 flex-shrink-0 overflow-hidden bg-[#0b1020] md:block">
+        <AdminSidebar />
+      </aside>
 
-          {/* Main column */}
-          <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-            <AdminTopbar />
+      {/* Main column */}
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <AdminTopbar />
 
-            {DEMO_BYPASS_AUTH && (
-              <div className="flex-shrink-0 border-b border-amber-100 bg-amber-50 px-4 py-1.5 text-center text-xs font-medium text-amber-700 sm:px-6">
-                Demo mode — no login required
-              </div>
-            )}
-
-            {/* Only the content scrolls */}
-            <main className="flex-1 overflow-y-auto bg-[#f6f8fb] pb-20 md:pb-6">{children}</main>
+        {DEMO_BYPASS_AUTH && (
+          <div className="flex-shrink-0 border-b border-amber-100 bg-amber-50 px-4 py-1.5 text-center text-xs font-medium text-amber-700 sm:px-6">
+            Demo mode — no login required
           </div>
-        </div>
+        )}
+
+        {/* Only the content scrolls */}
+        <main className="flex-1 overflow-y-auto bg-[#f6f8fb] pb-20 md:pb-6">{children}</main>
       </div>
 
       <AdminMobileNav />

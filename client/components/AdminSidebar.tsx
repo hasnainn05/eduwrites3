@@ -28,13 +28,13 @@ export function AdminSidebar() {
     href === "/admin/services" ? pathname.startsWith(href) : pathname === href;
 
   return (
-    <div className="flex h-full w-full flex-col bg-white">
+    <div className="flex h-full w-full flex-col bg-[#0b1020] text-slate-300">
       {/* Logo */}
       <div className="flex flex-shrink-0 items-center gap-2.5 px-5 py-5">
         <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#2bc0ff] to-[#3d5afe] shadow-sm">
           <Image src="/logo.webp" alt="" width={28} height={28} className="h-7 w-7 object-contain" />
         </span>
-        <span className="text-lg font-bold tracking-tight text-slate-800">EduWrites</span>
+        <span className="text-lg font-bold tracking-tight text-white">EduWrites</span>
       </div>
 
       {/* Nav */}
@@ -48,11 +48,11 @@ export function AdminSidebar() {
               href={item.href}
               className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                 active
-                  ? "bg-[#eceeff] text-[#3d5afe]"
-                  : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"
+                  ? "bg-[#3d5afe] text-white shadow-sm shadow-[#3d5afe]/30"
+                  : "text-slate-400 hover:bg-white/5 hover:text-white"
               }`}
             >
-              <Icon size={19} className={active ? "text-[#3d5afe]" : "text-slate-400"} />
+              <Icon size={19} className={active ? "text-white" : "text-slate-500"} />
               <span>{item.label}</span>
             </Link>
           );
@@ -60,7 +60,7 @@ export function AdminSidebar() {
       </nav>
 
       {/* Footer */}
-      <div className="flex-shrink-0 space-y-2 p-4">
+      <div className="flex-shrink-0 space-y-2 border-t border-white/5 p-4">
         <Link
           href="/"
           className="flex items-center justify-center gap-2 rounded-full bg-[#3d5afe] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#3246e8]"
@@ -69,7 +69,7 @@ export function AdminSidebar() {
         </Link>
         <button
           onClick={handleLogout}
-          className="flex w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600"
+          className="flex w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-red-500/10 hover:text-red-400"
         >
           <LogOut size={16} /> {loading ? "Logging out…" : "Log out"}
         </button>

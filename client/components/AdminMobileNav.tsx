@@ -24,10 +24,10 @@ export function AdminMobileNav() {
               href={item.href}
               title={item.label}
               className={`flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-xs font-medium transition-colors ${
-                active ? "text-blue-700" : "text-slate-500 hover:text-blue-700"
+                active ? "text-[#3d5afe]" : "text-slate-500 hover:text-[#3d5afe]"
               }`}
             >
-              <Icon size={20} className={active ? "text-blue-600" : ""} />
+              <Icon size={20} className={active ? "text-[#3d5afe]" : ""} />
               <span className="text-[10px] leading-none">{item.label}</span>
             </Link>
           );

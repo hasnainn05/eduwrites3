@@ -30,8 +30,8 @@ export function AdminSidebar() {
   return (
     <div className="flex h-full w-full flex-col bg-white">
       {/* Logo */}
-      <div className="flex items-center gap-2.5 px-5 py-5">
-        <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-blue-600">
+      <div className="flex flex-shrink-0 items-center gap-2.5 px-5 py-5">
+        <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#2bc0ff] to-[#3d5afe] shadow-sm">
           <Image src="/logo.webp" alt="" width={28} height={28} className="h-7 w-7 object-contain" />
         </span>
         <span className="text-lg font-bold tracking-tight text-slate-800">EduWrites</span>
@@ -48,11 +48,11 @@ export function AdminSidebar() {
               href={item.href}
               className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                 active
-                  ? "bg-blue-50 text-blue-700"
+                  ? "bg-[#eceeff] text-[#3d5afe]"
                   : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"
               }`}
             >
-              <Icon size={19} className={active ? "text-blue-600" : "text-slate-400"} />
+              <Icon size={19} className={active ? "text-[#3d5afe]" : "text-slate-400"} />
               <span>{item.label}</span>
             </Link>
           );
@@ -63,7 +63,7 @@ export function AdminSidebar() {
       <div className="flex-shrink-0 space-y-2 p-4">
         <Link
           href="/"
-          className="flex items-center justify-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
+          className="flex items-center justify-center gap-2 rounded-full bg-[#3d5afe] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#3246e8]"
         >
           <ExternalLink size={16} /> Go to Homepage
         </Link>

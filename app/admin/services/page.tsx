@@ -35,7 +35,7 @@ const ICON_TINTS = [
 ];
 
 const btnBlue =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-[#3d5afe] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#3246e8] disabled:opacity-60";
 const btnOutline =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50";
 
@@ -166,7 +166,7 @@ export default function AdminServicesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name"
-              className="w-48 rounded-lg border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100 sm:w-56"
+              className="w-48 rounded-lg border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-[#3d5afe] focus:outline-none focus:ring-2 focus:ring-[#3d5afe]/15 sm:w-56"
             />
           </div>
           <button
@@ -198,7 +198,7 @@ export default function AdminServicesPage() {
             <label className="ml-auto flex items-center gap-2 pb-3 text-xs text-slate-500">
               <input
                 type="checkbox"
-                className="h-3.5 w-3.5 accent-blue-600"
+                className="h-3.5 w-3.5 accent-[#3d5afe]"
                 checked={showArchived}
                 onChange={(e) => setShowArchived(e.target.checked)}
               />
@@ -280,11 +280,11 @@ function TabButton({
     <button
       onClick={onClick}
       className={`flex items-center gap-1.5 border-b-2 pb-3 text-sm font-semibold transition-colors ${
-        active ? "border-blue-600 text-blue-700" : "border-transparent text-slate-400 hover:text-slate-700"
+        active ? "border-[#3d5afe] text-[#3d5afe]" : "border-transparent text-slate-400 hover:text-slate-700"
       }`}
     >
       {label}
-      <span className={`text-xs font-bold ${active ? "text-blue-600" : "text-slate-300"}`}>
+      <span className={`text-xs font-bold ${active ? "text-[#3d5afe]" : "text-slate-300"}`}>
         {String(count).padStart(2, "0")}
       </span>
     </button>
@@ -315,7 +315,7 @@ function ServiceRow({
           <FileText size={18} />
         </span>
         <div className="min-w-0">
-          <Link href={`/admin/services/${s._id}`} className="font-semibold text-slate-800 hover:text-blue-700">
+          <Link href={`/admin/services/${s._id}`} className="font-semibold text-slate-800 hover:text-[#3d5afe]">
             {s.name}
           </Link>
           <p className="mt-0.5 line-clamp-1 max-w-md text-xs text-slate-400">
@@ -342,7 +342,7 @@ function ServiceRow({
           )}
           <Link
             href={`/admin/services/${s._id}`}
-            className="rounded-md p-2 text-slate-400 transition-colors hover:bg-blue-50 hover:text-blue-600"
+            className="rounded-md p-2 text-slate-400 transition-colors hover:bg-[#eceeff] hover:text-[#3d5afe]"
             title="Edit"
           >
             <Pencil size={16} />
@@ -410,7 +410,7 @@ function CategoryTab({
           <div className="flex shrink-0 items-center gap-1">
             <button
               onClick={() => onEdit(c)}
-              className="rounded-md p-2 text-slate-400 transition-colors hover:bg-blue-50 hover:text-blue-600"
+              className="rounded-md p-2 text-slate-400 transition-colors hover:bg-[#eceeff] hover:text-[#3d5afe]"
               title="Edit"
             >
               <Pencil size={16} />
@@ -427,7 +427,7 @@ function CategoryTab({
       ))}
       <button
         onClick={onAdd}
-        className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-200 p-4 text-sm font-semibold text-slate-400 transition-colors hover:border-blue-300 hover:text-blue-600"
+        className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-200 p-4 text-sm font-semibold text-slate-400 transition-colors hover:border-[#3d5afe] hover:text-[#3d5afe]"
       >
         <Plus size={16} /> Add category
       </button>
@@ -505,7 +505,7 @@ function CategoryModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Academic Writing"
-              className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#3d5afe] focus:outline-none focus:ring-2 focus:ring-[#3d5afe]/15"
             />
           </div>
           <div>
@@ -515,7 +515,7 @@ function CategoryModal({
               onChange={(e) => setDescription(e.target.value)}
               rows={3}
               placeholder="Optional"
-              className="w-full resize-y rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100"
+              className="w-full resize-y rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#3d5afe] focus:outline-none focus:ring-2 focus:ring-[#3d5afe]/15"
             />
           </div>
         </div>

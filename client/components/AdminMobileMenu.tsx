@@ -44,10 +44,10 @@ export function AdminMobileMenu() {
                 key={item.href}
                 href={item.href}
                 className={`flex items-center gap-3 px-4 py-2.5 text-sm font-medium transition-colors ${
-                  active ? "bg-blue-50 text-blue-700" : "text-slate-700 hover:bg-slate-50"
+                  active ? "bg-[#eceeff] text-[#3d5afe]" : "text-slate-700 hover:bg-slate-50"
                 }`}
               >
-                <Icon size={17} className={active ? "text-blue-600" : ""} />
+                <Icon size={17} className={active ? "text-[#3d5afe]" : ""} />
                 {item.label}
               </Link>
             );

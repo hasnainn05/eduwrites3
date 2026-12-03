@@ -45,7 +45,7 @@ export function AdminTopbar() {
   return (
     <header className="flex items-center justify-between gap-3 border-b border-slate-100 bg-white px-4 py-3.5 sm:px-6">
       <div className="min-w-0">
-        <h1 className="truncate text-lg font-bold text-slate-800 sm:text-xl">{title}</h1>
+        <h1 className="truncate text-lg font-bold text-[#3d5afe] sm:text-xl">{title}</h1>
         <p className="truncate text-xs text-slate-400 sm:text-sm">Hi {firstName}, welcome back!</p>
       </div>
 
@@ -56,27 +56,27 @@ export function AdminTopbar() {
           <input
             type="search"
             placeholder="Search everything"
-            className="w-56 rounded-full border border-slate-200 bg-slate-50 py-2 pl-9 pr-4 text-sm text-slate-700 placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100 xl:w-64"
+            className="w-56 rounded-full border border-slate-200 bg-slate-50 py-2 pl-9 pr-4 text-sm text-slate-700 placeholder:text-slate-400 focus:border-[#3d5afe] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3d5afe]/15 xl:w-64"
           />
         </div>
 
         <Link
           href="/admin/quote-requests"
-          className="hidden h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-50 hover:text-blue-600 sm:flex"
+          className="hidden h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-50 hover:text-[#3d5afe] sm:flex"
           aria-label="Messages"
         >
           <Mail size={17} />
         </Link>
         <Link
           href="/admin/quote-requests"
-          className="hidden h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-50 hover:text-blue-600 sm:flex"
+          className="hidden h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-50 hover:text-[#3d5afe] sm:flex"
           aria-label="Notifications"
         >
           <Bell size={17} />
         </Link>
 
         <div className="flex items-center gap-2 rounded-full border border-slate-200 py-1 pl-1 pr-2 sm:pr-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-xs font-semibold text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#2bc0ff] to-[#3d5afe] text-xs font-semibold text-white">
             {name ? getAvatar(name) : "A"}
           </span>
           <span className="hidden text-sm font-semibold text-slate-700 sm:inline">

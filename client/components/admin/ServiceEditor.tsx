@@ -28,8 +28,11 @@ import {
   type Currency,
   emptyService,
 } from "./serviceTypes";
-import { adminInput, adminLabel, btnPrimary, btnGhost } from "@/components/admin/ui";
+import { adminInput, adminLabel, btnGhost } from "@/components/admin/ui";
 import { ServiceHistory } from "./ServiceHistory";
+
+const btnPrimary =
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-[#3d5afe] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#3246e8] disabled:opacity-60";
 
 type Tab = "details" | "pricing" | "rules" | "status" | "history";
 
@@ -193,7 +196,7 @@ export function ServiceEditor({
             onClick={() => setTab(t.id)}
             className={`whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors ${
               tab === t.id
-                ? "border-b-gold text-ink"
+                ? "border-b-[#3d5afe] text-[#3d5afe]"
                 : "border-b-transparent text-muted-foreground hover:text-ink"
             }`}
           >
@@ -469,7 +472,7 @@ function QuotePreview({ svc, symbol }: { svc: ServiceDoc; symbol: string }) {
   const unit = PRICING_METHOD_UNIT[svc.pricingMethod];
 
   return (
-    <div className="rounded-lg border border-border bg-gold-soft/40 p-5">
+    <div className="rounded-lg border border-[#3d5afe]/20 bg-[#eceeff]/60 p-5">
       <p className="flex items-center gap-2 text-sm font-semibold text-ink">
         <Calculator size={16} /> Price preview
         <span className="font-normal text-muted-foreground">

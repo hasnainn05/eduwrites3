@@ -9,10 +9,12 @@ import {
   SearchInput,
   adminInput,
   adminLabel,
-  btnPrimary,
   btnGhost,
   EmptyState,
 } from "@/components/admin/ui";
+
+const btnPrimary =
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-[#3d5afe] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#3246e8] disabled:opacity-60";
 import { Coins } from "lucide-react";
 import type { Currency } from "@/client/components/admin/serviceTypes";
 

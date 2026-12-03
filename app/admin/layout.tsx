@@ -34,12 +34,13 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   }, [router]);
 
   return (
-    <div className="min-h-screen bg-slate-200/70 sm:p-4 lg:p-5">
+    // Fixed, full-viewport app shell — the page itself never scrolls.
+    <div className="fixed inset-0 bg-[#eef1f6] md:p-4 lg:p-5">
       {/* Rounded dark frame */}
-      <div className="h-screen bg-[#0b1020] sm:h-[calc(100vh-2rem)] sm:rounded-[28px] sm:p-2.5 sm:shadow-2xl lg:h-[calc(100vh-2.5rem)]">
-        <div className="flex h-full overflow-hidden bg-slate-50 sm:rounded-[20px]">
-          {/* Sidebar */}
-          <aside className="hidden w-64 flex-shrink-0 flex-col overflow-y-auto border-r border-slate-100 bg-white md:flex">
+      <div className="flex h-full w-full overflow-hidden bg-[#0b1020] md:rounded-[28px] md:p-2.5 md:shadow-2xl">
+        <div className="flex h-full w-full overflow-hidden bg-[#f6f8fb] md:rounded-[20px]">
+          {/* Sidebar — scrolls on its own */}
+          <aside className="hidden w-64 flex-shrink-0 overflow-hidden border-r border-slate-100 bg-white md:block">
             <AdminSidebar />
           </aside>
 
@@ -53,7 +54,8 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
               </div>
             )}
 
-            <main className="flex-1 overflow-y-auto bg-slate-50 pb-20 md:pb-6">{children}</main>
+            {/* Only the content scrolls */}
+            <main className="flex-1 overflow-y-auto bg-[#f6f8fb] pb-20 md:pb-6">{children}</main>
           </div>
         </div>
       </div>

@@ -308,7 +308,7 @@ export default function PriceCalculator({
 
         <Link
           href={orderHref}
-          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md bg-gold px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-gold/90"
+          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-3 text-[15px] font-bold transition-colors bg-[#ff6a13] text-white shadow-sm shadow-[#ff6a13]/30 hover:bg-[#e85a05]"
         >
           Proceed
           <ArrowRight size={16} aria-hidden />

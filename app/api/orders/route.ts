@@ -3,6 +3,12 @@ import { connectDB } from "@/lib/db";
 import Order from "@/models/order-model";
 import cloudinary from "@/lib/cloudinary";
 import { getUserFromToken } from "@/lib/auth";
+import {
+  WORDS_PER_PAGE,
+  calculatePrice,
+  deadlineFactorForHours,
+  type OrderType,
+} from "@/lib/orderPricing";
 
 export async function POST(req: Request) {
   await connectDB();
@@ -44,6 +50,34 @@ export async function POST(req: Request) {
 
   const user = await getUserFromToken();
 
+  // Recompute the price on the server — never trust a price sent by the
+  // browser. We rebuild the inputs from the submitted order and run the same
+  // shared pricing function the calculator uses.
+  const orderType: OrderType =
+    formData.get("orderType") === "editing" ? "editing" : "writing";
+  const academicLevel = String(formData.get("academicLevel") || "undergraduate");
+  const singleSpaced = formData.get("singleSpaced") === "true";
+  const wordCount = Number(formData.get("wordCount")) || 0;
+  const writerTier = String(formData.get("writerTier") || "standard");
+  const references = Number(formData.get("references")) || 0;
+  const citationStyle = String(formData.get("citationStyle") || "any");
+
+  const deadlineRaw = formData.get("deadline");
+  const deadlineDate = deadlineRaw ? new Date(String(deadlineRaw)) : null;
+  const hoursLeft = deadlineDate
+    ? Math.max((deadlineDate.getTime() - Date.now()) / 3_600_000, 1)
+    : 168;
+  const perPageWords = WORDS_PER_PAGE * (singleSpaced ? 2 : 1);
+  const pages = Math.max(1, Math.round(wordCount / perPageWords) || 1);
+  const { price } = calculatePrice({
+    type: orderType,
+    level: academicLevel,
+    pages,
+    singleSpaced,
+    deadlineFactor: deadlineFactorForHours(hoursLeft),
+    writerTier,
+  });
+
   const order = await Order.create({
     user: user?.id,
     fullName: formData.get("fullName"),
@@ -51,13 +85,16 @@ export async function POST(req: Request) {
     whatsapp: formData.get("whatsapp"),
     service: formData.get("serviceType"),
     packageType: formData.get("packageType"),
-    wordCount: Number(formData.get("wordCount")),
+    wordCount,
     deadline: formData.get("deadline"),
-    budget: Number(formData.get("budget")),
-    academicLevel: formData.get("academicLevel"),
+    budget: price,
+    academicLevel,
     language: formData.get("language"),
     subject: formData.get("subject"),
     paperType: formData.get("paperType"),
+    references,
+    citationStyle,
+    writerTier,
     description: formData.get("description"),
     attachments: uploadedFile ? [uploadedFile] : [],
   });

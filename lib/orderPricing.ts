@@ -20,7 +20,7 @@ export const FIRST_ORDER_DISCOUNT = 0;
 
 export const ORDER_TYPES: { value: OrderType; label: string }[] = [
   { value: "writing", label: "Writing" },
-  { value: "editing", label: "Editing" },
+  { value: "editing", label: "Editing & Proofreading" },
 ];
 
 export interface PaperType {
@@ -146,6 +146,54 @@ export const LANGUAGES = [
 
 export const DEFAULT_LANGUAGE = "english";
 
+// Citation styles offered on the order form. "any" lets the writer match
+// whatever the brief requires.
+export const CITATION_STYLES = [
+  { value: "any", label: "Not sure / writer decides" },
+  { value: "apa", label: "APA" },
+  { value: "mla", label: "MLA" },
+  { value: "harvard", label: "Harvard" },
+  { value: "chicago", label: "Chicago / Turabian" },
+  { value: "vancouver", label: "Vancouver" },
+  { value: "ieee", label: "IEEE" },
+  { value: "oscola", label: "OSCOLA" },
+  { value: "other", label: "Other" },
+];
+
+export const DEFAULT_CITATION_STYLE = "any";
+
+// Writer tier the student can request. Higher tiers add a premium to the
+// price (applied as a multiplier in calculatePrice).
+export const WRITER_TIERS = [
+  {
+    value: "standard",
+    label: "Best available",
+    factor: 1,
+    badge: "Same price",
+    note: "The next qualified expert in your subject picks up your order.",
+  },
+  {
+    value: "premium",
+    label: "Premium",
+    factor: 1.3,
+    badge: "+30%",
+    note: "A highly rated writer with strong reviews in your field.",
+  },
+  {
+    value: "top",
+    label: "Top 10",
+    factor: 1.5,
+    badge: "+50%",
+    note: "One of our top-ranked writers, hand-picked for your order.",
+  },
+];
+
+export const DEFAULT_WRITER_TIER = "standard";
+
+export function writerFactor(tier: string | null | undefined) {
+  return WRITER_TIERS.find((t) => t.value === tier)?.factor ?? 1;
+}
+
 export const MAX_PAGES = 200;
 
 export function wordsFor(pages: number, singleSpaced = false) {
@@ -166,18 +214,22 @@ export function calculatePrice({
   pages,
   singleSpaced = false,
   deadlineFactor,
+  writerTier,
 }: {
   type: OrderType;
   level: string;
   pages: number;
   singleSpaced?: boolean;
   deadlineFactor: number;
+  /** Writer tier value; adds a premium for Premium / Top 10. */
+  writerTier?: string;
 }) {
   const levelFactor = LEVELS.find((l) => l.value === level)?.factor ?? 1;
   const effectivePages = pages * (singleSpaced ? 2 : 1);
+  const wFactor = writerFactor(writerTier ?? DEFAULT_WRITER_TIER);
   const full =
     Math.round(
-      BASE_PRICE_PER_PAGE[type] * effectivePages * levelFactor * deadlineFactor * 100,
+      BASE_PRICE_PER_PAGE[type] * effectivePages * levelFactor * deadlineFactor * wFactor * 100,
     ) / 100;
   const discounted =
     FIRST_ORDER_DISCOUNT > 0

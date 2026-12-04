@@ -22,6 +22,9 @@ const OrderSchema = new Schema(
     language: String,
     subject: String,
     paperType: String,
+    references: Number,
+    citationStyle: String,
+    writerTier: String,
 
     description: String,
 

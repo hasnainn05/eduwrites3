@@ -102,7 +102,7 @@ export default function PriceCalculator({
             aria-selected={type === t.value}
             onClick={() => switchType(t.value)}
             className={cn(
-              "relative py-2.5 text-sm font-semibold transition-colors first:rounded-tl-lg last:rounded-tr-lg",
+              "relative px-2 py-2.5 text-center text-sm font-semibold leading-tight transition-colors first:rounded-tl-lg last:rounded-tr-lg",
               type === t.value
                 ? "bg-white text-ink after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[3px] after:bg-gold"
                 : "bg-secondary text-muted-foreground hover:text-ink",
@@ -313,9 +313,6 @@ export default function PriceCalculator({
           Proceed
           <ArrowRight size={16} aria-hidden />
         </Link>
-        <p className="mt-2 text-center text-xs text-muted-foreground">
-          No payment needed now. We confirm the price after reviewing your brief.
-        </p>
       </div>
     </div>
   );

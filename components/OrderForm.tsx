@@ -14,10 +14,14 @@ import {
   X,
 } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
+import LoginModal from "@/components/LoginModal";
 import { cn } from "@/lib/utils";
 import {
+  CITATION_STYLES,
   DEADLINES,
+  DEFAULT_CITATION_STYLE,
   DEFAULT_LANGUAGE,
+  DEFAULT_WRITER_TIER,
   FIRST_ORDER_DISCOUNT,
   LANGUAGES,
   LEVELS,
@@ -28,6 +32,7 @@ import {
   POPULAR_PAPER_TYPES,
   POPULAR_SUBJECTS,
   SUBJECTS,
+  WRITER_TIERS,
   calculatePrice,
   deadlineFactorForHours,
   findPaperType,
@@ -48,7 +53,7 @@ export interface OrderFormDefaults {
   singleSpaced?: boolean;
 }
 
-const STEPS = ["Requirements", "Paper details", "Your details"] as const;
+const STEPS = ["Requirements", "Paper details", "Order preferences"] as const;
 const DRAFT_KEY = "eduwrites-order-draft";
 const MAX_FILE_MB = 10;
 
@@ -64,6 +69,9 @@ type Draft = {
   deadlineAt: string; // value for <input type="datetime-local">
   topic: string;
   instructions: string;
+  references: number;
+  citationStyle: string;
+  writerTier: string;
   fullName: string;
   email: string;
   whatsapp: string;
@@ -131,6 +139,9 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     deadlineAt: "",
     topic: "",
     instructions: "",
+    references: 0,
+    citationStyle: DEFAULT_CITATION_STYLE,
+    writerTier: DEFAULT_WRITER_TIER,
     fullName: "",
     email: "",
     whatsapp: "",
@@ -140,6 +151,8 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<{ id: string } | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [payAfterLogin, setPayAfterLogin] = useState(false);
 
   const update = <K extends keyof Draft>(key: K, value: Draft[K]) => {
     setForm((f) => ({ ...f, [key]: value }));
@@ -218,9 +231,11 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         pages: form.pages,
         singleSpaced: form.singleSpaced,
         deadlineFactor,
+        writerTier: form.writerTier,
       }),
-    [form.type, form.level, form.pages, form.singleSpaced, deadlineFactor],
+    [form.type, form.level, form.pages, form.singleSpaced, deadlineFactor, form.writerTier],
   );
+  const tierLabel = WRITER_TIERS.find((t) => t.value === form.writerTier)?.label ?? "";
 
   const switchType = (next: OrderType) => {
     setForm((f) => ({
@@ -253,8 +268,6 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         e.instructions = "Describe what you need in at least a sentence or two.";
     }
     if (s === 2) {
-      if (!form.fullName.trim()) e.fullName = "Enter your name.";
-      if (!/^\S+@\S+\.\S+$/.test(form.email)) e.email = "Enter a valid email address.";
       if (!agreed) e.agreed = "Please accept the terms to continue.";
     }
     setErrors(e);
@@ -278,12 +291,14 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     setFile(f);
   };
 
-  const submit = async () => {
-    if (!validate(2)) return;
-    if (!user?.email && !isLoading) {
-      toast.warn("Please log in to place your order. Your details are saved.");
-      return;
-    }
+  // Actually create the order. Only called once the visitor is signed in.
+  const placeOrder = async () => {
+    const referencesText =
+      form.references > 0
+        ? `${form.references} reference${form.references === 1 ? "" : "s"}`
+        : "Writer's discretion";
+    const citationLabel =
+      CITATION_STYLES.find((c) => c.value === form.citationStyle)?.label ?? "Writer decides";
 
     const description = [
       `Topic: ${form.topic.trim()}`,
@@ -291,13 +306,19 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
       `Length: ${pagesLabel} (${words.toLocaleString("en-US")} words, ${
         form.singleSpaced ? "single" : "double"
       }-spaced)`,
+      `References: ${referencesText}`,
+      `Citation style: ${citationLabel}`,
+      `Writer tier: ${tierLabel}`,
       "",
       form.instructions.trim(),
     ].join("\n");
 
+    const name = (user?.name || form.fullName || "").trim();
+    const email = (user?.email || form.email || "").trim();
+
     const fd = new FormData();
-    fd.append("fullName", form.fullName.trim());
-    fd.append("email", form.email.trim());
+    fd.append("fullName", name);
+    fd.append("email", email);
     if (form.whatsapp.trim()) fd.append("whatsapp", form.whatsapp.trim());
     fd.append("serviceType", paperType.service);
     fd.append("paperType", paperType.label);
@@ -307,6 +328,11 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     fd.append("wordCount", String(words));
     fd.append("deadline", new Date(form.deadlineAt).toISOString());
     fd.append("budget", String(price));
+    fd.append("references", String(form.references));
+    fd.append("citationStyle", form.citationStyle);
+    fd.append("writerTier", form.writerTier);
+    fd.append("singleSpaced", String(form.singleSpaced));
+    fd.append("orderType", form.type);
     fd.append("description", description);
     if (file) fd.append("attachment", file);
 
@@ -328,6 +354,27 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
       setSubmitting(false);
     }
   };
+
+  // "Proceed to pay": a signed-out visitor is asked to log in first (their
+  // draft is already saved), then the order is placed automatically.
+  const submit = () => {
+    if (!validate(2)) return;
+    if (isLoading) return;
+    if (!user?.email) {
+      setLoginOpen(true);
+      return;
+    }
+    placeOrder();
+  };
+
+  // After the login modal signs the visitor in, continue to place the order.
+  useEffect(() => {
+    if (payAfterLogin && user?.email) {
+      setPayAfterLogin(false);
+      placeOrder();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [payAfterLogin, user]);
 
   const deadlineText = form.deadlineAt
     ? new Date(form.deadlineAt).toLocaleString("en-US", {
@@ -698,6 +745,64 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                 />
                 {fieldError("instructions")}
               </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="order-references" className={labelClass}>
+                    Number of references
+                  </label>
+                  <div className="mt-2 flex items-center rounded-md border border-input">
+                    <button
+                      type="button"
+                      aria-label="Fewer references"
+                      onClick={() => update("references", Math.max(0, form.references - 1))}
+                      disabled={form.references <= 0}
+                      className="px-3.5 py-3 text-ink hover:bg-secondary disabled:opacity-40"
+                    >
+                      <Minus size={16} />
+                    </button>
+                    <input
+                      id="order-references"
+                      type="number"
+                      inputMode="numeric"
+                      min={0}
+                      max={999}
+                      value={form.references}
+                      onChange={(e) =>
+                        update("references", Math.min(999, Math.max(0, Number(e.target.value) || 0)))
+                      }
+                      className="w-full border-x border-input py-3 text-center text-sm font-semibold text-ink tabular-nums [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
+                    />
+                    <button
+                      type="button"
+                      aria-label="More references"
+                      onClick={() => update("references", Math.min(999, form.references + 1))}
+                      className="px-3.5 py-3 text-ink hover:bg-secondary"
+                    >
+                      <Plus size={16} />
+                    </button>
+                  </div>
+                  <p className="mt-1.5 text-xs text-muted-foreground">
+                    Leave at 0 to let the writer decide.
+                  </p>
+                </div>
+                <div>
+                  <label htmlFor="order-citation" className={labelClass}>
+                    Citation style
+                  </label>
+                  <select
+                    id="order-citation"
+                    className={cn(selectClass, "mt-2")}
+                    value={form.citationStyle}
+                    onChange={(e) => update("citationStyle", e.target.value)}
+                  >
+                    {CITATION_STYLES.map((c) => (
+                      <option key={c.value} value={c.value}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
               <div>
                 <p className={labelClass}>Files (optional)</p>
                 <label
@@ -737,66 +842,61 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
 
           {step === 2 && (
             <div className="grid gap-6">
-              <h1 className="font-serif text-3xl font-medium text-ink">Your details</h1>
-              {!user && !isLoading && (
-                <div className="rounded-md border border-gold/40 bg-gold-soft px-4 py-3 text-sm text-ink">
-                  You need an account to place an order.{" "}
-                  <Link href="/login?next=/order" className="font-semibold underline underline-offset-4">
-                    Log in
-                  </Link>{" "}
-                  or{" "}
-                  <Link href="/signup?next=/order" className="font-semibold underline underline-offset-4">
-                    create an account
-                  </Link>
-                  . Your order details stay saved on this device.
-                </div>
-              )}
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="order-name" className={labelClass}>
-                    Full name
-                  </label>
-                  <input
-                    id="order-name"
-                    autoComplete="name"
-                    className={cn(inputClass, "mt-2")}
-                    value={form.fullName}
-                    onChange={(e) => update("fullName", e.target.value)}
-                    aria-invalid={Boolean(errors.fullName)}
-                  />
-                  {fieldError("fullName")}
-                </div>
-                <div>
-                  <label htmlFor="order-email" className={labelClass}>
-                    Email
-                  </label>
-                  <input
-                    id="order-email"
-                    type="email"
-                    autoComplete="email"
-                    className={cn(inputClass, "mt-2")}
-                    value={form.email}
-                    onChange={(e) => update("email", e.target.value)}
-                    aria-invalid={Boolean(errors.email)}
-                  />
-                  {fieldError("email")}
-                </div>
-                <div className="sm:col-span-2">
-                  <label htmlFor="order-whatsapp" className={labelClass}>
-                    WhatsApp number <span className="font-normal text-muted-foreground">(optional)</span>
-                  </label>
-                  <input
-                    id="order-whatsapp"
-                    type="tel"
-                    autoComplete="tel"
-                    placeholder="+1 555 000 0000"
-                    className={cn(inputClass, "mt-2")}
-                    value={form.whatsapp}
-                    onChange={(e) => update("whatsapp", e.target.value)}
-                  />
-                  <p className="mt-1.5 text-xs text-muted-foreground">For faster updates from your writer.</p>
-                </div>
+              <div>
+                <h1 className="font-serif text-3xl font-medium text-ink">Order preferences</h1>
+                <p className="mt-1.5 text-sm text-muted-foreground">
+                  Choose who writes your paper. You can stay with our best available expert, or
+                  upgrade for a higher-rated writer.
+                </p>
               </div>
+
+              <div role="radiogroup" aria-label="Writer tier" className="grid gap-3">
+                {WRITER_TIERS.map((tier) => {
+                  const selected = form.writerTier === tier.value;
+                  return (
+                    <button
+                      key={tier.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      onClick={() => update("writerTier", tier.value)}
+                      className={cn(
+                        "flex items-start gap-3 rounded-lg border p-4 text-left transition-colors",
+                        selected
+                          ? "border-ink bg-secondary ring-1 ring-ink"
+                          : "border-border hover:border-ink",
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
+                          selected ? "border-ink bg-ink text-white" : "border-border",
+                        )}
+                        aria-hidden
+                      >
+                        {selected && <Check size={13} strokeWidth={3} />}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex flex-wrap items-center gap-2">
+                          <span className="font-semibold text-ink">{tier.label}</span>
+                          <span
+                            className={cn(
+                              "rounded-full px-2 py-0.5 text-xs font-semibold",
+                              tier.factor === 1
+                                ? "bg-gold-soft text-ink"
+                                : "bg-ink text-white",
+                            )}
+                          >
+                            {tier.badge}
+                          </span>
+                        </span>
+                        <span className="mt-1 block text-sm text-muted-foreground">{tier.note}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
               <div>
                 <label className="flex items-start gap-3 text-sm text-muted-foreground">
                   <input
@@ -861,7 +961,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   {submitting && (
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink/30 border-t-ink" aria-hidden />
                   )}
-                  {submitting ? "Placing order…" : "Place order"}
+                  {submitting ? "Processing…" : "Proceed to pay"}
                 </button>
               )}
             </div>
@@ -883,6 +983,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                 {levelLabel} · {pagesLabel} ({words.toLocaleString("en-US")} words)
               </p>
               {deadlineText && <p>Due {deadlineText}</p>}
+              <p>Writer: {tierLabel}</p>
             </div>
             <ul className="mt-5 space-y-2.5 border-t border-border pt-5 text-sm">
               {[
@@ -913,11 +1014,20 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               <span className="font-serif text-3xl font-medium text-ink tabular-nums">{formatMoney(price)}</span>
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
-              No payment now. We confirm the final price with you before work starts.
+              Secure checkout on the next step. We confirm every detail before work starts.
             </p>
           </div>
         </aside>
       </div>
+
+      <LoginModal
+        open={loginOpen}
+        onClose={() => setLoginOpen(false)}
+        onSuccess={() => {
+          setLoginOpen(false);
+          setPayAfterLogin(true);
+        }}
+      />
     </div>
   );
 }

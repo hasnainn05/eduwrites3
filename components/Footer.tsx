@@ -55,12 +55,12 @@ export default function Footer() {
               <li className="flex items-center gap-2">
                 <WhatsAppIcon size={15} />
                 <a
-                  href="https://wa.me/13658291551"
+                  href="https://wa.me/447490324140"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white"
                 >
-                  +1 365 829 1551
+                  +44 7490 324140
                 </a>
               </li>
             </ul>

@@ -68,7 +68,9 @@ const dueText = (iso: string) =>
   });
 
 const STATUS_STYLE: Record<Status, { label: string; className: string }> = {
-  pending: { label: "Awaiting writer", className: "bg-amber-50 text-amber-700 ring-amber-200" },
+  // A paid order goes straight to "In progress"; there is no separate
+  // "awaiting writer" stage for the student.
+  pending: { label: "In progress", className: "bg-blue-50 text-blue-700 ring-blue-200" },
   "in-progress": { label: "In progress", className: "bg-blue-50 text-blue-700 ring-blue-200" },
   completed: { label: "Completed", className: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
   cancelled: { label: "Cancelled", className: "bg-red-50 text-red-700 ring-red-200" },
@@ -441,7 +443,7 @@ export default function Profile() {
             >
               <WhatsAppIcon size={18} className="!text-white" /> Chat on WhatsApp
             </a>
-            <p className="mt-2 text-center text-xs text-muted-foreground">+1 365 829 1551</p>
+            <p className="mt-2 text-center text-xs text-muted-foreground">+44 7490 324140</p>
           </div>
         </aside>
       </div>

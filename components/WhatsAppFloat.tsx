@@ -2,7 +2,7 @@
 
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
-export const WHATSAPP_NUMBER = "13658291551";
+export const WHATSAPP_NUMBER = "447490324140";
 export const whatsappUrl = (text = "Hi EduWrites, I need help with my order.") =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 

@@ -11,7 +11,7 @@ export const WhatsAppIcon: React.FC<WhatsAppIconProps> = ({
   size = 14,
   className = "",
   showText = false,
-  text = "+1 365 8291551",
+  text = "+44 7490 324140",
 }) => {
   return (
     <svg
@@ -36,7 +36,7 @@ export const WhatsAppButton: React.FC<{
   showIcon?: boolean;
   iconSize?: number;
 }> = ({
-  phoneNumber = "13658291551",
+  phoneNumber = "447490324140",
   message = "Hi, I'm interested in EduWrites services",
   children,
   className = "",
@@ -67,9 +67,9 @@ export const WhatsAppLink: React.FC<{
   iconSize?: number;
   showIcon?: boolean;
 }> = ({
-  phoneNumber = "13658291551",
+  phoneNumber = "447490324140",
   className = "",
-  displayText = "+1 365 8291551",
+  displayText = "+44 7490 324140",
   iconSize = 14,
   showIcon = true,
 }) => {

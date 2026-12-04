@@ -8,9 +8,9 @@ const methods = [
   {
     icon: <WhatsAppIcon size={20} />,
     title: "WhatsApp",
-    detail: "+1 365 829 1551",
+    detail: "+44 7490 324140",
     note: "Live chat — fastest for any question",
-    href: "https://wa.me/13658291551",
+    href: "https://wa.me/447490324140",
   },
   {
     icon: <Mail size={20} aria-hidden />,

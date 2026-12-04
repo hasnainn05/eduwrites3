@@ -327,7 +327,7 @@ export default function Header() {
             </div>
 
             <p className="mt-6 text-center text-sm text-muted-foreground">
-              info@eduwrites.com · WhatsApp +1 365 829 1551
+              info@eduwrites.com · WhatsApp +44 7490 324140
             </p>
           </nav>
         </div>

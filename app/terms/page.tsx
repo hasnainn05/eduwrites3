@@ -323,9 +323,9 @@ export default function TermsOfService() {
               <p className="text-foreground/80">
                 <strong>WhatsApp:</strong>{" "}
                 <WhatsAppLink
-                  phoneNumber="13658291551"
+                  phoneNumber="447490324140"
                   className="text-[#25D366] hover:text-[#20BA5B] transition-colors"
-                  displayText="+1 365 8291551"
+                  displayText="+44 7490 324140"
                   iconSize={14}
                 />
               </p>

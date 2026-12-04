@@ -17,7 +17,7 @@ export const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "Customer Support",
-    telephone: "+1-365-829-1551",
+    telephone: "+44-7490-324140",
     email: "info@eduwrites.com",
     availableLanguage: ["en-US", "en-GB", "fr", "de", "it", "nl"],
   },

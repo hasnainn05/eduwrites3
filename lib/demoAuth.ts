@@ -52,7 +52,7 @@ export function demoOrders() {
       academicLevel: "undergraduate",
       subject: "Business & Management",
       wordCount: 1100,
-      status: "pending" as const,
+      status: "in-progress" as const,
       budget: 60.5,
       deadline: iso(5 * 24 + 3),
       createdAt: iso(-2),

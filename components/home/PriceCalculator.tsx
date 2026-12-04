@@ -148,12 +148,51 @@ export default function PriceCalculator({
             )}
           </select>
 
-          {/* Word count + spacing (above) then pages */}
+          {/* Pages = words, then line-spacing switch below */}
           <div className="rounded-md border border-input p-2.5">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-sm font-semibold text-ink tabular-nums">
-                {wordsFor(pages, singleSpaced).toLocaleString("en-US")} words
-              </span>
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor={`${id}-pages`} className="text-sm font-medium text-ink">
+                Pages
+              </label>
+              <div className="flex items-center gap-2">
+                <div className="flex items-center overflow-hidden rounded-md border border-input">
+                  <button
+                    type="button"
+                    aria-label="Fewer pages"
+                    onClick={() => setPages((n) => clampPages(n - 1))}
+                    disabled={pages <= 1}
+                    className="px-2.5 py-1.5 text-ink hover:bg-secondary disabled:opacity-40"
+                  >
+                    <Minus size={15} />
+                  </button>
+                  <input
+                    id={`${id}-pages`}
+                    type="number"
+                    inputMode="numeric"
+                    min={1}
+                    max={MAX_PAGES}
+                    value={pages}
+                    onChange={(e) => setPages(clampPages(Number(e.target.value)))}
+                    className="w-12 border-x border-input py-1.5 text-center text-sm font-semibold text-ink tabular-nums [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
+                  />
+                  <button
+                    type="button"
+                    aria-label="More pages"
+                    onClick={() => setPages((n) => clampPages(n + 1))}
+                    disabled={pages >= MAX_PAGES}
+                    className="px-2.5 py-1.5 text-ink hover:bg-secondary disabled:opacity-40"
+                  >
+                    <Plus size={15} />
+                  </button>
+                </div>
+                <span className="whitespace-nowrap text-sm font-semibold text-ink tabular-nums">
+                  = {wordsFor(pages, singleSpaced).toLocaleString("en-US")} words
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-2 flex items-center justify-between gap-3 border-t border-dashed border-border pt-2">
+              <span className="text-xs font-medium text-muted-foreground">Line spacing</span>
               <div
                 role="radiogroup"
                 aria-label="Line spacing"
@@ -168,60 +207,33 @@ export default function PriceCalculator({
                 />
                 {(
                   [
-                    [false, "Double"],
-                    [true, "Single"],
+                    [
+                      false,
+                      "Double line",
+                      "Double line spacing — like 2.0 line spacing in MS Word. About 275 words per page.",
+                    ],
+                    [
+                      true,
+                      "Single line",
+                      "Single line spacing — like 1.0 line spacing in MS Word. About 550 words per page.",
+                    ],
                   ] as const
-                ).map(([value, label]) => (
+                ).map(([value, label, hint]) => (
                   <button
                     key={label}
                     type="button"
                     role="radio"
                     aria-checked={singleSpaced === value}
+                    title={hint}
                     onClick={() => setSingleSpaced(value)}
                     className={cn(
-                      "relative z-10 rounded-full px-3.5 py-1.5 transition-colors",
+                      "relative z-10 rounded-full px-3 py-1.5 transition-colors",
                       singleSpaced === value ? "text-white" : "text-muted-foreground hover:text-ink",
                     )}
                   >
                     {label}
                   </button>
                 ))}
-              </div>
-            </div>
-
-            <div className="mt-2 flex items-center justify-between gap-3 border-t border-dashed border-border pt-2">
-              <label htmlFor={`${id}-pages`} className="text-sm font-medium text-ink">
-                Pages
-              </label>
-              <div className="flex items-center overflow-hidden rounded-md border border-input">
-                <button
-                  type="button"
-                  aria-label="Fewer pages"
-                  onClick={() => setPages((n) => clampPages(n - 1))}
-                  disabled={pages <= 1}
-                  className="px-3 py-2 text-ink hover:bg-secondary disabled:opacity-40"
-                >
-                  <Minus size={15} />
-                </button>
-                <input
-                  id={`${id}-pages`}
-                  type="number"
-                  inputMode="numeric"
-                  min={1}
-                  max={MAX_PAGES}
-                  value={pages}
-                  onChange={(e) => setPages(clampPages(Number(e.target.value)))}
-                  className="w-14 border-x border-input py-2 text-center text-sm font-semibold text-ink tabular-nums [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
-                />
-                <button
-                  type="button"
-                  aria-label="More pages"
-                  onClick={() => setPages((n) => clampPages(n + 1))}
-                  disabled={pages >= MAX_PAGES}
-                  className="px-3 py-2 text-ink hover:bg-secondary disabled:opacity-40"
-                >
-                  <Plus size={15} />
-                </button>
               </div>
             </div>
           </div>

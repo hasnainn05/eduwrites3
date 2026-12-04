@@ -947,7 +947,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                 <button
                   type="button"
                   onClick={next}
-                  className="inline-flex items-center gap-1.5 rounded-md px-6 py-3 text-sm font-bold transition-colors bg-[#ff6a13] text-white shadow-sm shadow-[#ff6a13]/30 hover:bg-[#e85a05]"
+                  className="inline-flex items-center gap-1.5 rounded-md px-6 py-3 text-sm font-semibold transition-colors bg-[#ff6d1b] text-white hover:bg-[#f05f0e]"
                 >
                   Next step <ArrowRight size={16} aria-hidden />
                 </button>
@@ -956,7 +956,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   type="button"
                   onClick={submit}
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-bold transition-colors bg-[#ff6a13] text-white shadow-sm shadow-[#ff6a13]/30 hover:bg-[#e85a05] disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors bg-[#ff6d1b] text-white hover:bg-[#f05f0e] disabled:opacity-60"
                 >
                   {submitting && (
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden />

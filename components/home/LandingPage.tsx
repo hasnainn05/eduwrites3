@@ -332,11 +332,11 @@ export default function LandingPage({
         <div className={container}>
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
             <SectionHeading
-              eyebrow="Our writers"
-              title="Our professional writers"
-              intro="Every writer on our team holds a degree in the subject they write about and has years of experience with academic papers — in every citation style and at every level."
+              eyebrow="Our top 10 writers"
+              title="Meet our top 10 writers"
+              intro="Our top 10 writers all hold a PhD and work as active researchers in their field. Together they cover every subject we write in — from computer science and engineering to nursing, law, psychology and literature."
             />
-            <dl className="flex gap-8 lg:justify-end">
+            <dl className="flex flex-wrap gap-x-8 gap-y-4 lg:justify-end">
               {writerStats.map((s) => (
                 <div key={s.label}>
                   <dt className="text-sm text-muted-foreground">{s.label}</dt>
@@ -353,11 +353,11 @@ export default function LandingPage({
                 className="w-[78%] shrink-0 snap-start rounded-xl border border-border bg-white p-5 shadow-[0_12px_30px_-18px_rgba(19,37,74,0.25)] sm:w-auto"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-ink font-serif text-lg font-medium text-gold">
-                    {w.name.split(" ").map((p) => p[0]).join("")}
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-ink font-serif text-base font-medium text-gold">
+                    {w.name.replace(/^Dr\.\s*/, "").split(" ").map((p) => p[0]).join("")}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate font-semibold text-ink">{w.name}</p>
+                    <p className="font-semibold leading-tight text-ink">{w.name}</p>
                     <p className="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-ink">
                       {w.rating.toFixed(1)}
                       <span className="flex" aria-label={`${w.rating} out of 5 stars`}>
@@ -377,7 +377,16 @@ export default function LandingPage({
                     </p>
                   </div>
                 </div>
-                <p className="mt-4 border-b border-border pb-4 text-sm text-muted-foreground">
+                <p className="mt-3 text-sm font-medium text-ink">{w.degree}</p>
+                <p className="mt-2 flex flex-wrap gap-1.5">
+                  <span className="rounded-full bg-[#ff6d1b]/10 px-2 py-0.5 text-[11px] font-semibold text-[#d9520a]">
+                    Top 10 writer
+                  </span>
+                  <span className="rounded-full bg-gold-soft px-2 py-0.5 text-[11px] font-semibold text-ink">
+                    Researcher
+                  </span>
+                </p>
+                <p className="mt-3 border-b border-border pb-4 text-sm text-muted-foreground">
                   Completed orders:{" "}
                   <span className="font-semibold text-ink tabular-nums">
                     {w.orders.toLocaleString("en-US")}

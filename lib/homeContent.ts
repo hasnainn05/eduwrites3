@@ -60,43 +60,85 @@ export const guarantees = [
 
 export const levels = ["High school", "Undergraduate", "Master's", "PhD", "Professional"];
 
-// Writers featured on the home page (like academized.com's writer cards).
+// Our top 10 writers, featured on the home page. All hold a PhD and are
+// active researchers; together they cover every field we write in.
 export const writers = [
   {
-    name: "Carol S.",
-    rating: 4.8,
-    orders: 1931,
-    subjects: ["English", "Business", "Law", "Healthcare & Medicine"],
-  },
-  {
-    name: "Albert P.",
-    rating: 4.7,
-    orders: 5721,
-    subjects: ["History", "Finance", "Statistics", "Economics"],
-  },
-  {
-    name: "Chase A.",
+    name: "Dr. Eleanor W.",
+    degree: "PhD, Computer Science",
     rating: 4.9,
-    orders: 3201,
-    subjects: ["Nursing", "Healthcare & Medicine", "Psychology"],
+    orders: 3412,
+    subjects: ["Computer Science", "IT & Technology", "Data Science"],
   },
   {
-    name: "Yukari T.",
+    name: "Dr. Marcus H.",
+    degree: "PhD, Business Administration",
     rating: 4.9,
-    orders: 8007,
-    subjects: ["Literature", "IT & Technology", "Engineering"],
+    orders: 5108,
+    subjects: ["Business", "Management", "Marketing"],
   },
   {
-    name: "Daniel M.",
+    name: "Dr. Priya R.",
+    degree: "PhD, Finance & Economics",
     rating: 4.8,
-    orders: 2644,
-    subjects: ["Marketing", "Management", "Sociology", "Education"],
+    orders: 4276,
+    subjects: ["Finance", "Economics", "Accounting", "Statistics"],
+  },
+  {
+    name: "Dr. Tomasz K.",
+    degree: "PhD, Mechanical Engineering",
+    rating: 4.9,
+    orders: 2983,
+    subjects: ["Engineering", "Mathematics", "Physics"],
+  },
+  {
+    name: "Dr. Amara O.",
+    degree: "PhD, Nursing & Public Health",
+    rating: 5.0,
+    orders: 6031,
+    subjects: ["Nursing", "Medicine & Healthcare", "Public Health"],
+  },
+  {
+    name: "Dr. James L.",
+    degree: "PhD, Law",
+    rating: 4.8,
+    orders: 3790,
+    subjects: ["Law", "Legal Studies", "Criminology"],
+  },
+  {
+    name: "Dr. Sofia M.",
+    degree: "PhD, Clinical Psychology",
+    rating: 4.9,
+    orders: 4655,
+    subjects: ["Psychology", "Sociology", "Social Work"],
+  },
+  {
+    name: "Dr. Henrik B.",
+    degree: "PhD, Environmental Science",
+    rating: 4.8,
+    orders: 2417,
+    subjects: ["Environmental Science", "Biology", "Chemistry"],
+  },
+  {
+    name: "Dr. Claire D.",
+    degree: "PhD, English Literature",
+    rating: 4.9,
+    orders: 5562,
+    subjects: ["Literature", "History", "Philosophy", "Languages"],
+  },
+  {
+    name: "Dr. Lucas F.",
+    degree: "PhD, Education & Fine Arts",
+    rating: 4.8,
+    orders: 2864,
+    subjects: ["Education", "Arts & Design", "Political Science"],
   },
 ];
 
 export const writerStats = [
-  { label: "Writers' experience", value: "5+ years" },
-  { label: "Success rate", value: "97%" },
+  { label: "Every writer", value: "PhD" },
+  { label: "Writers' experience", value: "10+ years" },
+  { label: "Success rate", value: "98%" },
 ];
 
 export const fields = [

@@ -16,6 +16,8 @@ import {
   stats,
   steps,
   testimonials,
+  writerStats,
+  writers,
 } from "@/lib/homeContent";
 
 const container = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
@@ -276,26 +278,21 @@ export default function LandingPage({
             intro="From a high-school essay to a doctoral dissertation, there is a writer on our team who has done the same work."
           />
 
-          <div className="mt-12 overflow-x-auto rounded-lg border border-border bg-white">
-            <table className="w-full min-w-[520px] text-left text-sm">
-              <caption className="sr-only">Academic levels we support</caption>
-              <thead>
-                <tr className="border-b border-border text-xs uppercase tracking-wide text-muted-foreground">
-                  <th scope="col" className="px-5 py-3 font-semibold">Level</th>
-                  <th scope="col" className="px-5 py-3 font-semibold">Typical work</th>
-                </tr>
-              </thead>
-              <tbody>
-                {levels.map((l) => (
-                  <tr key={l.level} className="border-b border-border last:border-0">
-                    <th scope="row" className="px-5 py-3.5 font-serif text-base font-medium text-ink">
-                      {l.level}
-                    </th>
-                    <td className="px-5 py-3.5 text-muted-foreground">{l.work}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-12">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-ink">Academic levels</h3>
+            <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {levels.map((l) => (
+                <li
+                  key={l}
+                  className="flex items-center gap-2.5 rounded-lg border border-border bg-white px-4 py-3.5 font-serif text-base font-medium text-ink"
+                >
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink">
+                    <Check size={14} aria-hidden />
+                  </span>
+                  {l}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="mt-12 grid gap-10 md:grid-cols-[1.4fr_1fr]">
@@ -327,6 +324,75 @@ export default function LandingPage({
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Writers */}
+      <section id="writers" className="py-16 sm:py-24">
+        <div className={container}>
+          <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+            <SectionHeading
+              eyebrow="Our writers"
+              title="Our professional writers"
+              intro="Every writer on our team holds a degree in the subject they write about and has years of experience with academic papers — in every citation style and at every level."
+            />
+            <dl className="flex gap-8 lg:justify-end">
+              {writerStats.map((s) => (
+                <div key={s.label}>
+                  <dt className="text-sm text-muted-foreground">{s.label}</dt>
+                  <dd className="mt-0.5 font-serif text-3xl font-medium text-ink">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <ul className="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3 xl:grid-cols-5">
+            {writers.map((w) => (
+              <li
+                key={w.name}
+                className="w-[78%] shrink-0 snap-start rounded-xl border border-border bg-white p-5 shadow-[0_12px_30px_-18px_rgba(19,37,74,0.25)] sm:w-auto"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-ink font-serif text-lg font-medium text-gold">
+                    {w.name.split(" ").map((p) => p[0]).join("")}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold text-ink">{w.name}</p>
+                    <p className="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-ink">
+                      {w.rating.toFixed(1)}
+                      <span className="flex" aria-label={`${w.rating} out of 5 stars`}>
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star
+                            key={i}
+                            size={14}
+                            className={
+                              i < Math.round(w.rating)
+                                ? "fill-[#ff6d1b] text-[#ff6d1b]"
+                                : "fill-border text-border"
+                            }
+                            aria-hidden
+                          />
+                        ))}
+                      </span>
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-4 border-b border-border pb-4 text-sm text-muted-foreground">
+                  Completed orders:{" "}
+                  <span className="font-semibold text-ink tabular-nums">
+                    {w.orders.toLocaleString("en-US")}
+                  </span>
+                </p>
+                <ul className="mt-4 flex flex-wrap gap-1.5">
+                  {w.subjects.map((s) => (
+                    <li key={s} className="rounded bg-secondary px-2 py-1 text-xs text-ink">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

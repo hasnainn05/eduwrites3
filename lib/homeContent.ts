@@ -58,12 +58,45 @@ export const guarantees = [
   },
 ];
 
-export const levels = [
-  { level: "High school", work: "Essays, reports, projects" },
-  { level: "Undergraduate", work: "Essays, assignments, lab reports" },
-  { level: "Master's", work: "Theses, research papers, proposals" },
-  { level: "PhD", work: "Dissertations, journal manuscripts" },
-  { level: "Professional", work: "Certifications, reports, publications" },
+export const levels = ["High school", "Undergraduate", "Master's", "PhD", "Professional"];
+
+// Writers featured on the home page (like academized.com's writer cards).
+export const writers = [
+  {
+    name: "Carol S.",
+    rating: 4.8,
+    orders: 1931,
+    subjects: ["English", "Business", "Law", "Healthcare & Medicine"],
+  },
+  {
+    name: "Albert P.",
+    rating: 4.7,
+    orders: 5721,
+    subjects: ["History", "Finance", "Statistics", "Economics"],
+  },
+  {
+    name: "Chase A.",
+    rating: 4.9,
+    orders: 3201,
+    subjects: ["Nursing", "Healthcare & Medicine", "Psychology"],
+  },
+  {
+    name: "Yukari T.",
+    rating: 4.9,
+    orders: 8007,
+    subjects: ["Literature", "IT & Technology", "Engineering"],
+  },
+  {
+    name: "Daniel M.",
+    rating: 4.8,
+    orders: 2644,
+    subjects: ["Marketing", "Management", "Sociology", "Education"],
+  },
+];
+
+export const writerStats = [
+  { label: "Writers' experience", value: "5+ years" },
+  { label: "Success rate", value: "97%" },
 ];
 
 export const fields = [

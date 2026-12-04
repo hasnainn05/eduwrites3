@@ -88,7 +88,7 @@ export default function PriceCalculator({
   const clampPages = (n: number) => Math.min(MAX_PAGES, Math.max(1, Math.round(n) || 1));
 
   const selectClass =
-    "w-full appearance-none rounded-md border border-input bg-white bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%235a6378%22 stroke-width=%222.5%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:14px] bg-[right_12px_center] bg-no-repeat px-3 py-2 pr-9 text-sm text-foreground focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15";
+    "select-chevron w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-foreground focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15";
 
   return (
     <div className="rounded-lg border border-border bg-white shadow-[0_18px_40px_-12px_rgba(19,37,74,0.18)]">
@@ -148,9 +148,48 @@ export default function PriceCalculator({
             )}
           </select>
 
-          {/* Pages + spacing */}
+          {/* Word count + spacing (above) then pages */}
           <div className="rounded-md border border-input p-2.5">
             <div className="flex items-center justify-between gap-3">
+              <span className="text-sm font-semibold text-ink tabular-nums">
+                {wordsFor(pages, singleSpaced).toLocaleString("en-US")} words
+              </span>
+              <div
+                role="radiogroup"
+                aria-label="Line spacing"
+                className="relative grid grid-cols-2 rounded-full bg-secondary p-1 text-xs font-semibold"
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-ink shadow transition-transform duration-200",
+                    singleSpaced && "translate-x-full",
+                  )}
+                />
+                {(
+                  [
+                    [false, "Double"],
+                    [true, "Single"],
+                  ] as const
+                ).map(([value, label]) => (
+                  <button
+                    key={label}
+                    type="button"
+                    role="radio"
+                    aria-checked={singleSpaced === value}
+                    onClick={() => setSingleSpaced(value)}
+                    className={cn(
+                      "relative z-10 rounded-full px-3.5 py-1.5 transition-colors",
+                      singleSpaced === value ? "text-white" : "text-muted-foreground hover:text-ink",
+                    )}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-2 flex items-center justify-between gap-3 border-t border-dashed border-border pt-2">
               <label htmlFor={`${id}-pages`} className="text-sm font-medium text-ink">
                 Pages
               </label>
@@ -183,45 +222,6 @@ export default function PriceCalculator({
                 >
                   <Plus size={15} />
                 </button>
-              </div>
-            </div>
-
-            <div className="mt-2 flex items-center justify-between gap-3">
-              <span className="text-xs text-muted-foreground tabular-nums">
-                {wordsFor(pages, singleSpaced).toLocaleString("en-US")} words
-              </span>
-              <div
-                role="radiogroup"
-                aria-label="Line spacing"
-                className="relative grid grid-cols-2 rounded-full bg-secondary p-1 text-xs font-semibold"
-              >
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-ink shadow transition-transform duration-200",
-                    singleSpaced && "translate-x-full",
-                  )}
-                />
-                {(
-                  [
-                    [false, "Double"],
-                    [true, "Single"],
-                  ] as const
-                ).map(([value, label]) => (
-                  <button
-                    key={label}
-                    type="button"
-                    role="radio"
-                    aria-checked={singleSpaced === value}
-                    onClick={() => setSingleSpaced(value)}
-                    className={cn(
-                      "relative z-10 rounded-full px-3.5 py-1.5 transition-colors",
-                      singleSpaced === value ? "text-white" : "text-muted-foreground hover:text-ink",
-                    )}
-                  >
-                    {label} spacing
-                  </button>
-                ))}
               </div>
             </div>
           </div>

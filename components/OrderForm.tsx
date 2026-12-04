@@ -82,6 +82,8 @@ function hoursFromNow(hours: number) {
 
 const inputClass =
   "w-full rounded-md border border-input bg-white px-3.5 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15";
+// Same as inputClass but with a chevron dropdown icon for <select> fields.
+const selectClass = cn(inputClass, "select-chevron");
 const labelClass = "text-sm font-semibold text-ink";
 
 function Chip({
@@ -471,7 +473,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                 </div>
                 <select
                   id="order-paper"
-                  className={cn(inputClass, "mt-2")}
+                  className={cn(selectClass, "mt-2")}
                   value={form.paper}
                   onChange={(e) => update("paper", e.target.value)}
                 >
@@ -510,7 +512,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                 </div>
                 <select
                   id="order-subject"
-                  className={cn(inputClass, "mt-2", !form.subject && "text-muted-foreground")}
+                  className={cn(selectClass, "mt-2", !form.subject && "text-muted-foreground")}
                   value={form.subject}
                   onChange={(e) => update("subject", e.target.value)}
                   aria-invalid={Boolean(errors.subject)}
@@ -533,7 +535,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                 </label>
                 <select
                   id="order-level"
-                  className={cn(inputClass, "mt-2")}
+                  className={cn(selectClass, "mt-2")}
                   value={form.level}
                   onChange={(e) => update("level", e.target.value)}
                 >
@@ -551,7 +553,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                 </label>
                 <select
                   id="order-language"
-                  className={cn(inputClass, "mt-2")}
+                  className={cn(selectClass, "mt-2")}
                   value={form.language}
                   onChange={(e) => update("language", e.target.value)}
                 >

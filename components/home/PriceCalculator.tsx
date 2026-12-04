@@ -88,7 +88,7 @@ export default function PriceCalculator({
   const clampPages = (n: number) => Math.min(MAX_PAGES, Math.max(1, Math.round(n) || 1));
 
   const selectClass =
-    "w-full appearance-none rounded-md border border-input bg-white bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%235a6378%22 stroke-width=%222.5%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:14px] bg-[right_12px_center] bg-no-repeat px-3 py-2.5 pr-9 text-sm text-foreground focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15";
+    "w-full appearance-none rounded-md border border-input bg-white bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%235a6378%22 stroke-width=%222.5%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:14px] bg-[right_12px_center] bg-no-repeat px-3 py-2 pr-9 text-sm text-foreground focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15";
 
   return (
     <div className="rounded-lg border border-border bg-white shadow-[0_18px_40px_-12px_rgba(19,37,74,0.18)]">
@@ -121,7 +121,7 @@ export default function PriceCalculator({
           </span>
         </div>
 
-        <div className="mt-4 grid gap-2.5">
+        <div className="mt-3 grid gap-2">
           <label className="sr-only" htmlFor={`${id}-paper`}>Type of paper</label>
           <select
             id={`${id}-paper`}
@@ -186,7 +186,7 @@ export default function PriceCalculator({
               </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between gap-3">
+            <div className="mt-2 flex items-center justify-between gap-3">
               <span className="text-xs text-muted-foreground tabular-nums">
                 {wordsFor(pages, singleSpaced).toLocaleString("en-US")} words
               </span>
@@ -226,41 +226,44 @@ export default function PriceCalculator({
             </div>
           </div>
 
-          <label className="sr-only" htmlFor={`${id}-level`}>Academic level</label>
-          <select
-            id={`${id}-level`}
-            className={selectClass}
-            value={level}
-            onChange={(e) => setLevel(e.target.value)}
-          >
-            {LEVELS.map((l) => (
-              <option key={l.value} value={l.value}>
-                {l.label}
-              </option>
-            ))}
-          </select>
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <label className="sr-only" htmlFor={`${id}-level`}>Academic level</label>
+              <select
+                id={`${id}-level`}
+                className={selectClass}
+                value={level}
+                onChange={(e) => setLevel(e.target.value)}
+              >
+                {LEVELS.map((l) => (
+                  <option key={l.value} value={l.value}>
+                    {l.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="sr-only" htmlFor={`${id}-language`}>Language</label>
+              <select
+                id={`${id}-language`}
+                className={selectClass}
+                value={language}
+                onChange={(e) => setLanguage(e.target.value)}
+              >
+                {LANGUAGES.map((l) => (
+                  <option key={l.value} value={l.value}>
+                    {l.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
 
-          <label className="sr-only" htmlFor={`${id}-language`}>Language</label>
-          <select
-            id={`${id}-language`}
-            className={selectClass}
-            value={language}
-            onChange={(e) => setLanguage(e.target.value)}
-          >
-            {LANGUAGES.map((l) => (
-              <option key={l.value} value={l.value}>
-                {l.label}
-              </option>
-            ))}
-          </select>
-
-          <label htmlFor={`${id}-deadline`} className="text-sm font-medium text-ink">
-            Deadline
-          </label>
           <input
             id={`${id}-deadline`}
             type="date"
-            className="-mt-1 w-full rounded-md border border-input bg-white px-3 py-2.5 text-sm text-foreground focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15"
+            aria-label="Deadline"
+            className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-foreground focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15"
             value={dueDate}
             min={minDate || undefined}
             onChange={(e) => setDueDate(e.target.value || minDate)}
@@ -273,7 +276,7 @@ export default function PriceCalculator({
           </p>
         )}
 
-        <div className="mt-4 flex items-end justify-between gap-3 border-t border-dashed border-border pt-4">
+        <div className="mt-3 flex items-end justify-between gap-3 border-t border-dashed border-border pt-3">
           <div>
             <p className="text-xs uppercase tracking-wide text-muted-foreground">Estimated price</p>
             <p className="font-serif text-3xl font-medium text-ink tabular-nums" aria-live="polite">
@@ -293,12 +296,12 @@ export default function PriceCalculator({
 
         <Link
           href={orderHref}
-          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-bold text-ink transition-colors hover:bg-gold/90"
+          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md bg-gold px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-gold/90"
         >
           Proceed
           <ArrowRight size={16} aria-hidden />
         </Link>
-        <p className="mt-2.5 text-center text-xs text-muted-foreground">
+        <p className="mt-2 text-center text-xs text-muted-foreground">
           No payment needed now. We confirm the price after reviewing your brief.
         </p>
       </div>

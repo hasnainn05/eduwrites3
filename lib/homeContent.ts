@@ -136,8 +136,8 @@ export const writers = [
 ];
 
 export const writerStats = [
-  { label: "Every writer", value: "PhD" },
-  { label: "Writers' experience", value: "10+ years" },
+  { label: "PhD-qualified", value: "100%" },
+  { label: "Years of experience", value: "10+" },
   { label: "Success rate", value: "98%" },
 ];
 

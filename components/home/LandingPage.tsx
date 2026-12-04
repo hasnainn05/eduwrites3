@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, Check, ChevronRight, PenLine, Plus, Star } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, ChevronRight, PenLine, Plus, Star } from "lucide-react";
 import { WhatsAppButton } from "@/components/WhatsAppIcon";
 import PriceCalculator from "@/components/home/PriceCalculator";
 import ReviewsGrid from "@/components/home/ReviewsGrid";
@@ -328,80 +328,78 @@ export default function LandingPage({
       </section>
 
       {/* Writers */}
-      <section id="writers" className="py-16 sm:py-24">
+      <section id="writers" className="bg-white py-16 sm:py-24">
         <div className={container}>
-          <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
               eyebrow="Our top 10 writers"
               title="Meet our top 10 writers"
               intro="Our top 10 writers all hold a PhD and work as active researchers in their field. Together they cover every subject we write in — from computer science and engineering to nursing, law, psychology and literature."
             />
-            <dl className="flex flex-wrap gap-x-8 gap-y-4 lg:justify-end">
+            <dl className="grid shrink-0 grid-cols-3 divide-x divide-border rounded-xl border border-border bg-secondary/60">
               {writerStats.map((s) => (
-                <div key={s.label}>
-                  <dt className="text-sm text-muted-foreground">{s.label}</dt>
-                  <dd className="mt-0.5 font-serif text-3xl font-medium text-ink">{s.value}</dd>
+                <div key={s.label} className="px-3 py-4 text-center sm:px-6">
+                  <dd className="font-serif text-2xl font-medium text-ink sm:text-3xl">{s.value}</dd>
+                  <dt className="mt-1 text-xs leading-tight text-muted-foreground sm:whitespace-nowrap">{s.label}</dt>
                 </div>
               ))}
             </dl>
           </div>
 
-          <ul className="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3 xl:grid-cols-5">
-            {writers.map((w) => (
-              <li
-                key={w.name}
-                className="w-[78%] shrink-0 snap-start rounded-xl border border-border bg-white p-5 shadow-[0_12px_30px_-18px_rgba(19,37,74,0.25)] sm:w-auto"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-ink font-serif text-base font-medium text-gold">
-                    {w.name.replace(/^Dr\.\s*/, "").split(" ").map((p) => p[0]).join("")}
+          <ol className="-mx-4 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5">
+            {writers.map((w, i) => {
+              const initials = w.name
+                .replace(/^Dr\.\s*/, "")
+                .split(" ")
+                .map((p) => p[0])
+                .join("");
+              return (
+                <li
+                  key={w.name}
+                  className="group relative flex w-[72%] shrink-0 snap-start flex-col rounded-2xl border border-border bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_20px_40px_-20px_rgba(19,37,74,0.35)] sm:w-auto"
+                >
+                  <span className="absolute right-4 top-4 font-serif text-sm font-medium text-muted-foreground/70 tabular-nums">
+                    #{String(i + 1).padStart(2, "0")}
                   </span>
-                  <div className="min-w-0">
-                    <p className="font-semibold leading-tight text-ink">{w.name}</p>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-ink">
-                      {w.rating.toFixed(1)}
-                      <span className="flex" aria-label={`${w.rating} out of 5 stars`}>
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star
-                            key={i}
-                            size={14}
-                            className={
-                              i < Math.round(w.rating)
-                                ? "fill-[#ff6d1b] text-[#ff6d1b]"
-                                : "fill-border text-border"
-                            }
-                            aria-hidden
-                          />
-                        ))}
-                      </span>
-                    </p>
+
+                  <div className="relative w-fit">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-ink to-ink-soft font-serif text-lg font-medium tracking-wide text-gold ring-4 ring-gold-soft">
+                      {initials}
+                    </span>
+                    <span
+                      className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white"
+                      title="Verified PhD"
+                    >
+                      <BadgeCheck size={18} className="fill-[#ff6d1b] text-white" aria-hidden />
+                    </span>
                   </div>
-                </div>
-                <p className="mt-3 text-sm font-medium text-ink">{w.degree}</p>
-                <p className="mt-2 flex flex-wrap gap-1.5">
-                  <span className="rounded-full bg-[#ff6d1b]/10 px-2 py-0.5 text-[11px] font-semibold text-[#d9520a]">
-                    Top 10 writer
-                  </span>
-                  <span className="rounded-full bg-gold-soft px-2 py-0.5 text-[11px] font-semibold text-ink">
-                    Researcher
-                  </span>
-                </p>
-                <p className="mt-3 border-b border-border pb-4 text-sm text-muted-foreground">
-                  Completed orders:{" "}
-                  <span className="font-semibold text-ink tabular-nums">
-                    {w.orders.toLocaleString("en-US")}
-                  </span>
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {w.subjects.map((s) => (
-                    <li key={s} className="rounded bg-secondary px-2 py-1 text-xs text-ink">
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
+
+                  <h3 className="mt-4 font-semibold leading-snug text-ink">{w.name}</h3>
+                  <p className="mt-0.5 min-h-[2.5rem] text-sm leading-5 text-muted-foreground">{w.degree}</p>
+
+                  <div className="mt-4 grid grid-cols-2 gap-2">
+                    <div className="rounded-lg bg-secondary/70 px-2.5 py-2">
+                      <p className="flex items-center gap-1 text-sm font-semibold text-ink tabular-nums">
+                        <Star size={13} className="fill-[#ff6d1b] text-[#ff6d1b]" aria-hidden />
+                        {w.rating.toFixed(1)}
+                      </p>
+                      <p className="text-[11px] text-muted-foreground">Rating</p>
+                    </div>
+                    <div className="rounded-lg bg-secondary/70 px-2.5 py-2">
+                      <p className="text-sm font-semibold text-ink tabular-nums">
+                        {w.orders.toLocaleString("en-US")}
+                      </p>
+                      <p className="text-[11px] text-muted-foreground">Orders</p>
+                    </div>
+                  </div>
+
+                  <p className="mt-4 border-t border-border pt-3.5 text-xs leading-relaxed text-muted-foreground">
+                    {w.subjects.join(" · ")}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 

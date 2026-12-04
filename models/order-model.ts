@@ -36,6 +36,17 @@ const OrderSchema = new Schema(
       },
     ],
 
+    // Finished files uploaded by the team; the student downloads them from
+    // their profile once the order is completed.
+    deliverables: [
+      {
+        url: String,
+        public_id: String,
+        filename: String,
+        uploadedAt: { type: Date, default: Date.now },
+      },
+    ],
+
     status: {
       type: String,
       enum: ["pending", "in-progress", "completed", "cancelled"],

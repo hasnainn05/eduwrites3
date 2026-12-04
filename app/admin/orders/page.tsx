@@ -28,6 +28,7 @@ export interface Order {
   submittedDate: string;
   description: string;
   attachments?: TAttachment[];
+  deliverables?: { url: string; public_id: string; filename: string; uploadedAt?: string }[];
   budget?: number;
 }
 

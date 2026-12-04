@@ -4,7 +4,7 @@ import { ReactNode } from "react";
 export const metadata: Metadata = {
   title: "My Account | Order History & Profile Management | EduWrites",
   description:
-    "Access your EduWrites profile: view order history, track projects, manage account settings, and communicate with support.",
+    "Access your EduWrites profile: track orders in progress and download your completed papers.",
   keywords: [
     "profile",
     "account",

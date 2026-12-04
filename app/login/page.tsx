@@ -68,7 +68,7 @@ export default function Login() {
     <AuthShell
       eyebrow="Welcome back"
       title="Log in to EduWrites"
-      subtitle="Track your orders, message your writer and download finished papers."
+      subtitle="Track your orders, see time left on each one and download finished papers."
       footer={
         <>
           New to EduWrites?{" "}

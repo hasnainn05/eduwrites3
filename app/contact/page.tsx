@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Clock, Mail, MessageSquare } from "lucide-react";
+import { ArrowRight, Clock, Mail } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { faqSchema } from "@/lib/schema";
@@ -9,7 +9,7 @@ const methods = [
     icon: <WhatsAppIcon size={20} />,
     title: "WhatsApp",
     detail: "+1 365 829 1551",
-    note: "Fastest for quick questions",
+    note: "Live chat — fastest for any question",
     href: "https://wa.me/13658291551",
   },
   {
@@ -19,24 +19,18 @@ const methods = [
     note: "Best for files and detailed briefs",
     href: "mailto:info@eduwrites.com",
   },
-  {
-    icon: <MessageSquare size={20} aria-hidden />,
-    title: "Live chat",
-    detail: "Bottom-right of any page",
-    note: "Talk to support in real time",
-  },
 ];
 
 const faqs = [
   {
     question: "How quickly will you reply?",
     answer:
-      "WhatsApp and live chat are usually answered within minutes. Emails and contact-form messages get a reply within a few hours, at any time of day.",
+      "WhatsApp messages are usually answered within minutes. Emails and contact-form messages get a reply within a few hours, at any time of day.",
   },
   {
     question: "Can I talk to my writer directly?",
     answer:
-      "Yes. Once your order is assigned you can message your writer to add notes, share files or ask for changes.",
+      "Send your notes, files or change requests to us on WhatsApp and we pass them straight to your writer.",
   },
   {
     question: "Can I get a quote before ordering?",

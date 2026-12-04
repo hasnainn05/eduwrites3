@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Order } from "@/app/admin/orders/page";
-import { ChevronDown, Download } from "lucide-react";
+import { ChevronDown, Download, Loader2, Upload } from "lucide-react";
 import { updateOrderStatus } from "@/lib/orders";
 
 import React from "react";
@@ -23,13 +23,35 @@ export function OrdersList({
   onStatusChange,
 }: OrdersListProps) {
   const [expandedOrderId, setExpandedOrderId] = useState<string | null>(null);
+  const [uploadingId, setUploadingId] = useState<string | null>(null);
+  // Files uploaded in this session, merged over what the server sent.
+  const [delivered, setDelivered] = useState<Record<string, NonNullable<Order["deliverables"]>>>({});
+
+  const uploadDeliverable = async (orderId: string, file: File | null) => {
+    if (!file) return;
+    setUploadingId(orderId);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch(`/api/orders/${orderId}/deliverables`, {
+        method: "POST",
+        body: fd,
+        credentials: "include",
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.message || "Upload failed");
+      setDelivered((d) => ({ ...d, [orderId]: data.deliverables ?? [] }));
+    } catch (err: any) {
+      alert(err?.message || "Upload failed");
+    } finally {
+      setUploadingId(null);
+    }
+  };
 
   const toggleExpand = (orderId: string) => {
     setExpandedOrderId(expandedOrderId === orderId ? null : orderId);
   };
 
-  console.log("status tab : ", status)
-  console.log("orders : ", orders);
 
   // const handleApprove = (orderId: string) => {
   //   updateOrderStatus(orderId, "in-progress");
@@ -244,6 +266,51 @@ export function OrdersList({
                             </a>
                           </div>
                         ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Delivered files: uploaded by the team, downloaded by the student */}
+                  {(order.status === "in-progress" || order.status === "completed") && (
+                    <div>
+                      <p className="text-foreground/60 text-[10px] font-bold uppercase tracking-wide mb-2">
+                        Delivered files
+                      </p>
+                      <div className="space-y-1">
+                        {(delivered[order._id] ?? order.deliverables ?? []).map((file, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-center justify-between rounded-lg border border-border bg-white p-2"
+                          >
+                            <span className="flex-1 truncate text-xs text-foreground">{file?.filename}</span>
+                            <a
+                              href={file?.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-1 text-primary hover:text-primary/80"
+                              title="Download file"
+                            >
+                              <Download size={14} />
+                            </a>
+                          </div>
+                        ))}
+                        <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-border px-3 py-2.5 text-xs font-semibold text-ink hover:border-ink hover:bg-secondary">
+                          {uploadingId === order._id ? (
+                            <Loader2 size={14} className="animate-spin" />
+                          ) : (
+                            <Upload size={14} />
+                          )}
+                          {uploadingId === order._id ? "Uploading…" : "Upload finished file"}
+                          <input
+                            type="file"
+                            className="sr-only"
+                            disabled={uploadingId === order._id}
+                            onChange={(e) => {
+                              uploadDeliverable(order._id, e.target.files?.[0] ?? null);
+                              e.target.value = "";
+                            }}
+                          />
+                        </label>
                       </div>
                     </div>
                   )}

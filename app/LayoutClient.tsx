@@ -3,6 +3,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileBottomNav from "@/client/components/MobileBottomNav";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { usePathname } from "next/navigation";
 
 export default function LayoutClient({
@@ -31,6 +32,7 @@ export default function LayoutClient({
       </main>
       {!isAdminRoute && <Footer />}
       {!isAdminRoute && <MobileBottomNav />}
+      {!isAdminRoute && <WhatsAppFloat />}
     </div>
   );
 }

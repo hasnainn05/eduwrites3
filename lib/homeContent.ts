@@ -54,7 +54,7 @@ export const guarantees = [
   {
     title: "Support around the clock",
     description:
-      "Reach us by live chat, WhatsApp or email at any hour, any day.",
+      "Chat with us live on WhatsApp, or email us, at any hour, any day.",
   },
 ];
 

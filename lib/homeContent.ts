@@ -65,6 +65,7 @@ export const levels = ["High school", "Undergraduate", "Master's", "PhD", "Profe
 export const writers = [
   {
     name: "Dr. Eleanor W.",
+    bio: "Former university lecturer who has published on machine learning; writes clear, well-tested technical papers and code-heavy reports.",
     degree: "PhD, Computer Science",
     rating: 4.9,
     orders: 3412,
@@ -72,6 +73,7 @@ export const writers = [
   },
   {
     name: "Dr. Marcus H.",
+    bio: "Strategy consultant and MBA tutor who turns case studies and business plans into sharp, evidence-based arguments.",
     degree: "PhD, Business Administration",
     rating: 4.9,
     orders: 5108,
@@ -79,6 +81,7 @@ export const writers = [
   },
   {
     name: "Dr. Priya R.",
+    bio: "Researcher in financial markets, at home with econometrics, financial modelling and data-driven dissertations.",
     degree: "PhD, Finance & Economics",
     rating: 4.8,
     orders: 4276,
@@ -86,6 +89,7 @@ export const writers = [
   },
   {
     name: "Dr. Tomasz K.",
+    bio: "Chartered engineer and published researcher who writes rigorous lab reports, design projects and engineering theses.",
     degree: "PhD, Mechanical Engineering",
     rating: 4.9,
     orders: 2983,
@@ -93,6 +97,7 @@ export const writers = [
   },
   {
     name: "Dr. Amara O.",
+    bio: "Registered nurse turned public-health researcher; writes care plans, reflective essays and evidence-based nursing papers.",
     degree: "PhD, Nursing & Public Health",
     rating: 5.0,
     orders: 6031,
@@ -100,6 +105,7 @@ export const writers = [
   },
   {
     name: "Dr. James L.",
+    bio: "Legal scholar who writes precise case analyses, problem questions and law dissertations cited in OSCOLA.",
     degree: "PhD, Law",
     rating: 4.8,
     orders: 3790,
@@ -107,6 +113,7 @@ export const writers = [
   },
   {
     name: "Dr. Sofia M.",
+    bio: "Clinical psychologist and researcher skilled in literature reviews, research methods and APA-perfect papers.",
     degree: "PhD, Clinical Psychology",
     rating: 4.9,
     orders: 4655,
@@ -114,6 +121,7 @@ export const writers = [
   },
   {
     name: "Dr. Henrik B.",
+    bio: "Environmental scientist who has worked on field research projects; strong on lab data, sustainability and policy.",
     degree: "PhD, Environmental Science",
     rating: 4.8,
     orders: 2417,
@@ -121,6 +129,7 @@ export const writers = [
   },
   {
     name: "Dr. Claire D.",
+    bio: "Literary scholar with a gift for close reading and argument, covering literature, history and philosophy.",
     degree: "PhD, English Literature",
     rating: 4.9,
     orders: 5562,
@@ -128,6 +137,7 @@ export const writers = [
   },
   {
     name: "Dr. Lucas F.",
+    bio: "Education researcher and arts practitioner who writes thoughtful essays, lesson-study reports and theses.",
     degree: "PhD, Education & Fine Arts",
     rating: 4.8,
     orders: 2864,

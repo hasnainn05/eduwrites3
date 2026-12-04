@@ -55,25 +55,16 @@ function ServiceCard({ service, current }: { service: Service; current?: boolean
     <Link
       href={`/services/${service.slug}`}
       aria-current={current ? "page" : undefined}
-      className={`group flex flex-col rounded-lg border bg-white p-6 transition-shadow hover:shadow-[0_12px_30px_-12px_rgba(19,37,74,0.25)] ${
+      className={`group flex items-center justify-between gap-3 rounded-lg border bg-white px-4 py-3.5 transition-colors hover:border-ink ${
         current ? "border-gold ring-1 ring-gold" : "border-border"
       }`}
     >
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="font-serif text-xl font-medium text-ink">{service.name}</h3>
-        {current && (
-          <span className="shrink-0 rounded-full bg-gold-soft px-2.5 py-0.5 text-xs font-semibold text-ink">
-            You&apos;re here
-          </span>
-        )}
-      </div>
-      <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-        {service.intro}
-      </p>
-      <span className="mt-5 inline-flex items-center justify-end gap-1 self-end text-sm font-semibold text-ink">
-        Learn more
-        <ArrowRight size={15} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
-      </span>
+      <span className="font-medium text-ink">{service.name}</span>
+      <ArrowRight
+        size={16}
+        aria-hidden
+        className="shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
+      />
     </Link>
   );
 }
@@ -198,23 +189,18 @@ export default function LandingPage({
             title="Support for every kind of academic paper"
             intro="Each order goes to a writer who has studied your subject at your level or above. Thesis and dissertation orders can be the full document or any single chapter."
           />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((s) => (
               <ServiceCard key={s.slug} service={s} current={s.slug === service?.slug} />
             ))}
             <Link
               href="/order?type=editing"
-              className="group flex flex-col rounded-lg bg-ink p-6 text-white transition-colors hover:bg-ink-soft"
+              className="group flex items-center justify-between gap-3 rounded-lg bg-ink px-4 py-3.5 text-white transition-colors hover:bg-ink-soft"
             >
-              <PenLine size={22} className="text-gold" aria-hidden />
-              <h3 className="mt-3 font-serif text-xl font-medium">Editing &amp; proofreading</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-white/75">
-                Already written it? Our editors polish any of the papers above for grammar, clarity and referencing.
-              </p>
-              <span className="mt-5 inline-flex items-center justify-end gap-1 self-end text-sm font-semibold text-gold">
-                Get it edited
-                <ArrowRight size={15} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+              <span className="inline-flex items-center gap-2 font-medium">
+                <PenLine size={16} className="text-gold" aria-hidden /> Editing &amp; proofreading
               </span>
+              <ArrowRight size={16} aria-hidden className="shrink-0 text-gold transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>
@@ -328,25 +314,34 @@ export default function LandingPage({
       </section>
 
       {/* Writers */}
-      <section id="writers" className="bg-white py-16 sm:py-24">
-        <div className={container}>
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading
-              eyebrow="Our top 10 writers"
-              title="Meet our top 10 writers"
-              intro="Our top 10 writers all hold a PhD and work as active researchers in their field. Together they cover every subject we write in — from computer science and engineering to nursing, law, psychology and literature."
-            />
-            <dl className="grid shrink-0 grid-cols-3 divide-x divide-border rounded-xl border border-border bg-secondary/60">
+      <section id="writers" className="relative overflow-hidden bg-ink py-16 text-white sm:py-24">
+        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-gold/10 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-48 -left-32 h-[26rem] w-[26rem] rounded-full bg-[#ff6d1b]/10 blur-3xl" />
+
+        <div className={`${container} relative`}>
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-gold">Our top 10 writers</p>
+              <h2 className="font-serif text-3xl font-medium leading-tight sm:text-4xl">
+                Meet our top 10 writers
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-white/70">
+                Every one holds a PhD and works as an active researcher. Together they cover every
+                subject we write in — from computer science and engineering to nursing, law,
+                psychology and literature.
+              </p>
+            </div>
+            <dl className="grid grid-cols-3 gap-5 sm:flex sm:gap-10">
               {writerStats.map((s) => (
-                <div key={s.label} className="px-3 py-4 text-center sm:px-6">
-                  <dd className="font-serif text-2xl font-medium text-ink sm:text-3xl">{s.value}</dd>
-                  <dt className="mt-1 text-xs leading-tight text-muted-foreground sm:whitespace-nowrap">{s.label}</dt>
+                <div key={s.label}>
+                  <dd className="font-serif text-3xl font-medium text-gold sm:text-4xl">{s.value}</dd>
+                  <dt className="mt-1 text-sm text-white/60">{s.label}</dt>
                 </div>
               ))}
             </dl>
           </div>
 
-          <ol className="-mx-4 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5">
+          <ol className="mt-14 grid gap-x-14 md:grid-cols-2">
             {writers.map((w, i) => {
               const initials = w.name
                 .replace(/^Dr\.\s*/, "")
@@ -354,48 +349,36 @@ export default function LandingPage({
                 .map((p) => p[0])
                 .join("");
               return (
-                <li
-                  key={w.name}
-                  className="group relative flex w-[72%] shrink-0 snap-start flex-col rounded-2xl border border-border bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_20px_40px_-20px_rgba(19,37,74,0.35)] sm:w-auto"
-                >
-                  <span className="absolute right-4 top-4 font-serif text-sm font-medium text-muted-foreground/70 tabular-nums">
-                    #{String(i + 1).padStart(2, "0")}
+                <li key={w.name} className="group flex gap-4 border-t border-white/10 py-7 sm:gap-5">
+                  <span className="hidden w-7 shrink-0 pt-1 font-serif text-sm text-white/35 tabular-nums sm:block">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-
-                  <div className="relative w-fit">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-ink to-ink-soft font-serif text-lg font-medium tracking-wide text-gold ring-4 ring-gold-soft">
+                  <span className="relative h-14 w-14 shrink-0">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-gold to-[#ff6d1b] font-serif text-lg font-medium text-ink transition-transform duration-300 group-hover:scale-105">
                       {initials}
                     </span>
-                    <span
-                      className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white"
-                      title="Verified PhD"
-                    >
-                      <BadgeCheck size={18} className="fill-[#ff6d1b] text-white" aria-hidden />
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 font-semibold leading-snug text-ink">{w.name}</h3>
-                  <p className="mt-0.5 min-h-[2.5rem] text-sm leading-5 text-muted-foreground">{w.degree}</p>
-
-                  <div className="mt-4 grid grid-cols-2 gap-2">
-                    <div className="rounded-lg bg-secondary/70 px-2.5 py-2">
-                      <p className="flex items-center gap-1 text-sm font-semibold text-ink tabular-nums">
-                        <Star size={13} className="fill-[#ff6d1b] text-[#ff6d1b]" aria-hidden />
-                        {w.rating.toFixed(1)}
+                    <BadgeCheck
+                      size={20}
+                      className="absolute -bottom-1 -right-1 fill-white text-ink"
+                      aria-label="Verified PhD"
+                    />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="font-serif text-xl font-medium">{w.name}</h3>
+                      <p className="flex items-center gap-1.5 text-sm text-white/70 tabular-nums">
+                        <Star size={14} className="fill-[#ff6d1b] text-[#ff6d1b]" aria-hidden />
+                        <span className="font-semibold text-white">{w.rating.toFixed(1)}</span>
+                        <span aria-hidden>·</span>
+                        {w.orders.toLocaleString("en-US")} orders
                       </p>
-                      <p className="text-[11px] text-muted-foreground">Rating</p>
                     </div>
-                    <div className="rounded-lg bg-secondary/70 px-2.5 py-2">
-                      <p className="text-sm font-semibold text-ink tabular-nums">
-                        {w.orders.toLocaleString("en-US")}
-                      </p>
-                      <p className="text-[11px] text-muted-foreground">Orders</p>
-                    </div>
+                    <p className="mt-0.5 text-sm font-medium text-gold">{w.degree}</p>
+                    <p className="mt-2.5 text-[15px] leading-relaxed text-white/75">{w.bio}</p>
+                    <p className="mt-3 text-xs uppercase tracking-wide text-white/40">
+                      {w.subjects.join("  ·  ")}
+                    </p>
                   </div>
-
-                  <p className="mt-4 border-t border-border pt-3.5 text-xs leading-relaxed text-muted-foreground">
-                    {w.subjects.join(" · ")}
-                  </p>
                 </li>
               );
             })}

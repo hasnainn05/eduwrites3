@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   Clock,
   DollarSign,
-  Inbox,
   Loader2,
   ShoppingBag,
   Star,
@@ -164,7 +163,6 @@ export default function AdminDashboard() {
           </div>
           <div className="space-y-2.5 p-4">
             <QuickAction href="/admin/orders" icon={ShoppingBag} title="Manage orders" description="Review, progress and complete orders" />
-            <QuickAction href="/admin/quote-requests" icon={Inbox} title="Messages" description="Reply to customer enquiries" />
             <QuickAction href="/admin/reviews" icon={Star} title="Reviews" description="Add and manage customer reviews" />
             <QuickAction href="/admin/services" icon={Wrench} title="Services" description="Edit the services you offer" />
           </div>

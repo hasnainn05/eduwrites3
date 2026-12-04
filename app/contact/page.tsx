@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Clock, Mail } from "lucide-react";
-import ContactForm from "@/components/ContactForm";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { faqSchema } from "@/lib/schema";
 
 const methods = [
@@ -104,13 +104,27 @@ export default function Contact() {
             </p>
           </div>
 
-          {/* Form */}
-          <div className="rounded-lg border border-border bg-white p-6 shadow-[0_18px_40px_-16px_rgba(19,37,74,0.2)] sm:p-9">
-            <h2 className="font-serif text-2xl font-medium text-ink">Send us a message</h2>
-            <p className="mt-1 mb-7 text-sm text-muted-foreground">
-              We'll reply to the email you give us.
+          {/* WhatsApp live chat */}
+          <div className="self-start rounded-lg border border-border bg-white p-6 shadow-[0_18px_40px_-16px_rgba(19,37,74,0.2)] sm:p-9">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366]">
+              <WhatsAppIcon size={30} className="!text-white" />
+            </span>
+            <h2 className="mt-5 font-serif text-2xl font-medium text-ink sm:text-3xl">
+              Contact for live chat
+            </h2>
+            <p className="mt-2 text-muted-foreground">
+              Chat with a real person from our support team on WhatsApp. Send your
+              question, deadline or brief — files too — and we usually reply within minutes.
             </p>
-            <ContactForm />
+            <a
+              href={whatsappUrl("Hi EduWrites, I have a question.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#25D366] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#1fb857]"
+            >
+              <WhatsAppIcon size={20} className="!text-white" /> Chat on WhatsApp
+            </a>
+            <p className="mt-3 text-center text-sm text-muted-foreground">+44 7490 324140</p>
           </div>
         </div>
       </section>

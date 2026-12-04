@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Search, Mail, Bell, ChevronDown } from "lucide-react";
+import { Search, Bell, ChevronDown } from "lucide-react";
 import { getAvatar } from "@/lib/utils";
 import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
 import { AdminMobileMenu } from "@/client/components/AdminMobileMenu";
@@ -11,7 +11,6 @@ import { AdminMobileMenu } from "@/client/components/AdminMobileMenu";
 const TITLES: { match: string; title: string }[] = [
   { match: "/admin/dashboard", title: "Dashboard" },
   { match: "/admin/orders", title: "Orders" },
-  { match: "/admin/quote-requests", title: "Messages" },
   { match: "/admin/reviews", title: "Reviews" },
   { match: "/admin/services", title: "Services & Pricing" },
   { match: "/admin/settings", title: "Settings" },
@@ -61,14 +60,7 @@ export function AdminTopbar() {
         </div>
 
         <Link
-          href="/admin/quote-requests"
-          className="hidden h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-50 hover:text-[#3d5afe] sm:flex"
-          aria-label="Messages"
-        >
-          <Mail size={17} />
-        </Link>
-        <Link
-          href="/admin/quote-requests"
+          href="/admin/orders"
           className="hidden h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-50 hover:text-[#3d5afe] sm:flex"
           aria-label="Notifications"
         >

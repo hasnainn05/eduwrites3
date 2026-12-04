@@ -6,7 +6,7 @@ import { ADMIN_NAV } from "@/client/components/admin/nav";
 
 // The four most-used sections on the bottom bar; the rest live in the ⋯ menu.
 const items = ADMIN_NAV.filter((i) =>
-  ["/admin/dashboard", "/admin/orders", "/admin/quote-requests", "/admin/reviews"].includes(i.href),
+  ["/admin/dashboard", "/admin/orders", "/admin/services", "/admin/reviews"].includes(i.href),
 );
 
 export function AdminMobileNav() {

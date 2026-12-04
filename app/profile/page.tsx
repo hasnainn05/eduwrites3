@@ -21,7 +21,7 @@ import { ProfileSkeleton } from "@/components/ProfileSkeleton";
 import { useUserContext } from "@/context/useUserContext";
 import { DEMO_BYPASS_AUTH, DEMO_USER, demoOrders } from "@/lib/demoAuth";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { whatsappUrl } from "@/components/WhatsAppFloat";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { LEVELS, formatMoney } from "@/lib/orderPricing";
 
 type Status = "pending" | "in-progress" | "completed" | "cancelled";

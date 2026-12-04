@@ -156,7 +156,7 @@ export default function LandingPage({
           </div>
           <div
             id="pricing"
-            className="order-1 mx-auto w-full max-w-sm min-w-0 scroll-mt-24 lg:order-2 lg:ml-auto lg:mr-0"
+            className="order-1 mx-auto w-full max-w-sm min-w-0 scroll-mt-24 lg:order-2 lg:ml-auto lg:mr-0 lg:mt-10"
           >
             <PriceCalculator
               key={service?.slug ?? "home"}

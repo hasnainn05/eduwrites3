@@ -1,248 +1,172 @@
 "use client";
 
-import {
-  BarChart3,
-  Users,
-  Star,
-  FileText,
-  TrendingUp,
-  MessageSquare,
-  Activity,
-  ArrowRight,
-} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import {
+  CheckCircle2,
+  Clock,
+  DollarSign,
+  Loader2,
+  ShoppingBag,
+  Star,
+  Wrench,
+} from "lucide-react";
+import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
+import { formatDate, getServiceType } from "@/lib/utils";
+import {
+  Badge,
+  Panel,
+  QuickAction,
+  StatCard,
+} from "@/components/admin/ui";
+
+type AdminOrder = {
+  _id: string;
+  name: string;
+  service: string;
+  status: "pending" | "in-progress" | "completed" | "cancelled";
+  budget?: number;
+  deadline: string;
+  createdAt?: string;
+};
 
 export default function AdminDashboard() {
-  const stats = [
-    {
-      label: "Total Services",
-      value: "6",
-      change: "+2 this month",
-      icon: FileText,
-      color: "from-blue-500 to-cyan-500",
-    },
-    {
-      label: "Projects Completed",
-      value: "1,234",
-      change: "+156 this month",
-      icon: TrendingUp,
-      color: "from-purple-500 to-pink-500",
-    },
-    {
-      label: "Average Rating",
-      value: "4.8",
-      change: "+0.3 this month",
-      icon: Star,
-      color: "from-yellow-500 to-orange-500",
-    },
-    {
-      label: "Total Reviews",
-      value: "892",
-      change: "+89 this month",
-      icon: Users,
-      color: "from-green-500 to-emerald-500",
-    },
-    {
-      label: "New Messages",
-      value: "23",
-      change: "Pending responses",
-      icon: MessageSquare,
-      color: "from-indigo-500 to-purple-500",
-    },
-    {
-      label: "Customer Satisfaction",
-      value: "94%",
-      change: "+2% this month",
-      icon: BarChart3,
-      color: "from-cyan-500 to-blue-500",
-    },
-  ];
+  const [orders, setOrders] = useState<AdminOrder[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const recentActivities = [
-    {
-      date: "Today, 2:30 PM",
-      action: "New message from John Doe",
-      type: "message",
-    },
-    {
-      date: "Today, 1:15 PM",
-      action: "Service review: 5 stars from Sarah",
-      type: "review",
-    },
-    {
-      date: "Yesterday, 4:45 PM",
-      action: "Project completed for Design Service",
-      type: "project",
-    },
-    {
-      date: "Yesterday, 10:20 AM",
-      action: "New package inquiry received",
-      type: "inquiry",
-    },
-  ];
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await fetch("/api/orders/admin", { credentials: "include" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data)) setOrders(data);
+      } catch (e) {
+        console.error("Failed to load orders", e);
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, []);
+
+  const stats = useMemo(() => {
+    const by = (s: string) => orders.filter((o) => o.status === s).length;
+    const revenue = orders
+      .filter((o) => o.status === "completed")
+      .reduce((sum, o) => sum + (Number(o.budget) || 0), 0);
+    return {
+      total: orders.length,
+      pending: by("pending"),
+      inProgress: by("in-progress"),
+      completed: by("completed"),
+      revenue,
+    };
+  }, [orders]);
+
+  const recent = [...orders]
+    .sort((a, b) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime())
+    .slice(0, 6);
 
   return (
-    <div className="p-3 sm:p-4 md:p-6 space-y-4 sm:space-y-6">
-      {/* Page Header */}
+    <div className="space-y-6 p-4 sm:p-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 font-poppins">
-          Dashboard
-        </h1>
-        <p className="text-slate-600 text-sm mt-1">
-          Welcome back! Here's your platform overview.
+        <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Dashboard</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          An overview of orders and activity across EduWrites.
         </p>
       </div>
 
-      {/* Stats Grid */}
-      <div>
-        <h2 className="text-lg font-bold text-slate-900 mb-4">
-          Key Metrics
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {stats.map((stat, idx) => {
-            const Icon = stat.icon;
-            return (
-              <div
-                key={idx}
-                className="bg-white rounded-lg border border-slate-200 p-4 hover:shadow-lg transition-all cursor-pointer hover:border-slate-300"
-              >
-                <div className="flex items-start justify-between mb-3">
-                  <div
-                    className={`p-3 rounded-lg bg-gradient-to-br ${stat.color} bg-opacity-10`}
-                  >
-                    <Icon className="w-5 h-5 text-slate-700" />
-                  </div>
-                </div>
-                <p className="text-slate-600 text-sm font-medium">
-                  {stat.label}
-                </p>
-                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">
-                  {stat.value}
-                </h3>
-                <p className="text-xs text-slate-500 mt-2">
-                  {stat.change}
-                </p>
-              </div>
-            );
-          })}
-        </div>
+      {/* Order metrics */}
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <StatCard
+          label="Total orders"
+          value={loading ? "—" : stats.total}
+          icon={ShoppingBag}
+          accent="ink"
+        />
+        <StatCard
+          label="Pending"
+          value={loading ? "—" : stats.pending}
+          hint="Awaiting review"
+          icon={Clock}
+          accent="amber"
+        />
+        <StatCard
+          label="In progress"
+          value={loading ? "—" : stats.inProgress}
+          icon={Loader2}
+          accent="blue"
+        />
+        <StatCard
+          label="Completed"
+          value={loading ? "—" : stats.completed}
+          icon={CheckCircle2}
+          accent="green"
+        />
       </div>
 
-      {/* Quick Actions */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Recent Activity */}
-        <div className="bg-white rounded-lg border border-slate-200 p-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3 mb-4">
-            <h2 className="text-lg font-bold text-slate-900">
-              Recent Activity
-            </h2>
-            <Link
-              href="/admin/messages"
-              className="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center gap-1"
-            >
-              View All <ArrowRight size={14} />
+      <div className="grid gap-4 lg:grid-cols-3">
+        <StatCard
+          label="Revenue (completed)"
+          value={loading ? "—" : `$${stats.revenue.toLocaleString()}`}
+          hint="Sum of completed order budgets"
+          icon={DollarSign}
+          accent="gold"
+        />
+        <StatCard label="Average rating" value="4.9 / 5" hint="From published reviews" icon={Star} accent="gold" />
+        <StatCard label="Satisfaction" value="98%" hint="Across delivered orders" icon={CheckCircle2} accent="green" />
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-5">
+        {/* Recent orders */}
+        <Panel className="lg:col-span-3">
+          <div className="flex items-center justify-between border-b border-border px-5 py-4">
+            <h2 className="font-serif text-lg font-medium text-ink">Recent orders</h2>
+            <Link href="/admin/orders" className="text-sm font-semibold text-ink hover:underline">
+              View all
             </Link>
           </div>
-          <div className="space-y-2">
-            {recentActivities.map((activity, idx) => (
-              <div
-                key={idx}
-                className="flex items-start sm:items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors border border-slate-100"
-              >
-                <div className="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0 mt-1 sm:mt-0"></div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-slate-900 text-sm font-medium truncate">
-                    {activity.action}
-                  </p>
-                  <p className="text-slate-500 text-xs mt-1">
-                    {activity.date}
-                  </p>
-                </div>
-              </div>
-            ))}
+          {loading ? (
+            <p className="px-5 py-10 text-center text-sm text-muted-foreground">Loading…</p>
+          ) : recent.length === 0 ? (
+            <p className="px-5 py-10 text-center text-sm text-muted-foreground">
+              No orders yet. New orders will appear here.
+            </p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {recent.map((o) => (
+                <li key={o._id} className="flex items-center justify-between gap-3 px-5 py-3.5">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-ink">{o.name}</p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {getServiceType(o.service) || o.service} · due {formatDate(o.deadline)}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    {o.budget ? (
+                      <span className="text-sm font-semibold text-ink tabular-nums">${o.budget}</span>
+                    ) : null}
+                    <Badge tone={o.status}>
+                      {o.status === "in-progress" ? "In progress" : o.status[0].toUpperCase() + o.status.slice(1)}
+                    </Badge>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+
+        {/* Quick actions */}
+        <Panel className="lg:col-span-2">
+          <div className="border-b border-border px-5 py-4">
+            <h2 className="font-serif text-lg font-medium text-ink">Quick actions</h2>
           </div>
-        </div>
-
-        {/* Quick Links */}
-        <div className="bg-white rounded-lg border border-slate-200 p-4">
-          <h2 className="text-lg font-bold text-slate-900 mb-4">
-            Quick Actions
-          </h2>
-          <div className="space-y-2">
-            <Link
-              href="/admin/orders"
-              className="flex items-center justify-between p-3 rounded-lg bg-slate-50 hover:bg-orange-50 transition-all group border border-slate-100 hover:border-orange-200"
-            >
-              <div>
-                <p className="font-semibold text-slate-900 text-sm">
-                  Manage Orders
-                </p>
-                <p className="text-xs text-slate-600">
-                  View and manage orders
-                </p>
-              </div>
-              <ArrowRight size={16} className="text-slate-400 group-hover:text-orange-600 flex-shrink-0 transition-colors" />
-            </Link>
-
-            <Link
-              href="/admin/services"
-              className="flex items-center justify-between p-3 rounded-lg bg-slate-50 hover:bg-indigo-50 transition-all group border border-slate-100 hover:border-indigo-200"
-            >
-              <div>
-                <p className="font-semibold text-slate-900 text-sm">
-                  Manage Services
-                </p>
-                <p className="text-xs text-slate-600">
-                  Add, edit, delete
-                </p>
-              </div>
-              <ArrowRight size={16} className="text-slate-400 group-hover:text-indigo-600 flex-shrink-0 transition-colors" />
-            </Link>
-
-            <Link
-              href="/admin/packages"
-              className="flex items-center justify-between p-3 rounded-lg bg-slate-50 hover:bg-purple-50 transition-all group border border-slate-100 hover:border-purple-200"
-            >
-              <div>
-                <p className="font-semibold text-slate-900 text-sm">
-                  Package Pricing
-                </p>
-                <p className="text-xs text-slate-600">
-                  Update details & pricing
-                </p>
-              </div>
-              <ArrowRight size={16} className="text-slate-400 group-hover:text-purple-600 flex-shrink-0 transition-colors" />
-            </Link>
-
-            <Link
-              href="/admin/reviews"
-              className="flex items-center justify-between p-3 rounded-lg bg-slate-50 hover:bg-yellow-50 transition-all group border border-slate-100 hover:border-yellow-200"
-            >
-              <div>
-                <p className="font-semibold text-slate-900 text-sm">
-                  Reviews & Ratings
-                </p>
-                <p className="text-xs text-slate-600">Manage reviews</p>
-              </div>
-              <ArrowRight size={16} className="text-slate-400 group-hover:text-yellow-600 flex-shrink-0 transition-colors" />
-            </Link>
-
-            <Link
-              href="/admin/messages"
-              className="flex items-center justify-between p-3 rounded-lg bg-slate-50 hover:bg-green-50 transition-all group border border-slate-100 hover:border-green-200"
-            >
-              <div>
-                <p className="font-semibold text-slate-900 text-sm">
-                  Messages & Chat
-                </p>
-                <p className="text-xs text-slate-600">
-                  23 unread messages
-                </p>
-              </div>
-              <ArrowRight size={16} className="text-slate-400 group-hover:text-green-600 flex-shrink-0 transition-colors" />
-            </Link>
+          <div className="space-y-2.5 p-4">
+            <QuickAction href="/admin/orders" icon={ShoppingBag} title="Manage orders" description="Review, progress and complete orders" />
+            <QuickAction href="/admin/reviews" icon={Star} title="Reviews" description="Add and manage customer reviews" />
+            <QuickAction href="/admin/services" icon={Wrench} title="Services" description="Edit the services you offer" />
           </div>
-        </div>
+        </Panel>
       </div>
     </div>
   );

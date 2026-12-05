@@ -18,7 +18,8 @@ const UserSchema = new Schema(
     avatar: String,
     role: {
       type: String,
-      default: 'user'
+      enum: ["user", "admin", "super_admin"],
+      default: "user",
     }
   },
   { timestamps: true }

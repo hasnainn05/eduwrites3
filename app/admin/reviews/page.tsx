@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { Plus, Edit2, Trash2, Star, Search } from "lucide-react";
+import { SERVICES } from "@/lib/services";
 
 export default function AdminReviews() {
   const [reviews, setReviews] = useState([
     {
       id: 1,
       name: "Alex Chen",
-      service: "Essay Writing",
+      service: "Essay",
       rating: 5,
       content:
         "Amazing essay writing service! My paper was well-researched, properly formatted, and delivered on time.",
@@ -42,7 +43,7 @@ export default function AdminReviews() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [formData, setFormData] = useState({
     name: "",
-    service: "Essay Writing",
+    service: "Essay",
     rating: 5,
     content: "",
     verified: true,
@@ -107,14 +108,11 @@ export default function AdminReviews() {
   ).toFixed(1);
 
   return (
-    <div className="p-3 sm:p-4 md:p-6 space-y-4 sm:space-y-6">
-          {/* Page Header */}
+    <div className="space-y-6 p-4 sm:p-6">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 font-poppins">
-              Reviews
-            </h1>
-            <p className="text-slate-600 text-sm mt-1">
-              Manage customer reviews and ratings
+            <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Reviews</h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Add and manage the customer reviews shown on your site.
             </p>
           </div>
 
@@ -122,14 +120,14 @@ export default function AdminReviews() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-white p-6 rounded-lg border border-slate-200 hover:shadow-lg transition-all">
               <p className="text-slate-600 text-sm mb-2">Total Reviews</p>
-              <h3 className="text-4xl font-bold text-slate-900">
+              <h3 className="font-serif text-4xl font-medium text-ink">
                 {reviews.length}
               </h3>
             </div>
             <div className="bg-white p-6 rounded-lg border border-slate-200 hover:shadow-lg transition-all">
               <p className="text-slate-600 text-sm mb-2">Average Rating</p>
               <div className="flex items-center gap-3">
-                <h3 className="text-4xl font-bold text-yellow-600">
+                <h3 className="font-serif text-4xl font-medium text-gold">
                   {avgRating}
                 </h3>
                 <Star className="w-6 h-6 fill-yellow-400 text-yellow-400" />
@@ -139,7 +137,7 @@ export default function AdminReviews() {
               <p className="text-slate-600 text-sm mb-2">
                 Verified Reviews
               </p>
-              <h3 className="text-4xl font-bold text-green-600">
+              <h3 className="font-serif text-4xl font-medium text-emerald-600">
                 {reviews.filter((r) => r.verified).length}
               </h3>
             </div>
@@ -154,12 +152,12 @@ export default function AdminReviews() {
                 placeholder="Search reviews..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-12 pr-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                className="w-full pl-12 pr-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
               />
             </div>
             <button
               onClick={handleAddReview}
-              className="flex items-center justify-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-all whitespace-nowrap"
+              className="flex items-center justify-center gap-2 px-6 py-2.5 bg-ink hover:bg-ink-soft text-white rounded-lg font-semibold transition-all whitespace-nowrap"
             >
               <Plus size={20} />
               Add Review
@@ -211,7 +209,7 @@ export default function AdminReviews() {
                   <div className="flex gap-2">
                     <button
                       onClick={() => handleEditReview(review)}
-                      className="p-2 rounded-lg hover:bg-blue-50 text-blue-600 hover:text-blue-700 transition-colors"
+                      className="p-2 rounded-lg hover:bg-blue-50 text-ink hover:text-ink-soft transition-colors"
                     >
                       <Edit2 size={18} />
                     </button>
@@ -230,7 +228,7 @@ export default function AdminReviews() {
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
           <div className="w-full max-w-2xl bg-white rounded-lg border border-slate-200 p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6">
+            <h2 className="font-serif text-2xl font-medium text-ink mb-6">
               {editingId ? "Edit Review" : "Add New Review"}
             </h2>
 
@@ -246,7 +244,7 @@ export default function AdminReviews() {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                    className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
                     placeholder="Name"
                   />
                 </div>
@@ -260,11 +258,11 @@ export default function AdminReviews() {
                     onChange={(e) =>
                       setFormData({ ...formData, service: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                    className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
                   >
-                    <option>Essay Writing</option>
-                    <option>Thesis Writing</option>
-                    <option>Research Paper</option>
+                    {SERVICES.map((sv) => (
+                      <option key={sv.slug}>{sv.name}</option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -302,7 +300,7 @@ export default function AdminReviews() {
                   onChange={(e) =>
                     setFormData({ ...formData, content: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
                   placeholder="Enter review content"
                   rows={5}
                 />
@@ -332,7 +330,7 @@ export default function AdminReviews() {
               </button>
               <button
                 onClick={handleSaveReview}
-                className="flex-1 px-6 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-all"
+                className="flex-1 px-6 py-2.5 rounded-lg bg-ink hover:bg-ink-soft text-white font-semibold transition-all"
               >
                 {editingId ? "Update Review" : "Add Review"}
               </button>

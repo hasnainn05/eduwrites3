@@ -45,8 +45,11 @@ export default function MobileBottomNav() {
   const isActive = (path: string) => selectedTab === path;
 
   return (
-    <div className="md:hidden fixed bottom-0 left-1/2 -translate-x-1/2 z-40 w-full max-w-sm px-2">
-      <div className="flex items-center justify-between gap-1 bg-white border border-border rounded-t-2xl shadow-lg h-16 px-1">
+    <nav
+      aria-label="Quick links"
+      className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 backdrop-blur pb-[env(safe-area-inset-bottom)]"
+    >
+      <div className="mx-auto flex h-16 max-w-md items-center justify-between gap-1 px-2">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.path);
@@ -56,14 +59,14 @@ export default function MobileBottomNav() {
               href={item.path}
               onClick={() => setSelectedTab(item.path)}
               className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-2 transition-all duration-300 ${
-                active ? "text-primary -translate-y-1" : "text-gray-400 hover:text-primary"
+                active ? "text-ink" : "text-muted-foreground hover:text-ink"
               }`}
               title={item.label}
             >
-              <Icon size={14} className={active ? "fill-current" : ""} />
+              <Icon size={20} aria-hidden strokeWidth={active ? 2.25 : 1.75} />
               <span
                 className={`whitespace-nowrap ${
-                  active ? "text-[10px] font-bold" : "text-[8px] font-medium"
+                  active ? "text-[11px] font-semibold" : "text-[11px] font-medium"
                 }`}
               >
                 {item.label}
@@ -72,6 +75,6 @@ export default function MobileBottomNav() {
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 }

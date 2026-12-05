@@ -19,8 +19,12 @@ const OrderSchema = new Schema(
     budget: Number,
 
     academicLevel: String,
+    language: String,
     subject: String,
     paperType: String,
+    references: Number,
+    citationStyle: String,
+    writerTier: String,
 
     description: String,
 
@@ -29,6 +33,17 @@ const OrderSchema = new Schema(
         url: String,
         public_id: String,
         filename: String,
+      },
+    ],
+
+    // Finished files uploaded by the team; the student downloads them from
+    // their profile once the order is completed.
+    deliverables: [
+      {
+        url: String,
+        public_id: String,
+        filename: String,
+        uploadedAt: { type: Date, default: Date.now },
       },
     ],
 

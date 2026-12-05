@@ -2,9 +2,8 @@
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import LiveChat from "@/components/LiveChat";
 import MobileBottomNav from "@/client/components/MobileBottomNav";
-import { Canvas3DWrapper } from "@/client/components/Canvas3DWrapper";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { usePathname } from "next/navigation";
 
 export default function LayoutClient({
@@ -14,19 +13,26 @@ export default function LayoutClient({
 }) {
   const pathname = usePathname();
   const isAdminRoute = pathname.startsWith("/admin");
+  // These pages are built from full-width bands, so they manage their own width.
+  const isFullBleed =
+    ["/", "/about", "/contact", "/login", "/signup"].includes(pathname) ||
+    pathname.startsWith("/services/");
 
   return (
-    <div className="light" suppressHydrationWarning>
-      <Canvas3DWrapper />
-      <div className="flex flex-col min-h-screen">
-        {!isAdminRoute && <Header />}
-        <main className="flex-grow mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8 lg:px-10 py-6 sm:py-8 md:py-10 pb-24 md:pb-10 pt-16 md:pt-20">
-          {children}
-        </main>
-        {!isAdminRoute && <Footer />}
-        {!isAdminRoute && <MobileBottomNav />}
-        {!isAdminRoute && <LiveChat />}
-      </div>
+    <div className="flex min-h-screen flex-col bg-background">
+      {!isAdminRoute && <Header />}
+      <main
+        className={
+          isFullBleed
+            ? "w-full flex-grow pt-16"
+            : "mx-auto w-full max-w-6xl flex-grow px-4 pb-16 pt-24 sm:px-6 md:px-8 md:pt-28 lg:px-10"
+        }
+      >
+        {children}
+      </main>
+      {!isAdminRoute && <Footer />}
+      {!isAdminRoute && <MobileBottomNav />}
+      {!isAdminRoute && <WhatsAppFloat />}
     </div>
   );
 }

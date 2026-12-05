@@ -3,7 +3,7 @@ import { WhatsAppLink } from "@/components/WhatsAppIcon";
 export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-9">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-foreground mb-4">
             Privacy Policy
@@ -186,9 +186,9 @@ export default function PrivacyPolicy() {
               <p className="text-foreground/80">
                 <strong>WhatsApp:</strong>{" "}
                 <WhatsAppLink
-                  phoneNumber="13658291551"
+                  phoneNumber="447490324140"
                   className="text-[#25D366] hover:text-[#20BA5B] transition-colors"
-                  displayText="+1 365 8291551"
+                  displayText="+44 7490 324140"
                   iconSize={14}
                 />
               </p>

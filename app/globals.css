@@ -1,5 +1,3 @@
-/** @import must precede all other statements */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -7,75 +5,65 @@
 
 @layer base {
   :root {
-    /* Light Premium Theme - Navy & Gold */
-    --background: 210 20% 96%;
-    --foreground: 215 32% 20%;
+    /* Scholar theme: deep navy ink, gold seal, cool paper */
+    --background: 240 33% 99%;
+    --foreground: 222 29% 15%;
 
-    --card: 40 20% 98%;
-    --card-foreground: 215 32% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 29% 15%;
 
-    --popover: 40 20% 98%;
-    --popover-foreground: 215 32% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 29% 15%;
 
-    --primary: 215 32% 28%;
+    --primary: 220 59% 18%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 48 100% 50%;
-    --secondary-foreground: 215 32% 20%;
+    --secondary: 222 33% 96%;
+    --secondary-foreground: 220 59% 18%;
 
-    --muted: 40 18% 88%;
-    --muted-foreground: 215 12% 50%;
+    --muted: 222 33% 96%;
+    --muted-foreground: 222 14% 41%;
 
-    --accent: 48 97% 52%;
-    --accent-foreground: 215 32% 20%;
+    --accent: 40 65% 48%;
+    --accent-foreground: 220 59% 18%;
 
-    --destructive: 0 84.2% 60.2%;
+    --gold-soft: 41 66% 90%;
+    --ink-soft: 220 44% 31%;
+
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 40 16% 93%;
-    --input: 40 12% 97%;
-    --ring: 215 32% 28%;
+    --border: 225 22% 91%;
+    --input: 225 22% 88%;
+    --ring: 220 59% 18%;
 
-    --radius: 1rem;
+    --radius: 0.5rem;
 
-    --sidebar-background: 220 15% 8%;
+    --sidebar-background: 220 59% 12%;
     --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 215 32% 28%;
+    --sidebar-primary: 220 59% 18%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 48 97% 52%;
-    --sidebar-accent-foreground: 215 32% 20%;
-    --sidebar-border: 220 20% 22%;
-    --sidebar-ring: 215 32% 28%;
+    --sidebar-accent: 40 65% 48%;
+    --sidebar-accent-foreground: 220 59% 18%;
+    --sidebar-border: 220 30% 24%;
+    --sidebar-ring: 220 59% 18%;
   }
 
-  .light {
-    --background: 210 20% 96%;
-    --foreground: 215 32% 20%;
-    --card: 40 20% 98%;
-    --card-foreground: 215 32% 20%;
-    --popover: 40 20% 98%;
-    --popover-foreground: 215 32% 20%;
-    --primary: 215 32% 28%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 48 100% 50%;
-    --secondary-foreground: 215 32% 20%;
-    --muted: 40 18% 88%;
-    --muted-foreground: 215 12% 50%;
-    --accent: 48 97% 52%;
-    --accent-foreground: 215 32% 20%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 40 16% 93%;
-    --input: 40 12% 97%;
-    --ring: 215 32% 28%;
-    --sidebar-background: 220 15% 8%;
-    --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 215 32% 28%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 48 97% 52%;
-    --sidebar-accent-foreground: 215 32% 20%;
-    --sidebar-border: 220 20% 22%;
-    --sidebar-ring: 215 32% 28%;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--accent));
+    outline-offset: 2px;
   }
 }
 
@@ -449,4 +437,16 @@
 /* Hide global footer on profile page */
 main:has(.profile-layout) ~ footer {
   display: none;
+}
+
+/* Chevron dropdown icon for <select> fields */
+.select-chevron {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a6378' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+  padding-right: 2.25rem;
 }

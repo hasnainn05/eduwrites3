@@ -313,9 +313,6 @@ export function OrderDetail({ order, onBack }: OrderDetailProps) {
             Move to In Progress
           </button>
         )}
-        <button className="flex-1 px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border border-white/10 text-foreground/70 hover:text-foreground hover:bg-white/5 transition-all font-medium text-sm sm:text-base">
-          Send Message
-        </button>
       </div>
     </div>
   );

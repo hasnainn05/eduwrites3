@@ -327,8 +327,8 @@ export default function LandingPage({
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-white/70">
                 Every one holds a PhD and works as an active researcher. Together they cover every
-                subject we write in — from computer science and engineering to nursing, law,
-                psychology and literature.
+                major field we write in — from computer science, engineering and business to
+                medicine, nursing, law and psychology.
               </p>
             </div>
             <dl className="grid grid-cols-3 gap-5 sm:flex sm:gap-10">

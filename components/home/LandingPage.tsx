@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, BadgeCheck, Check, ChevronRight, PenLine, Plus, Star } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, ChevronRight, PenLine, Plus, ShieldCheck, Star } from "lucide-react";
 import { WhatsAppButton } from "@/components/WhatsAppIcon";
 import PriceCalculator from "@/components/home/PriceCalculator";
 import ReviewsGrid from "@/components/home/ReviewsGrid";
@@ -124,7 +124,20 @@ export default function LandingPage({
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
               {intro}
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <p className="mt-6 inline-flex max-w-xl items-center gap-3 rounded-xl border border-[#ff6d1b]/30 bg-[#ff6d1b]/[0.08] py-2.5 pl-2.5 pr-4">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#ff6d1b] text-white">
+                <ShieldCheck size={20} aria-hidden />
+              </span>
+              <span className="leading-tight">
+                <strong className="block text-base font-bold text-ink">
+                  100% Human-Written. Guaranteed.
+                </strong>
+                <span className="text-sm text-muted-foreground">
+                  No AI-generated content — every paper is written by a real expert.
+                </span>
+              </span>
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={
                   calculator

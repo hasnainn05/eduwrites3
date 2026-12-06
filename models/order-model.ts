@@ -25,6 +25,7 @@ const OrderSchema = new Schema(
     references: Number,
     citationStyle: String,
     writerTier: String,
+    assignedWriter: String,
 
     description: String,
 

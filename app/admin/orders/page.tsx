@@ -1,274 +1,242 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { OrderStatusTabs } from "@/client/components/admin/OrderStatusTabs";
-import { OrdersList } from "@/client/components/admin/OrdersList";
-import { useRouter } from "next/navigation";
-import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
-import { StatCard } from "@/components/admin/ui";
-import { CheckCircle2, Clock, Loader2, ShoppingBag } from "lucide-react";
-type TAttachment = {
-  public_id: string;
-  url: string;
-  filename: string;
-  _id: string;
-}
-export interface Order {
-  _id: string;
-  name: string;
-  email: string;
-  service: string;
-  deadline: string;
-  wordCount: number;
-  academicLevel: string;
-  subject: string;
-  paperType: string;
-  // status: "pending" | "in_progress" | "completed";
-  status: "pending" | "in-progress" | "completed" | "cancelled";
-  submittedDate: string;
-  description: string;
-  attachments?: TAttachment[];
-  deliverables?: { url: string; public_id: string; filename: string; uploadedAt?: string }[];
-  budget?: number;
-}
+import { Suspense, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ChevronRight, Inbox, Loader2 } from "lucide-react";
+import { Badge, EmptyState, Panel, SearchInput, adminInput } from "@/components/admin/ui";
+import { DueChip, useNow } from "@/components/admin/orderBits";
+import { cn } from "@/lib/utils";
+import { formatMoney } from "@/lib/orderPricing";
+import {
+  STATUS_META,
+  isActive,
+  loadAdminOrders,
+  orderNo,
+  tierLabel,
+  topicOf,
+  type AdminOrder,
+} from "@/lib/adminOrders";
 
-// const orders = [
-//     {
-//       id: "ORD-20250114-A1B2C",
-//       fullName: "Alex Johnson",
-//       email: "alex.johnson@example.com",
-//       service: "Essay Writing",
-//       deadline: "2025-02-15",
-//       wordCount: 3000,
-//       academicLevel: "Undergraduate",
-//       subject: "Literature",
-//       paperType: "Research Paper",
-//       status: "pending",
-//       submittedDate: "2025-01-14",
-//       description:
-//         "Need a comprehensive essay on Shakespeare's impact on modern literature. Should include historical context and modern interpretations. Please ensure proper citations and academic tone.",
-//       attachments: ["requirements.pdf"],
-//       price: 299,
-//     },
-//     {
-//       id: "ORD-20250113-D3E4F",
-//       fullName: "Sarah Chen",
-//       email: "sarah.chen@example.com",
-//       service: "Thesis Writing",
-//       deadline: "2025-03-20",
-//       wordCount: 10000,
-//       academicLevel: "Master's",
-//       subject: "Computer Science",
-//       paperType: "Thesis",
-//       status: "pending",
-//       submittedDate: "2025-01-13",
-//       description:
-//         "Machine Learning application in healthcare systems. Need comprehensive research and original insights. Must include literature review, methodology, and case studies.",
-//       attachments: ["outline.docx", "references.xlsx"],
-//       price: 899,
-//     },
-//     {
-//       id: "ORD-20250112-G5H6I",
-//       fullName: "Michael Rodriguez",
-//       email: "m.rodriguez@example.com",
-//       service: "Proofreading & Editing",
-//       deadline: "2025-02-10",
-//       wordCount: 5000,
-//       academicLevel: "PhD",
-//       subject: "Physics",
-//       paperType: "Journal Article",
-//       status: "pending",
-//       submittedDate: "2025-01-12",
-//       description:
-//         "Proofread and edit research paper before submission to peer-reviewed journal. Focus on clarity, technical accuracy, and academic writing standards.",
-//       attachments: ["manuscript.pdf"],
-//       price: 199,
-//     },
-//     {
-//       id: "ORD-20250111-J7K8L",
-//       fullName: "Emily Thompson",
-//       email: "emily.t@example.com",
-//       service: "Assignment Writing",
-//       deadline: "2025-02-08",
-//       wordCount: 2500,
-//       academicLevel: "High School",
-//       subject: "History",
-//       paperType: "Assignment",
-//       status: "pending",
-//       submittedDate: "2025-01-11",
-//       description:
-//         "Help with history assignment on World War II. Multiple sources required with proper bibliography. Should cover causes, major events, and consequences.",
-//       attachments: [],
-//       price: 149,
-//     },
-//     {
-//       id: "ORD-20250110-M9N0O",
-//       fullName: "David Park",
-//       email: "david.park@example.com",
-//       service: "Research Paper",
-//       deadline: "2025-02-05",
-//       wordCount: 7500,
-//       academicLevel: "Undergraduate",
-//       subject: "Environmental Science",
-//       paperType: "Research Paper",
-//       status: "in_progress",
-//       submittedDate: "2025-01-10",
-//       description:
-//         "Research paper on climate change impacts on marine ecosystems. Need data analysis and current research findings.",
-//       attachments: ["guidelines.pdf"],
-//       price: 499,
-//     },
-//     {
-//       id: "ORD-20250109-P1Q2R",
-//       fullName: "Jessica Lee",
-//       email: "jessica.lee@example.com",
-//       service: "Dissertation Writing",
-//       deadline: "2025-01-25",
-//       wordCount: 15000,
-//       academicLevel: "PhD",
-//       subject: "Psychology",
-//       paperType: "Dissertation",
-//       status: "in_progress",
-//       submittedDate: "2025-01-09",
-//       description:
-//         "PhD dissertation on behavioral psychology and decision-making. Comprehensive research with original theory.",
-//       attachments: ["proposal.docx"],
-//       price: 1299,
-//     },
-//     {
-//       id: "ORD-20250108-S3T4U",
-//       fullName: "Robert Williams",
-//       email: "robert.w@example.com",
-//       service: "Essay Writing",
-//       deadline: "2025-01-20",
-//       wordCount: 4000,
-//       academicLevel: "Undergraduate",
-//       subject: "Economics",
-//       paperType: "Essay",
-//       status: "completed",
-//       submittedDate: "2025-01-08",
-//       description: "Essay on supply and demand dynamics in modern markets.",
-//       attachments: [],
-//       price: 299,
-//     },
-//     {
-//       id: "ORD-20250107-V5W6X",
-//       fullName: "Lisa Anderson",
-//       email: "lisa.anderson@example.com",
-//       service: "Proofreading & Editing",
-//       deadline: "2025-01-18",
-//       wordCount: 6000,
-//       academicLevel: "Master's",
-//       subject: "Business",
-//       paperType: "Case Study",
-//       status: "completed",
-//       submittedDate: "2025-01-07",
-//       description: "Proofread MBA case study on corporate strategy.",
-//       attachments: ["manuscript.pdf"],
-//       price: 249,
-//     },
-//   ]
+type Filter = "all" | "active" | "pending" | "in-progress" | "completed" | "cancelled";
+type Sort = "deadline" | "newest" | "price";
 
-export default function AdminOrders() {
-  const [activeStatus, setActiveStatus] = useState<
-    "pending" | "in-progress" | "completed" | "cancelled"
-  >("pending");
-  const [allOrders, setAllOrders] = useState<Order[]>([]);
-  const [loading, setLoading] = useState<boolean>(false)
+const FILTERS: { id: Filter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "active", label: "Active" },
+  { id: "pending", label: "Pending" },
+  { id: "in-progress", label: "In progress" },
+  { id: "completed", label: "Completed" },
+  { id: "cancelled", label: "Cancelled" },
+];
+
+const matches = (o: AdminOrder, f: Filter) =>
+  f === "all" ? true : f === "active" ? isActive(o) : o.status === f;
+
+function OrdersInner() {
+  const params = useSearchParams();
   const router = useRouter();
-  
+  const initial = (params.get("status") as Filter) || "all";
+  const [filter, setFilter] = useState<Filter>(FILTERS.some((f) => f.id === initial) ? initial : "all");
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<Sort>("deadline");
+  const [orders, setOrders] = useState<AdminOrder[]>([]);
+  const [loading, setLoading] = useState(true);
+  const now = useNow();
 
-  // useEffect(() => {
-  //   const storedOrders = getOrders();
-  //   if (storedOrders.length > 0) {
-  //     setAllOrders(storedOrders);
-  //   }
-  // }, []);
-  
   useEffect(() => {
-    const fetchOrders = async () => {
-      try {
-        const res = await fetch("/api/orders/admin", {
-          credentials: "include",
-        });
+    loadAdminOrders().then(({ data }) => {
+      setOrders(data);
+      setLoading(false);
+    });
+  }, []);
 
-        if (res.status === 401 || res.status === 403) {
-          if (DEMO_BYPASS_AUTH) return;
-          router.replace("/login");
-          return;
-        }
-
-        const data = await res.json();
-        if (Array.isArray(data)) setAllOrders(data);
-      } catch (error) {
-        console.error("Failed to fetch orders", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchOrders();
-  }, [router]);
-
-  const handleStatusChange = (
-    orderId: string,
-    newStatus: "pending" | "in-progress" | "completed" | "cancelled",
-  ) => {
-    const updatedOrders = allOrders.map((order) =>
-      order._id === orderId ? { ...order, status: newStatus } : order,
-    );
-    setAllOrders(updatedOrders);
+  const pickFilter = (f: Filter) => {
+    setFilter(f);
+    router.replace(f === "all" ? "/admin/orders" : `/admin/orders?status=${f}`, { scroll: false });
   };
 
-  const filteredOrders = allOrders
-    .filter((order) => order.status === activeStatus)
-    .sort(
-      (a, b) =>
-        new Date(b.submittedDate).getTime() -
-        new Date(a.submittedDate).getTime(),
-    );
-
-  const stats = {
-    pending: allOrders.filter((o) => o.status === "pending").length,
-    in_progress: allOrders.filter((o) => o.status === "in-progress").length,
-    completed: allOrders.filter((o) => o.status === "completed").length,
-    total: allOrders.length,
-  };
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return orders
+      .filter((o) => matches(o, filter))
+      .filter((o) =>
+        !q
+          ? true
+          : [orderNo(o._id), o.fullName, o.email, o.paperType, o.subject, topicOf(o), o.assignedWriter]
+              .filter(Boolean)
+              .some((v) => String(v).toLowerCase().includes(q)),
+      )
+      .sort((a, b) => {
+        if (sort === "price") return (b.budget || 0) - (a.budget || 0);
+        if (sort === "newest") return (b.createdAt ?? "").localeCompare(a.createdAt ?? "");
+        // Deadline: active orders first (soonest), then the rest (most recent).
+        const aa = isActive(a) ? 0 : 1;
+        const bb = isActive(b) ? 0 : 1;
+        if (aa !== bb) return aa - bb;
+        const d = new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
+        return aa === 0 ? d : -d;
+      });
+  }, [orders, filter, query, sort]);
 
   return (
-    <div className="space-y-6 p-4 sm:p-6">
-      {/* Page Header */}
+    <div className="space-y-5 p-4 sm:p-6">
       <div>
         <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Orders</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Review, progress and complete every customer order.
+          Search, filter and open any order to manage it.
         </p>
       </div>
 
-      {/* Stats Overview */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label="Total orders" value={stats.total} icon={ShoppingBag} accent="ink" />
-        <StatCard label="Pending" value={stats.pending} icon={Clock} accent="amber" />
-        <StatCard label="In progress" value={stats.in_progress} icon={Loader2} accent="blue" />
-        <StatCard label="Completed" value={stats.completed} icon={CheckCircle2} accent="green" />
-      </div>
+      <Panel className="overflow-hidden">
+        {/* Toolbar */}
+        <div className="flex flex-col gap-3 border-b border-border p-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="-mx-1 flex gap-1 overflow-x-auto px-1">
+            {FILTERS.map((f) => {
+              const count = orders.filter((o) => matches(o, f.id)).length;
+              const on = filter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  onClick={() => pickFilter(f.id)}
+                  className={cn(
+                    "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors",
+                    on ? "bg-[#3d5afe] text-white" : "text-muted-foreground hover:bg-secondary hover:text-ink",
+                  )}
+                >
+                  {f.label}
+                  <span className={cn("rounded-full px-1.5 text-xs tabular-nums", on ? "bg-white/20" : "bg-secondary")}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="flex gap-2">
+            <div className="min-w-0 flex-1 lg:w-72">
+              <SearchInput value={query} onChange={setQuery} placeholder="Search order, customer, topic…" />
+            </div>
+            <select
+              aria-label="Sort orders"
+              value={sort}
+              onChange={(e) => setSort(e.target.value as Sort)}
+              className={cn(adminInput, "select-chevron w-auto py-2.5")}
+            >
+              <option value="deadline">Deadline</option>
+              <option value="newest">Newest</option>
+              <option value="price">Price</option>
+            </select>
+          </div>
+        </div>
 
-      {/* Orders Section */}
-      <div className="overflow-hidden rounded-xl border border-border bg-white">
-        {/* Tabs */}
-        <OrderStatusTabs
-          activeStatus={activeStatus}
-          onStatusChange={setActiveStatus}
-          stats={stats}
-        />
+        {loading ? (
+          <div className="flex h-48 items-center justify-center text-muted-foreground">
+            <Loader2 className="animate-spin" />
+          </div>
+        ) : visible.length === 0 ? (
+          <EmptyState icon={Inbox} title="No orders found" description="Try another filter or search term." />
+        ) : (
+          <>
+            {/* Desktop table */}
+            <table className="hidden w-full text-sm md:table">
+              <thead>
+                <tr className="border-b border-border bg-secondary/50 text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <th className="px-5 py-3 font-semibold">Order</th>
+                  <th className="px-3 py-3 font-semibold">Customer</th>
+                  <th className="px-3 py-3 font-semibold">Writer</th>
+                  <th className="px-3 py-3 font-semibold">Deadline</th>
+                  <th className="px-3 py-3 font-semibold">Status</th>
+                  <th className="px-3 py-3 text-right font-semibold">Price</th>
+                  <th className="w-10" />
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {visible.map((o) => (
+                  <tr
+                    key={o._id}
+                    onClick={() => router.push(`/admin/orders/${o._id}`)}
+                    className="cursor-pointer transition-colors hover:bg-secondary/60"
+                  >
+                    <td className="max-w-[18rem] px-5 py-3.5">
+                      <Link
+                        href={`/admin/orders/${o._id}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="block truncate font-semibold text-ink hover:text-[#3d5afe]"
+                      >
+                        {o.paperType || o.service}
+                      </Link>
+                      <p className="truncate text-xs text-muted-foreground">
+                        {orderNo(o._id)} · {topicOf(o) || o.subject}
+                      </p>
+                    </td>
+                    <td className="px-3 py-3.5">
+                      <p className="font-medium text-ink">{o.fullName || "—"}</p>
+                      <p className="text-xs text-muted-foreground">{o.email}</p>
+                    </td>
+                    <td className="px-3 py-3.5">
+                      <p className={cn("text-ink", !o.assignedWriter && "text-muted-foreground")}>
+                        {o.assignedWriter || "Unassigned"}
+                      </p>
+                      <p className="text-xs text-muted-foreground">{tierLabel(o.writerTier)}</p>
+                    </td>
+                    <td className="px-3 py-3.5">
+                      {isActive(o) ? (
+                        <DueChip deadline={o.deadline} now={now} />
+                      ) : (
+                        <span className="text-xs text-muted-foreground">
+                          {new Date(o.deadline).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-3 py-3.5">
+                      <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
+                    </td>
+                    <td className="px-3 py-3.5 text-right font-semibold text-ink tabular-nums">
+                      {formatMoney(o.budget || 0)}
+                    </td>
+                    <td className="pr-4 text-muted-foreground">
+                      <ChevronRight size={16} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
 
-        {/* Orders List */}
-        <OrdersList
-          orders={filteredOrders}
-          onStatusChange={handleStatusChange}
-          status={activeStatus}
-        />
-      </div>
+            {/* Mobile cards */}
+            <ul className="divide-y divide-border md:hidden">
+              {visible.map((o) => (
+                <li key={o._id}>
+                  <Link href={`/admin/orders/${o._id}`} className="block px-4 py-3.5 hover:bg-secondary/60">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate font-semibold text-ink">{o.paperType || o.service}</p>
+                        <p className="truncate text-xs text-muted-foreground">
+                          {orderNo(o._id)} · {o.fullName}
+                        </p>
+                      </div>
+                      <span className="shrink-0 font-semibold text-ink tabular-nums">
+                        {formatMoney(o.budget || 0)}
+                      </span>
+                    </div>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
+                      {isActive(o) && <DueChip deadline={o.deadline} now={now} />}
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Panel>
     </div>
+  );
+}
+
+export default function AdminOrdersPage() {
+  return (
+    <Suspense fallback={null}>
+      <OrdersInner />
+    </Suspense>
   );
 }

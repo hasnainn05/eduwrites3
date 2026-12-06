@@ -32,13 +32,14 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
       { label: "All orders", href: "/admin/orders", icon: ListOrdered, status: "" },
     ],
   },
-  {
-    title: "Account",
-    items: [{ label: "Settings", href: "/admin/settings", icon: Settings }],
-  },
 ];
 
-export const ADMIN_NAV: AdminNavItem[] = ADMIN_NAV_SECTIONS.flatMap((s) => s.items);
+/** Pinned to the bottom of the sidebar. */
+export const ADMIN_NAV_FOOTER: AdminNavItem[] = [
+  { label: "Settings", href: "/admin/settings", icon: Settings },
+];
+
+export const ADMIN_NAV: AdminNavItem[] = [...ADMIN_NAV_SECTIONS.flatMap((s) => s.items), ...ADMIN_NAV_FOOTER];
 
 /** Is this nav item the current page? Order items also compare ?status=. */
 export function isNavActive(item: AdminNavItem, pathname: string, status: string | null) {

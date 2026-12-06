@@ -4,7 +4,24 @@ import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useSearchParams } from "next/navigation";
-import { ADMIN_NAV_SECTIONS, isNavActive } from "@/client/components/admin/nav";
+import { ADMIN_NAV_FOOTER, ADMIN_NAV_SECTIONS, isNavActive, type AdminNavItem } from "@/client/components/admin/nav";
+
+function NavLink({ item, active }: { item: AdminNavItem; active: boolean }) {
+  const Icon = item.icon;
+  return (
+    <Link
+      href={item.href}
+      aria-current={active ? "page" : undefined}
+      className={`relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+        active ? "bg-white/[0.08] text-white" : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-200"
+      }`}
+    >
+      {active && <span className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-slate-300" aria-hidden />}
+      <Icon size={18} className={active ? "text-white" : "text-slate-500"} />
+      <span>{item.label}</span>
+    </Link>
+  );
+}
 
 function SidebarNav() {
   const pathname = usePathname();
@@ -21,31 +38,24 @@ function SidebarNav() {
           )}
           <div className="space-y-1">
             {section.items.map((item) => {
-              const Icon = item.icon;
-              const active = isNavActive(item, pathname, status);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                    active
-                      ? "bg-white/[0.08] text-white"
-                      : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-200"
-                  }`}
-                >
-                  {active && (
-                    <span className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-slate-300" aria-hidden />
-                  )}
-                  <Icon size={18} className={active ? "text-white" : "text-slate-500"} />
-                  <span>{item.label}</span>
-                </Link>
-              );
+              return <NavLink key={item.href} item={item} active={isNavActive(item, pathname, status)} />;
             })}
           </div>
         </div>
       ))}
     </nav>
+  );
+}
+
+function SidebarFooter() {
+  const pathname = usePathname();
+  const status = useSearchParams().get("status");
+  return (
+    <div className="flex-shrink-0 space-y-1 border-t border-white/5 px-3 py-3">
+      {ADMIN_NAV_FOOTER.map((item) => (
+        <NavLink key={item.href} item={item} active={isNavActive(item, pathname, status)} />
+      ))}
+    </div>
   );
 }
 
@@ -62,6 +72,7 @@ export function AdminSidebar() {
 
       <Suspense fallback={<div className="flex-1" />}>
         <SidebarNav />
+        <SidebarFooter />
       </Suspense>
     </div>
   );

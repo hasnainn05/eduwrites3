@@ -23,7 +23,7 @@ import { useNow } from "@/components/admin/orderBits";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { cn, getAvatar } from "@/lib/utils";
 import { LANGUAGES, formatMoney, wordsFor } from "@/lib/orderPricing";
-import { writers } from "@/lib/homeContent";
+import { loadWriters, type Writer } from "@/lib/adminWriters";
 import {
   STATUS_META,
   citationLabel,
@@ -129,6 +129,11 @@ export default function AdminOrderDetail() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);
   const [writer, setWriter] = useState("");
+  const [writerList, setWriterList] = useState<Writer[]>([]);
+
+  useEffect(() => {
+    loadWriters().then(({ data }) => setWriterList(data));
+  }, []);
 
   useEffect(() => {
     loadAdminOrder(id).then(({ data, demo }) => {
@@ -425,9 +430,14 @@ export default function AdminOrderDetail() {
           </Panel>
 
           <Panel className="p-5">
-            <label htmlFor="assign-writer" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Assigned writer
-            </label>
+            <div className="flex items-center justify-between">
+              <label htmlFor="assign-writer" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Assigned writer
+              </label>
+              <Link href="/admin/settings#writers" className="text-xs font-semibold text-[#3d5afe] hover:underline">
+                Manage writers
+              </Link>
+            </div>
             <select
               id="assign-writer"
               value={writer}
@@ -435,11 +445,18 @@ export default function AdminOrderDetail() {
               className={cn(adminInput, "select-chevron mt-2")}
             >
               <option value="">Unassigned</option>
-              {writers.map((w) => (
-                <option key={w.name} value={w.name}>
-                  {w.name} — {w.degree.replace(/^PhD,\s*/, "")}
-                </option>
-              ))}
+              {/* Keep a writer who was assigned earlier but has since been removed. */}
+              {order.assignedWriter && !writerList.some((w) => w.name === order.assignedWriter) && (
+                <option value={order.assignedWriter}>{order.assignedWriter}</option>
+              )}
+              {writerList
+                .filter((w) => w.active || w.name === order.assignedWriter)
+                .map((w) => (
+                  <option key={w._id} value={w.name}>
+                    {w.name}
+                    {w.degree ? ` — ${w.degree.replace(/^PhD,\s*/, "")}` : ""}
+                  </option>
+                ))}
             </select>
             <button
               disabled={saving !== null || writer === (order.assignedWriter ?? "")}

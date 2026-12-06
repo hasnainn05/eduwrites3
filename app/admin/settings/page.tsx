@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { Eye, EyeOff, KeyRound, Loader2, ShieldCheck, Trash2, UserPlus, UserRound } from "lucide-react";
+import { Eye, EyeOff, KeyRound, Loader2, PenLine, ShieldCheck, Trash2, UserPlus, UserRound } from "lucide-react";
+import WritersManager from "@/components/admin/WritersManager";
 import { Badge, Panel, adminInput, adminLabel } from "@/components/admin/ui";
 import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
 import { cn, getAvatar } from "@/lib/utils";
@@ -20,6 +21,13 @@ const DEMO_ACCOUNT: Account = {
 const DEMO_ADMINS: AdminRow[] = [
   { _id: "demo-admin", name: "Demo Admin", email: "admin@eduwrites.com", role: "super_admin", createdAt: "2026-01-10T09:00:00Z" },
   { _id: "demo-admin-2", name: "Support Team", email: "support@eduwrites.com", role: "admin", createdAt: "2026-06-02T12:00:00Z" },
+];
+
+type Tab = "account" | "writers" | "admins";
+const TABS: { id: Tab; label: string }[] = [
+  { id: "account", label: "My account" },
+  { id: "writers", label: "Writers" },
+  { id: "admins", label: "Admin users" },
 ];
 
 const roleLabel = (r: string) => (r === "super_admin" ? "Super admin" : "Admin");
@@ -110,6 +118,17 @@ export default function AdminSettings() {
   const [admins, setAdmins] = useState<AdminRow[]>([]);
   const [meId, setMeId] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
+  const [tab, setTab] = useState<Tab>("account");
+
+  // Open a tab from the URL hash (e.g. /admin/settings#writers).
+  useEffect(() => {
+    const h = window.location.hash.replace("#", "") as Tab;
+    if (TABS.some((t) => t.id === h)) setTab(h);
+  }, []);
+  const pickTab = (t: Tab) => {
+    setTab(t);
+    history.replaceState(null, "", `#${t}`);
+  };
 
   const [name, setName] = useState("");
   const [pw, setPw] = useState({ current: "", next: "", confirm: "" });
@@ -244,9 +263,33 @@ export default function AdminSettings() {
     <div className="space-y-5 p-4 sm:p-6">
       <div>
         <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Settings</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Your account, password and who can use the admin panel.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Your account, your writers and who can use the admin panel.</p>
       </div>
 
+      <div role="tablist" aria-label="Settings" className="flex gap-1 border-b border-border">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            role="tab"
+            aria-selected={tab === t.id}
+            onClick={() => pickTab(t.id)}
+            className={cn(
+              "-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors",
+              tab === t.id ? "border-slate-900 text-slate-900" : "border-transparent text-slate-500 hover:text-slate-900",
+            )}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "writers" && (
+        <Card icon={PenLine} title="Writers" description="Add your writers here, then assign them to orders from each order's page.">
+          <WritersManager />
+        </Card>
+      )}
+
+      {tab === "account" && (
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         {/* My account */}
         <Card icon={UserRound} title="My account" description="Your name as other admins see it.">
@@ -315,7 +358,10 @@ export default function AdminSettings() {
         </Card>
       </div>
 
+      )}
+
       {/* Admins */}
+      {tab === "admins" && (
       <Card icon={ShieldCheck} title="Admin users" description="Everyone here can open the admin panel and manage orders.">
         <ul className="divide-y divide-border rounded-lg border border-border">
           {admins.map((a) => (
@@ -370,6 +416,7 @@ export default function AdminSettings() {
           </div>
         </div>
       </Card>
+      )}
     </div>
   );
 }

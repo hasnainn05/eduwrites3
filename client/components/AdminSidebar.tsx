@@ -2,28 +2,11 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
-import { ExternalLink, LogOut } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { ADMIN_NAV } from "@/client/components/admin/nav";
 
 export function AdminSidebar() {
   const pathname = usePathname();
-  const [loading, setLoading] = useState(false);
-  const router = useRouter();
-
-  const handleLogout = async () => {
-    try {
-      setLoading(true);
-      await fetch("/api/auth/logout", { method: "POST" });
-      router.replace("/login");
-    } catch (err) {
-      console.log("Error : ", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const isActive = (href: string) =>
     href === "/admin/services" ? pathname.startsWith(href) : pathname === href;
 
@@ -59,21 +42,6 @@ export function AdminSidebar() {
         })}
       </nav>
 
-      {/* Footer */}
-      <div className="flex-shrink-0 space-y-2 border-t border-white/5 p-4">
-        <Link
-          href="/"
-          className="flex items-center justify-center gap-2 rounded-full bg-[#3d5afe] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#3246e8]"
-        >
-          <ExternalLink size={16} /> Go to Homepage
-        </Link>
-        <button
-          onClick={handleLogout}
-          className="flex w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-red-500/10 hover:text-red-400"
-        >
-          <LogOut size={16} /> {loading ? "Logging out…" : "Log out"}
-        </button>
-      </div>
     </div>
   );
 }

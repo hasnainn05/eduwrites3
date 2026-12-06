@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   AlarmClock,
-  ArrowRight,
   CircleAlert,
   Loader2,
   ShoppingBag,
@@ -97,22 +96,6 @@ export default function AdminDashboard() {
 
   return (
     <div className="space-y-6 p-4 sm:p-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Dashboard</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {new Date(now).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })} ·
-            what needs your attention today.
-          </p>
-        </div>
-        <Link
-          href="/admin/orders"
-          className="inline-flex items-center gap-2 self-start rounded-md bg-[#3d5afe] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#3246e8] sm:self-auto"
-        >
-          All orders <ArrowRight size={15} />
-        </Link>
-      </div>
-
       {/* KPIs */}
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <StatCard
@@ -127,9 +110,9 @@ export default function AdminDashboard() {
         <StatCard label="Overdue" value={m.overdue.length} hint={m.overdue.length ? "Past the deadline" : "All on schedule"} icon={CircleAlert} accent="red" />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         {/* Deadline queue */}
-        <Panel className="xl:col-span-2">
+        <Panel className="min-w-0 xl:col-span-2">
           <div className="flex items-center justify-between border-b border-border px-5 py-4">
             <div>
               <h2 className="font-serif text-lg font-medium text-ink">Deadline queue</h2>
@@ -147,9 +130,9 @@ export default function AdminDashboard() {
                 <li key={o._id}>
                   <Link
                     href={`/admin/orders/${o._id}`}
-                    className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-secondary/60"
+                    className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 transition-colors hover:bg-secondary/60"
                   >
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 flex-1 basis-full sm:basis-0">
                       <p className="truncate text-sm font-semibold text-ink">
                         {o.paperType || o.service}{" "}
                         <span className="font-normal text-muted-foreground">{orderNo(o._id)}</span>
@@ -195,9 +178,9 @@ export default function AdminDashboard() {
         </Panel>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         {/* Recent orders */}
-        <Panel className="overflow-hidden xl:col-span-2">
+        <Panel className="min-w-0 overflow-hidden xl:col-span-2">
           <div className="flex items-center justify-between border-b border-border px-5 py-4">
             <h2 className="font-serif text-lg font-medium text-ink">Recent orders</h2>
             <Link href="/admin/orders" className="text-sm font-semibold text-[#3d5afe] hover:underline">

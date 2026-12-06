@@ -45,12 +45,6 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <AdminTopbar />
 
-        {DEMO_BYPASS_AUTH && (
-          <div className="flex-shrink-0 border-b border-amber-100 bg-amber-50 px-4 py-1.5 text-center text-xs font-medium text-amber-700 sm:px-6">
-            Demo mode — no login required
-          </div>
-        )}
-
         {/* Only the content scrolls */}
         <main className="flex-1 overflow-y-auto bg-[#f6f8fb] pb-20 md:pb-6">{children}</main>
       </div>

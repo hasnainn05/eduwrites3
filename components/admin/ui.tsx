@@ -55,15 +55,15 @@ export function StatCard({
   accent?: keyof typeof accentMap;
 }) {
   return (
-    <Panel className="p-5">
+    <Panel className="min-w-0 p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-muted-foreground">{label}</p>
-          <p className="mt-2 font-serif text-3xl font-medium text-ink tabular-nums">{value}</p>
+          <p className="text-sm font-medium leading-snug text-muted-foreground">{label}</p>
+          <p className="mt-2 break-words font-serif text-2xl font-medium text-ink tabular-nums sm:text-3xl">{value}</p>
           {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
         </div>
         {Icon && (
-          <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", accentMap[accent])}>
+          <span className={cn("hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg sm:flex", accentMap[accent])}>
             <Icon size={18} />
           </span>
         )}

@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
 import { DEMO_ADMIN, DEMO_BYPASS_AUTH, DEMO_USER } from "@/lib/demoAuth";
 import AuthShell, {
+  AppleButton,
   GoogleButton,
   OrDivider,
   inputClass,
@@ -22,6 +23,17 @@ export default function Login() {
   const [error, setError] = useState("");
   const router = useRouter();
   const { setUser } = useUserContext();
+
+  // Show a message when Apple sign-in sends the visitor back with an error.
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("error");
+    const messages: Record<string, string> = {
+      apple_unavailable: "Sign in with Apple isn't available yet. Please use Google or your email.",
+      apple_failed: "We couldn't sign you in with Apple. Please try again.",
+      apple_cancelled: "Apple sign-in was cancelled.",
+    };
+    if (code && messages[code]) setError(messages[code]);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,7 +104,16 @@ export default function Login() {
         </button>
       )}
 
-      <GoogleButton onClick={() => (window.location.href = "/api/auth/google")} disabled={isLoading} />
+      <div className="space-y-3">
+        <GoogleButton onClick={() => (window.location.href = "/api/auth/google")} disabled={isLoading} />
+        <AppleButton
+          onClick={() => {
+            const next = safeNext();
+            window.location.href = `/api/auth/apple${next ? `?next=${encodeURIComponent(next)}` : ""}`;
+          }}
+          disabled={isLoading}
+        />
+      </div>
       <OrDivider />
 
       <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>

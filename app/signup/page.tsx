@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
 import AuthShell, {
+  AppleButton,
   GoogleButton,
   OrDivider,
   inputClass,
@@ -73,7 +74,7 @@ export default function Signup() {
     <AuthShell
       eyebrow="Create your account"
       title="Join EduWrites"
-      subtitle="One account for all your orders, files and messages with your writer."
+      subtitle="One account for all your orders, deadlines and finished files."
       footer={
         <>
           Already have an account?{" "}
@@ -83,7 +84,16 @@ export default function Signup() {
         </>
       }
     >
-      <GoogleButton onClick={() => (window.location.href = "/api/auth/google")} disabled={isLoading} />
+      <div className="space-y-3">
+        <GoogleButton onClick={() => (window.location.href = "/api/auth/google")} disabled={isLoading} />
+        <AppleButton
+          onClick={() => {
+            const next = safeNext();
+            window.location.href = `/api/auth/apple${next ? `?next=${encodeURIComponent(next)}` : ""}`;
+          }}
+          disabled={isLoading}
+        />
+      </div>
       <OrDivider />
 
       <form onSubmit={handleSubmit} className="space-y-5">

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Eye, EyeOff, X } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
 import { DEMO_BYPASS_AUTH, DEMO_USER } from "@/lib/demoAuth";
-import { GoogleButton, OrDivider, inputClass, labelClass } from "@/components/auth/AuthShell";
+import { AppleButton, GoogleButton, OrDivider, inputClass, labelClass } from "@/components/auth/AuthShell";
 
 /**
  * A log-in dialog shown inline when a signed-out visitor tries to pay for an
@@ -107,10 +107,16 @@ export default function LoginModal({
         </p>
 
         <div className="mt-6">
-          <GoogleButton
-            onClick={() => (window.location.href = "/api/auth/google")}
-            disabled={isLoading}
-          />
+          <div className="space-y-3">
+            <GoogleButton
+              onClick={() => (window.location.href = "/api/auth/google")}
+              disabled={isLoading}
+            />
+            <AppleButton
+              onClick={() => (window.location.href = "/api/auth/apple?next=/order")}
+              disabled={isLoading}
+            />
+          </div>
           <OrDivider />
 
           <form onSubmit={handleSubmit} className="space-y-4">

@@ -12,10 +12,12 @@ const UserSchema = new Schema(
     password: { type: String, required: false },
     provider: {
       type: String,
-      enum: ["local", "google"],
+      enum: ["local", "google", "apple"],
       default: "local",
     },
     avatar: String,
+    // Apple's stable user ID ("sub"), for Sign in with Apple.
+    appleId: { type: String, index: true, sparse: true },
     role: {
       type: String,
       enum: ["user", "admin", "super_admin"],

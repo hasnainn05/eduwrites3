@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileBottomNav from "@/client/components/MobileBottomNav";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import { PricingProvider } from "@/lib/pricingClient";
 import { usePathname } from "next/navigation";
 
 export default function LayoutClient({
@@ -19,6 +20,7 @@ export default function LayoutClient({
     pathname.startsWith("/services/");
 
   return (
+    <PricingProvider>
     <div className="flex min-h-screen flex-col bg-background">
       {!isAdminRoute && <Header />}
       <main
@@ -34,5 +36,6 @@ export default function LayoutClient({
       {!isAdminRoute && <MobileBottomNav />}
       {!isAdminRoute && <WhatsAppFloat />}
     </div>
+    </PricingProvider>
   );
 }

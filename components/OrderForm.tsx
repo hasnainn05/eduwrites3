@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
 import LoginModal from "@/components/LoginModal";
+import { usePrices } from "@/lib/pricingClient";
 import { cn } from "@/lib/utils";
 import {
   CITATION_STYLES,
@@ -223,6 +224,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   const words = wordsFor(form.pages, form.singleSpaced);
   const pagesLabel = `${form.pages} ${form.pages === 1 ? "page" : "pages"}`;
 
+  const { prices, ready: pricesReady } = usePrices();
   const { full, price } = useMemo(
     () =>
       calculatePrice({
@@ -232,8 +234,9 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         singleSpaced: form.singleSpaced,
         deadlineFactor,
         writerTier: form.writerTier,
+        prices,
       }),
-    [form.type, form.level, form.pages, form.singleSpaced, deadlineFactor, form.writerTier],
+    [form.type, form.level, form.pages, form.singleSpaced, deadlineFactor, form.writerTier, prices],
   );
   const tierLabel = WRITER_TIERS.find((t) => t.value === form.writerTier)?.label ?? "";
 
@@ -926,7 +929,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
             <div>
               <p className="text-xs uppercase tracking-wide text-muted-foreground">Estimated total</p>
-              <p className="font-serif text-3xl font-medium text-ink tabular-nums">
+              <p className={cn("font-serif text-3xl font-medium text-ink tabular-nums", !pricesReady && "animate-pulse text-transparent [&>*]:hidden rounded bg-secondary")}>
                 {formatMoney(price)}
                 {full !== price && (
                   <span className="ml-2 text-base text-muted-foreground line-through">{formatMoney(full)}</span>
@@ -955,7 +958,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                 <button
                   type="button"
                   onClick={submit}
-                  disabled={submitting}
+                  disabled={submitting || !pricesReady}
                   className="inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors bg-[#ff6d1b] text-white hover:bg-[#f05f0e] disabled:opacity-60"
                 >
                   {submitting && (
@@ -1011,7 +1014,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
             </ul>
             <div className="mt-5 flex items-baseline justify-between border-t border-dashed border-border pt-5">
               <span className="text-sm text-muted-foreground">Estimated total</span>
-              <span className="font-serif text-3xl font-medium text-ink tabular-nums">{formatMoney(price)}</span>
+              <span className={cn("font-serif text-3xl font-medium text-ink tabular-nums", !pricesReady && "animate-pulse rounded bg-secondary text-transparent")}>{formatMoney(price)}</span>
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
               Secure checkout on the next step. We confirm every detail before work starts.

@@ -48,9 +48,16 @@ export async function connectDB() {
   if (cached.conn) return cached.conn;
 
   if (!cached.promise) {
-    cached.promise = mongoose.connect(MONGODB_URI);
+    // Fail fast instead of hanging for 30s when the database is unreachable.
+    cached.promise = mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
   }
 
-  cached.conn = await cached.promise;
+  try {
+    cached.conn = await cached.promise;
+  } catch (err) {
+    // Don't cache a failed connection: the next request should retry.
+    cached.promise = null;
+    throw err;
+  }
   return cached.conn;
 }

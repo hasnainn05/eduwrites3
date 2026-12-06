@@ -7,7 +7,7 @@ import { ADMIN_NAV, isNavActive } from "@/client/components/admin/nav";
 
 // Bottom bar on phones: Dashboard + the main order views. Cancelled orders
 // and Settings are in the ⋮ menu.
-const items = ADMIN_NAV.filter((i) => !["/admin/settings", "/admin/orders?status=cancelled"].includes(i.href));
+const items = ADMIN_NAV.filter((i) => !["/admin/settings", "/admin/orders?status=cancelled", "/admin/pricing"].includes(i.href));
 const SHORT: Record<string, string> = {
   "Active orders": "Active",
   "Pending orders": "Pending",

@@ -5,6 +5,7 @@ import {
   XCircle,
   LayoutDashboard,
   ListOrdered,
+  Tags,
   Settings,
 } from "lucide-react";
 
@@ -31,6 +32,10 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
       { label: "Cancelled orders", href: "/admin/orders?status=cancelled", icon: XCircle, status: "cancelled" },
       { label: "All orders", href: "/admin/orders", icon: ListOrdered, status: "" },
     ],
+  },
+  {
+    title: "Business",
+    items: [{ label: "Pricing", href: "/admin/pricing", icon: Tags }],
   },
 ];
 

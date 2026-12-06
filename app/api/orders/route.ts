@@ -3,6 +3,7 @@ import { connectDB } from "@/lib/db";
 import Order from "@/models/order-model";
 import cloudinary from "@/lib/cloudinary";
 import { getUserFromToken } from "@/lib/auth";
+import { getPrices } from "@/lib/pricingStore";
 import {
   WORDS_PER_PAGE,
   calculatePrice,
@@ -69,6 +70,7 @@ export async function POST(req: Request) {
     : 168;
   const perPageWords = WORDS_PER_PAGE * (singleSpaced ? 2 : 1);
   const pages = Math.max(1, Math.round(wordCount / perPageWords) || 1);
+  const { prices } = await getPrices();
   const { price } = calculatePrice({
     type: orderType,
     level: academicLevel,
@@ -76,6 +78,7 @@ export async function POST(req: Request) {
     singleSpaced,
     deadlineFactor: deadlineFactorForHours(hoursLeft),
     writerTier,
+    prices,
   });
 
   const order = await Order.create({

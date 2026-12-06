@@ -208,6 +208,31 @@ export function deadlineFactorForHours(hours: number) {
   return DEADLINES[0].factor;
 }
 
+/** Price per double-spaced page (275 words) at a 14-day deadline, by order
+ *  type and academic level. Editable in Admin > Pricing; these are the
+ *  defaults used until prices are saved there. */
+export type PriceTable = Record<OrderType, Record<string, number>>;
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+export const DEFAULT_PRICES: PriceTable = {
+  writing: Object.fromEntries(LEVELS.map((l) => [l.value, round2(BASE_PRICE_PER_PAGE.writing * l.factor)])),
+  editing: Object.fromEntries(LEVELS.map((l) => [l.value, round2(BASE_PRICE_PER_PAGE.editing * l.factor)])),
+};
+
+/** Fill any missing or invalid cells from the defaults. */
+export function normalizePrices(input: unknown): PriceTable {
+  const src = (input && typeof input === "object" ? input : {}) as Record<string, Record<string, unknown>>;
+  const out = { writing: {}, editing: {} } as PriceTable;
+  for (const type of ["writing", "editing"] as OrderType[]) {
+    for (const l of LEVELS) {
+      const v = Number(src?.[type]?.[l.value]);
+      out[type][l.value] = Number.isFinite(v) && v > 0 ? round2(v) : DEFAULT_PRICES[type][l.value];
+    }
+  }
+  return out;
+}
+
 export function calculatePrice({
   type,
   level,
@@ -215,6 +240,7 @@ export function calculatePrice({
   singleSpaced = false,
   deadlineFactor,
   writerTier,
+  prices,
 }: {
   type: OrderType;
   level: string;
@@ -223,14 +249,14 @@ export function calculatePrice({
   deadlineFactor: number;
   /** Writer tier value; adds a premium for Premium / Top 10. */
   writerTier?: string;
+  /** Per-page prices from Admin > Pricing (defaults if omitted). */
+  prices?: PriceTable;
 }) {
-  const levelFactor = LEVELS.find((l) => l.value === level)?.factor ?? 1;
+  const table = prices ?? DEFAULT_PRICES;
+  const perPage = table[type]?.[level] ?? DEFAULT_PRICES[type][level] ?? DEFAULT_PRICES[type].undergraduate;
   const effectivePages = pages * (singleSpaced ? 2 : 1);
   const wFactor = writerFactor(writerTier ?? DEFAULT_WRITER_TIER);
-  const full =
-    Math.round(
-      BASE_PRICE_PER_PAGE[type] * effectivePages * levelFactor * deadlineFactor * wFactor * 100,
-    ) / 100;
+  const full = Math.round(perPage * effectivePages * deadlineFactor * wFactor * 100) / 100;
   const discounted =
     FIRST_ORDER_DISCOUNT > 0
       ? Math.round(full * (1 - FIRST_ORDER_DISCOUNT) * 100) / 100

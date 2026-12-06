@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
 import { ArrowRight, Calculator, Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { usePrices } from "@/lib/pricingClient";
 import {
   DEFAULT_LANGUAGE,
   FIRST_ORDER_DISCOUNT,
@@ -62,9 +63,10 @@ export default function PriceCalculator({
     return deadlineFactorForHours(Math.max(hours, 1));
   }, [dueDate]);
 
+  const { prices, ready } = usePrices();
   const { full, price } = useMemo(
-    () => calculatePrice({ type, level, pages, singleSpaced, deadlineFactor }),
-    [type, level, pages, singleSpaced, deadlineFactor],
+    () => calculatePrice({ type, level, pages, singleSpaced, deadlineFactor, prices }),
+    [type, level, pages, singleSpaced, deadlineFactor, prices],
   );
 
   const switchType = (next: OrderType) => {
@@ -291,13 +293,22 @@ export default function PriceCalculator({
         <div className="mt-3 flex items-end justify-between gap-3 border-t border-dashed border-border pt-3">
           <div>
             <p className="text-xs uppercase tracking-wide text-muted-foreground">Estimated price</p>
-            <p className="font-serif text-3xl font-medium text-ink tabular-nums" aria-live="polite">
-              {formatMoney(price)}
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground tabular-nums">
-              {pages} {pages === 1 ? "page" : "pages"} × {formatMoney(price / pages)} per{" "}
-              {singleSpaced ? "single" : "double"}-spaced page
-            </p>
+            {ready ? (
+              <>
+                <p className="font-serif text-3xl font-medium text-ink tabular-nums" aria-live="polite">
+                  {formatMoney(price)}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground tabular-nums">
+                  {pages} {pages === 1 ? "page" : "pages"} × {formatMoney(price / pages)} per{" "}
+                  {singleSpaced ? "single" : "double"}-spaced page
+                </p>
+              </>
+            ) : (
+              <div aria-hidden>
+                <div className="mt-1 h-8 w-28 animate-pulse rounded bg-secondary" />
+                <div className="mt-2 h-3 w-44 animate-pulse rounded bg-secondary" />
+              </div>
+            )}
           </div>
           {full !== price && (
             <p className="pb-1.5 text-sm text-muted-foreground line-through tabular-nums">

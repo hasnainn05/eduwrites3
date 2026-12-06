@@ -64,7 +64,7 @@ export function AdminSidebar() {
     <div className="flex h-full w-full flex-col bg-[#0b1020] text-slate-300">
       {/* Logo */}
       <div className="flex flex-shrink-0 items-center gap-2.5 px-5 py-5">
-        <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#2bc0ff] to-[#3d5afe] shadow-sm">
+        <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-white">
           <Image src="/logo.webp" alt="" width={28} height={28} className="h-7 w-7 object-contain" />
         </span>
         <span className="text-lg font-bold tracking-tight text-white">EduWrites</span>

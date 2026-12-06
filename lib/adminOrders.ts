@@ -109,7 +109,7 @@ export function demoAdminOrders(): AdminOrder[] {
     ["Yusuf Demir", "yusuf.d@example.com", "Report", "assignment", "Economics", "undergraduate", 1100, "pending", 30, -0.5, "premium", 6, "harvard"],
   ];
   const prices = [261.36, 151.25, 60.5, 196.02, 214.5, 99.83, 594.0, 75.63, 279.84, 90.75, 1386.0, 121.0, 60.5, 102.3];
-  return rows.map((r, i) => {
+  const recent = rows.map((r, i) => {
     const [fullName, email, paperType, service, subject, level, words, status, due, created, tier, refs, style, writer] = r;
     const id = `demo${String(i + 1).padStart(4, "0")}${"a3f7c1e9b2d4".slice(0, 12)}${(0x1a2b3c + i * 7919).toString(16)}`;
     return {
@@ -161,6 +161,55 @@ export function demoAdminOrders(): AdminOrder[] {
           : [],
     };
   });
+  return [...recent, ...demoHistory(now)];
+}
+
+/** Deterministic older completed orders spread over the past year, so charts
+ *  and period filters have realistic data in demo mode. */
+function demoHistory(now: number): AdminOrder[] {
+  const names = [
+    "Grace Lee", "Omar Haddad", "Isabella Costa", "Jack Turner", "Mei Chen", "Arjun Patel",
+    "Zara Ahmed", "Felix Wagner", "Nora Lindqvist", "Samuel Adeyemi", "Leah Cohen", "Mateo García",
+  ];
+  const papers: [string, string, string][] = [
+    ["Essay", "essay", "Business & Management"],
+    ["Research paper", "research", "Psychology"],
+    ["Assignment", "assignment", "Economics"],
+    ["Case study", "assignment", "Law"],
+    ["Literature review", "research", "Nursing & Healthcare"],
+    ["Report", "assignment", "Engineering"],
+    ["Dissertation: Methodology", "dissertation", "Education"],
+  ];
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const out: AdminOrder[] = [];
+  for (let i = 0; i < 64; i++) {
+    const daysAgo = 8 + Math.floor(rnd() * 350);
+    const created = now - daysAgo * 86_400_000;
+    const [paperType, service, subject] = papers[Math.floor(rnd() * papers.length)];
+    const name = names[Math.floor(rnd() * names.length)];
+    const status: OrderStatus = rnd() < 0.08 ? "cancelled" : "completed";
+    out.push({
+      _id: `demoh${(0x2c3d4e + i * 104729).toString(16).padStart(19, "0")}`,
+      fullName: name,
+      email: name.toLowerCase().replace(/[^a-z]+/g, ".") + "@example.com",
+      service,
+      paperType,
+      subject,
+      academicLevel: rnd() < 0.6 ? "undergraduate" : "masters",
+      language: "english",
+      wordCount: 275 * (3 + Math.floor(rnd() * 12)),
+      writerTier: rnd() < 0.7 ? "standard" : rnd() < 0.5 ? "premium" : "top",
+      deadline: new Date(created + (3 + Math.floor(rnd() * 10)) * 86_400_000).toISOString(),
+      createdAt: new Date(created).toISOString(),
+      budget: Math.round((45 + rnd() * 320) * 100) / 100,
+      status,
+      description: "Topic: Sample order\n\nSample instructions.",
+      attachments: [],
+      deliverables: status === "completed" ? [{ url: "#", filename: "Final.docx" }] : [],
+    });
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------

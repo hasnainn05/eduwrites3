@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search, Bell, ChevronDown, ExternalLink, LogOut } from "lucide-react";
@@ -117,7 +117,9 @@ export function AdminTopbar() {
           )}
         </div>
 
-        <AdminMobileMenu />
+        <Suspense fallback={null}>
+          <AdminMobileMenu />
+        </Suspense>
       </div>
     </header>
   );

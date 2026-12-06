@@ -1,15 +1,55 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { ADMIN_NAV } from "@/client/components/admin/nav";
+import { usePathname, useSearchParams } from "next/navigation";
+import { ADMIN_NAV_SECTIONS, isNavActive } from "@/client/components/admin/nav";
+
+function SidebarNav() {
+  const pathname = usePathname();
+  const status = useSearchParams().get("status");
+
+  return (
+    <nav className="min-h-0 flex-1 space-y-6 overflow-y-auto px-3 py-2">
+      {ADMIN_NAV_SECTIONS.map((section, i) => (
+        <div key={section.title ?? i}>
+          {section.title && (
+            <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+              {section.title}
+            </p>
+          )}
+          <div className="space-y-1">
+            {section.items.map((item) => {
+              const Icon = item.icon;
+              const active = isNavActive(item, pathname, status);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                    active
+                      ? "bg-white/[0.08] text-white"
+                      : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-200"
+                  }`}
+                >
+                  {active && (
+                    <span className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-slate-300" aria-hidden />
+                  )}
+                  <Icon size={18} className={active ? "text-white" : "text-slate-500"} />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </nav>
+  );
+}
 
 export function AdminSidebar() {
-  const pathname = usePathname();
-  const isActive = (href: string) =>
-    href === "/admin/services" ? pathname.startsWith(href) : pathname === href;
-
   return (
     <div className="flex h-full w-full flex-col bg-[#0b1020] text-slate-300">
       {/* Logo */}
@@ -20,28 +60,9 @@ export function AdminSidebar() {
         <span className="text-lg font-bold tracking-tight text-white">EduWrites</span>
       </div>
 
-      {/* Nav */}
-      <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-2">
-        {ADMIN_NAV.map((item) => {
-          const Icon = item.icon;
-          const active = isActive(item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
-                active
-                  ? "bg-[#3d5afe] text-white shadow-sm shadow-[#3d5afe]/30"
-                  : "text-slate-400 hover:bg-white/5 hover:text-white"
-              }`}
-            >
-              <Icon size={19} className={active ? "text-white" : "text-slate-500"} />
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
-
+      <Suspense fallback={<div className="flex-1" />}>
+        <SidebarNav />
+      </Suspense>
     </div>
   );
 }

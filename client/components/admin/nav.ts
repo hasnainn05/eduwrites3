@@ -1,15 +1,51 @@
 import {
+  CheckCircle2,
+  Clock,
   LayoutDashboard,
-  ShoppingBag,
-  Star,
-  Tags,
+  ListOrdered,
   Settings,
 } from "lucide-react";
 
-export const ADMIN_NAV = [
-  { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
-  { label: "Orders", href: "/admin/orders", icon: ShoppingBag },
-  { label: "Reviews", href: "/admin/reviews", icon: Star },
-  { label: "Services & Pricing", href: "/admin/services", icon: Tags },
-  { label: "Settings", href: "/admin/settings", icon: Settings },
-] as const;
+export type AdminNavItem = {
+  label: string;
+  href: string;
+  icon: typeof LayoutDashboard;
+  /** For order links: the ?status= value this item shows ("" = all). */
+  status?: string;
+};
+
+export type AdminNavSection = { title?: string; items: AdminNavItem[] };
+
+export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
+  {
+    items: [{ label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard }],
+  },
+  {
+    title: "Orders",
+    items: [
+      { label: "Active orders", href: "/admin/orders?status=active", icon: Clock, status: "active" },
+      { label: "Completed orders", href: "/admin/orders?status=completed", icon: CheckCircle2, status: "completed" },
+      { label: "All orders", href: "/admin/orders", icon: ListOrdered, status: "" },
+    ],
+  },
+  {
+    title: "Account",
+    items: [{ label: "Settings", href: "/admin/settings", icon: Settings }],
+  },
+];
+
+export const ADMIN_NAV: AdminNavItem[] = ADMIN_NAV_SECTIONS.flatMap((s) => s.items);
+
+/** Is this nav item the current page? Order items also compare ?status=. */
+export function isNavActive(item: AdminNavItem, pathname: string, status: string | null) {
+  if (item.status !== undefined) {
+    if (pathname !== "/admin/orders") {
+      // On an order's detail page, highlight "All orders".
+      return item.status === "" && pathname.startsWith("/admin/orders/");
+    }
+    // Statuses without their own link (pending, cancelled…) fall under "All orders".
+    const current = status === "active" || status === "completed" ? status : "";
+    return current === item.status;
+  }
+  return pathname === item.href || pathname.startsWith(item.href + "/");
+}

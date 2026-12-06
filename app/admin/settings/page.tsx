@@ -1,244 +1,375 @@
 "use client";
 
-import { useState } from "react";
-import {
-  Save,
-  Mail,
-  MessageCircle,
-  MapPin,
-  Globe,
-  Users,
-  TrendingUp,
-  Settings as SettingsIcon,
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
+import { Eye, EyeOff, KeyRound, Loader2, ShieldCheck, Trash2, UserPlus, UserRound } from "lucide-react";
+import { Badge, Panel, adminInput, adminLabel } from "@/components/admin/ui";
+import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
+import { cn, getAvatar } from "@/lib/utils";
+
+type Account = { _id: string; name: string; email: string; role: string; hasPassword: boolean };
+type AdminRow = { _id: string; name: string; email: string; role: string; createdAt?: string };
+
+const DEMO_ACCOUNT: Account = {
+  _id: "demo-admin",
+  name: "Demo Admin",
+  email: "admin@eduwrites.com",
+  role: "super_admin",
+  hasPassword: true,
+};
+const DEMO_ADMINS: AdminRow[] = [
+  { _id: "demo-admin", name: "Demo Admin", email: "admin@eduwrites.com", role: "super_admin", createdAt: "2026-01-10T09:00:00Z" },
+  { _id: "demo-admin-2", name: "Support Team", email: "support@eduwrites.com", role: "admin", createdAt: "2026-06-02T12:00:00Z" },
+];
+
+const roleLabel = (r: string) => (r === "super_admin" ? "Super admin" : "Admin");
+
+/** Call an admin API; in demo mode a rejected call is simulated instead. */
+async function call(url: string, init: RequestInit): Promise<{ ok: boolean; demo: boolean; data: any }> {
+  try {
+    const res = await fetch(url, { ...init, credentials: "include", headers: { "Content-Type": "application/json" } });
+    const data = await res.json().catch(() => ({}));
+    if ((res.status === 401 || res.status === 403 || res.status >= 500) && DEMO_BYPASS_AUTH) {
+      return { ok: true, demo: true, data };
+    }
+    if (!res.ok) throw new Error(data?.message || "Something went wrong");
+    return { ok: true, demo: false, data };
+  } catch (e) {
+    if (DEMO_BYPASS_AUTH) return { ok: true, demo: true, data: {} };
+    throw e;
+  }
+}
+
+function Card({
+  icon: Icon,
+  title,
+  description,
+  children,
+}: {
+  icon: typeof UserRound;
+  title: string;
+  description: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Panel className="overflow-hidden">
+      <div className="flex items-start gap-3 border-b border-border px-5 py-4">
+        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+          <Icon size={18} />
+        </span>
+        <div>
+          <h2 className="font-semibold text-ink">{title}</h2>
+          <p className="text-sm text-muted-foreground">{description}</p>
+        </div>
+      </div>
+      <div className="p-5">{children}</div>
+    </Panel>
+  );
+}
+
+function PasswordInput({
+  id,
+  value,
+  onChange,
+  autoComplete,
+}: {
+  id: string;
+  value: string;
+  onChange: (v: string) => void;
+  autoComplete: string;
+}) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className="relative">
+      <input
+        id={id}
+        type={show ? "text" : "password"}
+        value={value}
+        autoComplete={autoComplete}
+        onChange={(e) => onChange(e.target.value)}
+        className={cn(adminInput, "pr-10")}
+      />
+      <button
+        type="button"
+        onClick={() => setShow((s) => !s)}
+        aria-label={show ? "Hide password" : "Show password"}
+        className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1.5 text-muted-foreground hover:text-ink"
+      >
+        {show ? <EyeOff size={16} /> : <Eye size={16} />}
+      </button>
+    </div>
+  );
+}
+
+const btn =
+  "inline-flex items-center justify-center gap-2 rounded-md bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:opacity-50";
 
 export default function AdminSettings() {
-  const [settings, setSettings] = useState({
-    companyName: "EduWrites",
-    email: "info@eduwrites.com",
-    phone: "+1 (202) 555-0123",
-    address: "123 Academic Street, Education City, EC 12345",
-    website: "www.eduwrites.com",
-    description:
-      "Professional academic writing services for students worldwide",
-    totalStudents: 10000,
-    projectsCompleted: 1234,
-    satisfactionRate: 98,
-    expertWriters: 50,
-  });
+  const [loading, setLoading] = useState(true);
+  const [account, setAccount] = useState<Account | null>(null);
+  const [admins, setAdmins] = useState<AdminRow[]>([]);
+  const [meId, setMeId] = useState("");
+  const [busy, setBusy] = useState<string | null>(null);
 
-  const [isSaved, setIsSaved] = useState(false);
+  const [name, setName] = useState("");
+  const [pw, setPw] = useState({ current: "", next: "", confirm: "" });
+  const [newAdmin, setNewAdmin] = useState({ name: "", email: "", password: "" });
 
-  const handleChange = (field: string, value: string | number) => {
-    setSettings({ ...settings, [field]: value });
-    setIsSaved(false);
+  useEffect(() => {
+    (async () => {
+      try {
+        const [a, l] = await Promise.all([
+          fetch("/api/admin/account", { credentials: "include" }),
+          fetch("/api/admin/admins", { credentials: "include" }),
+        ]);
+        if (a.ok && l.ok) {
+          const acc = await a.json();
+          const list = await l.json();
+          setAccount(acc);
+          setName(acc.name);
+          setAdmins(list.admins);
+          setMeId(list.me);
+          return;
+        }
+      } catch {
+        /* fall through */
+      }
+      if (DEMO_BYPASS_AUTH) {
+        setAccount(DEMO_ACCOUNT);
+        setName(DEMO_ACCOUNT.name);
+        setAdmins(DEMO_ADMINS);
+        setMeId(DEMO_ACCOUNT._id);
+      }
+    })().finally(() => setLoading(false));
+  }, []);
+
+  const done = (demo: boolean, msg: string) => toast.success(demo ? `${msg} (demo — not saved)` : msg);
+
+  const saveName = async () => {
+    setBusy("name");
+    try {
+      const r = await call("/api/admin/account", { method: "PATCH", body: JSON.stringify({ name }) });
+      setAccount((a) => (a ? { ...a, name } : a));
+      setAdmins((list) => list.map((x) => (x._id === meId ? { ...x, name } : x)));
+      done(r.demo, "Name updated");
+    } catch (e: any) {
+      toast.error(e.message);
+    } finally {
+      setBusy(null);
+    }
   };
 
-  const handleSave = () => {
-    setIsSaved(true);
-    setTimeout(() => setIsSaved(false), 3000);
+  const changePassword = async () => {
+    if (pw.next.length < 8) return toast.error("The new password must be at least 8 characters.");
+    if (pw.next !== pw.confirm) return toast.error("The new passwords don't match.");
+    if (account?.hasPassword && !pw.current) return toast.error("Enter your current password.");
+    setBusy("pw");
+    try {
+      const r = await call("/api/admin/password", {
+        method: "POST",
+        body: JSON.stringify({ currentPassword: pw.current, newPassword: pw.next }),
+      });
+      setPw({ current: "", next: "", confirm: "" });
+      setAccount((a) => (a ? { ...a, hasPassword: true } : a));
+      done(r.demo, "Password changed");
+    } catch (e: any) {
+      toast.error(e.message);
+    } finally {
+      setBusy(null);
+    }
   };
+
+  const addAdmin = async () => {
+    if (newAdmin.name.trim().length < 2) return toast.error("Enter a name.");
+    if (!/^\S+@\S+\.\S+$/.test(newAdmin.email)) return toast.error("Enter a valid email address.");
+    if (newAdmin.password.length < 8) return toast.error("The password must be at least 8 characters.");
+    if (admins.some((a) => a.email.toLowerCase() === newAdmin.email.trim().toLowerCase())) {
+      return toast.error("This person is already an admin.");
+    }
+    setBusy("add");
+    try {
+      const r = await call("/api/admin/admins", { method: "POST", body: JSON.stringify(newAdmin) });
+      const row: AdminRow = r.demo
+        ? {
+            _id: `demo-${Date.now()}`,
+            name: newAdmin.name.trim(),
+            email: newAdmin.email.trim().toLowerCase(),
+            role: "admin",
+            createdAt: new Date().toISOString(),
+          }
+        : r.data.admin;
+      setAdmins((list) => [...list, row]);
+      setNewAdmin({ name: "", email: "", password: "" });
+      done(r.demo, r.data?.promoted ? `${row.name} already had an account and is now an admin` : `${row.name} added as an admin`);
+    } catch (e: any) {
+      toast.error(e.message);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const removeAdmin = async (row: AdminRow) => {
+    if (!confirm(`Remove admin access for ${row.name}? Their account stays, but they can no longer open the admin panel.`)) return;
+    setBusy(row._id);
+    try {
+      const r = await call(`/api/admin/admins/${row._id}`, { method: "DELETE" });
+      setAdmins((list) => list.filter((x) => x._id !== row._id));
+      done(r.demo, `${row.name} is no longer an admin`);
+    } catch (e: any) {
+      toast.error(e.message);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="flex h-64 items-center justify-center text-muted-foreground">
+        <Loader2 className="animate-spin" />
+      </div>
+    );
+  }
+
+  if (!account) {
+    return (
+      <div className="p-6">
+        <Panel className="p-8 text-center text-sm text-muted-foreground">
+          Please log in as an admin to manage settings.
+        </Panel>
+      </div>
+    );
+  }
 
   return (
-    <div className="p-3 sm:p-4 md:p-6 max-w-4xl mx-auto space-y-4 sm:space-y-6">
-          {/* Page Header */}
-          <div>
-            <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Settings</h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Your company details and the numbers shown across the site.
-            </p>
+    <div className="space-y-5 p-4 sm:p-6">
+      <div>
+        <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Settings</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Your account, password and who can use the admin panel.</p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+        {/* My account */}
+        <Card icon={UserRound} title="My account" description="Your name as other admins see it.">
+          <div className="flex items-center gap-3">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#2bc0ff] to-[#3d5afe] text-sm font-semibold text-white">
+              {getAvatar(account.name)}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-ink">{account.name}</p>
+              <p className="truncate text-sm text-muted-foreground">{account.email}</p>
+            </div>
+            <span className="ml-auto">
+              <Badge tone="neutral">{roleLabel(account.role)}</Badge>
+            </span>
           </div>
-
-          {/* Success Message */}
-          {isSaved && (
-            <div className="mb-6 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-sm font-medium flex items-center gap-2">
-              <span className="text-lg">✓</span>
-              Settings saved successfully!
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="acc-name" className={adminLabel}>Name</label>
+              <input id="acc-name" value={name} onChange={(e) => setName(e.target.value)} className={adminInput} />
             </div>
-          )}
-
-          {/* Company Information */}
-          <div className="bg-white rounded-lg border border-slate-200 p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <SettingsIcon className="h-5 w-5 text-gold" />
-              <h2 className="font-serif text-lg font-medium text-ink">
-                Company Information
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Company Name */}
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">
-                  Company Name
-                </label>
-                <input
-                  type="text"
-                  value={settings.companyName}
-                  onChange={(e) => handleChange("companyName", e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
-                />
-              </div>
-
-              {/* Email */}
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
-                  <Mail size={16} />
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  value={settings.email}
-                  onChange={(e) => handleChange("email", e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
-                />
-              </div>
-
-              {/* WhatsApp */}
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
-                  <MessageCircle size={16} />
-                  WhatsApp Number
-                </label>
-                <input
-                  type="tel"
-                  value={settings.phone}
-                  onChange={(e) => handleChange("phone", e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
-                />
-              </div>
-
-              {/* Website */}
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
-                  <Globe size={16} />
-                  Website
-                </label>
-                <input
-                  type="text"
-                  value={settings.website}
-                  onChange={(e) => handleChange("website", e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
-                />
-              </div>
-
-              {/* Address */}
-              <div className="md:col-span-2">
-                <label className="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
-                  <MapPin size={16} />
-                  Address
-                </label>
-                <input
-                  type="text"
-                  value={settings.address}
-                  onChange={(e) => handleChange("address", e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
-                />
-              </div>
-
-              {/* Description */}
-              <div className="md:col-span-2">
-                <label className="block text-sm font-semibold text-slate-700 mb-2">
-                  Company Description
-                </label>
-                <textarea
-                  value={settings.description}
-                  onChange={(e) => handleChange("description", e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all resize-none"
-                  rows={4}
-                />
-              </div>
+            <div>
+              <label htmlFor="acc-email" className={adminLabel}>Email</label>
+              <input id="acc-email" value={account.email} disabled className={cn(adminInput, "bg-slate-50 text-muted-foreground")} />
             </div>
           </div>
-
-          {/* Statistics & Metrics */}
-          <div className="bg-white rounded-lg border border-slate-200 p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <TrendingUp className="h-5 w-5 text-gold" />
-              <h2 className="font-serif text-lg font-medium text-ink">
-                Statistics & Metrics
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Total Students */}
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
-                  <Users size={16} />
-                  Total Students
-                </label>
-                <input
-                  type="number"
-                  value={settings.totalStudents}
-                  onChange={(e) =>
-                    handleChange("totalStudents", parseInt(e.target.value))
-                  }
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
-                />
-              </div>
-
-              {/* Projects Completed */}
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">
-                  Projects Completed
-                </label>
-                <input
-                  type="number"
-                  value={settings.projectsCompleted}
-                  onChange={(e) =>
-                    handleChange("projectsCompleted", parseInt(e.target.value))
-                  }
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
-                />
-              </div>
-
-              {/* Expert Writers */}
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">
-                  Expert Writers
-                </label>
-                <input
-                  type="number"
-                  value={settings.expertWriters}
-                  onChange={(e) =>
-                    handleChange("expertWriters", parseInt(e.target.value))
-                  }
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
-                />
-              </div>
-
-              {/* Satisfaction Rate */}
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">
-                  Satisfaction Rate (%)
-                </label>
-                <input
-                  type="number"
-                  min="0"
-                  max="100"
-                  value={settings.satisfactionRate}
-                  onChange={(e) =>
-                    handleChange("satisfactionRate", parseInt(e.target.value))
-                  }
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink/20 transition-all"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Save Button */}
-          <div className="flex justify-end gap-4">
-            <button className="px-6 py-2.5 rounded-lg border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all font-medium">
-              Cancel
-            </button>
+          <div className="mt-4 flex justify-end">
             <button
-              onClick={handleSave}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-ink hover:bg-ink-soft text-white font-semibold transition-all"
+              onClick={saveName}
+              disabled={busy !== null || name.trim() === account.name || name.trim().length < 2}
+              className={btn}
             >
-              <Save size={18} />
-              Save Changes
+              {busy === "name" && <Loader2 size={15} className="animate-spin" />} Save changes
             </button>
           </div>
+        </Card>
+
+        {/* Password */}
+        <Card
+          icon={KeyRound}
+          title="Change password"
+          description={account.hasPassword ? "Use at least 8 characters." : "You signed in with Google — set a password to also log in with email."}
+        >
+          <div className="grid gap-4">
+            {account.hasPassword && (
+              <div>
+                <label htmlFor="pw-current" className={adminLabel}>Current password</label>
+                <PasswordInput id="pw-current" value={pw.current} onChange={(v) => setPw({ ...pw, current: v })} autoComplete="current-password" />
+              </div>
+            )}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="pw-next" className={adminLabel}>New password</label>
+                <PasswordInput id="pw-next" value={pw.next} onChange={(v) => setPw({ ...pw, next: v })} autoComplete="new-password" />
+              </div>
+              <div>
+                <label htmlFor="pw-confirm" className={adminLabel}>Confirm new password</label>
+                <PasswordInput id="pw-confirm" value={pw.confirm} onChange={(v) => setPw({ ...pw, confirm: v })} autoComplete="new-password" />
+              </div>
+            </div>
+          </div>
+          <div className="mt-4 flex justify-end">
+            <button onClick={changePassword} disabled={busy !== null || !pw.next} className={btn}>
+              {busy === "pw" && <Loader2 size={15} className="animate-spin" />} Update password
+            </button>
+          </div>
+        </Card>
+      </div>
+
+      {/* Admins */}
+      <Card icon={ShieldCheck} title="Admin users" description="Everyone here can open the admin panel and manage orders.">
+        <ul className="divide-y divide-border rounded-lg border border-border">
+          {admins.map((a) => (
+            <li key={a._id} className="flex flex-wrap items-center gap-3 px-4 py-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-700">
+                {getAvatar(a.name)}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-semibold text-ink">
+                  {a.name} {a._id === meId && <span className="font-normal text-muted-foreground">(you)</span>}
+                </p>
+                <p className="truncate text-xs text-muted-foreground">{a.email}</p>
+              </div>
+              <Badge tone="neutral">{roleLabel(a.role)}</Badge>
+              {a._id !== meId && (
+                <button
+                  onClick={() => removeAdmin(a)}
+                  disabled={busy !== null}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-red-600 hover:border-red-200 hover:bg-red-50 disabled:opacity-50"
+                >
+                  {busy === a._id ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />} Remove
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-5 rounded-lg bg-slate-50 p-4">
+          <p className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <UserPlus size={16} /> Add an admin
+          </p>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            They can log in with this email and password, then change the password in Settings. If the email
+            already has an EduWrites account, it is upgraded to admin and keeps its own password.
+          </p>
+          <div className="mt-4 grid gap-3 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end">
+            <div>
+              <label htmlFor="na-name" className={adminLabel}>Name</label>
+              <input id="na-name" value={newAdmin.name} onChange={(e) => setNewAdmin({ ...newAdmin, name: e.target.value })} className={adminInput} />
+            </div>
+            <div>
+              <label htmlFor="na-email" className={adminLabel}>Email</label>
+              <input id="na-email" type="email" value={newAdmin.email} onChange={(e) => setNewAdmin({ ...newAdmin, email: e.target.value })} className={adminInput} />
+            </div>
+            <div>
+              <label htmlFor="na-pw" className={adminLabel}>Temporary password</label>
+              <PasswordInput id="na-pw" value={newAdmin.password} onChange={(v) => setNewAdmin({ ...newAdmin, password: v })} autoComplete="new-password" />
+            </div>
+            <button onClick={addAdmin} disabled={busy !== null} className={btn}>
+              {busy === "add" ? <Loader2 size={15} className="animate-spin" /> : <UserPlus size={15} />} Add admin
+            </button>
+          </div>
+        </div>
+      </Card>
     </div>
   );
 }

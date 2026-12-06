@@ -1,38 +1,50 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ADMIN_NAV } from "@/client/components/admin/nav";
+import { usePathname, useSearchParams } from "next/navigation";
+import { ADMIN_NAV, isNavActive } from "@/client/components/admin/nav";
 
-// The four most-used sections on the bottom bar; the rest live in the ⋯ menu.
-const items = ADMIN_NAV.filter((i) =>
-  ["/admin/dashboard", "/admin/orders", "/admin/services", "/admin/reviews"].includes(i.href),
-);
+// Bottom bar on phones: Dashboard + the three order views. Settings is in the ⋮ menu.
+const items = ADMIN_NAV.filter((i) => i.href !== "/admin/settings");
+const SHORT: Record<string, string> = {
+  "Active orders": "Active",
+  "Completed orders": "Completed",
+  "All orders": "All orders",
+};
+
+function Bar() {
+  const pathname = usePathname();
+  const status = useSearchParams().get("status");
+  return (
+    <div className="flex h-full items-center">
+      {items.map((item) => {
+        const Icon = item.icon;
+        const active = isNavActive(item, pathname, status);
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            title={item.label}
+            className={`flex flex-1 flex-col items-center justify-center gap-1 py-2 text-xs font-medium transition-colors ${
+              active ? "text-slate-900" : "text-slate-400 hover:text-slate-700"
+            }`}
+          >
+            <Icon size={20} />
+            <span className="text-[10px] leading-none">{SHORT[item.label] ?? item.label}</span>
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
 
 export function AdminMobileNav() {
-  const pathname = usePathname();
-
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 h-16 border-t border-slate-200 bg-white md:hidden">
-      <div className="flex h-full items-center">
-        {items.map((item) => {
-          const Icon = item.icon;
-          const active = pathname === item.href;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              title={item.label}
-              className={`flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-xs font-medium transition-colors ${
-                active ? "text-[#3d5afe]" : "text-slate-500 hover:text-[#3d5afe]"
-              }`}
-            >
-              <Icon size={20} className={active ? "text-[#3d5afe]" : ""} />
-              <span className="text-[10px] leading-none">{item.label}</span>
-            </Link>
-          );
-        })}
-      </div>
+      <Suspense fallback={null}>
+        <Bar />
+      </Suspense>
     </nav>
   );
 }

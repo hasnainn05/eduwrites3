@@ -30,14 +30,31 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: "cancelled", label: "Cancelled" },
 ];
 
+const TITLES: Record<Filter, { title: string; subtitle: string }> = {
+  all: { title: "All orders", subtitle: "Every order, with full details one click away." },
+  active: { title: "Active orders", subtitle: "Orders being worked on now, nearest deadline first." },
+  pending: { title: "Pending orders", subtitle: "Orders waiting to start." },
+  "in-progress": { title: "In-progress orders", subtitle: "Orders a writer is working on." },
+  completed: { title: "Completed orders", subtitle: "Delivered orders and their files." },
+  cancelled: { title: "Cancelled orders", subtitle: "Orders that were cancelled." },
+};
+
 const matches = (o: AdminOrder, f: Filter) =>
   f === "all" ? true : f === "active" ? isActive(o) : o.status === f;
 
 function OrdersInner() {
   const params = useSearchParams();
   const router = useRouter();
-  const initial = (params.get("status") as Filter) || "all";
-  const [filter, setFilter] = useState<Filter>(FILTERS.some((f) => f.id === initial) ? initial : "all");
+  const fromUrl = (): Filter => {
+    const v = params.get("status") as Filter | null;
+    return v && FILTERS.some((f) => f.id === v) ? v : "all";
+  };
+  const [filter, setFilter] = useState<Filter>(fromUrl);
+  // Follow the URL when the sidebar switches between order views.
+  useEffect(() => {
+    setFilter(fromUrl());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params]);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("deadline");
   const [orders, setOrders] = useState<AdminOrder[]>([]);
@@ -82,10 +99,8 @@ function OrdersInner() {
   return (
     <div className="space-y-5 p-4 sm:p-6">
       <div>
-        <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Orders</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Search, filter and open any order to manage it.
-        </p>
+        <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">{TITLES[filter].title}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{TITLES[filter].subtitle}</p>
       </div>
 
       <Panel className="overflow-hidden">
@@ -101,7 +116,7 @@ function OrdersInner() {
                   onClick={() => pickFilter(f.id)}
                   className={cn(
                     "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors",
-                    on ? "bg-[#3d5afe] text-white" : "text-muted-foreground hover:bg-secondary hover:text-ink",
+                    on ? "bg-ink text-white" : "text-muted-foreground hover:bg-secondary hover:text-ink",
                   )}
                 >
                   {f.label}

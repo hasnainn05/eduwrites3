@@ -3,14 +3,15 @@
 import { useState, useRef, useEffect } from "react";
 import { MoreVertical, Home, LogOut } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { ADMIN_NAV } from "@/client/components/admin/nav";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { ADMIN_NAV, isNavActive } from "@/client/components/admin/nav";
 
 export function AdminMobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
+  const status = useSearchParams().get("status");
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -38,16 +39,16 @@ export function AdminMobileMenu() {
         <div className="absolute right-0 top-12 z-50 w-56 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
           {ADMIN_NAV.map((item) => {
             const Icon = item.icon;
-            const active = pathname === item.href;
+            const active = isNavActive(item, pathname, status);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={`flex items-center gap-3 px-4 py-2.5 text-sm font-medium transition-colors ${
-                  active ? "bg-[#eceeff] text-[#3d5afe]" : "text-slate-700 hover:bg-slate-50"
+                  active ? "bg-slate-100 text-slate-900" : "text-slate-700 hover:bg-slate-50"
                 }`}
               >
-                <Icon size={17} className={active ? "text-[#3d5afe]" : ""} />
+                <Icon size={17} className={active ? "text-slate-900" : "text-slate-500"} />
                 {item.label}
               </Link>
             );

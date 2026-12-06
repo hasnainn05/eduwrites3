@@ -1,359 +1,267 @@
-import { WhatsAppLink } from "@/components/WhatsAppIcon";
+import Link from "next/link";
+import LegalPage, { LegalList, type LegalSection } from "@/components/LegalPage";
+import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
+
+const UPDATED = "6 December 2026";
+
+const sections: LegalSection[] = [
+  {
+    id: "agreement",
+    title: "Agreement to these terms",
+    body: (
+      <p>
+        These Terms of Service (&ldquo;Terms&rdquo;) apply to everyone who uses the EduWrites
+        website and services. By creating an account or placing an order, you agree to these
+        Terms and to our <Link href="/privacy" className="font-medium text-ink underline underline-offset-2">Privacy Policy</Link>.
+        If you do not agree, please do not use our services. We may update these Terms from time
+        to time; the version in force when you place an order applies to that order.
+      </p>
+    ),
+  },
+  {
+    id: "services",
+    title: "Our services",
+    body: (
+      <>
+        <p>
+          EduWrites provides custom academic writing, editing and proofreading. We write essays,
+          assignments, research proposals, reports, research papers (including papers for journal
+          publication), case studies, literature reviews, articles, and full theses and
+          dissertations or individual chapters. We work in English, French, German, Spanish,
+          Italian, Portuguese, Dutch and other languages on request.
+        </p>
+        <p>
+          Every order is handled by a qualified subject expert and is checked for quality and
+          originality before delivery.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "human-written",
+    title: "100% human-written guarantee",
+    body: (
+      <p>
+        Every paper we deliver is written by a real person. We do not use AI tools to generate the
+        content of your paper. If you have a concern about the originality of a delivered paper,
+        contact us and we will investigate and revise it free of charge.
+      </p>
+    ),
+  },
+  {
+    id: "account",
+    title: "Your account",
+    body: (
+      <LegalList
+        items={[
+          "You need an EduWrites account to place an order. You can sign up with your email and a password, or with Google.",
+          "Please give accurate information and keep your login details private. You are responsible for activity on your account.",
+          "You must be old enough to enter a binding agreement in your country, or have permission from a parent or guardian.",
+        ]}
+      />
+    ),
+  },
+  {
+    id: "orders",
+    title: "Placing an order and pricing",
+    body: (
+      <>
+        <p>
+          The price of an order is calculated from the type of work, the academic level, the
+          number of pages and line spacing, the deadline and your writer preference. The price
+          shown on the order form is the price you pay.
+        </p>
+        <p>Writer preference affects the price as follows:</p>
+        <LegalList
+          items={[
+            <><strong>Best available</strong> — the next qualified expert in your subject, at the standard price.</>,
+            <><strong>Premium</strong> — a highly rated writer, at the standard price plus 30%.</>,
+            <><strong>Top 10</strong> — one of our top-ranked writers, at the standard price plus 50%.</>,
+          ]}
+        />
+        <p>
+          Please include everything your writer needs — topic, instructions, number of references,
+          citation style and any files — when you place the order. Changes to the brief after work
+          has started may affect the deadline or the price.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "payment",
+    title: "Payment",
+    body: (
+      <LegalList
+        items={[
+          "Payment is made in full when you place your order, before work begins.",
+          "Once your payment is confirmed, your order moves to “In progress” and is assigned to a writer.",
+          "Prices are in US dollars unless shown otherwise. Your bank may charge currency conversion fees.",
+          "Discounts and promotional codes cannot be combined unless we say otherwise.",
+        ]}
+      />
+    ),
+  },
+  {
+    id: "delivery",
+    title: "Deadlines and delivery",
+    body: (
+      <LegalList
+        items={[
+          "We deliver your work by the deadline you choose. Your profile shows a live countdown for every order in progress.",
+          "Finished files are uploaded to your EduWrites profile, where you can download them at any time.",
+          "If we expect a delay, we will tell you as early as possible.",
+          "Events outside our reasonable control (for example, major outages or natural disasters) may affect deadlines.",
+        ]}
+      />
+    ),
+  },
+  {
+    id: "revisions",
+    title: "Revisions",
+    body: (
+      <LegalList
+        items={[
+          "Revisions are free and unlimited as long as they relate to your original instructions.",
+          "Please request revisions within 14 days of delivery.",
+          "Requests that add new instructions or change the scope of the order may need extra time or an additional fee, which we will agree with you first.",
+        ]}
+      />
+    ),
+  },
+  {
+    id: "cancellation",
+    title: "Cancellation and refunds",
+    body: (
+      <>
+        <p>
+          You can cancel an order that has not yet been delivered. The refund depends on how long
+          after payment you cancel:
+        </p>
+        <div className="overflow-hidden rounded-lg border border-border">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-secondary text-xs uppercase tracking-wide text-muted-foreground">
+              <tr>
+                <th className="px-4 py-3 font-semibold">When you cancel</th>
+                <th className="px-4 py-3 font-semibold">Refund</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border bg-white">
+              <tr>
+                <td className="px-4 py-3">Within 3 days (72 hours) of payment</td>
+                <td className="px-4 py-3 font-semibold text-ink">90% of the amount paid</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3">More than 3 days after payment</td>
+                <td className="px-4 py-3 font-semibold text-ink">50% of the amount paid</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <LegalList
+          items={[
+            <>To cancel, contact us on WhatsApp ({WHATSAPP_DISPLAY}) or at info@eduwrites.com with your order number.</>,
+            "Once an order has been completed and delivered, it can no longer be cancelled — instead, we revise it free of charge until it matches your instructions.",
+            "If we miss your deadline or cannot deliver your order, you can choose a full refund or more time.",
+            "Approved refunds are sent to your original payment method within 3–7 working days.",
+          ]}
+        />
+      </>
+    ),
+  },
+  {
+    id: "ownership",
+    title: "Ownership of your paper",
+    body: (
+      <p>
+        Once your order is paid in full, the delivered work belongs to you. We do not resell,
+        republish or share it. The EduWrites website, brand and content remain our property and
+        may not be copied without permission.
+      </p>
+    ),
+  },
+  {
+    id: "academic-integrity",
+    title: "Academic integrity and acceptable use",
+    body: (
+      <>
+        <p>
+          Our work is intended to help you learn — as a model answer, a research aid or a source of
+          ideas, cited appropriately. You are responsible for using it in line with your
+          institution&apos;s rules.
+        </p>
+        <p>You agree not to:</p>
+        <LegalList
+          items={[
+            "give false information or use someone else's account;",
+            "upload unlawful, offensive or infringing material;",
+            "harass or abuse our staff or writers;",
+            "try to access our systems without permission; or",
+            "resell or redistribute our work.",
+          ]}
+        />
+        <p>We may suspend or close accounts that break these rules.</p>
+      </>
+    ),
+  },
+  {
+    id: "confidentiality",
+    title: "Confidentiality",
+    body: (
+      <p>
+        Your identity and your orders are confidential. Writers see only what they need to
+        complete your order and never your contact details. See our{" "}
+        <Link href="/privacy" className="font-medium text-ink underline underline-offset-2">Privacy Policy</Link>{" "}
+        for how we handle your data.
+      </p>
+    ),
+  },
+  {
+    id: "contact",
+    title: "Contacting us",
+    body: (
+      <p>
+        WhatsApp is our live-chat channel: message us on {WHATSAPP_DISPLAY} for help with an order,
+        a revision, a cancellation or anything else. You can also email info@eduwrites.com.
+      </p>
+    ),
+  },
+  {
+    id: "liability",
+    title: "Liability",
+    body: (
+      <p>
+        We provide our services with reasonable care and skill. To the extent the law allows, our
+        total liability for any order is limited to the amount you paid for it, and we are not
+        liable for indirect or consequential losses, including grades or academic outcomes.
+        Nothing in these Terms limits rights you have under consumer law that cannot be excluded.
+      </p>
+    ),
+  },
+  {
+    id: "law",
+    title: "Governing law",
+    body: (
+      <p>
+        These Terms are governed by the laws of England and Wales. If you live elsewhere, you also
+        keep any protections your local consumer law gives you.
+      </p>
+    ),
+  },
+];
 
 export default function TermsOfService() {
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-9">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-foreground mb-4">
-            Terms of Service
-          </h1>
-          <p className="text-foreground/60 text-sm">
-            Last updated: {new Date().toLocaleDateString()}
-          </p>
-        </div>
-
-        <div className="prose prose-invert max-w-none space-y-8">
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              1. Agreement to Terms
-            </h2>
-            <p className="text-foreground/80">
-              By accessing and using the EduWrites website and services, you
-              agree to be bound by these Terms of Service. If you do not agree
-              to these terms, please do not use our services. EduWrites reserves
-              the right to modify these terms at any time, and your continued
-              use of our services constitutes acceptance of any changes.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              2. Use License
-            </h2>
-            <p className="text-foreground/80 mb-4">
-              Permission is granted to temporarily download one copy of the
-              materials (information or software) on EduWrites' website for
-              personal, non-commercial transitory viewing only. This is the
-              grant of a license, not a transfer of title, and under this
-              license you may not:
-            </p>
-            <ul className="list-disc list-inside text-foreground/80 space-y-2">
-              <li>Modifying or copying the materials</li>
-              <li>
-                Using the materials for any commercial purpose or for any public
-                display
-              </li>
-              <li>
-                Attempting to decompile or reverse engineer any software
-                contained on the website
-              </li>
-              <li>
-                Removing any copyright or proprietary notations from the
-                materials
-              </li>
-              <li>
-                Transferring the materials to another person or "mirroring" the
-                materials
-              </li>
-              <li>
-                Using the materials for any illegal purpose or in violation of
-                any regulations
-              </li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              3. Service Description
-            </h2>
-            <div className="space-y-4">
-              <div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  Our Services Include
-                </h3>
-                <ul className="list-disc list-inside text-foreground/80 space-y-2">
-                  <li>Essay Writing</li>
-                  <li>Assignment Writing</li>
-                  <li>Thesis Writing</li>
-                  <li>Research Paper Writing</li>
-                  <li>Proofreading & Editing</li>
-                  <li>Dissertation Writing</li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  Service Guarantees
-                </h3>
-                <p className="text-foreground/80">
-                  We guarantee original, plagiarism-free content written
-                  according to your specifications. All work is subject to
-                  quality checks before delivery. If you're unsatisfied with the
-                  work, we offer unlimited revisions within the revision period.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              4. Ordering and Payment
-            </h2>
-            <p className="text-foreground/80 mb-4">
-              When you place an order with EduWrites:
-            </p>
-            <ul className="list-disc list-inside text-foreground/80 space-y-2">
-              <li>You must provide accurate and complete information</li>
-              <li>Payment must be made before work begins</li>
-              <li>
-                We accept multiple payment methods as displayed on our platform
-              </li>
-              <li>Prices are subject to change with notice</li>
-              <li>
-                Orders are non-refundable except in cases of service
-                non-delivery
-              </li>
-              <li>
-                Discounts and promotional codes cannot be combined unless stated
-                otherwise
-              </li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              5. Refund Policy
-            </h2>
-            <p className="text-foreground/80 mb-4">
-              EduWrites maintains the following refund policy:
-            </p>
-            <ul className="list-disc list-inside text-foreground/80 space-y-2">
-              <li>
-                <strong>Completed Orders:</strong> If your order has been
-                completed and delivered, no refund will be issued. The work
-                becomes your exclusive property upon delivery.
-              </li>
-              <li>
-                <strong>Cancelled Orders:</strong> If your order is cancelled
-                before completion, you are entitled to a full refund of your
-                payment.
-              </li>
-              <li>
-                <strong>Refund Processing Time:</strong> All refunds for
-                cancelled orders will be processed within 3 to 7 working days
-                from the cancellation date.
-              </li>
-              <li>
-                <strong>Refund Method:</strong> Refunds will be issued to the
-                original payment method used during checkout.
-              </li>
-              <li>
-                <strong>Service Non-Delivery:</strong> In cases where EduWrites
-                fails to deliver the service by the agreed deadline without
-                valid reason, a full refund may be issued at our discretion or a
-                deadline extension offered.
-              </li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              6. Intellectual Property Rights
-            </h2>
-            <p className="text-foreground/80 mb-4">Upon payment in full:</p>
-            <ul className="list-disc list-inside text-foreground/80 space-y-2">
-              <li>All custom-written work becomes your exclusive property</li>
-              <li>You may use the work for personal academic purposes</li>
-              <li>You assume full responsibility for how the work is used</li>
-              <li>
-                We retain the right to use work for quality improvement purposes
-                only
-              </li>
-              <li>
-                EduWrites content, including website design and text, is
-                protected by copyright
-              </li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              7. User Responsibilities and Conduct
-            </h2>
-            <p className="text-foreground/80 mb-4">You agree not to:</p>
-            <ul className="list-disc list-inside text-foreground/80 space-y-2">
-              <li>Submit unlawful, offensive, or defamatory content</li>
-              <li>Provide false information in your orders or account</li>
-              <li>Attempt to gain unauthorized access to our systems</li>
-              <li>Harass, threaten, or abuse our staff or writers</li>
-              <li>Breach any applicable laws or regulations</li>
-              <li>Violate academic integrity policies of your institution</li>
-              <li>Resell or redistribute our work without permission</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              8. Academic Integrity
-            </h2>
-            <p className="text-foreground/80">
-              EduWrites provides writing assistance for educational purposes.
-              Users are responsible for ensuring their use of our services
-              complies with their educational institution's academic integrity
-              policies. We do not encourage academic dishonesty and recommend
-              using our services to enhance your learning and understanding of
-              the subject matter.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              9. Delivery Timeline
-            </h2>
-            <p className="text-foreground/80 mb-4">Delivery timelines:</p>
-            <ul className="list-disc list-inside text-foreground/80 space-y-2">
-              <li>Orders are completed by the specified deadline</li>
-              <li>
-                We provide reasonable notification if delays are anticipated
-              </li>
-              <li>Deadline extensions may be available at additional cost</li>
-              <li>
-                Force majeure events are excluded from timeline guarantees
-              </li>
-              <li>
-                You should download your completed work promptly upon delivery
-              </li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              10. Revision Policy
-            </h2>
-            <p className="text-foreground/80 mb-4">
-              We offer unlimited revisions:
-            </p>
-            <ul className="list-disc list-inside text-foreground/80 space-y-2">
-              <li>
-                Revision requests must be submitted within 14 days of delivery
-              </li>
-              <li>
-                Revisions should be related to the original order specifications
-              </li>
-              <li>Major content changes may require additional fees</li>
-              <li>All revisions must be completed before final acceptance</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              11. Limitation of Liability
-            </h2>
-            <p className="text-foreground/80">
-              To the fullest extent permitted by law, EduWrites shall not be
-              liable for any indirect, incidental, special, consequential, or
-              punitive damages resulting from your use of or inability to use
-              our services, including but not limited to loss of data, lost
-              profits, or business interruption, even if we have been advised of
-              the possibility of such damages.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              12. Disclaimer of Warranties
-            </h2>
-            <p className="text-foreground/80">
-              Our services are provided on an "as is" basis. EduWrites makes no
-              warranties, expressed or implied, regarding the services,
-              including but not limited to warranties of merchantability,
-              fitness for a particular purpose, or non-infringement. We do not
-              warrant that services will be error-free or uninterrupted.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              13. Termination
-            </h2>
-            <p className="text-foreground/80">
-              EduWrites may terminate or suspend your account and access to
-              services immediately, without prior notice or liability, if you
-              violate any provision of these Terms of Service or engage in any
-              conduct we deem harmful or inappropriate.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              14. Confidentiality
-            </h2>
-            <p className="text-foreground/80">
-              All communications between you and EduWrites regarding your orders
-              are confidential. We do not disclose client information or content
-              to third parties except as required by law or to necessary service
-              providers.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              15. Governing Law
-            </h2>
-            <p className="text-foreground/80">
-              These Terms of Service and your use of our services are governed
-              by and construed in accordance with applicable laws, and you
-              irrevocably submit to the exclusive jurisdiction of the courts in
-              that location.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              16. Contact Information
-            </h2>
-            <p className="text-foreground/80 mb-4">
-              If you have any questions about these Terms of Service, please
-              contact us:
-            </p>
-            <div className="bg-white/5 border border-white/10 rounded-lg p-4 space-y-2">
-              <p className="text-foreground/80">
-                <strong>Email:</strong> info@eduwrites.com
-              </p>
-              <p className="text-foreground/80">
-                <strong>WhatsApp:</strong>{" "}
-                <WhatsAppLink
-                  phoneNumber="447490324140"
-                  className="text-[#25D366] hover:text-[#20BA5B] transition-colors"
-                  displayText="+44 7490 324140"
-                  iconSize={14}
-                />
-              </p>
-              <p className="text-foreground/80">
-                <strong>Contact Page:</strong>{" "}
-                <a
-                  href="/contact"
-                  className="text-cyan-400 hover:text-cyan-300"
-                >
-                  Visit our contact page
-                </a>
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              17. Entire Agreement
-            </h2>
-            <p className="text-foreground/80">
-              These Terms of Service, along with our Privacy Policy, constitute
-              the entire agreement between you and EduWrites regarding your use
-              of our services and supersede all prior and contemporaneous
-              agreements, understandings, and representations.
-            </p>
-          </section>
-        </div>
-      </div>
-    </div>
+    <LegalPage
+      eyebrow="Legal"
+      title="Terms of Service"
+      updated={UPDATED}
+      intro={
+        <p>
+          The rules for using EduWrites — how ordering, payment, delivery, revisions and
+          cancellations work, in plain English.
+        </p>
+      }
+      sections={sections}
+    />
   );
 }

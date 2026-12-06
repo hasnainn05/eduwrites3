@@ -4,7 +4,7 @@ import { ReactNode } from "react";
 export const metadata: Metadata = {
   title: "Terms of Service | EduWrites Legal Agreement",
   description:
-    "Terms of Service for EduWrites: Usage guidelines, plagiarism policy, revision policy, and legal terms for academic writing services.",
+    "EduWrites Terms of Service: ordering and pricing, writer preferences, delivery, free revisions, our 100% human-written guarantee, and cancellation refunds (90% within 3 days, 50% after).",
   keywords: ["terms of service", "legal agreement", "usage terms"],
   alternates: {
     canonical: "https://eduwrites.com/terms",

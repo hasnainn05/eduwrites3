@@ -1,222 +1,207 @@
-import { WhatsAppLink } from "@/components/WhatsAppIcon";
+import Link from "next/link";
+import LegalPage, { LegalList, type LegalSection } from "@/components/LegalPage";
+import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
+
+const UPDATED = "6 December 2026";
+
+const sections: LegalSection[] = [
+  {
+    id: "who-we-are",
+    title: "Who we are",
+    body: (
+      <p>
+        EduWrites (&ldquo;we&rdquo;, &ldquo;us&rdquo;) provides academic writing, editing and
+        proofreading services through eduwrites.com. This policy explains what personal
+        information we collect, why we collect it, who we share it with and the choices you have.
+      </p>
+    ),
+  },
+  {
+    id: "what-we-collect",
+    title: "Information we collect",
+    body: (
+      <>
+        <p><strong>Your account</strong></p>
+        <LegalList
+          items={[
+            "Your name and email address.",
+            "Your password, which we store only in encrypted (hashed) form — we can never see it.",
+            "If you sign in with Google, the name and email address Google shares with us.",
+          ]}
+        />
+        <p><strong>Your orders</strong></p>
+        <LegalList
+          items={[
+            "Order details: type of paper, subject, academic level, language, length, deadline, topic, instructions, number of references, citation style and writer preference.",
+            "Files you upload with your order (for example, a rubric or lecture notes) and the finished files we deliver to you.",
+            "The price, order status and order history.",
+          ]}
+        />
+        <p><strong>When you contact us</strong></p>
+        <LegalList
+          items={[
+            "If you message us on WhatsApp, we receive your phone number, your WhatsApp name and the messages and files you send.",
+            "If you email us, we receive your email address and your message.",
+          ]}
+        />
+        <p><strong>Payments</strong></p>
+        <p>
+          Card and payment details are handled by our payment provider. We do not store your full
+          card number on our servers; we keep only a record of the payment (amount, date, status).
+        </p>
+        <p><strong>Technical information</strong></p>
+        <p>
+          Our hosting provider records basic technical logs (such as IP address, browser type and
+          the pages requested) to keep the site secure and working. We do not use advertising or
+          analytics trackers.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "how-we-use",
+    title: "How we use your information",
+    body: (
+      <LegalList
+        items={[
+          "To create and manage your account and let you sign in.",
+          "To price, process and deliver your orders, and show their status, countdown and files in your profile.",
+          "To assign your order to a suitable writer.",
+          "To take payments and issue refunds under our cancellation policy.",
+          "To answer your questions on WhatsApp or email and to send you updates about your orders.",
+          "To prevent fraud and keep our services secure.",
+          "To meet our legal and accounting obligations.",
+        ]}
+      />
+    ),
+  },
+  {
+    id: "writers",
+    title: "What our writers see",
+    body: (
+      <p>
+        Writers receive only what they need to complete your order — the brief, instructions and
+        any files you uploaded. They do not receive your name, email address or phone number, and
+        they never contact you directly.
+      </p>
+    ),
+  },
+  {
+    id: "sharing",
+    title: "Who we share information with",
+    body: (
+      <>
+        <p>We never sell your personal information. We share it only with:</p>
+        <LegalList
+          items={[
+            "the writer or editor working on your order (the brief and files only, as above);",
+            "service providers that run our website for us — website hosting, our database, secure file storage, Google sign-in and our payment provider — who may use it only to provide their service to us;",
+            "WhatsApp (Meta), when you choose to message us there, under WhatsApp's own privacy policy; and",
+            "authorities, if the law requires it.",
+          ]}
+        />
+        <p>
+          Some of these providers may store data outside your country. Where they do, we rely on
+          appropriate safeguards required by data-protection law.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "cookies",
+    title: "Cookies",
+    body: (
+      <p>
+        We use one essential cookie to keep you signed in. It is needed for your account and orders
+        to work, so it cannot be switched off. We may also store your unsent order details in your
+        browser so you don&apos;t lose them while you log in. We do not use advertising or tracking
+        cookies.
+      </p>
+    ),
+  },
+  {
+    id: "retention",
+    title: "How long we keep your information",
+    body: (
+      <LegalList
+        items={[
+          "Account and order records: for as long as your account is open, and afterwards for as long as we need them for accounting, tax or legal reasons.",
+          "Uploaded and delivered files: while your account is open so you can download them, unless you ask us to delete them sooner.",
+          "WhatsApp and email conversations: for as long as needed to support your orders.",
+        ]}
+      />
+    ),
+  },
+  {
+    id: "security",
+    title: "Security",
+    body: (
+      <p>
+        We use encrypted connections (HTTPS), store passwords only in hashed form, restrict access
+        to order data to the people who need it and keep files in secure storage. No system is
+        completely secure, but we work to protect your information and will tell you if a breach
+        affects you where the law requires.
+      </p>
+    ),
+  },
+  {
+    id: "your-rights",
+    title: "Your rights",
+    body: (
+      <>
+        <p>Depending on where you live, you can ask us to:</p>
+        <LegalList
+          items={[
+            "give you a copy of the personal information we hold about you;",
+            "correct information that is wrong;",
+            "delete your account and information (unless we must keep it by law);",
+            "restrict or object to how we use it; or",
+            "send your information to you or another provider in a portable format.",
+          ]}
+        />
+        <p>
+          To make a request, contact us on WhatsApp ({WHATSAPP_DISPLAY}) or at info@eduwrites.com.
+          You can also complain to your local data-protection authority.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "children",
+    title: "Children",
+    body: (
+      <p>
+        Our services are intended for students old enough to agree to our{" "}
+        <Link href="/terms" className="font-medium text-ink underline underline-offset-2">Terms of Service</Link>.
+        If you are younger, please use EduWrites only with permission from a parent or guardian.
+      </p>
+    ),
+  },
+  {
+    id: "changes",
+    title: "Changes to this policy",
+    body: (
+      <p>
+        We may update this policy when our services change. The date at the top shows when it was
+        last updated. If we make significant changes, we will tell you on the website or by email.
+      </p>
+    ),
+  },
+];
 
 export default function PrivacyPolicy() {
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-9">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-foreground mb-4">
-            Privacy Policy
-          </h1>
-          <p className="text-foreground/60 text-sm">
-            Last updated: {new Date().toLocaleDateString()}
-          </p>
-        </div>
-
-        <div className="prose prose-invert max-w-none space-y-8">
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              1. Introduction
-            </h2>
-            <p className="text-foreground/80 mb-4">
-              EduWrites is committed to protecting your privacy. This Privacy
-              Policy explains how we collect, use, disclose, and otherwise
-              process your personal information in connection with our website
-              and services.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              2. Information We Collect
-            </h2>
-            <div className="space-y-4">
-              <div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  Information You Provide
-                </h3>
-                <ul className="list-disc list-inside text-foreground/80 space-y-2">
-                  <li>
-                    Name, email address, phone number, and WhatsApp contact
-                    information
-                  </li>
-                  <li>
-                    Academic level, subject matter, and assignment details
-                  </li>
-                  <li>Document uploads and project files</li>
-                  <li>Billing and payment information</li>
-                  <li>Messages and communications with our support team</li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  Information Collected Automatically
-                </h3>
-                <ul className="list-disc list-inside text-foreground/80 space-y-2">
-                  <li>
-                    Device information (IP address, browser type, operating
-                    system)
-                  </li>
-                  <li>Log data and analytics</li>
-                  <li>Cookies and similar tracking technologies</li>
-                  <li>Usage patterns and website interaction data</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              3. How We Use Your Information
-            </h2>
-            <p className="text-foreground/80 mb-4">
-              We use the information we collect for various purposes, including:
-            </p>
-            <ul className="list-disc list-inside text-foreground/80 space-y-2">
-              <li>Providing and improving our academic writing services</li>
-              <li>Processing orders and payments</li>
-              <li>Communicating with you about your orders and services</li>
-              <li>Responding to customer inquiries and support requests</li>
-              <li>Analyzing usage patterns to enhance user experience</li>
-              <li>Complying with legal obligations</li>
-              <li>Preventing fraud and ensuring security</li>
-              <li>Marketing and promotional purposes (with your consent)</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              4. Data Sharing and Disclosure
-            </h2>
-            <p className="text-foreground/80 mb-4">
-              We do not sell your personal information. However, we may share
-              information with:
-            </p>
-            <ul className="list-disc list-inside text-foreground/80 space-y-2">
-              <li>Academic writers assigned to your projects</li>
-              <li>Payment processors and financial institutions</li>
-              <li>Customer support platforms and tools</li>
-              <li>Legal authorities if required by law</li>
-              <li>
-                Service providers who assist in operations (under
-                confidentiality agreements)
-              </li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              5. Data Security
-            </h2>
-            <p className="text-foreground/80">
-              We implement reasonable technical, administrative, and
-              organizational measures to protect your personal information from
-              unauthorized access, alteration, disclosure, or destruction.
-              However, no method of transmission over the Internet or electronic
-              storage is completely secure, and we cannot guarantee absolute
-              security.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              6. Your Rights and Choices
-            </h2>
-            <p className="text-foreground/80 mb-4">
-              Depending on your location, you may have certain rights regarding
-              your personal information:
-            </p>
-            <ul className="list-disc list-inside text-foreground/80 space-y-2">
-              <li>Right to access and receive a copy of your data</li>
-              <li>Right to correct or update inaccurate information</li>
-              <li>Right to request deletion of your information</li>
-              <li>Right to opt-out of marketing communications</li>
-              <li>Right to data portability</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              7. Retention of Information
-            </h2>
-            <p className="text-foreground/80">
-              We retain personal information for as long as necessary to provide
-              our services and fulfill the purposes outlined in this Privacy
-              Policy. You can request deletion of your account and associated
-              data at any time, subject to applicable legal requirements.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              8. Cookies and Tracking Technologies
-            </h2>
-            <p className="text-foreground/80">
-              We use cookies and similar technologies to enhance your
-              experience, analyze usage, and personalize content. You can
-              control cookie preferences through your browser settings.
-              Disabling cookies may affect some functionality of our website.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              9. Third-Party Links
-            </h2>
-            <p className="text-foreground/80">
-              Our website may contain links to third-party websites and
-              services. We are not responsible for the privacy practices of
-              these external sites. Please review their privacy policies
-              independently.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              10. Contact Us
-            </h2>
-            <p className="text-foreground/80 mb-4">
-              If you have questions about this Privacy Policy or our privacy
-              practices, please contact us:
-            </p>
-            <div className="bg-white/5 border border-white/10 rounded-lg p-4 space-y-2">
-              <p className="text-foreground/80">
-                <strong>Email:</strong> info@eduwrites.com
-              </p>
-              <p className="text-foreground/80">
-                <strong>WhatsApp:</strong>{" "}
-                <WhatsAppLink
-                  phoneNumber="447490324140"
-                  className="text-[#25D366] hover:text-[#20BA5B] transition-colors"
-                  displayText="+44 7490 324140"
-                  iconSize={14}
-                />
-              </p>
-              <p className="text-foreground/80">
-                <strong>Contact Page:</strong>{" "}
-                <a
-                  href="/contact"
-                  className="text-cyan-400 hover:text-cyan-300"
-                >
-                  Visit our contact page
-                </a>
-              </p>
-            </div>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              11. Policy Updates
-            </h2>
-            <p className="text-foreground/80">
-              We may update this Privacy Policy from time to time. Changes will
-              be effective upon posting to our website. We encourage you to
-              review this policy periodically to stay informed about how we
-              protect your information.
-            </p>
-          </section>
-        </div>
-      </div>
-    </div>
+    <LegalPage
+      eyebrow="Legal"
+      title="Privacy Policy"
+      updated={UPDATED}
+      intro={
+        <p>
+          What we collect, why, and how we keep it safe. We only collect what we need to deliver
+          your orders, and we never sell your data.
+        </p>
+      }
+      sections={sections}
+    />
   );
 }

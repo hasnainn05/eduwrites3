@@ -4,7 +4,7 @@ import { ReactNode } from "react";
 export const metadata: Metadata = {
   title: "Privacy Policy | EduWrites - Your Data Protection",
   description:
-    "EduWrites Privacy Policy: Learn how we protect your personal data, maintain confidentiality, and ensure secure transactions.",
+    "EduWrites Privacy Policy: what personal data we collect for your account and orders, why, who we share it with, the one essential cookie we use, and your rights. We never sell your data.",
   keywords: ["privacy policy", "data protection", "confidentiality"],
   alternates: {
     canonical: "https://eduwrites.com/privacy",

@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
 import AuthShell, {
-  AppleButton,
   GoogleButton,
   OrDivider,
   inputClass,
@@ -84,16 +83,7 @@ export default function Signup() {
         </>
       }
     >
-      <div className="space-y-3">
-        <GoogleButton onClick={() => (window.location.href = "/api/auth/google")} disabled={isLoading} />
-        <AppleButton
-          onClick={() => {
-            const next = safeNext();
-            window.location.href = `/api/auth/apple${next ? `?next=${encodeURIComponent(next)}` : ""}`;
-          }}
-          disabled={isLoading}
-        />
-      </div>
+      <GoogleButton onClick={() => (window.location.href = "/api/auth/google")} disabled={isLoading} />
       <OrDivider />
 
       <form onSubmit={handleSubmit} className="space-y-5">

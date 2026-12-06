@@ -5,12 +5,14 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { ADMIN_NAV, isNavActive } from "@/client/components/admin/nav";
 
-// Bottom bar on phones: Dashboard + the three order views. Settings is in the ⋮ menu.
-const items = ADMIN_NAV.filter((i) => i.href !== "/admin/settings");
+// Bottom bar on phones: Dashboard + the main order views. Cancelled orders
+// and Settings are in the ⋮ menu.
+const items = ADMIN_NAV.filter((i) => !["/admin/settings", "/admin/orders?status=cancelled"].includes(i.href));
 const SHORT: Record<string, string> = {
   "Active orders": "Active",
+  "Pending orders": "Pending",
   "Completed orders": "Completed",
-  "All orders": "All orders",
+  "All orders": "All",
 };
 
 function Bar() {

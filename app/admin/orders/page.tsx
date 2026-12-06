@@ -11,6 +11,7 @@ import { formatMoney } from "@/lib/orderPricing";
 import {
   STATUS_META,
   isActive,
+  isOpen,
   loadAdminOrders,
   orderNo,
   tierLabel,
@@ -18,25 +19,15 @@ import {
   type AdminOrder,
 } from "@/lib/adminOrders";
 
-type Filter = "all" | "active" | "pending" | "in-progress" | "completed" | "cancelled";
+type Filter = "all" | "active" | "pending" | "completed" | "cancelled";
 type Sort = "deadline" | "newest" | "price";
 
-const FILTERS: { id: Filter; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "active", label: "Active" },
-  { id: "pending", label: "Pending" },
-  { id: "in-progress", label: "In progress" },
-  { id: "completed", label: "Completed" },
-  { id: "cancelled", label: "Cancelled" },
-];
-
-const TITLES: Record<Filter, { title: string; subtitle: string }> = {
-  all: { title: "All orders", subtitle: "Every order, with full details one click away." },
-  active: { title: "Active orders", subtitle: "Orders being worked on now, nearest deadline first." },
-  pending: { title: "Pending orders", subtitle: "Orders waiting to start." },
-  "in-progress": { title: "In-progress orders", subtitle: "Orders a writer is working on." },
-  completed: { title: "Completed orders", subtitle: "Delivered orders and their files." },
-  cancelled: { title: "Cancelled orders", subtitle: "Orders that were cancelled." },
+const VIEWS: Record<Filter, { title: string; subtitle: string; empty: string }> = {
+  all: { title: "All orders", subtitle: "Every order, with full details one click away.", empty: "No orders yet." },
+  active: { title: "Active orders", subtitle: "Paid orders a writer is working on, nearest deadline first.", empty: "No active orders right now." },
+  pending: { title: "Pending orders", subtitle: "Orders placed but not started yet.", empty: "No pending orders." },
+  completed: { title: "Completed orders", subtitle: "Delivered orders and their files.", empty: "No completed orders yet." },
+  cancelled: { title: "Cancelled orders", subtitle: "Orders that were cancelled.", empty: "No cancelled orders." },
 };
 
 const matches = (o: AdminOrder, f: Filter) =>
@@ -46,8 +37,9 @@ function OrdersInner() {
   const params = useSearchParams();
   const router = useRouter();
   const fromUrl = (): Filter => {
-    const v = params.get("status") as Filter | null;
-    return v && FILTERS.some((f) => f.id === v) ? v : "all";
+    const v = params.get("status");
+    if (v === "in-progress") return "active";
+    return v && v in VIEWS ? (v as Filter) : "all";
   };
   const [filter, setFilter] = useState<Filter>(fromUrl);
   // Follow the URL when the sidebar switches between order views.
@@ -68,11 +60,6 @@ function OrdersInner() {
     });
   }, []);
 
-  const pickFilter = (f: Filter) => {
-    setFilter(f);
-    router.replace(f === "all" ? "/admin/orders" : `/admin/orders?status=${f}`, { scroll: false });
-  };
-
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return orders
@@ -87,9 +74,9 @@ function OrdersInner() {
       .sort((a, b) => {
         if (sort === "price") return (b.budget || 0) - (a.budget || 0);
         if (sort === "newest") return (b.createdAt ?? "").localeCompare(a.createdAt ?? "");
-        // Deadline: active orders first (soonest), then the rest (most recent).
-        const aa = isActive(a) ? 0 : 1;
-        const bb = isActive(b) ? 0 : 1;
+        // Deadline: open orders first (soonest), then the rest (most recent).
+        const aa = isOpen(a) ? 0 : 1;
+        const bb = isOpen(b) ? 0 : 1;
         if (aa !== bb) return aa - bb;
         const d = new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
         return aa === 0 ? d : -d;
@@ -99,34 +86,18 @@ function OrdersInner() {
   return (
     <div className="space-y-5 p-4 sm:p-6">
       <div>
-        <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">{TITLES[filter].title}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{TITLES[filter].subtitle}</p>
+        <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">{VIEWS[filter].title}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{VIEWS[filter].subtitle}</p>
       </div>
 
       <Panel className="overflow-hidden">
         {/* Toolbar */}
         <div className="flex flex-col gap-3 border-b border-border p-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="-mx-1 flex gap-1 overflow-x-auto px-1">
-            {FILTERS.map((f) => {
-              const count = orders.filter((o) => matches(o, f.id)).length;
-              const on = filter === f.id;
-              return (
-                <button
-                  key={f.id}
-                  onClick={() => pickFilter(f.id)}
-                  className={cn(
-                    "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors",
-                    on ? "bg-ink text-white" : "text-muted-foreground hover:bg-secondary hover:text-ink",
-                  )}
-                >
-                  {f.label}
-                  <span className={cn("rounded-full px-1.5 text-xs tabular-nums", on ? "bg-white/20" : "bg-secondary")}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          <p className="text-sm text-muted-foreground">
+            <span className="font-semibold text-ink tabular-nums">{visible.length}</span>{" "}
+            {visible.length === 1 ? "order" : "orders"}
+            {query.trim() && " matching your search"}
+          </p>
           <div className="flex gap-2">
             <div className="min-w-0 flex-1 lg:w-72">
               <SearchInput value={query} onChange={setQuery} placeholder="Search order, customer, topic…" />
@@ -149,7 +120,7 @@ function OrdersInner() {
             <Loader2 className="animate-spin" />
           </div>
         ) : visible.length === 0 ? (
-          <EmptyState icon={Inbox} title="No orders found" description="Try another filter or search term." />
+          <EmptyState icon={Inbox} title={query.trim() ? "No orders found" : VIEWS[filter].empty} description={query.trim() ? "Try another search term." : undefined} />
         ) : (
           <>
             {/* Desktop table */}
@@ -195,7 +166,7 @@ function OrdersInner() {
                       <p className="text-xs text-muted-foreground">{tierLabel(o.writerTier)}</p>
                     </td>
                     <td className="px-3 py-3.5">
-                      {isActive(o) ? (
+                      {isOpen(o) ? (
                         <DueChip deadline={o.deadline} now={now} />
                       ) : (
                         <span className="text-xs text-muted-foreground">
@@ -235,7 +206,7 @@ function OrdersInner() {
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
-                      {isActive(o) && <DueChip deadline={o.deadline} now={now} />}
+                      {isOpen(o) && <DueChip deadline={o.deadline} now={now} />}
                     </div>
                   </Link>
                 </li>

@@ -29,7 +29,7 @@ import {
   citationLabel,
   formatDue,
   instructionsOf,
-  isActive,
+  isOpen,
   levelLabel,
   loadAdminOrder,
   orderNo,
@@ -249,7 +249,7 @@ export default function AdminOrderDetail() {
     actions.push({ to: "completed", label: "Mark completed", icon: CheckCircle2, style: "bg-emerald-600 text-white hover:bg-emerald-700" });
   if (status === "completed" || status === "cancelled")
     actions.push({ to: "in-progress", label: "Reopen", icon: RotateCcw, style: "border border-border bg-white text-ink hover:bg-secondary" });
-  if (isActive(order))
+  if (isOpen(order))
     actions.push({ to: "cancelled", label: "Cancel", icon: XCircle, style: "border border-red-200 bg-white text-red-600 hover:bg-red-50" });
 
   const instructions = instructionsOf(order);
@@ -371,7 +371,7 @@ export default function AdminOrderDetail() {
         {/* Side column */}
         <aside className="space-y-5 lg:sticky lg:top-24">
           <Panel className="p-5">
-            {isActive(order) ? (
+            {isOpen(order) ? (
               <Countdown deadline={order.deadline} />
             ) : (
               <div>

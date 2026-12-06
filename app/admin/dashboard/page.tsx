@@ -19,6 +19,7 @@ import { formatMoney } from "@/lib/orderPricing";
 import {
   STATUS_META,
   isActive,
+  isOpen,
   loadAdminOrders,
   orderNo,
   type AdminOrder,
@@ -167,6 +168,7 @@ export default function AdminDashboard() {
       return { label: b.label, title: b.title, value: metric === "revenue" ? revenue(list) : list.length };
     });
     const active = orders.filter(isActive);
+    const open = orders.filter(isOpen);
     return {
       compare: w.compare,
       orders: cur.length,
@@ -184,7 +186,7 @@ export default function AdminDashboard() {
       chart,
       byStatus: (Object.keys(STATUS_META) as OrderStatus[]).map((s) => ({ status: s, count: cur.filter((o) => o.status === s).length })),
       recent: [...cur].sort((a, b) => created(b) - created(a)).slice(0, 7),
-      queue: [...active].sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime()).slice(0, 5),
+      queue: [...open].sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime()).slice(0, 5),
     };
   }, [orders, period, metric, now]);
 
@@ -297,7 +299,7 @@ export default function AdminDashboard() {
             {m.byStatus.map((s) => (
               <li key={s.status}>
                 <Link
-                  href={`/admin/orders?status=${s.status}`}
+                  href={`/admin/orders?status=${s.status === "in-progress" ? "active" : s.status}`}
                   className="flex items-center justify-between gap-3 py-3 text-sm hover:text-[#3d5afe]"
                 >
                   <span className="flex items-center gap-2.5 text-ink">
@@ -375,7 +377,7 @@ export default function AdminDashboard() {
           <div className="flex items-center justify-between border-b border-border px-5 py-4">
             <div>
               <h2 className="font-semibold text-ink">Next deadlines</h2>
-              <p className="text-xs text-muted-foreground">Active orders, right now</p>
+              <p className="text-xs text-muted-foreground">Pending and active orders</p>
             </div>
             <Link href="/admin/orders?status=active" className="text-sm font-semibold text-[#3d5afe] hover:underline">
               View all

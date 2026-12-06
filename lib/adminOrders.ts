@@ -41,7 +41,7 @@ export interface AdminOrder {
 
 export const STATUS_META: Record<OrderStatus, { label: string; tone: OrderStatus }> = {
   pending: { label: "Pending", tone: "pending" },
-  "in-progress": { label: "In progress", tone: "in-progress" },
+  "in-progress": { label: "Active", tone: "in-progress" },
   completed: { label: "Completed", tone: "completed" },
   cancelled: { label: "Cancelled", tone: "cancelled" },
 };
@@ -51,7 +51,10 @@ export const levelLabel = (v?: string) => LEVELS.find((l) => l.value === v)?.lab
 export const tierLabel = (v?: string) => WRITER_TIERS.find((t) => t.value === v)?.label ?? "Best available";
 export const citationLabel = (v?: string) =>
   CITATION_STYLES.find((c) => c.value === v)?.label ?? "Writer decides";
-export const isActive = (o: AdminOrder) => o.status === "pending" || o.status === "in-progress";
+/** Active = paid and being worked on. */
+export const isActive = (o: AdminOrder) => o.status === "in-progress";
+/** Open = still to be delivered (pending or in progress). */
+export const isOpen = (o: AdminOrder) => o.status === "pending" || o.status === "in-progress";
 
 /** "Topic: …" is the first line of the description the order form builds. */
 export function topicOf(o: AdminOrder) {

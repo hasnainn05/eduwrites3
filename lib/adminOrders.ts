@@ -8,6 +8,7 @@ import { LEVELS, WRITER_TIERS, CITATION_STYLES } from "@/lib/orderPricing";
 export type OrderStatus = "pending" | "in-progress" | "completed" | "cancelled";
 
 export interface FileRef {
+  _id?: string;
   url: string;
   filename: string;
   public_id?: string;

@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/api/", "/profile", "/orders", "/login", "/signup"],
+        disallow: ["/admin", "/api/", "/profile", "/orders", "/login", "/signup", "/forgot-password", "/reset-password"],
       },
     ],
     sitemap: "https://eduwrites.com/sitemap.xml",

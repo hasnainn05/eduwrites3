@@ -1,0 +1,76 @@
+// Sends account emails through Resend (https://resend.com).
+// Without RESEND_API_KEY (local development) the email is printed to the
+// server log instead, so codes and links can still be tested.
+
+export function appUrl(req?: Request) {
+  const fromEnv = process.env.APP_URL?.replace(/\/$/, "");
+  if (fromEnv) return fromEnv;
+  return req ? new URL(req.url).origin : "";
+}
+
+async function send(to: string, subject: string, html: string, text: string) {
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.EMAIL_FROM || "EduWrites <no-reply@eduwrites.com>";
+  if (!key) {
+    console.log(`[email] To: ${to}\nSubject: ${subject}\n\n${text}`);
+    return;
+  }
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from, to: [to], subject, html, text }),
+  });
+  if (!res.ok) {
+    console.error("Resend error", res.status, await res.text().catch(() => ""));
+    throw new Error("We couldn't send the email. Please try again in a moment.");
+  }
+}
+
+const escape = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+function layout(body: string) {
+  return `<!doctype html><html><body style="margin:0;background:#f5f6f8;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:12px;padding:32px">
+<tr><td style="font-size:20px;font-weight:bold;padding-bottom:20px">EduWrites</td></tr>
+<tr><td style="font-size:15px;line-height:1.6">${body}</td></tr>
+</table>
+<p style="font-size:12px;color:#64748b;margin-top:16px">You received this email because of an action on your EduWrites account.</p>
+</td></tr></table></body></html>`;
+}
+
+export async function sendVerificationCode(to: string, name: string, code: string, minutes: number) {
+  await send(
+    to,
+    `${code} is your EduWrites verification code`,
+    layout(`<p>Hi ${escape(name)},</p>
+<p>Enter this code to verify your email address:</p>
+<p style="font-size:32px;font-weight:bold;letter-spacing:8px;margin:24px 0">${code}</p>
+<p style="color:#64748b">The code expires in ${minutes} minutes. If you didn't create an EduWrites account, you can ignore this email.</p>`),
+    `Hi ${name},\n\nYour EduWrites verification code is ${code}. It expires in ${minutes} minutes.\n\nIf you didn't create an EduWrites account, you can ignore this email.`,
+  );
+}
+
+export async function sendPasswordReset(to: string, name: string, link: string, minutes: number) {
+  await send(
+    to,
+    "Reset your EduWrites password",
+    layout(`<p>Hi ${escape(name)},</p>
+<p>We received a request to reset your password. Click the button below to choose a new one.</p>
+<p style="margin:28px 0"><a href="${escape(link)}" style="background:#ff6d1b;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:6px;display:inline-block">Reset password</a></p>
+<p style="color:#64748b">The link expires in ${minutes} minutes and works once. If you didn't ask to reset your password, you can ignore this email; your password stays the same.</p>`),
+    `Hi ${name},\n\nReset your EduWrites password here (expires in ${minutes} minutes):\n${link}\n\nIf you didn't ask for this, you can ignore this email.`,
+  );
+}
+
+export async function sendPasswordChanged(to: string, name: string) {
+  await send(
+    to,
+    "Your EduWrites password was changed",
+    layout(`<p>Hi ${escape(name)},</p>
+<p>The password for your EduWrites account was just changed, and other devices were signed out.</p>
+<p style="color:#64748b">If this wasn't you, reset your password straight away using “Forgot password” on the login page, and contact us on WhatsApp.</p>`),
+    `Hi ${name},\n\nThe password for your EduWrites account was just changed. If this wasn't you, reset it straight away using "Forgot password" on the login page.`,
+  );
+}

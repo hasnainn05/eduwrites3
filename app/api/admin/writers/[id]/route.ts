@@ -1,35 +1,27 @@
 import { NextRequest, NextResponse } from "next/server";
-import mongoose from "mongoose";
-import { connectDB } from "@/lib/db";
-import Writer from "@/models/writer-model";
-import { requireAdmin } from "@/lib/auth";
+import { forbidden, handle, requireAdmin } from "@/lib/auth";
+import { deleteWriter, updateWriter } from "@/lib/writers";
 import { writerSchema } from "../schema";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-export async function PATCH(req: NextRequest, { params }: Ctx) {
-  const { id } = await params;
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ message: "Forbidden" }, { status: 403 });
-  if (!mongoose.isValidObjectId(id)) return NextResponse.json({ message: "Not found" }, { status: 404 });
-  const parsed = writerSchema.partial().safeParse(await req.json().catch(() => ({})));
+export const PATCH = handle(async (req: NextRequest, { params }: Ctx) => {
+  if (!(await requireAdmin())) return forbidden();
+  // Only fields actually sent are changed (no defaults filled in).
+  const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+  const parsed = writerSchema.partial().safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ message: parsed.error.issues[0]?.message ?? "Invalid input" }, { status: 400 });
   }
-  await connectDB();
-  const writer = await Writer.findByIdAndUpdate(id, parsed.data, { new: true });
+  const patch = Object.fromEntries(Object.entries(parsed.data).filter(([k]) => k in body));
+  const writer = await updateWriter((await params).id, patch);
   if (!writer) return NextResponse.json({ message: "Not found" }, { status: 404 });
   return NextResponse.json(writer);
-}
+});
 
-export async function DELETE(_req: NextRequest, { params }: Ctx) {
-  const { id } = await params;
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ message: "Forbidden" }, { status: 403 });
-  if (!mongoose.isValidObjectId(id)) return NextResponse.json({ message: "Not found" }, { status: 404 });
-  await connectDB();
+export const DELETE = handle(async (_req: NextRequest, { params }: Ctx) => {
+  if (!(await requireAdmin())) return forbidden();
   // Orders keep the writer's name, so past assignments stay readable.
-  const writer = await Writer.findByIdAndDelete(id);
-  if (!writer) return NextResponse.json({ message: "Not found" }, { status: 404 });
+  if (!(await deleteWriter((await params).id))) return NextResponse.json({ message: "Not found" }, { status: 404 });
   return NextResponse.json({ ok: true });
-}
+});

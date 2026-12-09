@@ -1,18 +1,12 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
-import Order from "@/models/order-model";
-import { getUserFromToken } from "@/lib/auth";
+import { getUserFromToken, handle, unauthorized } from "@/lib/auth";
+import { listOrdersForUser } from "@/lib/orders";
 
-export async function GET() {
-  await connectDB();
+export const dynamic = "force-dynamic";
 
+/** The signed-in student's orders. */
+export const GET = handle(async () => {
   const user = await getUserFromToken();
-  // console.log("user: ", user);
-  if (!user) {
-    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
-  }
-
-  const orders = await Order.find({ user: user.id }).sort({ createdAt: -1 });
-
-  return NextResponse.json(orders);
-}
+  if (!user) return unauthorized();
+  return NextResponse.json(await listOrdersForUser(user.id));
+});

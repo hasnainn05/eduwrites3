@@ -10,6 +10,7 @@ import {
   Download,
   FileText,
   Hourglass,
+  KeyRound,
   Loader2,
   LogOut,
   Mail,
@@ -23,6 +24,8 @@ import { DEMO_BYPASS_AUTH, DEMO_USER, demoOrders } from "@/lib/demoAuth";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { LEVELS, formatMoney } from "@/lib/orderPricing";
+import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
+import ChangePasswordForm from "@/components/auth/ChangePasswordForm";
 
 type Status = "pending" | "in-progress" | "completed" | "cancelled";
 
@@ -53,6 +56,8 @@ type TUser = {
   email: string;
   createdAt: string;
   role: string;
+  emailVerified?: boolean;
+  hasPassword?: boolean;
 };
 
 type Tab = "active" | "completed" | "all";
@@ -247,6 +252,8 @@ export default function Profile() {
   const [loading, setLoading] = useState(1);
   const [tab, setTab] = useState<Tab>("active");
   const { setUser } = useUserContext();
+  const [showVerify, setShowVerify] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleLogout = async () => {
     try {
@@ -269,7 +276,8 @@ export default function Profile() {
           fetch("/api/auth/me", { credentials: "include" }),
           fetch("/api/orders/my", { credentials: "include" }),
         ]);
-        if (meRes.status === 401 || ordersRes.status === 401) {
+        // Not signed in, or no database here (demo previews).
+        if (!meRes.ok || !ordersRes.ok) {
           if (DEMO_BYPASS_AUTH) {
             setUserDetail(DEMO_USER);
             setOrders(demoOrders());
@@ -356,6 +364,41 @@ export default function Profile() {
           </button>
         </div>
       </section>
+
+      {user?.emailVerified === false && (
+        <section className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-semibold text-ink">Verify your email</h2>
+              <p className="mt-0.5 text-sm text-amber-900">
+                Confirm your email address before placing an order, so we can send you updates.
+              </p>
+            </div>
+            {!showVerify && (
+              <button
+                type="button"
+                onClick={() => setShowVerify(true)}
+                className="shrink-0 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-ink-soft"
+              >
+                Verify now
+              </button>
+            )}
+          </div>
+          {showVerify && (
+            <div className="mt-4 max-w-md">
+              <VerifyEmailForm
+                email={user.email}
+                sendOnOpen
+                onVerified={(u) => {
+                  setUser(u);
+                  setUserDetail((prev) => (prev ? { ...prev, emailVerified: true } : prev));
+                  setShowVerify(false);
+                }}
+              />
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Stats */}
       <div className="mt-4 grid grid-cols-3 gap-3 sm:gap-4">
@@ -445,6 +488,41 @@ export default function Profile() {
             </a>
             <p className="mt-2 text-center text-xs text-muted-foreground">+44 7490 324140</p>
           </div>
+
+          {!DEMO_BYPASS_AUTH && (
+            <div className="mt-4 rounded-2xl border border-border bg-white p-5">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="flex items-center gap-2 font-semibold text-ink">
+                  <KeyRound size={16} aria-hidden /> Password
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((s) => !s)}
+                  aria-expanded={showPassword}
+                  className="text-sm font-semibold text-ink underline underline-offset-4"
+                >
+                  {showPassword ? "Cancel" : user?.hasPassword === false ? "Set password" : "Change"}
+                </button>
+              </div>
+              {showPassword ? (
+                <div className="mt-4">
+                  <ChangePasswordForm
+                    hasPassword={user?.hasPassword !== false}
+                    onDone={() => {
+                      setShowPassword(false);
+                      setUserDetail((prev) => (prev ? { ...prev, hasPassword: true } : prev));
+                    }}
+                  />
+                </div>
+              ) : (
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {user?.hasPassword === false
+                    ? "You sign in with Google. You can also set a password."
+                    : "Changing it signs you out on your other devices."}
+                </p>
+              )}
+            </div>
+          )}
         </aside>
       </div>
     </div>

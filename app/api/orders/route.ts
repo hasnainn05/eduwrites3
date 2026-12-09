@@ -1,73 +1,45 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
-import Order from "@/models/order-model";
-import cloudinary from "@/lib/cloudinary";
-import { getUserFromToken } from "@/lib/auth";
+import { getUserFromToken, handle, unauthorized } from "@/lib/auth";
 import { getPrices } from "@/lib/pricingStore";
-import {
-  WORDS_PER_PAGE,
-  calculatePrice,
-  deadlineFactorForHours,
-  type OrderType,
-} from "@/lib/orderPricing";
+import { addOrderFile, checkUpload, createOrder, getOrder } from "@/lib/orders";
+import { WORDS_PER_PAGE, calculatePrice, deadlineFactorForHours, type OrderType } from "@/lib/orderPricing";
 
-export async function POST(req: Request) {
-  await connectDB();
+const text = (fd: FormData, key: string, max = 200) => {
+  const v = fd.get(key);
+  return typeof v === "string" && v.trim() ? v.trim().slice(0, max) : undefined;
+};
 
-  const formData = await req.formData();
-  const file = formData.get("attachment") as File | null;
-
-  let uploadedFile = null;
-
-  if (file) {
-    const buffer = Buffer.from(await file.arrayBuffer());
-
-    const originalName = file.name;                    // e.g. "invoice 2025.pdf"
-    const safeName = originalName.trim();              // or add more sanitization if needed
-
-    const uploadRes = await new Promise<any>((resolve, reject) => {
-      cloudinary.uploader
-        .upload_stream(
-          {
-            folder: "orders",
-            resource_type: "raw",
-            public_id: safeName,                       // MUST include .pdf
-            // Do NOT set format here — it's ignored for raw
-          },
-          (err, result) => {
-            if (err) reject(err);
-            resolve(result);
-          }
-        )
-        .end(buffer);
-    });
-
-    uploadedFile = {
-      url: uploadRes.secure_url,
-      public_id: uploadRes.public_id,
-      filename: file.name,
-    };
+/** Place an order. The student must be signed in with a verified email. */
+export const POST = handle(async (req: Request) => {
+  const user = await getUserFromToken();
+  if (!user) return unauthorized();
+  if (!user.emailVerified) {
+    return NextResponse.json(
+      { message: "Please verify your email before placing an order.", needsVerification: true },
+      { status: 403 },
+    );
   }
 
-  const user = await getUserFromToken();
+  const fd = await req.formData();
+  const uploads = fd.getAll("attachment").map(checkUpload).filter((f) => f !== null);
+  const tooBig = uploads.find((f) => typeof f === "string");
+  if (tooBig) return NextResponse.json({ message: tooBig }, { status: 400 });
+  if (uploads.length > 10) return NextResponse.json({ message: "Attach up to 10 files." }, { status: 400 });
 
-  // Recompute the price on the server — never trust a price sent by the
-  // browser. We rebuild the inputs from the submitted order and run the same
-  // shared pricing function the calculator uses.
-  const orderType: OrderType =
-    formData.get("orderType") === "editing" ? "editing" : "writing";
-  const academicLevel = String(formData.get("academicLevel") || "undergraduate");
-  const singleSpaced = formData.get("singleSpaced") === "true";
-  const wordCount = Number(formData.get("wordCount")) || 0;
-  const writerTier = String(formData.get("writerTier") || "standard");
-  const references = Number(formData.get("references")) || 0;
-  const citationStyle = String(formData.get("citationStyle") || "any");
+  // Recompute the price on the server; never trust a price from the browser.
+  const orderType: OrderType = fd.get("orderType") === "editing" ? "editing" : "writing";
+  const academicLevel = text(fd, "academicLevel", 40) ?? "undergraduate";
+  const singleSpaced = fd.get("singleSpaced") === "true";
+  const wordCount = Math.min(Math.max(Math.round(Number(fd.get("wordCount")) || 0), 0), 200_000);
+  const writerTier = text(fd, "writerTier", 20) ?? "standard";
+  const references = Math.min(Math.max(Math.round(Number(fd.get("references")) || 0), 0), 500);
+  const citationStyle = text(fd, "citationStyle", 40) ?? "any";
 
-  const deadlineRaw = formData.get("deadline");
-  const deadlineDate = deadlineRaw ? new Date(String(deadlineRaw)) : null;
-  const hoursLeft = deadlineDate
-    ? Math.max((deadlineDate.getTime() - Date.now()) / 3_600_000, 1)
-    : 168;
+  const deadlineDate = new Date(String(fd.get("deadline") ?? ""));
+  if (Number.isNaN(deadlineDate.getTime()) || deadlineDate.getTime() < Date.now()) {
+    return NextResponse.json({ message: "Please choose a deadline in the future." }, { status: 400 });
+  }
+  const hoursLeft = Math.max((deadlineDate.getTime() - Date.now()) / 3_600_000, 1);
   const perPageWords = WORDS_PER_PAGE * (singleSpaced ? 2 : 1);
   const pages = Math.max(1, Math.round(wordCount / perPageWords) || 1);
   const { prices } = await getPrices();
@@ -81,26 +53,26 @@ export async function POST(req: Request) {
     prices,
   });
 
-  const order = await Order.create({
-    user: user?.id,
-    fullName: formData.get("fullName"),
-    email: formData.get("email"),
-    whatsapp: formData.get("whatsapp"),
-    service: formData.get("serviceType"),
-    packageType: formData.get("packageType"),
+  const id = await createOrder({
+    userId: user.id,
+    fullName: user.row.name,
+    email: user.row.email,
+    whatsapp: text(fd, "whatsapp", 40),
+    service: text(fd, "serviceType", 60),
+    packageType: text(fd, "packageType", 60),
     wordCount,
-    deadline: formData.get("deadline"),
+    deadline: deadlineDate.toISOString(),
     budget: price,
     academicLevel,
-    language: formData.get("language"),
-    subject: formData.get("subject"),
-    paperType: formData.get("paperType"),
+    language: text(fd, "language", 60),
+    subject: text(fd, "subject", 120),
+    paperType: text(fd, "paperType", 120),
     references,
     citationStyle,
     writerTier,
-    description: formData.get("description"),
-    attachments: uploadedFile ? [uploadedFile] : [],
+    description: text(fd, "description", 20_000),
   });
+  for (const file of uploads as File[]) await addOrderFile(id, "attachment", file);
 
-  return NextResponse.json(order, { status: 201 });
-}
+  return NextResponse.json(await getOrder(id), { status: 201 });
+});

@@ -1,63 +1,156 @@
-// import mongoose from "mongoose";
+// Server-only access to the Cloudflare bindings: the D1 database (DB) and the
+// R2 file bucket (FILES).
+//
+// Tables are created on first use, so a fresh database works without running
+// a migration step. To change the schema later, add a new entry to
+// MIGRATIONS (never edit an old one): each runs once, in order, and the
+// applied version is stored in the `meta` table.
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-// const MONGODB_URI = process.env.MONGODB_URI!;
-
-// let cached = global.mongoose as {
-//   conn: typeof mongoose | null;
-//   promise: Promise<typeof mongoose> | null;
-// };
-
-// if (!cached) {
-//   cached = global.mongoose = { conn: null, promise: null };
-// }
-
-// export async function connectDB() {
-//   if (cached.conn) return cached.conn;
-
-//   if (!cached.promise) {
-//     cached.promise = mongoose.connect(MONGODB_URI);
-//   }
-
-//   cached.conn = await cached.promise;
-//   return cached.conn;
-// }
-
-import mongoose from "mongoose";
-
-const MONGODB_URI = process.env.MONGODB_URI!;
-
-if (!MONGODB_URI) {
-  throw new Error("Please define MONGODB_URI in env");
-}
-
-declare global {
-  // eslint-disable-next-line no-var
-  var mongooseConn:
-    | {
-        conn: typeof mongoose | null;
-        promise: Promise<typeof mongoose> | null;
-      }
-    | undefined;
-}
-
-const cached =
-  global.mongooseConn ??
-  (global.mongooseConn = { conn: null, promise: null });
-
-export async function connectDB() {
-  if (cached.conn) return cached.conn;
-
-  if (!cached.promise) {
-    // Fail fast instead of hanging for 30s when the database is unreachable.
-    cached.promise = mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
+/** Thrown when the app runs somewhere without a database (e.g. a Vercel preview). */
+export class NoDatabaseError extends Error {
+  constructor() {
+    super("The database isn't available here.");
   }
+}
 
+async function env(): Promise<CloudflareEnv | null> {
+  // On Cloudflare the adapter puts the request's context here.
+  const live = (globalThis as Record<symbol, { env?: CloudflareEnv } | undefined>)[
+    Symbol.for("__cloudflare-context__")
+  ];
+  if (live?.env) return live.env;
+  // `next dev` uses local copies of the bindings. Anywhere else (e.g. a
+  // Vercel preview) there is no database, and the site runs in demo mode.
+  if (process.env.NODE_ENV !== "development") return null;
   try {
-    cached.conn = await cached.promise;
-  } catch (err) {
-    // Don't cache a failed connection: the next request should retry.
-    cached.promise = null;
-    throw err;
+    const ctx = await getCloudflareContext({ async: true });
+    return ctx.env as CloudflareEnv;
+  } catch {
+    return null;
   }
-  return cached.conn;
 }
+
+const MIGRATIONS: string[][] = [
+  // 1 — initial schema
+  [
+    `CREATE TABLE IF NOT EXISTS users (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+      password_hash TEXT,
+      provider TEXT NOT NULL DEFAULT 'local',
+      avatar TEXT,
+      role TEXT NOT NULL DEFAULT 'user',
+      email_verified INTEGER NOT NULL DEFAULT 0,
+      token_version INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )`,
+    `CREATE TABLE IF NOT EXISTS auth_tokens (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      purpose TEXT NOT NULL,
+      attempts INTEGER NOT NULL DEFAULT 0,
+      expires_at INTEGER NOT NULL,
+      created_at INTEGER NOT NULL
+    )`,
+    `CREATE INDEX IF NOT EXISTS auth_tokens_user ON auth_tokens(user_id, purpose)`,
+    `CREATE TABLE IF NOT EXISTS orders (
+      id TEXT PRIMARY KEY,
+      user_id TEXT,
+      full_name TEXT,
+      email TEXT,
+      whatsapp TEXT,
+      service TEXT,
+      package_type TEXT,
+      word_count INTEGER,
+      deadline TEXT,
+      budget REAL,
+      academic_level TEXT,
+      language TEXT,
+      subject TEXT,
+      paper_type TEXT,
+      references_count INTEGER,
+      citation_style TEXT,
+      writer_tier TEXT,
+      assigned_writer TEXT,
+      description TEXT,
+      status TEXT NOT NULL DEFAULT 'pending',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )`,
+    `CREATE INDEX IF NOT EXISTS orders_user ON orders(user_id, created_at)`,
+    `CREATE INDEX IF NOT EXISTS orders_created ON orders(created_at)`,
+    `CREATE TABLE IF NOT EXISTS order_files (
+      id TEXT PRIMARY KEY,
+      order_id TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      r2_key TEXT NOT NULL,
+      filename TEXT NOT NULL,
+      size INTEGER,
+      content_type TEXT,
+      uploaded_at TEXT NOT NULL
+    )`,
+    `CREATE INDEX IF NOT EXISTS order_files_order ON order_files(order_id)`,
+    `CREATE TABLE IF NOT EXISTS writers (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      degree TEXT NOT NULL DEFAULT '',
+      subjects TEXT NOT NULL DEFAULT '[]',
+      email TEXT NOT NULL DEFAULT '',
+      whatsapp TEXT NOT NULL DEFAULT '',
+      active INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )`,
+    `CREATE TABLE IF NOT EXISTS settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL,
+      updated_by TEXT,
+      updated_at TEXT NOT NULL
+    )`,
+  ],
+];
+
+let ready: Promise<void> | null = null;
+
+async function migrate(db: D1Database) {
+  await db.prepare(`CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)`).run();
+  const row = await db.prepare(`SELECT value FROM meta WHERE key = 'schema_version'`).first<{ value: string }>();
+  const current = Number(row?.value ?? 0);
+  for (let v = current; v < MIGRATIONS.length; v++) {
+    await db.batch([
+      ...MIGRATIONS[v].map((sql) => db.prepare(sql)),
+      db
+        .prepare(`INSERT INTO meta (key, value) VALUES ('schema_version', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`)
+        .bind(String(v + 1)),
+    ]);
+  }
+}
+
+/** The D1 database, with the schema up to date. Throws NoDatabaseError if there isn't one. */
+export async function getDB(): Promise<D1Database> {
+  const db = (await env())?.DB;
+  if (!db) throw new NoDatabaseError();
+  if (!ready) {
+    ready = migrate(db).catch((err) => {
+      ready = null; // retry on the next request
+      throw err;
+    });
+  }
+  await ready;
+  return db;
+}
+
+/** The R2 bucket for order files. Throws NoDatabaseError if there isn't one. */
+export async function getFiles(): Promise<R2Bucket> {
+  const files = (await env())?.FILES;
+  if (!files) throw new NoDatabaseError();
+  return files;
+}
+
+/** A new random id (32 hex characters). */
+export const newId = () => crypto.randomUUID().replace(/-/g, "");
+
+export const nowIso = () => new Date().toISOString();

@@ -1,53 +1,32 @@
 import { NextRequest, NextResponse } from "next/server";
-import mongoose from "mongoose";
-import { connectDB } from "@/lib/db";
-import Order from "@/models/order-model";
-import { requireAdmin } from "@/lib/auth";
-
-const STATUSES = ["pending", "in-progress", "completed", "cancelled"];
+import { forbidden, handle, requireAdmin } from "@/lib/auth";
+import { ORDER_STATUSES, getOrder, updateOrder, type OrderStatus } from "@/lib/orders";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-/** Admin: one order with its customer. */
-export async function GET(_req: NextRequest, { params }: Ctx) {
-  const { id } = await params;
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ message: "Forbidden" }, { status: 403 });
-  if (!mongoose.isValidObjectId(id)) {
-    return NextResponse.json({ message: "Order not found" }, { status: 404 });
-  }
-  await connectDB();
-  const order = await Order.findById(id).populate("user", "email name");
+/** Admin: one order with its customer and files. */
+export const GET = handle(async (_req: NextRequest, { params }: Ctx) => {
+  if (!(await requireAdmin())) return forbidden();
+  const order = await getOrder((await params).id);
   if (!order) return NextResponse.json({ message: "Order not found" }, { status: 404 });
   return NextResponse.json(order);
-}
+});
 
-/** Admin: update status and/or the assigned writer. */
-export async function PATCH(req: NextRequest, { params }: Ctx) {
-  const { id } = await params;
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ message: "Forbidden" }, { status: 403 });
-  if (!mongoose.isValidObjectId(id)) {
-    return NextResponse.json({ message: "Order not found" }, { status: 404 });
-  }
-
-  const body = await req.json().catch(() => ({}));
-  const update: Record<string, unknown> = {};
+/** Admin: change the status and/or the assigned writer. */
+export const PATCH = handle(async (req: NextRequest, { params }: Ctx) => {
+  if (!(await requireAdmin())) return forbidden();
+  const body = (await req.json().catch(() => ({}))) as { status?: string; assignedWriter?: unknown };
+  const patch: { status?: OrderStatus; assignedWriter?: string } = {};
   if (body.status !== undefined) {
-    if (!STATUSES.includes(body.status)) {
+    if (!ORDER_STATUSES.includes(body.status as OrderStatus)) {
       return NextResponse.json({ message: "Invalid status" }, { status: 400 });
     }
-    update.status = body.status;
+    patch.status = body.status as OrderStatus;
   }
-  if (body.assignedWriter !== undefined) {
-    update.assignedWriter = String(body.assignedWriter).slice(0, 120);
-  }
-  if (Object.keys(update).length === 0) {
-    return NextResponse.json({ message: "Nothing to update" }, { status: 400 });
-  }
+  if (body.assignedWriter !== undefined) patch.assignedWriter = String(body.assignedWriter).slice(0, 120);
+  if (Object.keys(patch).length === 0) return NextResponse.json({ message: "Nothing to update" }, { status: 400 });
 
-  await connectDB();
-  const order = await Order.findByIdAndUpdate(id, update, { new: true });
+  const order = await updateOrder((await params).id, patch);
   if (!order) return NextResponse.json({ message: "Order not found" }, { status: 404 });
   return NextResponse.json(order);
-}
+});

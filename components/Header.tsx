@@ -89,7 +89,7 @@ export default function Header() {
   };
 
   const isLoggedIn = Boolean(user?._id);
-  const isAdmin = user?.role === "admin";
+  const isAdmin = user?.role === "admin" || user?.role === "super_admin";
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-white">

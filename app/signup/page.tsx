@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
+import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 import AuthShell, {
   GoogleButton,
+  googleHref,
   OrDivider,
   inputClass,
   labelClass,
@@ -26,6 +28,7 @@ export default function Signup() {
   const [error, setError] = useState("");
   const router = useRouter();
   const { setUser } = useUserContext();
+  const [verifyFor, setVerifyFor] = useState<string | null>(null);
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
@@ -36,7 +39,7 @@ export default function Signup() {
     e.preventDefault();
     setError("");
 
-    if (form.password.length < 6) return setError("Password must be at least 6 characters.");
+    if (form.password.length < 8) return setError("Password must be at least 8 characters.");
     if (form.password !== form.confirmPassword) return setError("Passwords do not match.");
     if (!form.agreeToTerms) return setError("Please agree to the terms of service and privacy policy.");
 
@@ -59,7 +62,7 @@ export default function Signup() {
       }
 
       setUser(data?.user);
-      router.push(safeNext() ?? "/");
+      setVerifyFor(data?.user?.email ?? form.email);
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -71,9 +74,9 @@ export default function Signup() {
 
   return (
     <AuthShell
-      eyebrow="Create your account"
-      title="Join EduWrites"
-      subtitle="One account for all your orders, deadlines and finished files."
+      eyebrow={verifyFor ? "One more step" : "Create your account"}
+      title={verifyFor ? "Verify your email" : "Join EduWrites"}
+      subtitle={verifyFor ? "Confirm it's your email address to finish creating your account." : "One account for all your orders, deadlines and finished files."}
       footer={
         <>
           Already have an account?{" "}
@@ -83,7 +86,18 @@ export default function Signup() {
         </>
       }
     >
-      <GoogleButton onClick={() => (window.location.href = "/api/auth/google")} disabled={isLoading} />
+      {verifyFor ? (
+        <VerifyEmailForm
+          email={verifyFor}
+          submitLabel="Verify & continue"
+          onVerified={(u) => {
+            setUser(u);
+            router.push(safeNext() ?? "/profile");
+          }}
+        />
+      ) : (
+      <>
+      <GoogleButton onClick={() => (window.location.href = googleHref(safeNext()))} disabled={isLoading} />
       <OrDivider />
 
       <form onSubmit={handleSubmit} className="space-y-5">
@@ -134,7 +148,7 @@ export default function Signup() {
                 value={form.password}
                 onChange={onChange}
                 required
-                minLength={6}
+                minLength={8}
                 className={`${inputClass} pr-11`}
               />
               <button
@@ -161,7 +175,7 @@ export default function Signup() {
             />
           </div>
         </div>
-        <p className="-mt-3 text-xs text-muted-foreground">At least 6 characters.</p>
+        <p className="-mt-3 text-xs text-muted-foreground">At least 8 characters.</p>
 
         <label className="flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
           <input
@@ -188,6 +202,8 @@ export default function Signup() {
           {!isLoading && <ArrowRight size={16} aria-hidden />}
         </button>
       </form>
+      </>
+      )}
     </AuthShell>
   );
 }

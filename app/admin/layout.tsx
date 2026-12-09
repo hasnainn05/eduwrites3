@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { AdminSidebar } from "@/client/components/AdminSidebar";
 import { AdminMobileNav } from "@/client/components/AdminMobileNav";
 import { AdminTopbar } from "@/client/components/AdminTopbar";
@@ -9,29 +9,29 @@ import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
+  // Demo previews open without a login; the live site waits for an admin check.
+  const [allowed, setAllowed] = useState(DEMO_BYPASS_AUTH);
 
   useEffect(() => {
-    // TEMPORARY DEMO MODE: let the admin panel open without logging in.
     if (DEMO_BYPASS_AUTH) return;
-
-    const fetchUser = async () => {
-      try {
-        const res = await fetch("/api/auth/me", { credentials: "include" });
-        if (res.status === 401) {
-          router.replace("/login");
-          return;
-        }
-        const data = await res.json();
-        if (data?.user?.role !== "admin" && data?.user?.role !== "super_admin") {
-          router.replace("/login");
-        }
-      } catch (error) {
-        console.error("Failed to verify admin", error);
-      }
-    };
-
-    fetchUser();
+    const toLogin = () => router.replace(`/login?next=${encodeURIComponent(window.location.pathname)}`);
+    fetch("/api/auth/me", { credentials: "include", cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const role = data?.user?.role;
+        if (role === "admin" || role === "super_admin") setAllowed(true);
+        else toLogin();
+      })
+      .catch(toLogin);
   }, [router]);
+
+  if (!allowed) {
+    return (
+      <div className="fixed inset-0 flex items-center justify-center bg-[#f6f8fb]">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-[#3d5afe]" aria-label="Loading" />
+      </div>
+    );
+  }
 
   return (
     // Fixed, full-screen app shell — no frame; the page itself never scrolls.

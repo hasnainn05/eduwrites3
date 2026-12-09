@@ -1,25 +1,29 @@
 // Server-only access to the saved price table, with safe defaults.
-import { connectDB } from "@/lib/db";
-import Pricing from "@/models/pricing-model";
+import { getDB, nowIso } from "@/lib/db";
 import { DEFAULT_PRICES, normalizePrices, type PriceTable } from "@/lib/orderPricing";
 
 export async function getPrices(): Promise<{ prices: PriceTable; source: "db" | "default"; updatedAt?: string }> {
   try {
-    await connectDB();
-    const doc = await Pricing.findOne({ key: "default" }).lean<{ prices: unknown; updatedAt?: Date }>();
-    if (doc) return { prices: normalizePrices(doc.prices), source: "db", updatedAt: doc.updatedAt?.toISOString() };
+    const db = await getDB();
+    const row = await db
+      .prepare(`SELECT value, updated_at FROM settings WHERE key = 'prices'`)
+      .first<{ value: string; updated_at: string }>();
+    if (row) return { prices: normalizePrices(JSON.parse(row.value)), source: "db", updatedAt: row.updated_at };
   } catch (e) {
-    console.error("Couldn't load prices, using defaults:", e);
+    console.error("Couldn't load prices, using defaults:", e instanceof Error ? e.message : e);
   }
   return { prices: DEFAULT_PRICES, source: "default" };
 }
 
 export async function savePrices(prices: PriceTable, updatedBy?: string) {
-  await connectDB();
-  const doc = await Pricing.findOneAndUpdate(
-    { key: "default" },
-    { prices, updatedBy },
-    { upsert: true, new: true, setDefaultsOnInsert: true },
-  );
-  return { prices: normalizePrices(doc.prices), updatedAt: doc.updatedAt?.toISOString() as string | undefined };
+  const db = await getDB();
+  const updatedAt = nowIso();
+  await db
+    .prepare(
+      `INSERT INTO settings (key, value, updated_by, updated_at) VALUES ('prices', ?, ?, ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_by = excluded.updated_by, updated_at = excluded.updated_at`,
+    )
+    .bind(JSON.stringify(prices), updatedBy ?? null, updatedAt)
+    .run();
+  return { prices: normalizePrices(prices), updatedAt };
 }

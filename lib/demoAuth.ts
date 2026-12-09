@@ -1,14 +1,14 @@
-// TEMPORARY DEMO MODE
-// ===================
-// While this is `true`, the Log in button opens the profile straight away
-// and the admin panel opens without a password, so the pages can be shown
-// without a real account. This BYPASSES ALL LOGIN SECURITY on the client.
+// DEMO MODE (previews only)
+// =========================
+// On previews without a database (e.g. Vercel), the Log in button opens the
+// profile straight away and the admin panel opens without a password, with
+// sample data, so the design can be reviewed. This only changes what the
+// browser shows; the server APIs always require a real login.
 //
-// Set it back to `false` (or delete this file and its imports) before the
-// site goes live. The server APIs still require a real login; this only
-// changes what the browser lets you open.
+// The live Cloudflare site is built with NEXT_PUBLIC_DEMO_MODE=false, which
+// turns all of this off.
 
-export const DEMO_BYPASS_AUTH = true;
+export const DEMO_BYPASS_AUTH = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
 
 export const DEMO_USER = {
   _id: "demo-user",

@@ -342,7 +342,14 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     try {
       setSubmitting(true);
       const res = await fetch("/api/orders", { method: "POST", body: fd });
-      if (!res.ok) throw new Error("We couldn't submit your order. Please try again.");
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401 || data?.needsVerification) {
+          setLoginOpen(true);
+          return;
+        }
+        throw new Error(data?.message || "We couldn't submit your order. Please try again.");
+      }
       const order = await res.json().catch(() => ({}));
       try {
         sessionStorage.removeItem(DRAFT_KEY);
@@ -363,7 +370,9 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   const submit = () => {
     if (!validate(2)) return;
     if (isLoading) return;
-    if (!user?.email) {
+    // Signed out, or signed in without a verified email: the dialog handles
+    // both, then the order is placed automatically.
+    if (!user?.email || user.emailVerified === false) {
       setLoginOpen(true);
       return;
     }
@@ -372,7 +381,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
 
   // After the login modal signs the visitor in, continue to place the order.
   useEffect(() => {
-    if (payAfterLogin && user?.email) {
+    if (payAfterLogin && user?.email && user.emailVerified !== false) {
       setPayAfterLogin(false);
       placeOrder();
     }

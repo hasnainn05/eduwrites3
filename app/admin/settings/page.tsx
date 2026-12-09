@@ -182,7 +182,7 @@ export default function AdminSettings() {
     if (account?.hasPassword && !pw.current) return toast.error("Enter your current password.");
     setBusy("pw");
     try {
-      const r = await call("/api/admin/password", {
+      const r = await call("/api/auth/password", {
         method: "POST",
         body: JSON.stringify({ currentPassword: pw.current, newPassword: pw.next }),
       });

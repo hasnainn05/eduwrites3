@@ -1,63 +1,66 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
-import { connectDB } from "@/lib/db";
-import User from "@/models/user-model";
-import { requireAdmin } from "@/lib/auth";
+import { forbidden, handle, requireAdmin } from "@/lib/auth";
+import { getDB } from "@/lib/db";
+import { createUser, findUserByEmail, updateUser } from "@/lib/users";
+import { passwordRule } from "@/validators/auth";
 
-const ADMIN_ROLES = ["admin", "super_admin"];
+export const dynamic = "force-dynamic";
 
-/** List everyone who can use the admin panel. */
-export async function GET() {
+/** Everyone who can use the admin panel. */
+export const GET = handle(async () => {
   const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ message: "Forbidden" }, { status: 403 });
-  await connectDB();
-  const admins = await User.find({ role: { $in: ADMIN_ROLES } })
-    .select("name email role createdAt")
-    .sort({ createdAt: 1 });
-  return NextResponse.json({ me: admin.id, admins });
-}
+  if (!admin) return forbidden();
+  const db = await getDB();
+  const { results } = await db
+    .prepare(`SELECT id, name, email, role, created_at FROM users WHERE role IN ('admin', 'super_admin') ORDER BY created_at`)
+    .all<{ id: string; name: string; email: string; role: string; created_at: string }>();
+  return NextResponse.json({
+    me: admin.id,
+    admins: results.map((a) => ({ _id: a.id, name: a.name, email: a.email, role: a.role, createdAt: a.created_at })),
+  });
+});
 
 const schema = z.object({
   name: z.string().trim().min(2, "Enter a name.").max(80),
   email: z.string().trim().toLowerCase().email("Enter a valid email address."),
-  password: z.string().min(8, "The password must be at least 8 characters.").max(128),
+  password: passwordRule,
 });
 
 /**
- * Add an admin. A new email gets a new account with this password; an
- * existing account is promoted to admin and keeps its own password.
+ * Add an admin. A new email gets a new account with this password (counted
+ * as verified, since an admin vouches for it); an existing account is
+ * promoted and keeps its own password.
  */
-export async function POST(req: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ message: "Forbidden" }, { status: 403 });
-
+export const POST = handle(async (req: Request) => {
+  if (!(await requireAdmin())) return forbidden();
   const parsed = schema.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) {
     return NextResponse.json({ message: parsed.error.issues[0]?.message ?? "Invalid input" }, { status: 400 });
   }
   const { name, email, password } = parsed.data;
 
-  await connectDB();
-  const existing = await User.findOne({ email });
+  const existing = await findUserByEmail(email);
   if (existing) {
-    if (ADMIN_ROLES.includes(existing.role)) {
+    if (existing.role === "admin" || existing.role === "super_admin") {
       return NextResponse.json({ message: "This person is already an admin." }, { status: 409 });
     }
-    existing.role = "admin";
-    await existing.save();
-    return NextResponse.json({ promoted: true, admin: { _id: existing._id, name: existing.name, email, role: "admin" } }, { status: 200 });
+    const promoted = await updateUser(existing.id, { role: "admin" });
+    return NextResponse.json({
+      promoted: true,
+      admin: { _id: promoted.id, name: promoted.name, email: promoted.email, role: "admin", createdAt: promoted.created_at },
+    });
   }
-
-  const created = await User.create({
+  const created = await createUser({
     name,
     email,
-    password: await bcrypt.hash(password, 10),
-    provider: "local",
+    passwordHash: await bcrypt.hash(password, 10),
     role: "admin",
+    emailVerified: true,
   });
   return NextResponse.json(
-    { promoted: false, admin: { _id: created._id, name, email, role: "admin", createdAt: created.createdAt } },
+    { promoted: false, admin: { _id: created.id, name, email, role: "admin", createdAt: created.created_at } },
     { status: 201 },
   );
-}
+});

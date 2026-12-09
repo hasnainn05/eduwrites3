@@ -1,13 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
 import { DEMO_ADMIN, DEMO_BYPASS_AUTH, DEMO_USER } from "@/lib/demoAuth";
+import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
+import type { TUser } from "@/context/UserContext";
 import AuthShell, {
   GoogleButton,
+  googleHref,
   OrDivider,
   inputClass,
   labelClass,
@@ -22,7 +25,21 @@ export default function Login() {
   const [error, setError] = useState("");
   const router = useRouter();
   const { setUser } = useUserContext();
+  const [verifyFor, setVerifyFor] = useState<string | null>(null);
 
+  // Errors sent back from "Continue with Google".
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("error");
+    if (code === "google") setError("Google sign-in didn't complete. Please try again.");
+    if (code === "google_unavailable") setError("Google sign-in isn't available yet. Please use your email and password.");
+  }, []);
+
+  const goOn = (u: TUser) => {
+    const next = safeNext();
+    if (next) router.push(next);
+    else if (u?.role === "admin" || u?.role === "super_admin") router.push("/admin/dashboard");
+    else router.push("/profile");
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,13 +66,13 @@ export default function Login() {
         return;
       }
 
-      // The JWT is set as an HttpOnly cookie by the API.
+      // The session is set as an HttpOnly cookie by the API.
       setUser(data?.user);
-      if (data?.user?.role === "admin") {
-        router.push("/admin/dashboard");
-      } else {
-        router.push(safeNext() ?? "/");
+      if (data?.needsVerification) {
+        setVerifyFor(data.user.email);
+        return;
       }
+      goOn(data?.user);
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -67,9 +84,13 @@ export default function Login() {
 
   return (
     <AuthShell
-      eyebrow="Welcome back"
-      title="Log in to EduWrites"
-      subtitle="Track your orders, see time left on each one and download finished papers."
+      eyebrow={verifyFor ? "One more step" : "Welcome back"}
+      title={verifyFor ? "Verify your email" : "Log in to EduWrites"}
+      subtitle={
+        verifyFor
+          ? "Confirm it's your email address to finish logging in."
+          : "Track your orders, see time left on each one and download finished papers."
+      }
       footer={
         <>
           New to EduWrites?{" "}
@@ -79,6 +100,17 @@ export default function Login() {
         </>
       }
     >
+      {verifyFor ? (
+        <VerifyEmailForm
+          email={verifyFor}
+          sendOnOpen
+          onVerified={(u) => {
+            setUser(u);
+            goOn(u);
+          }}
+        />
+      ) : (
+      <>
       {DEMO_BYPASS_AUTH && (
         <button
           type="button"
@@ -93,7 +125,7 @@ export default function Login() {
         </button>
       )}
 
-      <GoogleButton onClick={() => (window.location.href = "/api/auth/google")} disabled={isLoading} />
+      <GoogleButton onClick={() => (window.location.href = googleHref(safeNext()))} disabled={isLoading} />
       <OrDivider />
 
       <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
@@ -150,12 +182,13 @@ export default function Login() {
         </button>
 
         <p className="text-center text-sm text-muted-foreground">
-          Forgot your password?{" "}
-          <Link href="/contact" className="font-medium text-ink underline-offset-4 hover:underline">
-            Contact support
+          <Link href="/forgot-password" className="font-medium text-ink underline-offset-4 hover:underline">
+            Forgot your password?
           </Link>
         </p>
       </form>
+      </>
+      )}
     </AuthShell>
   );
 }

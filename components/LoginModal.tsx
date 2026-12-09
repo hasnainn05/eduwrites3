@@ -5,7 +5,8 @@ import Link from "next/link";
 import { ArrowRight, Eye, EyeOff, X } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
 import { DEMO_BYPASS_AUTH, DEMO_USER } from "@/lib/demoAuth";
-import { GoogleButton, OrDivider, inputClass, labelClass } from "@/components/auth/AuthShell";
+import { GoogleButton, OrDivider, googleHref, inputClass, labelClass } from "@/components/auth/AuthShell";
+import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 
 /**
  * A log-in dialog shown inline when a signed-out visitor tries to pay for an
@@ -22,7 +23,9 @@ export default function LoginModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
-  const { setUser } = useUserContext();
+  const { user, setUser } = useUserContext();
+  // Signed in but the email isn't confirmed yet: ask for the code instead.
+  const needsCode = Boolean(user?.email && user.emailVerified === false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -68,7 +71,8 @@ export default function LoginModal({
         return;
       }
       setUser(data?.user);
-      onSuccess();
+      // An unverified account stays in the dialog to enter its code.
+      if (!data?.needsVerification) onSuccess();
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -100,15 +104,30 @@ export default function LoginModal({
 
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold">Almost there</p>
         <h2 id="login-modal-title" className="mt-2 font-serif text-2xl font-medium text-ink">
-          Log in to pay for your order
+          {needsCode ? "Verify your email to continue" : "Log in to pay for your order"}
         </h2>
         <p className="mt-1.5 text-sm text-muted-foreground">
-          Your order details are saved — log in to continue to payment.
+          {needsCode
+            ? "Your order details are saved. Confirm your email, then we'll continue to payment."
+            : "Your order details are saved — log in to continue to payment."}
         </p>
 
+        {needsCode && user ? (
+          <div className="mt-6">
+            <VerifyEmailForm
+              email={user.email}
+              sendOnOpen
+              submitLabel="Verify & continue"
+              onVerified={(u) => {
+                setUser(u);
+                onSuccess();
+              }}
+            />
+          </div>
+        ) : (
         <div className="mt-6">
           <GoogleButton
-            onClick={() => (window.location.href = "/api/auth/google")}
+            onClick={() => (window.location.href = googleHref("/order"))}
             disabled={isLoading}
           />
           <OrDivider />
@@ -169,6 +188,17 @@ export default function LoginModal({
               {isLoading ? "Logging in…" : "Log in & continue"}
               {!isLoading && <ArrowRight size={16} aria-hidden />}
             </button>
+
+            <p className="text-center text-sm">
+              <a
+                href="/forgot-password"
+                target="_blank"
+                rel="noopener"
+                className="font-medium text-muted-foreground underline-offset-4 hover:text-ink hover:underline"
+              >
+                Forgot your password?
+              </a>
+            </p>
           </form>
 
           <p className="mt-5 text-center text-sm text-muted-foreground">
@@ -181,6 +211,7 @@ export default function LoginModal({
             </Link>
           </p>
         </div>
+        )}
       </div>
     </div>
   );

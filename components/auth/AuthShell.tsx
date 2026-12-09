@@ -123,6 +123,11 @@ export function OrDivider() {
   );
 }
 
+/** Start "Continue with Google", coming back to `next` afterwards. */
+export function googleHref(next?: string | null) {
+  return next ? `/api/auth/google?next=${encodeURIComponent(next)}` : "/api/auth/google";
+}
+
 /** Only allow same-site paths as a post-login destination. */
 export function safeNext(): string | null {
   if (typeof window === "undefined") return null;

@@ -1,63 +1,36 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import { connectDB } from "@/lib/db";
-import User from "@/models/user-model";
 import { signupSchema } from "@/validators/auth";
-import { signToken } from "@/lib/jwt";
+import { createUser, findUserByEmail } from "@/lib/users";
+import { handle, sessionResponse } from "@/lib/auth";
+import { issueToken } from "@/lib/authTokens";
+import { sendVerificationCode } from "@/lib/email";
 
-export async function POST(req: Request) {
-  const body = await req.json();
-  const parsed = signupSchema.safeParse(body);
-
+/**
+ * Create an account and sign in. The account starts unverified: we email a
+ * 6-digit code, and orders can only be placed once it's entered.
+ */
+export const POST = handle(async (req: Request) => {
+  const parsed = signupSchema.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) {
+    return NextResponse.json({ message: parsed.error.issues[0]?.message ?? "Invalid input" }, { status: 400 });
+  }
+  const { name, email, password } = parsed.data;
+
+  if (await findUserByEmail(email)) {
     return NextResponse.json(
-      { errors: parsed.error.issues },
-      { status: 400 }
+      { message: "An account with this email already exists. Log in instead, or reset your password." },
+      { status: 409 },
     );
   }
 
-  await connectDB();
-
-  const existingUser = await User.findOne({ email: parsed.data.email });
-  if (existingUser) {
-    return NextResponse.json(
-      { message: "Email already exists" },
-      { status: 409 }
-    );
+  const user = await createUser({ name, email, passwordHash: await bcrypt.hash(password, 10) });
+  const { secret, minutes } = await issueToken(user.id, "verify");
+  let emailSent = true;
+  try {
+    await sendVerificationCode(user.email, user.name, secret, minutes);
+  } catch {
+    emailSent = false; // the account exists; they can ask for a new code
   }
-
-  const hashedPassword = await bcrypt.hash(parsed.data.password, 10);
-
-  const user = await User.create({
-    ...parsed.data,
-    password: hashedPassword,
-  });
-
-  const token = await signToken(user._id.toString());
-  
-
-  const response = NextResponse.json(
-    {  
-      user: {
-        _id: user?._id,
-        role: user?.role,
-        name: user?.name,
-        email: user?.email,
-        createdAt: user?.createdAt
-      },
-      message: "Signup successful",  
-    },
-    { status: 201 }
-  );
-
-  response.cookies.set("token", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    maxAge: 60 * 60 * 24 * 7,
-    path: "/",
-  });
-
-  return response;
-}
-
+  return sessionResponse(user, { needsVerification: true, emailSent }, 201);
+});

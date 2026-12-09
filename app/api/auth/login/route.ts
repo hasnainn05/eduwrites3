@@ -1,62 +1,32 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import { connectDB } from "@/lib/db";
-import User from "@/models/user-model";
 import { loginSchema } from "@/validators/auth";
-import { signToken } from "@/lib/jwt";
+import { applySuperAdmin, findUserByEmail } from "@/lib/users";
+import { handle, sessionResponse } from "@/lib/auth";
 
-export async function POST(req: Request) {
-  const body = await req.json();
-  const parsed = loginSchema.safeParse(body);
+// Compared against when the email has no account, so both cases take the
+// same time and don't reveal which emails are registered.
+const DUMMY_HASH = "$2b$10$W1u.lXEK9nfeg2g2n1Ha1.yuFLGjxs7DcxyrNv5hudHPt6iCYsEB2";
 
+export const POST = handle(async (req: Request) => {
+  const parsed = loginSchema.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) {
-    return NextResponse.json(
-      { errors: parsed.error.issues },
-      { status: 400 }
-    );
+    return NextResponse.json({ message: parsed.error.issues[0]?.message ?? "Invalid input" }, { status: 400 });
+  }
+  const { email, password } = parsed.data;
+  const user = await findUserByEmail(email);
+  const ok = await bcrypt.compare(password, user?.password_hash ?? DUMMY_HASH);
+
+  if (!user || !ok) {
+    if (user && !user.password_hash && user.provider === "google") {
+      return NextResponse.json(
+        { message: "This account uses Google sign-in. Continue with Google, or use “Forgot password” to set a password." },
+        { status: 401 },
+      );
+    }
+    return NextResponse.json({ message: "Incorrect email or password." }, { status: 401 });
   }
 
-  await connectDB();
-
-  const user = await User.findOne({ email: parsed.data.email });
-  if (!user) {
-    return NextResponse.json(
-      { message: "Invalid credentials" },
-      { status: 401 }
-    );
-  }
-
-  const isMatch = await bcrypt.compare(
-    parsed.data.password,
-    user.password
-  );
-
-  if (!isMatch) {
-    return NextResponse.json(
-      { message: "Invalid credentials" },
-      { status: 401 }
-    );
-  }
-
-  // const token = signToken(user._id.toString());
-  const token = await signToken(user._id.toString());
-
-
-  const response = NextResponse.json({ user: {
-    _id: user?._id,
-    role: user?.role,
-    name: user?.name,
-    email: user?.email,
-    createdAt: user?.createdAt
-  }, message: "Login successful" });
-
-  response.cookies.set("token", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    maxAge: 60 * 60 * 24 * 7,
-    path: "/",
-  });
-
-  return response;
-}
+  const fresh = await applySuperAdmin(user);
+  return sessionResponse(fresh, { needsVerification: !fresh.email_verified });
+});

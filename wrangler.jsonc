@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // EduWrites on Cloudflare Workers (built with @opennextjs/cloudflare).
+  "name": "eduwrites",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "eduwrites" }],
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true },
+
+  // Users, orders, writers and prices. No database_id: Wrangler creates the
+  // database on the first deploy and fills in the id. Tables are created by
+  // the app itself on first use (lib/db.ts).
+  "d1_databases": [{ "binding": "DB", "database_name": "eduwrites-db" }],
+
+  // Order files from students and finished files from the team.
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "eduwrites-files" }],
+
+  // Non-secret settings. Secrets (JWT_SECRET, RESEND_API_KEY,
+  // GOOGLE_CLIENT_SECRET) are added in the Cloudflare dashboard.
+  "vars": {
+    "APP_URL": "",
+    "EMAIL_FROM": "EduWrites <no-reply@eduwrites.com>",
+    "SUPER_ADMIN_EMAIL": "",
+    "GOOGLE_CLIENT_ID": ""
+  }
+}

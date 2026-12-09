@@ -1,32 +1,26 @@
-// import jwt from "jsonwebtoken";
-
-// export function signToken(userId: string) {
-//   return jwt.sign(
-//     { userId },
-//     process.env.JWT_SECRET!,
-//     { expiresIn: "7d" }
-//   );
-// }
-
-// export function verifyToken(token: string) {
-//   console.log("process.env.JWT_SECRET : ", process.env.JWT_SECRET)
-//   return jwt.verify(token, process.env.JWT_SECRET!);
-// }
-
 import { SignJWT, jwtVerify } from "jose";
 
-const secret = new TextEncoder().encode(process.env.JWT_SECRET!);
-
-// ✅ For API routes (sign token)
-export async function signToken(userId: string) {
-  return await new SignJWT({ userId })
-    .setProtectedHeader({ alg: "HS256" })
-    .setIssuedAt()
-    .setExpirationTime("7d")
-    .sign(secret);
+// Read lazily: on Cloudflare, secrets are filled into process.env per request.
+function secret() {
+  const s = process.env.JWT_SECRET;
+  if (!s) throw new Error("JWT_SECRET is not set");
+  return new TextEncoder().encode(s);
 }
 
-// ✅ For middleware (verify token)
+export const SESSION_DAYS = 7;
+
+/**
+ * Sign a session token. `v` is the user's token_version: changing or
+ * resetting the password bumps it, which signs out every other session.
+ */
+export async function signToken(userId: string, v = 0) {
+  return await new SignJWT({ userId, v })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime(`${SESSION_DAYS}d`)
+    .sign(secret());
+}
+
 export async function verifyToken(token: string) {
-  return await jwtVerify(token, secret);
+  return await jwtVerify(token, secret());
 }

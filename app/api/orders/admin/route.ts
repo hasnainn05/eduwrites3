@@ -1,19 +1,11 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
-import Order from "@/models/order-model";
-import { requireAdmin } from "@/lib/auth";
+import { forbidden, handle, requireAdmin } from "@/lib/auth";
+import { listAllOrders } from "@/lib/orders";
 
-export async function GET() {
-  await connectDB();
+export const dynamic = "force-dynamic";
 
-  const admin = await requireAdmin();
-  if (!admin) {
-    return NextResponse.json({ message: "Forbidden" }, { status: 403 });
-  }
-
-  const orders = await Order.find()
-    .populate("user", "email")
-    .sort({ createdAt: -1 });
-
-  return NextResponse.json(orders);
-}
+/** Admin: every order, newest first. */
+export const GET = handle(async () => {
+  if (!(await requireAdmin())) return forbidden();
+  return NextResponse.json(await listAllOrders());
+});

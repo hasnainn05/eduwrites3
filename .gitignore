@@ -34,3 +34,10 @@ coverage
 # Misc
 *.log
 *.pdf
+
+# Cloudflare
+.open-next
+.wrangler
+.dev.vars
+cloudflare-env.d.ts
+worker-configuration.d.ts

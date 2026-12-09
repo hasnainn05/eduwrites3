@@ -14,6 +14,7 @@ import {
   Mail,
   Play,
   RotateCcw,
+  Trash2,
   Upload,
   UserRound,
   XCircle,
@@ -88,7 +89,7 @@ function Countdown({ deadline }: { deadline: string }) {
   );
 }
 
-function FileRow({ f }: { f: FileRef }) {
+function FileRow({ f, onRemove }: { f: FileRef; onRemove?: () => void }) {
   return (
     <li className="flex items-center gap-3 rounded-lg border border-border px-3 py-2.5">
       <FileText size={16} className="shrink-0 text-[#3d5afe]" />
@@ -106,6 +107,16 @@ function FileRow({ f }: { f: FileRef }) {
       >
         <Download size={13} /> Download
       </a>
+      {onRemove && (
+        <button
+          type="button"
+          onClick={onRemove}
+          aria-label={`Remove ${f.filename}`}
+          className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-red-50 hover:text-red-600"
+        >
+          <Trash2 size={15} />
+        </button>
+      )}
     </li>
   );
 }
@@ -214,6 +225,29 @@ export default function AdminOrderDetail() {
       toast.success(demo ? "File added (demo — not uploaded)" : "File delivered to the student");
     } catch (e: any) {
       toast.error(e?.message || "Upload failed");
+    } finally {
+      setSaving(null);
+    }
+  };
+
+  const removeFile = async (f: FileRef) => {
+    if (!order || !window.confirm(`Remove “${f.filename}”? The student will no longer see it.`)) return;
+    setSaving("upload");
+    try {
+      if (!demo && f._id) {
+        const res = await fetch(`/api/orders/${order._id}/deliverables?file=${f._id}`, {
+          method: "DELETE",
+          credentials: "include",
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.message || "Couldn't remove the file");
+        setOrder(data);
+      } else {
+        setOrder({ ...order, deliverables: (order.deliverables ?? []).filter((d) => d !== f) });
+      }
+      toast.success("File removed");
+    } catch (e: any) {
+      toast.error(e?.message || "Couldn't remove the file");
     } finally {
       setSaving(null);
     }
@@ -340,7 +374,7 @@ export default function AdminOrderDetail() {
             {order.deliverables?.length ? (
               <ul className="mb-3 space-y-2">
                 {order.deliverables.map((f, i) => (
-                  <FileRow key={i} f={f} />
+                  <FileRow key={f._id ?? i} f={f} onRemove={() => removeFile(f)} />
                 ))}
               </ul>
             ) : (

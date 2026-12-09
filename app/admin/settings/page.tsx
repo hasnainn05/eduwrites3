@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { Eye, EyeOff, KeyRound, Loader2, PenLine, ShieldCheck, Trash2, UserPlus, UserRound } from "lucide-react";
-import WritersManager from "@/components/admin/WritersManager";
+import { Eye, EyeOff, KeyRound, Loader2, ShieldCheck, Trash2, UserPlus, UserRound } from "lucide-react";
 import { Badge, Panel, adminInput, adminLabel } from "@/components/admin/ui";
 import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
 import { cn, getAvatar } from "@/lib/utils";
@@ -23,10 +22,9 @@ const DEMO_ADMINS: AdminRow[] = [
   { _id: "demo-admin-2", name: "Support Team", email: "support@eduwrites.com", role: "admin", createdAt: "2026-06-02T12:00:00Z" },
 ];
 
-type Tab = "account" | "writers" | "admins";
+type Tab = "account" | "admins";
 const TABS: { id: Tab; label: string }[] = [
   { id: "account", label: "My account" },
-  { id: "writers", label: "Writers" },
   { id: "admins", label: "Admin users" },
 ];
 
@@ -120,7 +118,7 @@ export default function AdminSettings() {
   const [busy, setBusy] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>("account");
 
-  // Open a tab from the URL hash (e.g. /admin/settings#writers).
+  // Open a tab from the URL hash (e.g. /admin/settings#admins).
   useEffect(() => {
     const h = window.location.hash.replace("#", "") as Tab;
     if (TABS.some((t) => t.id === h)) setTab(h);
@@ -263,7 +261,7 @@ export default function AdminSettings() {
     <div className="space-y-5 p-4 sm:p-6">
       <div>
         <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Settings</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Your account, your writers and who can use the admin panel.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Your account, your password and who can use the admin panel.</p>
       </div>
 
       <div role="tablist" aria-label="Settings" className="flex gap-1 border-b border-border">
@@ -283,11 +281,6 @@ export default function AdminSettings() {
         ))}
       </div>
 
-      {tab === "writers" && (
-        <Card icon={PenLine} title="Writers" description="Add your writers here, then assign them to orders from each order's page.">
-          <WritersManager />
-        </Card>
-      )}
 
       {tab === "account" && (
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">

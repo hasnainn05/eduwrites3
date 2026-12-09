@@ -5,6 +5,7 @@ import {
   XCircle,
   LayoutDashboard,
   ListOrdered,
+  PenLine,
   Tags,
   Settings,
 } from "lucide-react";
@@ -35,7 +36,10 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
   },
   {
     title: "Business",
-    items: [{ label: "Pricing", href: "/admin/pricing", icon: Tags }],
+    items: [
+      { label: "Writers", href: "/admin/writers", icon: PenLine },
+      { label: "Pricing", href: "/admin/pricing", icon: Tags },
+    ],
   },
 ];
 

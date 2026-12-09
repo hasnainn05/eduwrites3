@@ -434,7 +434,7 @@ export default function AdminOrderDetail() {
               <label htmlFor="assign-writer" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Assigned writer
               </label>
-              <Link href="/admin/settings#writers" className="text-xs font-semibold text-[#3d5afe] hover:underline">
+              <Link href="/admin/writers" className="text-xs font-semibold text-[#3d5afe] hover:underline">
                 Manage writers
               </Link>
             </div>

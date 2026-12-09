@@ -18,12 +18,14 @@
   // Order files from students and finished files from the team.
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "eduwrites-files" }],
 
-  // Non-secret settings. Secrets (JWT_SECRET, RESEND_API_KEY,
-  // GOOGLE_CLIENT_SECRET) are added in the Cloudflare dashboard.
+  // Public settings. Private ones are added in the Cloudflare dashboard
+  // (Settings → Variables and Secrets) and kept across deploys:
+  //   JWT_SECRET, RESEND_API_KEY, GOOGLE_CLIENT_SECRET  (secrets)
+  //   SUPER_ADMIN_EMAIL, GOOGLE_CLIENT_ID               (variables)
+  // This repository is public, so never put private values in this file.
+  "keep_vars": true,
   "vars": {
-    "APP_URL": "",
-    "EMAIL_FROM": "EduWrites <no-reply@eduwrites.com>",
-    "SUPER_ADMIN_EMAIL": "",
-    "GOOGLE_CLIENT_ID": ""
+    "APP_URL": "https://eduwrites.com",
+    "EMAIL_FROM": "EduWrites <no-reply@eduwrites.com>"
   }
 }

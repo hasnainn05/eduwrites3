@@ -31,7 +31,7 @@ export default function Footer() {
     "mb-4 text-xs font-bold uppercase tracking-[0.14em] text-gold";
 
   return (
-    <footer className="bg-ink pb-20 text-white md:pb-0">
+    <footer className="bg-ink text-white">
       <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>

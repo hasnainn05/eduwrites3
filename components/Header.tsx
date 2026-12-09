@@ -10,6 +10,7 @@ import {
   ChevronDown,
   LayoutDashboard,
   LogOut,
+  ChevronRight,
   Menu,
   User,
   X,
@@ -222,6 +223,12 @@ export default function Header() {
           >
             Order now
           </Link>
+          <Link
+            href="/order"
+            className="inline-flex rounded-md bg-[#ff6d1b] px-3 py-2 text-sm font-semibold text-white hover:bg-[#f05f0e] sm:hidden"
+          >
+            Order now
+          </Link>
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
@@ -275,9 +282,10 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="block border-b border-border py-4 text-base font-medium text-ink"
+                className="flex items-center justify-between border-b border-border py-4 text-base font-medium text-ink"
               >
                 {link.label}
+                <ChevronRight size={18} aria-hidden className="text-muted-foreground" />
               </Link>
             ))}
 
@@ -285,7 +293,7 @@ export default function Header() {
               <Link
                 href="/order"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-md bg-ink px-4 py-3 text-center text-sm font-semibold text-white"
+                className="rounded-md bg-[#ff6d1b] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[#f05f0e]"
               >
                 Order now
               </Link>

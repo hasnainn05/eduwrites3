@@ -102,7 +102,7 @@ export default function LandingPage({
         <div
           className={`${container} grid items-center gap-12 pb-14 pt-3 sm:pb-20 sm:pt-5 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-24 lg:pt-6`}
         >
-          <div className="order-2 min-w-0 lg:order-1">
+          <div className="order-1 min-w-0">
             {service ? (
               <nav aria-label="Breadcrumb" className="mb-5">
                 <ol className="flex flex-wrap items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em]">
@@ -169,7 +169,7 @@ export default function LandingPage({
           </div>
           <div
             id="pricing"
-            className="order-1 mx-auto w-full max-w-sm min-w-0 scroll-mt-24 lg:order-2 lg:ml-auto lg:mr-0 lg:mt-10"
+            className="order-2 mx-auto w-full max-w-sm min-w-0 scroll-mt-24 lg:ml-auto lg:mr-0 lg:mt-10"
           >
             <PriceCalculator
               key={service?.slug ?? "home"}

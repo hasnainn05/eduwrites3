@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { forbidden, handle, requireAdmin } from "@/lib/auth";
 import { ORDER_STATUSES, getOrder, updateOrder, type OrderStatus } from "@/lib/orders";
+import { sendOrderCompletedEmail } from "@/lib/orderEmails";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -26,7 +27,12 @@ export const PATCH = handle(async (req: NextRequest, { params }: Ctx) => {
   if (body.assignedWriter !== undefined) patch.assignedWriter = String(body.assignedWriter).slice(0, 120);
   if (Object.keys(patch).length === 0) return NextResponse.json({ message: "Nothing to update" }, { status: 400 });
 
-  const order = await updateOrder((await params).id, patch);
+  const id = (await params).id;
+  const before = await getOrder(id);
+  if (!before) return NextResponse.json({ message: "Order not found" }, { status: 404 });
+  const order = await updateOrder(id, patch);
   if (!order) return NextResponse.json({ message: "Order not found" }, { status: 404 });
+  // Email the student once, when the order first becomes completed.
+  if (order.status === "completed" && before.status !== "completed") await sendOrderCompletedEmail(order);
   return NextResponse.json(order);
 });

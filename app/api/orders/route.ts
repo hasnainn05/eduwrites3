@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getUserFromToken, handle, unauthorized } from "@/lib/auth";
 import { getPrices } from "@/lib/pricingStore";
 import { addOrderFile, checkUpload, createOrder, getOrder } from "@/lib/orders";
+import { sendNewOrderEmails } from "@/lib/orderEmails";
 import { WORDS_PER_PAGE, calculatePrice, deadlineFactorForHours, type OrderType } from "@/lib/orderPricing";
 
 const text = (fd: FormData, key: string, max = 200) => {
@@ -74,5 +75,7 @@ export const POST = handle(async (req: Request) => {
   });
   for (const file of uploads as File[]) await addOrderFile(id, "attachment", file);
 
-  return NextResponse.json(await getOrder(id), { status: 201 });
+  const order = await getOrder(id);
+  if (order) await sendNewOrderEmails(order);
+  return NextResponse.json(order, { status: 201 });
 });

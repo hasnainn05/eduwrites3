@@ -8,7 +8,7 @@ export function appUrl(req?: Request) {
   return req ? new URL(req.url).origin : "";
 }
 
-async function send(to: string, subject: string, html: string, text: string) {
+export async function send(to: string | string[], subject: string, html: string, text: string) {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM || "EduWrites <no-reply@eduwrites.com>";
   if (!key) {
@@ -18,7 +18,7 @@ async function send(to: string, subject: string, html: string, text: string) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], subject, html, text }),
+    body: JSON.stringify({ from, to: Array.isArray(to) ? to : [to], subject, html, text }),
   });
   if (!res.ok) {
     console.error("Resend error", res.status, await res.text().catch(() => ""));
@@ -26,13 +26,13 @@ async function send(to: string, subject: string, html: string, text: string) {
   }
 }
 
-const escape = (s: string) =>
+export const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 // Emails need an absolute address for images; PNG works in every mail app.
 const LOGO_URL = "https://eduwrites.com/logo.png";
 
-function layout(body: string) {
+export function layout(body: string) {
   return `<!doctype html><html><body style="margin:0;background:#f5f6f8;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:12px;padding:32px">

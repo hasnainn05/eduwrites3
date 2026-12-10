@@ -6,7 +6,9 @@ import { useParams, useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import {
   ArrowLeft,
+  Check,
   CheckCircle2,
+  Copy,
   Download,
   FileText,
   Hourglass,
@@ -118,6 +120,39 @@ function FileRow({ f, onRemove }: { f: FileRef; onRemove?: () => void }) {
         </button>
       )}
     </li>
+  );
+}
+
+/** Copy text to the clipboard, with a short "Copied" confirmation. */
+function CopyButton({ text, label = "Copy", className }: { text: string; label?: string; className?: string }) {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Older browsers: fall back to a hidden textarea.
+      const t = document.createElement("textarea");
+      t.value = text;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      t.remove();
+    }
+    setDone(true);
+    setTimeout(() => setDone(false), 1800);
+  };
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-secondary",
+        className,
+      )}
+    >
+      {done ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
+      {done ? "Copied" : label}
+    </button>
   );
 }
 
@@ -341,6 +376,20 @@ export default function AdminOrderDetail() {
 
   const instructions = instructionsOf(order);
 
+  // Everything a writer needs, in one block (no student name, email or price).
+  const copyText = [
+    `Order ${orderNo(order._id)}`,
+    `Topic: ${topicOf(order) || "—"}`,
+    ...details.filter(([k]) => k !== "Ordered").map(([k, v]) => `${k}: ${v}`),
+    `Deadline: ${formatDue(order.deadline)}`,
+    "",
+    "Instructions:",
+    instructions || "No instructions given.",
+    ...(order.attachments?.length
+      ? ["", `Files from the student: ${order.attachments.map((f) => f.filename).join(", ")}`]
+      : []),
+  ].join("\n");
+
   return (
     <div className="space-y-5 p-4 sm:p-6">
       <Link href="/admin/orders" className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-ink">
@@ -380,6 +429,11 @@ export default function AdminOrderDetail() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <CopyButton
+            text={copyText}
+            label="Copy order details"
+            className="px-4 py-2.5 text-sm"
+          />
           {actions.map((a) => (
             <button
               key={a.to + a.label}
@@ -411,9 +465,15 @@ export default function AdminOrderDetail() {
         {/* Main column */}
         <div className="min-w-0 space-y-5">
           <Section title="Brief">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Topic</p>
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Topic</p>
+              {topicOf(order) && <CopyButton text={topicOf(order)} />}
+            </div>
             <p className="mt-1 font-serif text-xl font-medium text-ink">{topicOf(order) || "—"}</p>
-            <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Instructions</p>
+            <div className="mt-5 flex items-center justify-between gap-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Instructions</p>
+              {instructions && <CopyButton text={instructions} />}
+            </div>
             <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-ink">
               {instructions || "No instructions given."}
             </p>

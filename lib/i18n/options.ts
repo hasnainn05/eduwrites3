@@ -2,7 +2,7 @@
 // panel) stay English; only what the student sees is translated.
 import {
   CITATION_STYLES,
-  DEADLINES,
+  deadlinePresets,
   LANGUAGES,
   LEVELS,
   ORDER_TYPES,
@@ -33,7 +33,11 @@ export function groupedPapers(o: O, type: OrderType) {
   const groups: { label: string | null; items: (PaperType & { text: string })[] }[] = [];
   for (const p of PAPER_TYPES[type]) {
     const ch = p.value.match(CHAPTER_RE);
-    const label = ch ? fill(o.chaptersGroup, { doc: ch[1] === "thesis" ? o.thesis : o.dissertation }) : null;
+    const label = ch
+      ? fill(o.chaptersGroup, { doc: ch[1] === "thesis" ? o.thesis : o.dissertation })
+      : p.group === "Data analysis"
+        ? o.dataAnalysisGroup
+        : null;
     const last = groups[groups.length - 1];
     const item = { ...p, text: paperLabel(o, p.value) };
     if (last && last.label === label) last.items.push(item);
@@ -46,8 +50,8 @@ export const orderTypes = (o: O) => ORDER_TYPES.map((t) => ({ ...t, label: o.ord
 export const levels = (o: O) => LEVELS.map((l) => ({ ...l, label: o.levels[l.value as keyof O["levels"]] ?? l.label }));
 export const languages = (o: O) =>
   LANGUAGES.map((l) => ({ ...l, label: o.languages[l.value as keyof O["languages"]] ?? l.label }));
-export const deadlines = (o: O) =>
-  DEADLINES.map((d) => ({ ...d, label: o.deadlines[d.value as keyof O["deadlines"]] ?? d.label }));
+export const deadlines = (o: O, dataAnalysis = false) =>
+  deadlinePresets(dataAnalysis).map((d) => ({ ...d, label: o.deadlines[d.value as keyof O["deadlines"]] ?? d.label }));
 export const citationStyles = (o: O) =>
   CITATION_STYLES.map((c) => ({ ...c, label: o.citation[c.value as keyof O["citation"]] ?? c.label }));
 export const writerTiers = (o: O) =>

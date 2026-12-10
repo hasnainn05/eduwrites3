@@ -517,7 +517,8 @@ const en = {
     "perPageDouble": "{n} {pages} × {price} per double-spaced page",
     "page": "page",
     "pagesWord": "pages",
-    "proceed": "Proceed"
+    "proceed": "Proceed",
+    "daHint": "Fixed price: data analysis plus up to {pages} pages. Standard delivery: {days} days."
   },
   "options": {
     "orderTypes": {
@@ -537,7 +538,14 @@ const en = {
       "thesis": "Thesis (full)",
       "dissertation": "Dissertation (full)",
       "other": "Other",
-      "data-analysis": "Data analysis (interviews, SPSS, R, NVivo)"
+      "data-analysis-interviews": "Data analysis: Interview analysis",
+      "data-analysis-spss": "Data analysis: SPSS",
+      "data-analysis-stata": "Data analysis: Stata",
+      "data-analysis-r": "Data analysis: R",
+      "data-analysis-python": "Data analysis: Python",
+      "data-analysis-nvivo": "Data analysis: NVivo",
+      "data-analysis-excel": "Data analysis: Excel",
+      "data-analysis": "Data analysis: Other / not sure"
     },
     "chapters": {
       "introduction": "Introduction",
@@ -568,6 +576,7 @@ const en = {
       "other": "Other"
     },
     "deadlines": {
+      "30d": "30 days",
       "14d": "14 days",
       "7d": "7 days",
       "3d": "3 days",
@@ -623,7 +632,8 @@ const en = {
       "English & Literature": "English & Literature",
       "Arts & Design": "Arts & Design",
       "Other": "Other"
-    }
+    },
+    "dataAnalysisGroup": "Data analysis"
   },
   "about": {
     "metaTitle": "About Us | EduWrites - Professional Academic Writers",
@@ -924,7 +934,8 @@ const en = {
     "revisions": "Unlimited revisions",
     "free": "Free",
     "firstOrderDiscount": "First-order discount ({n}%)",
-    "secureNote": "Secure checkout on the next step. We confirm every detail before work starts."
+    "secureNote": "Secure checkout on the next step. We confirm every detail before work starts.",
+    "daDeliveryHint": "Standard delivery for this length: {days} days. A later date costs nothing extra; an earlier one costs more."
   },
   "legal": {
     "englishOnly": "This page is shown in English, which is the official, legally binding version.",

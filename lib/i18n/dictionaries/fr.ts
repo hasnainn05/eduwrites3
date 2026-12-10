@@ -518,7 +518,8 @@ const fr: Dict = {
     "perPageDouble": "{n} {pages} × {price} par page en interligne double",
     "page": "page",
     "pagesWord": "pages",
-    "proceed": "Continuer"
+    "proceed": "Continuer",
+    "daHint": "Prix fixe : analyse de données et jusqu'à {pages} pages. Délai standard : {days} jours."
   },
   "options": {
     "orderTypes": {
@@ -538,7 +539,14 @@ const fr: Dict = {
       "thesis": "Thèse (complète)",
       "dissertation": "Mémoire (complet)",
       "other": "Autre",
-      "data-analysis": "Analyse de données (entretiens, SPSS, R, NVivo)"
+      "data-analysis-interviews": "Analyse de données: Analyse d'entretiens",
+      "data-analysis-spss": "Analyse de données: SPSS",
+      "data-analysis-stata": "Analyse de données: Stata",
+      "data-analysis-r": "Analyse de données: R",
+      "data-analysis-python": "Analyse de données: Python",
+      "data-analysis-nvivo": "Analyse de données: NVivo",
+      "data-analysis-excel": "Analyse de données: Excel",
+      "data-analysis": "Analyse de données: Autre / je ne sais pas"
     },
     "chapters": {
       "introduction": "Introduction",
@@ -569,6 +577,7 @@ const fr: Dict = {
       "other": "Autre"
     },
     "deadlines": {
+      "30d": "30 jours",
       "14d": "14 jours",
       "7d": "7 jours",
       "3d": "3 jours",
@@ -624,7 +633,8 @@ const fr: Dict = {
       "English & Literature": "Anglais et littérature",
       "Arts & Design": "Arts et design",
       "Other": "Autre"
-    }
+    },
+    "dataAnalysisGroup": "Analyse de données"
   },
   "about": {
     "metaTitle": "À propos | EduWrites - Rédacteurs académiques professionnels",
@@ -925,7 +935,8 @@ const fr: Dict = {
     "revisions": "Révisions illimitées",
     "free": "Gratuit",
     "firstOrderDiscount": "Remise première commande ({n} %)",
-    "secureNote": "Paiement sécurisé à l'étape suivante. Nous confirmons chaque détail avant de commencer."
+    "secureNote": "Paiement sécurisé à l'étape suivante. Nous confirmons chaque détail avant de commencer.",
+    "daDeliveryHint": "Délai standard pour cette longueur : {days} jours. Une date plus tardive ne coûte rien de plus ; une date plus proche coûte plus cher."
   },
   "legal": {
     "englishOnly": "Cette page est affichée en anglais, qui est la version officielle et juridiquement contraignante.",

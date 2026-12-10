@@ -518,7 +518,8 @@ const es: Dict = {
     "perPageDouble": "{n} {pages} × {price} por página con interlineado doble",
     "page": "página",
     "pagesWord": "páginas",
-    "proceed": "Continuar"
+    "proceed": "Continuar",
+    "daHint": "Precio fijo: análisis de datos y hasta {pages} páginas. Plazo estándar: {days} días."
   },
   "options": {
     "orderTypes": {
@@ -538,7 +539,14 @@ const es: Dict = {
       "thesis": "Tesis / TFG (completo)",
       "dissertation": "TFM (completo)",
       "other": "Otro",
-      "data-analysis": "Análisis de datos (entrevistas, SPSS, R, NVivo)"
+      "data-analysis-interviews": "Análisis de datos: Análisis de entrevistas",
+      "data-analysis-spss": "Análisis de datos: SPSS",
+      "data-analysis-stata": "Análisis de datos: Stata",
+      "data-analysis-r": "Análisis de datos: R",
+      "data-analysis-python": "Análisis de datos: Python",
+      "data-analysis-nvivo": "Análisis de datos: NVivo",
+      "data-analysis-excel": "Análisis de datos: Excel",
+      "data-analysis": "Análisis de datos: Otro / no lo sé"
     },
     "chapters": {
       "introduction": "Introducción",
@@ -569,6 +577,7 @@ const es: Dict = {
       "other": "Otro"
     },
     "deadlines": {
+      "30d": "30 días",
       "14d": "14 días",
       "7d": "7 días",
       "3d": "3 días",
@@ -624,7 +633,8 @@ const es: Dict = {
       "English & Literature": "Filología inglesa y literatura",
       "Arts & Design": "Arte y diseño",
       "Other": "Otra"
-    }
+    },
+    "dataAnalysisGroup": "Análisis de datos"
   },
   "about": {
     "metaTitle": "Sobre nosotros | EduWrites - Redactores académicos profesionales",
@@ -925,7 +935,8 @@ const es: Dict = {
     "revisions": "Revisiones ilimitadas",
     "free": "Gratis",
     "firstOrderDiscount": "Descuento primer pedido ({n} %)",
-    "secureNote": "Pago seguro en el siguiente paso. Confirmamos cada detalle antes de empezar."
+    "secureNote": "Pago seguro en el siguiente paso. Confirmamos cada detalle antes de empezar.",
+    "daDeliveryHint": "Plazo estándar para esta extensión: {days} días. Una fecha posterior no cuesta más; una anterior cuesta más."
   },
   "legal": {
     "englishOnly": "Esta página se muestra en inglés, que es la versión oficial y jurídicamente vinculante.",

@@ -12,6 +12,9 @@ import {
   PAPER_TYPES,
   calculatePrice,
   deadlineFactorForHours,
+  DATA_ANALYSIS_INCLUDED_PAGES,
+  dataAnalysisDays,
+  isDataAnalysisPaper,
   wordsFor,
   type OrderType,
 } from "@/lib/orderPricing";
@@ -55,15 +58,26 @@ export default function PriceCalculator({
     setMinDate(toDateInput(new Date(now + 86_400_000)));
   }, []);
 
-  const deadlineFactor = useMemo(() => {
-    const hours = dueDate ? (new Date(`${dueDate}T23:59`).getTime() - Date.now()) / 3_600_000 : 168; // default: 7 days
-    return deadlineFactorForHours(Math.max(hours, 1));
-  }, [dueDate]);
+  const hours = useMemo(
+    () => (dueDate ? Math.max((new Date(`${dueDate}T23:59`).getTime() - Date.now()) / 3_600_000, 1) : 168),
+    [dueDate],
+  );
+  const deadlineFactor = deadlineFactorForHours(hours);
+
+  // Data analysis: package price; the deadline follows the length (30 pages →
+  // 7 days, 50 → 14, more → 30) until the student picks a date themselves.
+  const dataAnalysis = type === "writing" && isDataAnalysisPaper(paper);
+  const effectivePages = pages * (singleSpaced ? 2 : 1);
+  const standardDays = dataAnalysisDays(effectivePages);
+  const [dateTouched, setDateTouched] = useState(false);
+  useEffect(() => {
+    if (dataAnalysis && !dateTouched) setDueDate(toDateInput(new Date(Date.now() + standardDays * 86_400_000)));
+  }, [dataAnalysis, dateTouched, standardDays]);
 
   const { prices, ready, money } = usePrices();
   const { full, price } = useMemo(
-    () => calculatePrice({ type, level, pages, singleSpaced, deadlineFactor, prices }),
-    [type, level, pages, singleSpaced, deadlineFactor, prices],
+    () => calculatePrice({ type, level, pages, singleSpaced, deadlineFactor, prices, dataAnalysis, hours }),
+    [type, level, pages, singleSpaced, deadlineFactor, prices, dataAnalysis, hours],
   );
 
   const switchType = (next: OrderType) => {
@@ -266,7 +280,10 @@ export default function PriceCalculator({
             className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-foreground focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15"
             value={dueDate}
             min={minDate || undefined}
-            onChange={(e) => setDueDate(e.target.value || minDate)}
+            onChange={(e) => {
+              setDueDate(e.target.value || minDate);
+              setDateTouched(true);
+            }}
           />
         </div>
 
@@ -285,11 +302,13 @@ export default function PriceCalculator({
                   {money(price)}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground tabular-nums">
-                  {fill(singleSpaced ? c.perPageSingle : c.perPageDouble, {
-                    n: pages,
-                    pages: pages === 1 ? c.page : c.pagesWord,
-                    price: money(price / pages),
-                  })}
+                  {dataAnalysis
+                    ? fill(c.daHint, { pages: DATA_ANALYSIS_INCLUDED_PAGES, days: standardDays })
+                    : fill(singleSpaced ? c.perPageSingle : c.perPageDouble, {
+                        n: pages,
+                        pages: pages === 1 ? c.page : c.pagesWord,
+                        price: money(price / pages),
+                      })}
                 </p>
               </>
             ) : (

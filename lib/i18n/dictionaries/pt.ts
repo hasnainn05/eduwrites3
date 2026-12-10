@@ -518,7 +518,8 @@ const pt: Dict = {
     "perPageDouble": "{n} {pages} × {price} por página com espaçamento duplo",
     "page": "página",
     "pagesWord": "páginas",
-    "proceed": "Continuar"
+    "proceed": "Continuar",
+    "daHint": "Preço fixo: análise de dados e até {pages} páginas. Prazo padrão: {days} dias."
   },
   "options": {
     "orderTypes": {
@@ -538,7 +539,14 @@ const pt: Dict = {
       "thesis": "TCC / tese (completo)",
       "dissertation": "Dissertação (completa)",
       "other": "Outro",
-      "data-analysis": "Análise de dados (entrevistas, SPSS, R, NVivo)"
+      "data-analysis-interviews": "Análise de dados: Análise de entrevistas",
+      "data-analysis-spss": "Análise de dados: SPSS",
+      "data-analysis-stata": "Análise de dados: Stata",
+      "data-analysis-r": "Análise de dados: R",
+      "data-analysis-python": "Análise de dados: Python",
+      "data-analysis-nvivo": "Análise de dados: NVivo",
+      "data-analysis-excel": "Análise de dados: Excel",
+      "data-analysis": "Análise de dados: Outro / não sei"
     },
     "chapters": {
       "introduction": "Introdução",
@@ -569,6 +577,7 @@ const pt: Dict = {
       "other": "Outro"
     },
     "deadlines": {
+      "30d": "30 dias",
       "14d": "14 dias",
       "7d": "7 dias",
       "3d": "3 dias",
@@ -624,7 +633,8 @@ const pt: Dict = {
       "English & Literature": "Inglês e literatura",
       "Arts & Design": "Artes e design",
       "Other": "Outra"
-    }
+    },
+    "dataAnalysisGroup": "Análise de dados"
   },
   "about": {
     "metaTitle": "Sobre nós | EduWrites - Redatores acadêmicos profissionais",
@@ -925,7 +935,8 @@ const pt: Dict = {
     "revisions": "Revisões ilimitadas",
     "free": "Grátis",
     "firstOrderDiscount": "Desconto no primeiro pedido ({n}%)",
-    "secureNote": "Pagamento seguro no próximo passo. Confirmamos cada detalhe antes de começar."
+    "secureNote": "Pagamento seguro no próximo passo. Confirmamos cada detalhe antes de começar.",
+    "daDeliveryHint": "Prazo padrão para esta extensão: {days} dias. Uma data posterior não custa nada a mais; uma anterior custa mais."
   },
   "legal": {
     "englishOnly": "Esta página é exibida em inglês, que é a versão oficial e juridicamente vinculativa.",

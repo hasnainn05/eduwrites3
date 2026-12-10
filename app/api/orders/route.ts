@@ -68,6 +68,9 @@ export const POST = handle(async (req: Request) => {
     deadlineFactor: deadlineFactorForHours(hoursLeft),
     writerTier,
     prices,
+    // Data analysis is a package price (see lib/orderPricing.ts).
+    dataAnalysis: text(fd, "serviceType", 60) === "data-analysis",
+    hours: hoursLeft,
   });
 
   let id: string;

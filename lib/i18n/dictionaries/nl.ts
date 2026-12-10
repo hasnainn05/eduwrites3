@@ -518,7 +518,8 @@ const nl: Dict = {
     "perPageDouble": "{n} {pages} × {price} per pagina met dubbele regelafstand",
     "page": "pagina",
     "pagesWord": "pagina's",
-    "proceed": "Verder"
+    "proceed": "Verder",
+    "daHint": "Vaste prijs: data-analyse plus tot {pages} pagina's. Standaardlevertijd: {days} dagen."
   },
   "options": {
     "orderTypes": {
@@ -538,7 +539,14 @@ const nl: Dict = {
       "thesis": "Scriptie (volledig)",
       "dissertation": "Proefschrift (volledig)",
       "other": "Overig",
-      "data-analysis": "Data-analyse (interviews, SPSS, R, NVivo)"
+      "data-analysis-interviews": "Data-analyse: Interviewanalyse",
+      "data-analysis-spss": "Data-analyse: SPSS",
+      "data-analysis-stata": "Data-analyse: Stata",
+      "data-analysis-r": "Data-analyse: R",
+      "data-analysis-python": "Data-analyse: Python",
+      "data-analysis-nvivo": "Data-analyse: NVivo",
+      "data-analysis-excel": "Data-analyse: Excel",
+      "data-analysis": "Data-analyse: Overig / weet ik niet"
     },
     "chapters": {
       "introduction": "Inleiding",
@@ -569,6 +577,7 @@ const nl: Dict = {
       "other": "Overig"
     },
     "deadlines": {
+      "30d": "30 dagen",
       "14d": "14 dagen",
       "7d": "7 dagen",
       "3d": "3 dagen",
@@ -624,7 +633,8 @@ const nl: Dict = {
       "English & Literature": "Engels en literatuur",
       "Arts & Design": "Kunst en design",
       "Other": "Overig"
-    }
+    },
+    "dataAnalysisGroup": "Data-analyse"
   },
   "about": {
     "metaTitle": "Over ons | EduWrites - Professionele academische schrijvers",
@@ -925,7 +935,8 @@ const nl: Dict = {
     "revisions": "Onbeperkte revisies",
     "free": "Gratis",
     "firstOrderDiscount": "Korting eerste bestelling ({n}%)",
-    "secureNote": "Veilig betalen in de volgende stap. We bevestigen elk detail voordat het werk begint."
+    "secureNote": "Veilig betalen in de volgende stap. We bevestigen elk detail voordat het werk begint.",
+    "daDeliveryHint": "Standaardlevertijd voor deze lengte: {days} dagen. Een latere datum kost niets extra, een eerdere meer."
   },
   "legal": {
     "englishOnly": "Deze pagina wordt in het Engels getoond; de Engelse versie is de officiële, juridisch bindende versie.",

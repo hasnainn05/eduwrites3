@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
-import { Info, Loader2, RotateCcw, Save } from "lucide-react";
+import { BarChart3, Info, Loader2, RotateCcw, Save } from "lucide-react";
 import { Panel } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
 import {
+  DATA_ANALYSIS_INCLUDED_PAGES,
   DEADLINES,
   DEFAULT_PRICES,
   LEVELS,
@@ -22,10 +23,22 @@ const TYPES: { id: OrderType; label: string; hint: string }[] = [
   { id: "editing", label: "Editing & Proofreading", hint: "Improving the student's own text" },
 ];
 
-type Draft = Record<OrderType, Record<string, string>>;
+type DataDraft = { base: string; extraPerPage: string; maxRush: string };
+type Draft = Record<OrderType, Record<string, string>> & { dataAnalysis: DataDraft };
 const toDraft = (p: PriceTable): Draft => ({
   writing: Object.fromEntries(LEVELS.map((l) => [l.value, p.writing[l.value].toFixed(2)])),
   editing: Object.fromEntries(LEVELS.map((l) => [l.value, p.editing[l.value].toFixed(2)])),
+  dataAnalysis: {
+    base: p.dataAnalysis.base.toFixed(2),
+    extraPerPage: p.dataAnalysis.extraPerPage.toFixed(2),
+    // Shown as a percentage: 0.5 → "50".
+    maxRush: String(Math.round(p.dataAnalysis.maxRush * 100)),
+  },
+});
+const fromDataDraft = (d: DataDraft) => ({
+  base: Number(d.base),
+  extraPerPage: Number(d.extraPerPage),
+  maxRush: Number(d.maxRush) / 100,
 });
 
 export default function AdminPricing() {
@@ -65,6 +78,10 @@ export default function AdminPricing() {
         if (!draft[t.id][l.value] || !Number.isFinite(v) || v <= 0) e[`${t.id}.${l.value}`] = "Enter a price above 0";
         else if (v > 1000) e[`${t.id}.${l.value}`] = "Max $1,000";
       }
+    const da = draft.dataAnalysis;
+    if (!da.base || !(Number(da.base) > 0)) e["da.base"] = "Enter a price above 0";
+    if (da.extraPerPage === "" || !(Number(da.extraPerPage) >= 0)) e["da.extraPerPage"] = "Enter 0 or more";
+    if (da.maxRush === "" || !(Number(da.maxRush) >= 0) || Number(da.maxRush) > 500) e["da.maxRush"] = "Between 0 and 500";
     return e;
   }, [draft]);
 
@@ -72,7 +89,10 @@ export default function AdminPricing() {
     () =>
       !!draft &&
       !!saved &&
-      TYPES.some((t) => LEVELS.some((l) => Number(draft[t.id][l.value]) !== saved[t.id][l.value])),
+      (TYPES.some((t) => LEVELS.some((l) => Number(draft[t.id][l.value]) !== saved[t.id][l.value])) ||
+        (Object.keys(fromDataDraft(draft.dataAnalysis)) as (keyof DataDraft)[]).some(
+          (k) => Math.abs(fromDataDraft(draft.dataAnalysis)[k] - saved.dataAnalysis[k]) > 1e-9,
+        )),
     [draft, saved],
   );
 
@@ -86,12 +106,15 @@ export default function AdminPricing() {
 
   const set = (type: OrderType, level: string, value: string) =>
     setDraft((d) => (d ? { ...d, [type]: { ...d[type], [level]: value.replace(/[^\d.]/g, "") } } : d));
+  const setData = (key: keyof DataDraft, value: string) =>
+    setDraft((d) => (d ? { ...d, dataAnalysis: { ...d.dataAnalysis, [key]: value.replace(/[^\d.]/g, "") } } : d));
 
   const save = async () => {
     if (Object.keys(errors).length) return toast.error("Please fix the highlighted prices.");
     const prices = normalizePrices({
       writing: Object.fromEntries(LEVELS.map((l) => [l.value, Number(draft.writing[l.value])])),
       editing: Object.fromEntries(LEVELS.map((l) => [l.value, Number(draft.editing[l.value])])),
+      dataAnalysis: fromDataDraft(draft.dataAnalysis),
     });
     setSaving(true);
     try {
@@ -221,6 +244,67 @@ export default function AdminPricing() {
             )}
           </span>
           <span>Prices in US dollars</span>
+        </div>
+      </Panel>
+
+      {/* Data analysis package */}
+      <Panel className="p-5">
+        <div className="flex items-start gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+            <BarChart3 size={18} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="font-semibold text-ink">Data analysis</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              A fixed price instead of a price per page: it covers the analysis (interviews, SPSS, Stata, R, Python,
+              NVivo, Excel…) and up to {DATA_ANALYSIS_INCLUDED_PAGES} pages. Standard delivery: up to 30 pages 7 days,
+              up to 50 pages 14 days, more 30 days. Academic level doesn&apos;t change it; writer preference does.
+            </p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              {(
+                [
+                  ["base", "Price", "$", `Analysis + up to ${DATA_ANALYSIS_INCLUDED_PAGES} pages`],
+                  ["extraPerPage", "Each page above 100", "$", "Added per extra page"],
+                  ["maxRush", "Fastest delivery adds up to", "%", "Less when the deadline is closer to standard"],
+                ] as [keyof DataDraft, string, string, string][]
+              ).map(([key, label, unit, hint]) => {
+                const changed = Math.abs(fromDataDraft(draft.dataAnalysis)[key] - saved.dataAnalysis[key]) > 1e-9;
+                return (
+                  <div key={key}>
+                    <label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground" htmlFor={`da-${key}`}>
+                      {label}
+                    </label>
+                    <div
+                      className={cn(
+                        "mt-1.5 flex items-center rounded-md border bg-white focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/15",
+                        errors[`da.${key}`] ? "border-red-300" : changed ? "border-amber-300" : "border-input",
+                      )}
+                    >
+                      {unit === "$" && <span className="pl-3 text-muted-foreground">$</span>}
+                      <input
+                        id={`da-${key}`}
+                        inputMode="decimal"
+                        value={draft.dataAnalysis[key]}
+                        onChange={(e) => setData(key, e.target.value)}
+                        className="w-full rounded-md bg-transparent px-2 py-2.5 text-sm font-semibold text-ink tabular-nums focus:outline-none"
+                      />
+                      {unit === "%" && <span className="pr-3 text-muted-foreground">%</span>}
+                    </div>
+                    <p className={cn("mt-1 text-xs", errors[`da.${key}`] ? "text-red-600" : "text-muted-foreground")}>
+                      {errors[`da.${key}`] ?? hint}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+            {!errors["da.base"] && !errors["da.extraPerPage"] && (
+              <p className="mt-4 rounded-md bg-secondary/60 px-3 py-2 text-xs text-muted-foreground">
+                Examples: 30 pages in 7 days {formatMoney(Number(draft.dataAnalysis.base))} · 100 pages in 30 days{" "}
+                {formatMoney(Number(draft.dataAnalysis.base))} · 150 pages in 30 days{" "}
+                {formatMoney(Number(draft.dataAnalysis.base) + 50 * Number(draft.dataAnalysis.extraPerPage))}
+              </p>
+            )}
+          </div>
         </div>
       </Panel>
 

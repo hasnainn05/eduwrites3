@@ -518,7 +518,8 @@ const de: Dict = {
     "perPageDouble": "{n} {pages} × {price} pro Seite mit doppeltem Zeilenabstand",
     "page": "Seite",
     "pagesWord": "Seiten",
-    "proceed": "Weiter"
+    "proceed": "Weiter",
+    "daHint": "Festpreis: Datenanalyse plus bis zu {pages} Seiten. Standardlieferzeit: {days} Tage."
   },
   "options": {
     "orderTypes": {
@@ -538,7 +539,14 @@ const de: Dict = {
       "thesis": "Abschlussarbeit (komplett)",
       "dissertation": "Dissertation (komplett)",
       "other": "Sonstiges",
-      "data-analysis": "Datenanalyse (Interviews, SPSS, R, NVivo)"
+      "data-analysis-interviews": "Datenanalyse: Interviewauswertung",
+      "data-analysis-spss": "Datenanalyse: SPSS",
+      "data-analysis-stata": "Datenanalyse: Stata",
+      "data-analysis-r": "Datenanalyse: R",
+      "data-analysis-python": "Datenanalyse: Python",
+      "data-analysis-nvivo": "Datenanalyse: NVivo",
+      "data-analysis-excel": "Datenanalyse: Excel",
+      "data-analysis": "Datenanalyse: Sonstiges / weiß nicht"
     },
     "chapters": {
       "introduction": "Einleitung",
@@ -569,6 +577,7 @@ const de: Dict = {
       "other": "Andere"
     },
     "deadlines": {
+      "30d": "30 Tage",
       "14d": "14 Tage",
       "7d": "7 Tage",
       "3d": "3 Tage",
@@ -624,7 +633,8 @@ const de: Dict = {
       "English & Literature": "Anglistik & Literatur",
       "Arts & Design": "Kunst & Design",
       "Other": "Sonstiges"
-    }
+    },
+    "dataAnalysisGroup": "Datenanalyse"
   },
   "about": {
     "metaTitle": "Über uns | EduWrites – Professionelle akademische Autoren",
@@ -925,7 +935,8 @@ const de: Dict = {
     "revisions": "Unbegrenzte Überarbeitungen",
     "free": "Kostenlos",
     "firstOrderDiscount": "Erstbestellungsrabatt ({n} %)",
-    "secureNote": "Sichere Zahlung im nächsten Schritt. Wir bestätigen jedes Detail, bevor die Arbeit beginnt."
+    "secureNote": "Sichere Zahlung im nächsten Schritt. Wir bestätigen jedes Detail, bevor die Arbeit beginnt.",
+    "daDeliveryHint": "Standardlieferzeit für diesen Umfang: {days} Tage. Ein späterer Termin kostet nichts extra, ein früherer mehr."
   },
   "legal": {
     "englishOnly": "Diese Seite wird auf Englisch angezeigt; die englische Fassung ist die offizielle, rechtsverbindliche Version.",

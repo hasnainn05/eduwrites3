@@ -518,7 +518,8 @@ const it: Dict = {
     "perPageDouble": "{n} {pages} × {price} per pagina a interlinea doppia",
     "page": "pagina",
     "pagesWord": "pagine",
-    "proceed": "Continua"
+    "proceed": "Continua",
+    "daHint": "Prezzo fisso: analisi dei dati e fino a {pages} pagine. Consegna standard: {days} giorni."
   },
   "options": {
     "orderTypes": {
@@ -538,7 +539,14 @@ const it: Dict = {
       "thesis": "Tesi di laurea (completa)",
       "dissertation": "Tesi di dottorato (completa)",
       "other": "Altro",
-      "data-analysis": "Analisi dei dati (interviste, SPSS, R, NVivo)"
+      "data-analysis-interviews": "Analisi dei dati: Analisi di interviste",
+      "data-analysis-spss": "Analisi dei dati: SPSS",
+      "data-analysis-stata": "Analisi dei dati: Stata",
+      "data-analysis-r": "Analisi dei dati: R",
+      "data-analysis-python": "Analisi dei dati: Python",
+      "data-analysis-nvivo": "Analisi dei dati: NVivo",
+      "data-analysis-excel": "Analisi dei dati: Excel",
+      "data-analysis": "Analisi dei dati: Altro / non so"
     },
     "chapters": {
       "introduction": "Introduzione",
@@ -569,6 +577,7 @@ const it: Dict = {
       "other": "Altra"
     },
     "deadlines": {
+      "30d": "30 giorni",
       "14d": "14 giorni",
       "7d": "7 giorni",
       "3d": "3 giorni",
@@ -624,7 +633,8 @@ const it: Dict = {
       "English & Literature": "Inglese e letteratura",
       "Arts & Design": "Arte e design",
       "Other": "Altro"
-    }
+    },
+    "dataAnalysisGroup": "Analisi dei dati"
   },
   "about": {
     "metaTitle": "Chi siamo | EduWrites - Autori accademici professionisti",
@@ -925,7 +935,8 @@ const it: Dict = {
     "revisions": "Revisioni illimitate",
     "free": "Gratis",
     "firstOrderDiscount": "Sconto primo ordine ({n}%)",
-    "secureNote": "Pagamento sicuro al passaggio successivo. Confermiamo ogni dettaglio prima di iniziare."
+    "secureNote": "Pagamento sicuro al passaggio successivo. Confermiamo ogni dettaglio prima di iniziare.",
+    "daDeliveryHint": "Consegna standard per questa lunghezza: {days} giorni. Una data successiva non costa di più; una precedente costa di più."
   },
   "legal": {
     "englishOnly": "Questa pagina è mostrata in inglese, che è la versione ufficiale e legalmente vincolante.",

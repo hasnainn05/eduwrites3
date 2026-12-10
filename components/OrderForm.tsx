@@ -30,6 +30,10 @@ import {
   WRITER_TIERS,
   calculatePrice,
   deadlineFactorForHours,
+  dataAnalysisDays,
+  dataAnalysisPreset,
+  deadlinePresets,
+  isDataAnalysisPaper,
   findPaperType,
   wordsFor,
   type OrderType,
@@ -132,6 +136,8 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   });
   const [file, setFile] = useState<File | null>(null);
   const [agreed, setAgreed] = useState(true);
+  // A deadline the student chose (or brought from the calculator) is kept as is.
+  const [deadlineTouched, setDeadlineTouched] = useState(Boolean(defaults.deadlineAt));
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<{ id: string } | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -204,6 +210,18 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     ? (new Date(form.deadlineAt).getTime() - Date.now()) / 3600_000
     : DEADLINES[1].hours;
   const deadlineFactor = deadlineFactorForHours(Math.max(hoursLeft, 0));
+  const dataAnalysis = form.type === "writing" && isDataAnalysisPaper(form.paper);
+  const standardDays = dataAnalysisDays(form.pages * (form.singleSpaced ? 2 : 1));
+  // Data analysis: the deadline follows the length (standard delivery time)
+  // until the student picks a deadline themselves.
+  useEffect(() => {
+    if (!dataAnalysis || deadlineTouched) return;
+    const preset = dataAnalysisPreset(form.pages * (form.singleSpaced ? 2 : 1));
+    setForm((f) =>
+      f.deadlinePreset === preset && f.deadlineAt ? f : { ...f, deadlinePreset: preset, deadlineAt: hoursFromNow(standardDays * 24) },
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dataAnalysis, deadlineTouched, standardDays]);
   const words = wordsFor(form.pages, form.singleSpaced);
   const pagesLabel = `${form.pages} ${form.pages === 1 ? "page" : "pages"}`;
 
@@ -218,8 +236,10 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         deadlineFactor,
         writerTier: form.writerTier,
         prices,
+        dataAnalysis,
+        hours: Math.max(hoursLeft, 0),
       }),
-    [form.type, form.level, form.pages, form.singleSpaced, deadlineFactor, form.writerTier, prices],
+    [form.type, form.level, form.pages, form.singleSpaced, deadlineFactor, form.writerTier, prices, dataAnalysis, hoursLeft],
   );
   // English labels go to the team (admin panel, order notes); the student sees translations.
   const tierLabel = WRITER_TIERS.find((w) => w.value === form.writerTier)?.label ?? "";
@@ -241,7 +261,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   };
 
   const setPreset = (value: string) => {
-    const preset = DEADLINES.find((d) => d.value === value);
+    const preset = deadlinePresets(true).find((d) => d.value === value);
     if (!preset) return;
     setForm((f) => ({ ...f, deadlinePreset: value, deadlineAt: hoursFromNow(preset.hours) }));
     setErrors((e) => {
@@ -702,8 +722,15 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                     {o.deadline}
                   </label>
                   <div className="flex flex-wrap gap-1.5">
-                    {[...opt.deadlines(t.options)].reverse().map((d) => (
-                      <Chip key={d.value} active={form.deadlinePreset === d.value} onClick={() => setPreset(d.value)}>
+                    {[...opt.deadlines(t.options, dataAnalysis)].reverse().map((d) => (
+                      <Chip
+                        key={d.value}
+                        active={form.deadlinePreset === d.value}
+                        onClick={() => {
+                          setPreset(d.value);
+                          setDeadlineTouched(true);
+                        }}
+                      >
                         {d.label}
                       </Chip>
                     ))}
@@ -717,10 +744,16 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   onChange={(e) => {
                     update("deadlineAt", e.target.value);
                     update("deadlinePreset", "");
+                    setDeadlineTouched(true);
                   }}
                   aria-invalid={Boolean(errors.deadlineAt)}
                 />
                 {fieldError("deadlineAt")}
+                {dataAnalysis && (
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                    {fill(o.daDeliveryHint, { days: standardDays })}
+                  </p>
+                )}
               </div>
             </div>
           )}

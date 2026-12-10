@@ -49,6 +49,25 @@ const chapters = (doc: "thesis" | "dissertation", docLabel: string): PaperType[]
     group: `${docLabel} chapters`,
   }));
 
+/** Data analysis, by method or software. All use the data analysis price. */
+const DATA_ANALYSIS_PAPERS: PaperType[] = [
+  ["data-analysis-interviews", "Interview analysis"],
+  ["data-analysis-spss", "SPSS"],
+  ["data-analysis-stata", "Stata"],
+  ["data-analysis-r", "R"],
+  ["data-analysis-python", "Python"],
+  ["data-analysis-nvivo", "NVivo"],
+  ["data-analysis-excel", "Excel"],
+  ["data-analysis", "Other / not sure"],
+].map(([value, label]) => ({
+  value,
+  label: `Data analysis: ${label}`,
+  service: "data-analysis",
+  group: "Data analysis",
+}));
+
+export const isDataAnalysisPaper = (value?: string | null) => !!value && value.startsWith("data-analysis");
+
 const WRITING_PAPERS: PaperType[] = [
   { value: "essay", label: "Essay", service: "essay" },
   { value: "assignment", label: "Assignment", service: "assignment" },
@@ -59,7 +78,7 @@ const WRITING_PAPERS: PaperType[] = [
   { value: "case-study", label: "Case study", service: "assignment" },
   { value: "literature-review", label: "Literature review", service: "research" },
   { value: "article", label: "Article", service: "research" },
-  { value: "data-analysis", label: "Data analysis (interviews, SPSS, R, NVivo)", service: "data-analysis" },
+  ...DATA_ANALYSIS_PAPERS,
   { value: "thesis", label: "Thesis (full)", service: "thesis" },
   { value: "dissertation", label: "Dissertation (full)", service: "dissertation" },
   ...chapters("thesis", "Thesis"),
@@ -71,7 +90,7 @@ const WRITING_PAPERS: PaperType[] = [
 export const PAPER_TYPES: Record<OrderType, PaperType[]> = {
   writing: WRITING_PAPERS,
   // (Data analysis is writing only: there is nothing to proofread.)
-  editing: WRITING_PAPERS.filter((p) => p.value !== "data-analysis").map((p) => ({ ...p, service: "proofreading" })),
+  editing: WRITING_PAPERS.filter((p) => !isDataAnalysisPaper(p.value)).map((p) => ({ ...p, service: "proofreading" })),
 };
 
 /** Paper types split into ungrouped items and named groups, for <optgroup>. */
@@ -103,6 +122,15 @@ export const DEADLINES = [
   { value: "48h", label: "48 hours", hours: 48, factor: 1.45 },
   { value: "24h", label: "24 hours", hours: 24, factor: 1.6 },
 ];
+
+/** Offered for data analysis only: its standard time for more than 50 pages. */
+export const LONG_DEADLINE = { value: "30d", label: "30 days", hours: 720, factor: 1 };
+
+/** The deadline presets to offer (data analysis adds 30 days). */
+export const deadlinePresets = (dataAnalysis: boolean) => (dataAnalysis ? [LONG_DEADLINE, ...DEADLINES] : DEADLINES);
+
+/** The preset matching data analysis's standard delivery for a length. */
+export const dataAnalysisPreset = (pages: number) => `${dataAnalysisDays(pages)}d`;
 
 export const SUBJECTS = [
   "Business & Management",
@@ -206,27 +234,62 @@ export function deadlineFactorForHours(hours: number) {
   return DEADLINES[0].factor;
 }
 
+/**
+ * Data analysis is priced as a package, not per page: `base` covers the
+ * analysis and up to DATA_ANALYSIS_INCLUDED_PAGES pages of write-up; each page
+ * above that adds `extraPerPage`. The standard delivery time depends on the
+ * length (see dataAnalysisDays); asking for it sooner adds up to `maxRush`
+ * (0.5 = +50% for the fastest possible delivery). Editable in Admin > Pricing.
+ */
+export interface DataAnalysisPrices {
+  base: number;
+  extraPerPage: number;
+  maxRush: number;
+}
+export const DATA_ANALYSIS_INCLUDED_PAGES = 100;
+export const DEFAULT_DATA_ANALYSIS: DataAnalysisPrices = { base: 200, extraPerPage: 2, maxRush: 0.5 };
+
+/** Standard delivery time for a data analysis order: 30 pages → 7 days, 50 → 14, more → 30. */
+export function dataAnalysisDays(pages: number) {
+  if (pages <= 30) return 7;
+  if (pages <= 50) return 14;
+  return 30;
+}
+
+/** Faster than standard costs more, up to +maxRush when it is almost immediate. */
+export function dataAnalysisRushFactor(hours: number, pages: number, maxRush: number) {
+  const standard = dataAnalysisDays(pages) * 24;
+  if (hours >= standard) return 1;
+  return 1 + maxRush * (1 - Math.max(hours, 0) / standard);
+}
+
 /** Price per double-spaced page (275 words) at a 14-day deadline, by order
- *  type and academic level. Editable in Admin > Pricing; these are the
- *  defaults used until prices are saved there. */
-export type PriceTable = Record<OrderType, Record<string, number>>;
+ *  type and academic level, plus the data analysis package. Editable in
+ *  Admin > Pricing; these are the defaults used until prices are saved. */
+export type PriceTable = Record<OrderType, Record<string, number>> & { dataAnalysis: DataAnalysisPrices };
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export const DEFAULT_PRICES: PriceTable = {
   writing: Object.fromEntries(LEVELS.map((l) => [l.value, round2(BASE_PRICE_PER_PAGE.writing * l.factor)])),
   editing: Object.fromEntries(LEVELS.map((l) => [l.value, round2(BASE_PRICE_PER_PAGE.editing * l.factor)])),
+  dataAnalysis: DEFAULT_DATA_ANALYSIS,
 };
 
 /** Fill any missing or invalid cells from the defaults. */
 export function normalizePrices(input: unknown): PriceTable {
   const src = (input && typeof input === "object" ? input : {}) as Record<string, Record<string, unknown>>;
-  const out = { writing: {}, editing: {} } as PriceTable;
+  const out = { writing: {}, editing: {}, dataAnalysis: { ...DEFAULT_DATA_ANALYSIS } } as PriceTable;
   for (const type of ["writing", "editing"] as OrderType[]) {
     for (const l of LEVELS) {
       const v = Number(src?.[type]?.[l.value]);
       out[type][l.value] = Number.isFinite(v) && v > 0 ? round2(v) : DEFAULT_PRICES[type][l.value];
     }
+  }
+  const da = (src?.dataAnalysis ?? {}) as Record<string, unknown>;
+  for (const k of ["base", "extraPerPage", "maxRush"] as const) {
+    const v = Number(da[k]);
+    if (Number.isFinite(v) && v >= 0) out.dataAnalysis[k] = k === "maxRush" ? Math.min(v, 5) : round2(v);
   }
   return out;
 }
@@ -239,6 +302,8 @@ export function calculatePrice({
   deadlineFactor,
   writerTier,
   prices,
+  dataAnalysis = false,
+  hours,
 }: {
   type: OrderType;
   level: string;
@@ -249,11 +314,23 @@ export function calculatePrice({
   writerTier?: string;
   /** Per-page prices from Admin > Pricing (defaults if omitted). */
   prices?: PriceTable;
+  /** A data analysis order: package price instead of per page. */
+  dataAnalysis?: boolean;
+  /** Hours until the deadline (data analysis rush pricing). */
+  hours?: number;
 }) {
   const table = prices ?? DEFAULT_PRICES;
-  const perPage = table[type]?.[level] ?? DEFAULT_PRICES[type][level] ?? DEFAULT_PRICES[type].undergraduate;
   const effectivePages = pages * (singleSpaced ? 2 : 1);
   const wFactor = writerFactor(writerTier ?? DEFAULT_WRITER_TIER);
+  if (dataAnalysis && type === "writing") {
+    const da = table.dataAnalysis ?? DEFAULT_DATA_ANALYSIS;
+    const extra = Math.max(0, effectivePages - DATA_ANALYSIS_INCLUDED_PAGES) * da.extraPerPage;
+    const rush = dataAnalysisRushFactor(hours ?? dataAnalysisDays(effectivePages) * 24, effectivePages, da.maxRush);
+    const full = Math.round((da.base + extra) * rush * wFactor * 100) / 100;
+    const price = FIRST_ORDER_DISCOUNT > 0 ? Math.round(full * (1 - FIRST_ORDER_DISCOUNT) * 100) / 100 : full;
+    return { full, price };
+  }
+  const perPage = table[type]?.[level] ?? DEFAULT_PRICES[type][level] ?? DEFAULT_PRICES[type].undergraduate;
   const full = Math.round(perPage * effectivePages * deadlineFactor * wFactor * 100) / 100;
   const discounted = FIRST_ORDER_DISCOUNT > 0 ? Math.round(full * (1 - FIRST_ORDER_DISCOUNT) * 100) / 100 : full;
   return { full, price: discounted };

@@ -445,14 +445,14 @@ export default function Profile() {
 
       {unreadNotifications.length > 0 && (
         <section className="mt-4 overflow-hidden rounded-2xl border border-gold/60 bg-white">
-          <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
+          <div className="flex flex-col gap-1 border-b border-border px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5">
             <h2 className="flex items-center gap-2 font-semibold text-ink">
-              <Bell size={16} className="text-gold" aria-hidden /> {t.notifications.profileTitle}
+              <Bell size={16} className="shrink-0 text-gold" aria-hidden /> {t.notifications.profileTitle}
             </h2>
             <button
               type="button"
               onClick={() => markNotificationsRead()}
-              className="shrink-0 text-sm font-medium text-ink underline underline-offset-4 hover:text-ink-soft"
+              className="shrink-0 self-start text-sm font-medium text-ink underline underline-offset-4 hover:text-ink-soft sm:self-auto"
             >
               {t.notifications.markAll}
             </button>

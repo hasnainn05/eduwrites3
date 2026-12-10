@@ -39,10 +39,14 @@ export function localePath(lang: Locale, path: string) {
   return clean === "/" ? `/${lang}` : `/${lang}${clean}`;
 }
 
-/** Split "/fr/about" into { lang: "fr", path: "/about" }. */
+/**
+ * Split "/fr/about" into { lang: "fr", path: "/about" }. English pages are
+ * rendered from "/en/…" behind the scenes, so "/en/about" also gives "/about"
+ * (the server and the browser then agree on the path).
+ */
 export function splitLocale(pathname: string): { lang: Locale; path: string } {
   const [, first, ...rest] = pathname.split("/");
-  if (isLocale(first) && first !== DEFAULT_LOCALE) return { lang: first, path: `/${rest.join("/")}` };
+  if (isLocale(first)) return { lang: first, path: `/${rest.join("/")}` };
   return { lang: DEFAULT_LOCALE, path: pathname || "/" };
 }
 

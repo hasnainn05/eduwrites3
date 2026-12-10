@@ -21,11 +21,13 @@
   // Public settings. Private ones are added in the Cloudflare dashboard
   // (Settings → Variables and Secrets) and kept across deploys:
   //   JWT_SECRET, RESEND_API_KEY, GOOGLE_CLIENT_SECRET  (secrets)
-  //   SUPER_ADMIN_EMAIL, GOOGLE_CLIENT_ID               (variables)
+  //   SUPER_ADMIN_EMAIL                                 (secret)
   // This repository is public, so never put private values in this file.
   "keep_vars": true,
   "vars": {
     "APP_URL": "https://eduwrites.com",
-    "EMAIL_FROM": "EduWrites <no-reply@eduwrites.com>"
+    "EMAIL_FROM": "EduWrites <no-reply@eduwrites.com>",
+    // Google sign-in client (public; the secret is in the dashboard)
+    "GOOGLE_CLIENT_ID": "442840092694-bl8np6daimosrtmt6d4ngk0mvhvifljo.apps.googleusercontent.com"
   }
 }

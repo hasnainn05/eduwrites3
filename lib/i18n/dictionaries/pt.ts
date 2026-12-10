@@ -911,7 +911,7 @@ const pt: Dict = {
     "citation": "Norma de citação",
     "files": "Arquivos (opcional)",
     "uploadTitle": "Envie critérios de avaliação, leituras ou anotações",
-    "uploadHint": "PDF, Word, PowerPoint, Excel ou texto, até {n} MB",
+    "uploadHint": "Até {max} arquivos: PDF, Word, PowerPoint, Excel, arquivos de dados ou texto, até {n} MB cada",
     "removeFile": "Remover arquivo",
     "preferencesTitle": "Preferências do pedido",
     "preferencesIntro": "Escolha quem escreve seu trabalho. Fique com nosso melhor especialista disponível ou escolha um redator mais bem avaliado.",
@@ -930,7 +930,10 @@ const pt: Dict = {
     "free": "Grátis",
     "firstOrderDiscount": "Desconto no primeiro pedido ({n}%)",
     "secureNote": "Pagamento seguro no próximo passo. Confirmamos cada detalhe antes de começar.",
-    "daDeliveryHint": "Prazo padrão para esta extensão: {days} dias. Uma data posterior não custa nada a mais; uma anterior custa mais."
+    "daDeliveryHint": "Prazo padrão para esta extensão: {days} dias. Uma data posterior não custa nada a mais; uma anterior custa mais.",
+    "maxFiles": "Você pode anexar até {max} arquivos.",
+    "addMoreFiles": "Adicionar mais arquivos",
+    "filesTooLarge": "Todos os arquivos juntos devem ter no máximo {n} MB."
   },
   "legal": {
     "englishOnly": "Esta página é exibida em inglês, que é a versão oficial e juridicamente vinculativa.",

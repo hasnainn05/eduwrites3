@@ -910,7 +910,7 @@ const en = {
     "citation": "Citation style",
     "files": "Files (optional)",
     "uploadTitle": "Upload your rubric, readings or notes",
-    "uploadHint": "PDF, Word, PowerPoint, Excel or text, up to {n} MB",
+    "uploadHint": "Up to {max} files: PDF, Word, PowerPoint, Excel, data files or text, up to {n} MB each",
     "removeFile": "Remove file",
     "preferencesTitle": "Order preferences",
     "preferencesIntro": "Choose who writes your paper. You can stay with our best available expert, or upgrade for a higher-rated writer.",
@@ -929,7 +929,10 @@ const en = {
     "free": "Free",
     "firstOrderDiscount": "First-order discount ({n}%)",
     "secureNote": "Secure checkout on the next step. We confirm every detail before work starts.",
-    "daDeliveryHint": "Standard delivery for this length: {days} days. A later date costs nothing extra; an earlier one costs more."
+    "daDeliveryHint": "Standard delivery for this length: {days} days. A later date costs nothing extra; an earlier one costs more.",
+    "maxFiles": "You can attach up to {max} files.",
+    "addMoreFiles": "Add more files",
+    "filesTooLarge": "All files together must be {n} MB or smaller."
   },
   "legal": {
     "englishOnly": "This page is shown in English, which is the official, legally binding version.",

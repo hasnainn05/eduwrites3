@@ -53,7 +53,11 @@ export interface OrderFormDefaults {
 
 const STEP_COUNT = 3;
 const DRAFT_KEY = "eduwrites-order-draft";
-const MAX_FILE_MB = 10;
+// Same limits as the server (lib/orders.ts, app/api/orders/route.ts).
+const MAX_FILE_MB = 25;
+const MAX_FILES = 10;
+/** One request carries all the files; stay under the hosting limit. */
+const MAX_TOTAL_MB = 95;
 
 type Draft = {
   type: OrderType;
@@ -134,7 +138,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     email: "",
     whatsapp: "",
   });
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
   const [agreed, setAgreed] = useState(true);
   // A deadline the student chose (or brought from the calculator) is kept as is.
   const [deadlineTouched, setDeadlineTouched] = useState(Boolean(defaults.deadlineAt));
@@ -297,12 +301,23 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     if (validate(step)) goTo(step + 1);
   };
 
-  const onFile = (f: File | null) => {
-    if (f && f.size > MAX_FILE_MB * 1024 * 1024) {
-      toast.error(fill(o.fileTooBig, { n: MAX_FILE_MB }));
-      return;
+  // Add the chosen files to the list (skipping duplicates and files that are too big).
+  const onFiles = (list: FileList | null) => {
+    if (!list?.length) return;
+    const picked = Array.from(list);
+    if (picked.some((f) => f.size > MAX_FILE_MB * 1024 * 1024)) toast.error(fill(o.fileTooBig, { n: MAX_FILE_MB }));
+    const next = [...files];
+    for (const f of picked) {
+      if (f.size > MAX_FILE_MB * 1024 * 1024) continue;
+      if (!next.some((x) => x.name === f.name && x.size === f.size)) next.push(f);
     }
-    setFile(f);
+    if (next.length > MAX_FILES) toast.error(fill(o.maxFiles, { max: MAX_FILES }));
+    const kept = next.slice(0, MAX_FILES);
+    while (kept.length && kept.reduce((n, f) => n + f.size, 0) > MAX_TOTAL_MB * 1024 * 1024) {
+      kept.pop();
+      toast.error(fill(o.filesTooLarge, { n: MAX_TOTAL_MB }), { toastId: "files-too-large" });
+    }
+    setFiles(kept);
   };
 
   // Actually create the order. Only called once the visitor is signed in.
@@ -345,7 +360,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     fd.append("singleSpaced", String(form.singleSpaced));
     fd.append("orderType", form.type);
     fd.append("description", description);
-    if (file) fd.append("attachment", file);
+    for (const f of files) fd.append("attachment", f);
     // Same id for every try of this checkout, so a retry never makes a duplicate.
     checkoutRef.current ??= crypto.randomUUID();
     fd.append("clientRef", checkoutRef.current);
@@ -853,36 +868,54 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               </div>
               <div>
                 <p className={labelClass}>{o.files}</p>
-                <label
-                  htmlFor="order-file"
-                  className="mt-2 flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md border-2 border-dashed border-border px-4 py-7 text-center transition-colors hover:border-ink hover:bg-secondary"
-                >
-                  <Upload size={20} className="text-gold" aria-hidden />
-                  <span className="text-sm font-semibold text-ink">{o.uploadTitle}</span>
-                  <span className="text-xs text-muted-foreground">
-                    {fill(o.uploadHint, { n: MAX_FILE_MB })}
-                  </span>
-                  <input
-                    id="order-file"
-                    type="file"
-                    accept=".pdf,.doc,.docx,.txt,.ppt,.pptx,.xls,.xlsx"
-                    className="sr-only"
-                    onChange={(e) => onFile(e.target.files?.[0] ?? null)}
-                  />
-                </label>
-                {file && (
-                  <div className="mt-2 flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm">
-                    <FileText size={16} className="text-muted-foreground" aria-hidden />
-                    <span className="min-w-0 flex-1 truncate text-ink">{file.name}</span>
-                    <button
-                      type="button"
-                      onClick={() => setFile(null)}
-                      aria-label={o.removeFile}
-                      className="rounded p-1 hover:bg-secondary"
-                    >
-                      <X size={15} />
-                    </button>
-                  </div>
+                {files.length > 0 && (
+                  <ul className="mt-2 space-y-2">
+                    {files.map((f, i) => (
+                      <li
+                        key={`${f.name}-${f.size}-${i}`}
+                        className="flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm"
+                      >
+                        <FileText size={16} className="shrink-0 text-muted-foreground" aria-hidden />
+                        <span className="min-w-0 flex-1 truncate text-ink">{f.name}</span>
+                        <span className="shrink-0 text-xs text-muted-foreground">
+                          {f.size >= 1024 * 1024 ? `${(f.size / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(f.size / 1024))} KB`}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setFiles((cur) => cur.filter((_, j) => j !== i))}
+                          aria-label={`${o.removeFile}: ${f.name}`}
+                          className="shrink-0 rounded p-1 hover:bg-secondary"
+                        >
+                          <X size={15} />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {files.length < MAX_FILES && (
+                  <label
+                    htmlFor="order-file"
+                    className={cn(
+                      "mt-2 flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md border-2 border-dashed border-border px-4 text-center transition-colors hover:border-ink hover:bg-secondary",
+                      files.length ? "py-4" : "py-7",
+                    )}
+                  >
+                    <Upload size={20} className="text-gold" aria-hidden />
+                    <span className="text-sm font-semibold text-ink">{files.length ? o.addMoreFiles : o.uploadTitle}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {fill(o.uploadHint, { n: MAX_FILE_MB, max: MAX_FILES })}
+                    </span>
+                    <input
+                      id="order-file"
+                      type="file"
+                      multiple
+                      className="sr-only"
+                      onChange={(e) => {
+                        onFiles(e.target.files);
+                        e.target.value = "";
+                      }}
+                    />
+                  </label>
                 )}
               </div>
             </div>

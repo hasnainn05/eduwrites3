@@ -911,7 +911,7 @@ const nl: Dict = {
     "citation": "Citatiestijl",
     "files": "Bestanden (optioneel)",
     "uploadTitle": "Upload je beoordelingscriteria, literatuur of aantekeningen",
-    "uploadHint": "PDF, Word, PowerPoint, Excel of tekst, tot {n} MB",
+    "uploadHint": "Tot {max} bestanden: pdf, Word, PowerPoint, Excel, databestanden of tekst, elk tot {n} MB",
     "removeFile": "Bestand verwijderen",
     "preferencesTitle": "Voorkeuren",
     "preferencesIntro": "Kies wie je werk schrijft. Blijf bij onze beste beschikbare expert, of kies een hoger gewaardeerde schrijver.",
@@ -930,7 +930,10 @@ const nl: Dict = {
     "free": "Gratis",
     "firstOrderDiscount": "Korting eerste bestelling ({n}%)",
     "secureNote": "Veilig betalen in de volgende stap. We bevestigen elk detail voordat het werk begint.",
-    "daDeliveryHint": "Standaardlevertijd voor deze lengte: {days} dagen. Een latere datum kost niets extra, een eerdere meer."
+    "daDeliveryHint": "Standaardlevertijd voor deze lengte: {days} dagen. Een latere datum kost niets extra, een eerdere meer.",
+    "maxFiles": "Je kunt tot {max} bestanden toevoegen.",
+    "addMoreFiles": "Meer bestanden toevoegen",
+    "filesTooLarge": "Alle bestanden samen mogen maximaal {n} MB zijn."
   },
   "legal": {
     "englishOnly": "Deze pagina wordt in het Engels getoond; de Engelse versie is de officiële, juridisch bindende versie.",

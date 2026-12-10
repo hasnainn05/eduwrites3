@@ -805,7 +805,7 @@ const de: Dict = {
     "finishing": "Ihr Autor stellt die Arbeit fertig – die Dateien erscheinen in Kürze hier.",
     "order": "Bestellung",
     "yourFiles": "Ihre Dateien",
-    "delivered": "Geliefert am {date}",
+    "delivered": "Geliefert",
     "download": "Herunterladen",
     "preparing": "Ihre Dateien werden vorbereitet und erscheinen in Kürze hier.",
     "hi": "Hallo, {name}",
@@ -833,7 +833,22 @@ const de: Dict = {
     "showPasswords": "Passwörter anzeigen",
     "newPasswordShort": "Das neue Passwort muss mindestens 6 Zeichen lang sein.",
     "newPasswordMismatch": "Die neuen Passwörter stimmen nicht überein.",
-    "changeFailed": "Wir konnten Ihr Passwort nicht ändern. Bitte versuchen Sie es erneut."
+    "changeFailed": "Wir konnten Ihr Passwort nicht ändern. Bitte versuchen Sie es erneut.",
+    "revision": "Überarbeitung angefordert",
+    "requestRevision": "Überarbeitung anfordern",
+    "revisionHelp": "Beschreiben Sie genau, was geändert werden soll: Abschnitte, Seiten, Feedback Ihres Dozenten. Überarbeitungen sind kostenlos.",
+    "revisionPlaceholder": "z. B. Bitte Abschnitt 2 um zwei aktuelle Quellen erweitern und das Fazit kürzen.",
+    "revisionFiles": "Dateien (optional)",
+    "revisionFilesHint": "Bis zu {n} Dateien, z. B. das Feedback Ihres Dozenten oder einen kommentierten Entwurf.",
+    "addFiles": "Dateien hinzufügen",
+    "sendRevision": "Überarbeitung anfordern",
+    "sending": "Wird gesendet…",
+    "revisionSent": "Überarbeitung angefordert. Wir benachrichtigen Sie, sobald die aktualisierten Dateien bereitstehen.",
+    "revisionInProgress": "Überarbeitung angefordert am {date}. Ihr Autor arbeitet an den Änderungen, und Sie werden benachrichtigt, sobald die neue Version bereitsteht.",
+    "revisionHistory": "Ihre Überarbeitungswünsche ({n})",
+    "revisionMin": "Bitte beschreiben Sie die Änderungen in mindestens {n} Zeichen.",
+    "deliveredHelp": "Nicht ganz passend? Fordern Sie eine kostenlose Überarbeitung an.",
+    "completedNote": "Diese Bestellung ist abgeschlossen."
   },
   "order": {
     "loading": "Bestellformular wird geladen…",
@@ -935,7 +950,10 @@ const de: Dict = {
     "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
     "passwordShort": "Das Passwort muss mindestens 6 Zeichen lang sein.",
     "codeFormat": "Geben Sie den 6-stelligen Code aus der E-Mail ein.",
-    "invalidInput": "Einige Angaben fehlen oder sind ungültig. Bitte prüfen Sie sie und versuchen Sie es erneut."
+    "invalidInput": "Einige Angaben fehlen oder sind ungültig. Bitte prüfen Sie sie und versuchen Sie es erneut.",
+    "orderNotFound": "Bestellung nicht gefunden.",
+    "revisionClosed": "Eine Überarbeitung kann nur für eine gelieferte Bestellung angefordert werden.",
+    "revisionMessage": "Bitte beschreiben Sie die gewünschten Änderungen in mindestens 10 Zeichen."
   },
   "email": {
     "footer": "Sie erhalten diese E-Mail aufgrund einer Aktion in Ihrem EduWrites-Konto.",
@@ -965,18 +983,18 @@ const de: Dict = {
     "receivedIntro": "Vielen Dank für Ihre Bestellung. Sie ist bei uns eingegangen und unser Team kümmert sich darum. Sie erhalten eine weitere E-Mail, sobald sie fertig ist.",
     "viewOrder": "Bestellung ansehen",
     "questions": "Fragen? Schreiben Sie uns auf WhatsApp unter {phone}.",
-    "completedSubject": "Ihre Bestellung {no} ist fertig",
-    "completedIntro": "Gute Nachrichten: Ihre Bestellung {no} ist fertig.",
     "filesReady": "Ihre Dateien stehen zum Download bereit:",
     "downloadFiles": "Dateien herunterladen",
-    "revisionsNote": "Änderungen nötig? Kostenlose Überarbeitungen sind inklusive. Schreiben Sie uns auf WhatsApp unter {phone}.",
     "cancelledSubject": "Ihre Bestellung {no} wurde storniert",
     "cancelledIntro": "Ihre Bestellung {no} wurde storniert.",
     "refundBefore": "Falls Sie bereits bezahlt haben, richtet sich die Erstattung nach unseren",
     "refundPolicy": "Stornierungsbedingungen",
     "refundAfter": "; unser Team wird Sie dazu kontaktieren.",
     "viewOrders": "Bestellungen ansehen",
-    "cancelledNote": "Kam das unerwartet, oder möchten Sie erneut bestellen? Schreiben Sie uns auf WhatsApp unter {phone}."
+    "cancelledNote": "Kam das unerwartet, oder möchten Sie erneut bestellen? Schreiben Sie uns auf WhatsApp unter {phone}.",
+    "deliveredSubject": "Ihre Bestellung {no} wurde geliefert",
+    "deliveredIntro": "Gute Nachrichten: Ihre Bestellung {no} wurde geliefert.",
+    "revisionNote": "Änderungen nötig? Fordern Sie in Ihrem Profil eine kostenlose Überarbeitung an, mit Ihren Anweisungen und Dateien."
   },
   "servicePage": {
     "eyebrow": "Über diese Leistung",
@@ -1314,10 +1332,11 @@ const de: Dict = {
     "empty": "Noch keine Benachrichtigungen. Wir informieren Sie hier, sobald eine Bestellung fertig oder storniert ist.",
     "unread": "{n} ungelesen",
     "new": "Neu",
-    "completed": "Ihre Bestellung {no} ({paper}) ist fertig. Ihre Dateien stehen zum Download bereit.",
+    "completed": "Ihre Bestellung {no} ({paper}) ist jetzt abgeschlossen. Danke, dass Sie sich für EduWrites entschieden haben!",
     "cancelled": "Ihre Bestellung {no} ({paper}) wurde storniert.",
     "profileTitle": "Neuigkeiten zu Ihren Bestellungen",
-    "markAll": "Alle als gelesen markieren"
+    "markAll": "Alle als gelesen markieren",
+    "delivered": "Ihre Bestellung {no} ({paper}) wurde geliefert. Laden Sie Ihre Dateien herunter oder fordern Sie bei Bedarf eine kostenlose Überarbeitung an."
   }
 };
 

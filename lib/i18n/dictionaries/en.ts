@@ -804,7 +804,7 @@ const en = {
     "finishing": "Your writer is finishing up — files will appear here shortly.",
     "order": "Order",
     "yourFiles": "Your files",
-    "delivered": "Delivered {date}",
+    "delivered": "Delivered",
     "download": "Download",
     "preparing": "Your files are being prepared and will appear here shortly.",
     "hi": "Hi, {name}",
@@ -832,7 +832,22 @@ const en = {
     "showPasswords": "Show passwords",
     "newPasswordShort": "The new password must be at least 6 characters.",
     "newPasswordMismatch": "The new passwords do not match.",
-    "changeFailed": "We couldn't change your password. Please try again."
+    "changeFailed": "We couldn't change your password. Please try again.",
+    "revision": "Revision requested",
+    "requestRevision": "Request a revision",
+    "revisionHelp": "Tell us exactly what to change: sections, pages, your tutor's feedback. Revisions are free.",
+    "revisionPlaceholder": "e.g. Please expand section 2 with two more recent sources and shorten the conclusion.",
+    "revisionFiles": "Files (optional)",
+    "revisionFilesHint": "Up to {n} files, such as your tutor's feedback or a marked-up draft.",
+    "addFiles": "Add files",
+    "sendRevision": "Send revision request",
+    "sending": "Sending…",
+    "revisionSent": "Revision request sent. We'll let you know when the updated files are ready.",
+    "revisionInProgress": "Revision requested on {date}. Your writer is working on the changes, and you'll be notified when the new version is ready.",
+    "revisionHistory": "Your revision requests ({n})",
+    "revisionMin": "Please describe the changes in at least {n} characters.",
+    "deliveredHelp": "Not quite right? Request a free revision.",
+    "completedNote": "This order is complete."
   },
   "order": {
     "loading": "Loading the order form…",
@@ -934,7 +949,10 @@ const en = {
     "emailInvalid": "Please enter a valid email address.",
     "passwordShort": "Password must be at least 6 characters.",
     "codeFormat": "Enter the 6-digit code from the email.",
-    "invalidInput": "Some details are missing or not valid. Please check and try again."
+    "invalidInput": "Some details are missing or not valid. Please check and try again.",
+    "orderNotFound": "Order not found.",
+    "revisionClosed": "A revision can only be requested for a delivered order.",
+    "revisionMessage": "Please describe the changes you need in at least 10 characters."
   },
   "email": {
     "footer": "You received this email because of an action on your EduWrites account.",
@@ -964,18 +982,18 @@ const en = {
     "receivedIntro": "Thank you for your order. We've received it and our team is on it. You'll get another email when it's complete.",
     "viewOrder": "View your order",
     "questions": "Questions? Reply on WhatsApp at {phone}.",
-    "completedSubject": "Your order {no} is complete",
-    "completedIntro": "Good news: your order {no} is complete.",
     "filesReady": "Your files are ready to download:",
     "downloadFiles": "Download your files",
-    "revisionsNote": "Need changes? Free revisions are included. Message us on WhatsApp at {phone}.",
     "cancelledSubject": "Your order {no} has been cancelled",
     "cancelledIntro": "Your order {no} has been cancelled.",
     "refundBefore": "If you've already paid, any refund follows our",
     "refundPolicy": "cancellation policy",
     "refundAfter": ", and our team will contact you about it.",
     "viewOrders": "View your orders",
-    "cancelledNote": "Didn't expect this, or want to place it again? Message us on WhatsApp at {phone}."
+    "cancelledNote": "Didn't expect this, or want to place it again? Message us on WhatsApp at {phone}.",
+    "deliveredSubject": "Your order {no} has been delivered",
+    "deliveredIntro": "Good news: your order {no} has been delivered.",
+    "revisionNote": "Need changes? Request a free revision from your profile, with your instructions and any files."
   },
   "servicePage": {
     "eyebrow": "About this service",
@@ -1313,10 +1331,11 @@ const en = {
     "empty": "No notifications yet. We'll let you know here when an order is completed or cancelled.",
     "unread": "{n} unread",
     "new": "New",
-    "completed": "Your order {no} ({paper}) is complete. Your files are ready to download.",
+    "completed": "Your order {no} ({paper}) is now complete. Thank you for choosing EduWrites!",
     "cancelled": "Your order {no} ({paper}) has been cancelled.",
     "profileTitle": "Updates on your orders",
-    "markAll": "Mark all as read"
+    "markAll": "Mark all as read",
+    "delivered": "Your order {no} ({paper}) has been delivered. Download your files, or request a free revision if you need changes."
   }
 };
 

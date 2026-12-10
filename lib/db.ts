@@ -143,6 +143,18 @@ const MIGRATIONS: string[][] = [
     )`,
     `CREATE INDEX IF NOT EXISTS notifications_user ON notifications(user_id, created_at)`,
   ],
+  // 8 — revision requests from students (their files are order_files of kind
+  // "revision", linked by revision_id); new statuses "delivered" and "revision"
+  [
+    `CREATE TABLE IF NOT EXISTS revisions (
+      id TEXT PRIMARY KEY,
+      order_id TEXT NOT NULL,
+      message TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    )`,
+    `CREATE INDEX IF NOT EXISTS revisions_order ON revisions(order_id, created_at)`,
+    `ALTER TABLE order_files ADD COLUMN revision_id TEXT`,
+  ],
 ];
 
 let ready: Promise<void> | null = null;

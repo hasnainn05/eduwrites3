@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CheckCircle2, XCircle } from "lucide-react";
+import { CheckCircle2, PackageCheck, XCircle } from "lucide-react";
 import { useI18n } from "@/components/i18n/I18n";
 import { fill } from "@/lib/i18n/format";
 import { paperFromLabel } from "@/lib/i18n/options";
@@ -36,9 +36,13 @@ export default function NotificationItem({
 }) {
   const { t, lang, href } = useI18n();
   const nt = t.notifications;
-  const done = n.type === "completed";
-  const Icon = done ? CheckCircle2 : XCircle;
-  const text = fill(done ? nt.completed : nt.cancelled, {
+  const look = {
+    delivered: { Icon: PackageCheck, color: "text-[#3d5afe]" },
+    completed: { Icon: CheckCircle2, color: "text-emerald-600" },
+    cancelled: { Icon: XCircle, color: "text-red-600" },
+  }[n.type] ?? { Icon: CheckCircle2, color: "text-emerald-600" };
+  const Icon = look.Icon;
+  const text = fill(nt[n.type] ?? nt.completed, {
     no: orderNo(n.orderId),
     paper: paperFromLabel(t.options, n.paperType) || t.profile.order,
   });
@@ -54,7 +58,7 @@ export default function NotificationItem({
         highlight && "bg-gold-soft/40",
       )}
     >
-      <Icon size={18} aria-hidden className={cn("mt-0.5 shrink-0", done ? "text-emerald-600" : "text-red-600")} />
+      <Icon size={18} aria-hidden className={cn("mt-0.5 shrink-0", look.color)} />
       <span className="min-w-0 flex-1">
         <span className="block text-sm leading-snug text-ink">{text}</span>
         <span className="mt-1 block text-xs text-muted-foreground">{timeAgo(n.createdAt, lang)}</span>

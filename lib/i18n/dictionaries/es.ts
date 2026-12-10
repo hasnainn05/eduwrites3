@@ -805,7 +805,7 @@ const es: Dict = {
     "finishing": "Tu redactor está terminando; los archivos aparecerán aquí en breve.",
     "order": "Pedido",
     "yourFiles": "Tus archivos",
-    "delivered": "Entregado el {date}",
+    "delivered": "Entregado",
     "download": "Descargar",
     "preparing": "Tus archivos se están preparando y aparecerán aquí en breve.",
     "hi": "Hola, {name}",
@@ -833,7 +833,22 @@ const es: Dict = {
     "showPasswords": "Mostrar contraseñas",
     "newPasswordShort": "La contraseña nueva debe tener al menos 6 caracteres.",
     "newPasswordMismatch": "Las contraseñas nuevas no coinciden.",
-    "changeFailed": "No pudimos cambiar tu contraseña. Inténtalo de nuevo."
+    "changeFailed": "No pudimos cambiar tu contraseña. Inténtalo de nuevo.",
+    "revision": "Revisión solicitada",
+    "requestRevision": "Pedir una revisión",
+    "revisionHelp": "Indica exactamente qué cambiar: apartados, páginas, comentarios de tu profesor. Las revisiones son gratuitas.",
+    "revisionPlaceholder": "p. ej. Amplía el apartado 2 con dos fuentes recientes y acorta las conclusiones.",
+    "revisionFiles": "Archivos (opcional)",
+    "revisionFilesHint": "Hasta {n} archivos, como los comentarios de tu profesor o un borrador corregido.",
+    "addFiles": "Añadir archivos",
+    "sendRevision": "Enviar solicitud de revisión",
+    "sending": "Enviando…",
+    "revisionSent": "Solicitud de revisión enviada. Te avisaremos cuando los archivos actualizados estén listos.",
+    "revisionInProgress": "Revisión solicitada el {date}. Tu redactor está haciendo los cambios y te avisaremos cuando la nueva versión esté lista.",
+    "revisionHistory": "Tus solicitudes de revisión ({n})",
+    "revisionMin": "Describe los cambios en al menos {n} caracteres.",
+    "deliveredHelp": "¿No es exactamente lo que buscabas? Pide una revisión gratuita.",
+    "completedNote": "Este pedido está completado."
   },
   "order": {
     "loading": "Cargando el formulario de pedido…",
@@ -935,7 +950,10 @@ const es: Dict = {
     "emailInvalid": "Introduce una dirección de correo válida.",
     "passwordShort": "La contraseña debe tener al menos 6 caracteres.",
     "codeFormat": "Introduce el código de 6 dígitos del correo.",
-    "invalidInput": "Faltan datos o no son válidos. Revísalos e inténtalo de nuevo."
+    "invalidInput": "Faltan datos o no son válidos. Revísalos e inténtalo de nuevo.",
+    "orderNotFound": "Pedido no encontrado.",
+    "revisionClosed": "Solo se puede pedir una revisión de un pedido entregado.",
+    "revisionMessage": "Describe los cambios que necesitas en al menos 10 caracteres."
   },
   "email": {
     "footer": "Recibes este correo por una acción en tu cuenta de EduWrites.",
@@ -965,18 +983,18 @@ const es: Dict = {
     "receivedIntro": "Gracias por tu pedido. Lo hemos recibido y nuestro equipo ya está en ello. Recibirás otro correo cuando esté terminado.",
     "viewOrder": "Ver tu pedido",
     "questions": "¿Preguntas? Escríbenos por WhatsApp al {phone}.",
-    "completedSubject": "Tu pedido {no} está terminado",
-    "completedIntro": "Buenas noticias: tu pedido {no} está terminado.",
     "filesReady": "Tus archivos están listos para descargar:",
     "downloadFiles": "Descargar tus archivos",
-    "revisionsNote": "¿Necesitas cambios? Las revisiones gratuitas están incluidas. Escríbenos por WhatsApp al {phone}.",
     "cancelledSubject": "Tu pedido {no} ha sido cancelado",
     "cancelledIntro": "Tu pedido {no} ha sido cancelado.",
     "refundBefore": "Si ya has pagado, cualquier reembolso sigue nuestra",
     "refundPolicy": "política de cancelación",
     "refundAfter": ", y nuestro equipo se pondrá en contacto contigo.",
     "viewOrders": "Ver tus pedidos",
-    "cancelledNote": "¿No te lo esperabas o quieres volver a hacerlo? Escríbenos por WhatsApp al {phone}."
+    "cancelledNote": "¿No te lo esperabas o quieres volver a hacerlo? Escríbenos por WhatsApp al {phone}.",
+    "deliveredSubject": "Tu pedido {no} ha sido entregado",
+    "deliveredIntro": "Buenas noticias: tu pedido {no} ha sido entregado.",
+    "revisionNote": "¿Necesitas cambios? Pide una revisión gratuita desde tu perfil, con tus instrucciones y archivos."
   },
   "servicePage": {
     "eyebrow": "Sobre este servicio",
@@ -1314,10 +1332,11 @@ const es: Dict = {
     "empty": "Aún no tienes notificaciones. Te avisaremos aquí cuando un pedido esté terminado o se cancele.",
     "unread": "{n} sin leer",
     "new": "Nuevo",
-    "completed": "Tu pedido {no} ({paper}) está terminado. Tus archivos están listos para descargar.",
+    "completed": "Tu pedido {no} ({paper}) ya está completado. ¡Gracias por elegir EduWrites!",
     "cancelled": "Tu pedido {no} ({paper}) ha sido cancelado.",
     "profileTitle": "Novedades de tus pedidos",
-    "markAll": "Marcar todo como leído"
+    "markAll": "Marcar todo como leído",
+    "delivered": "Tu pedido {no} ({paper}) ha sido entregado. Descarga tus archivos o pide una revisión gratuita si necesitas cambios."
   }
 };
 

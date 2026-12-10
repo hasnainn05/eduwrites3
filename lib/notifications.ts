@@ -1,9 +1,10 @@
-// In-site notifications for students: "your order is complete / cancelled".
+// In-site notifications for students: "your order is delivered / complete /
+// cancelled".
 // The text is not stored; the website writes it in the page's language from
 // the type and the order.
 import { getDB } from "@/lib/db";
 
-export const NOTIFICATION_TYPES = ["completed", "cancelled"] as const;
+export const NOTIFICATION_TYPES = ["delivered", "completed", "cancelled"] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 
 export interface NotificationOut {

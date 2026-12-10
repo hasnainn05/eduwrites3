@@ -805,7 +805,7 @@ const nl: Dict = {
     "finishing": "Je schrijver rondt af; de bestanden verschijnen hier binnenkort.",
     "order": "Bestelling",
     "yourFiles": "Je bestanden",
-    "delivered": "Geleverd op {date}",
+    "delivered": "Geleverd",
     "download": "Downloaden",
     "preparing": "Je bestanden worden klaargezet en verschijnen hier binnenkort.",
     "hi": "Hoi, {name}",
@@ -833,7 +833,22 @@ const nl: Dict = {
     "showPasswords": "Wachtwoorden tonen",
     "newPasswordShort": "Het nieuwe wachtwoord moet minimaal 6 tekens bevatten.",
     "newPasswordMismatch": "De nieuwe wachtwoorden komen niet overeen.",
-    "changeFailed": "We konden je wachtwoord niet wijzigen. Probeer het opnieuw."
+    "changeFailed": "We konden je wachtwoord niet wijzigen. Probeer het opnieuw.",
+    "revision": "Revisie aangevraagd",
+    "requestRevision": "Revisie aanvragen",
+    "revisionHelp": "Geef precies aan wat er moet veranderen: onderdelen, pagina's, feedback van je docent. Revisies zijn gratis.",
+    "revisionPlaceholder": "bijv. Breid paragraaf 2 uit met twee recente bronnen en maak de conclusie korter.",
+    "revisionFiles": "Bestanden (optioneel)",
+    "revisionFilesHint": "Tot {n} bestanden, zoals feedback van je docent of een becommentarieerde versie.",
+    "addFiles": "Bestanden toevoegen",
+    "sendRevision": "Revisieverzoek versturen",
+    "sending": "Versturen…",
+    "revisionSent": "Revisieverzoek verstuurd. We laten het je weten zodra de bijgewerkte bestanden klaarstaan.",
+    "revisionInProgress": "Revisie aangevraagd op {date}. Je schrijver werkt aan de aanpassingen en je krijgt een melding zodra de nieuwe versie klaar is.",
+    "revisionHistory": "Je revisieverzoeken ({n})",
+    "revisionMin": "Beschrijf de aanpassingen in minstens {n} tekens.",
+    "deliveredHelp": "Niet helemaal goed? Vraag een gratis revisie aan.",
+    "completedNote": "Deze bestelling is afgerond."
   },
   "order": {
     "loading": "Bestelformulier laden…",
@@ -935,7 +950,10 @@ const nl: Dict = {
     "emailInvalid": "Vul een geldig e-mailadres in.",
     "passwordShort": "Het wachtwoord moet minimaal 6 tekens bevatten.",
     "codeFormat": "Vul de 6-cijferige code uit de e-mail in.",
-    "invalidInput": "Er ontbreken gegevens of ze zijn ongeldig. Controleer ze en probeer het opnieuw."
+    "invalidInput": "Er ontbreken gegevens of ze zijn ongeldig. Controleer ze en probeer het opnieuw.",
+    "orderNotFound": "Bestelling niet gevonden.",
+    "revisionClosed": "Een revisie kan alleen worden aangevraagd voor een geleverde bestelling.",
+    "revisionMessage": "Beschrijf de gewenste aanpassingen in minstens 10 tekens."
   },
   "email": {
     "footer": "Je ontvangt deze e-mail vanwege een actie in je EduWrites-account.",
@@ -965,18 +983,18 @@ const nl: Dict = {
     "receivedIntro": "Bedankt voor je bestelling. We hebben hem ontvangen en ons team gaat ermee aan de slag. Je krijgt nog een e-mail zodra hij klaar is.",
     "viewOrder": "Bekijk je bestelling",
     "questions": "Vragen? Stuur ons een bericht op WhatsApp via {phone}.",
-    "completedSubject": "Je bestelling {no} is klaar",
-    "completedIntro": "Goed nieuws: je bestelling {no} is klaar.",
     "filesReady": "Je bestanden staan klaar om te downloaden:",
     "downloadFiles": "Download je bestanden",
-    "revisionsNote": "Aanpassingen nodig? Gratis revisies zijn inbegrepen. Stuur ons een bericht op WhatsApp via {phone}.",
     "cancelledSubject": "Je bestelling {no} is geannuleerd",
     "cancelledIntro": "Je bestelling {no} is geannuleerd.",
     "refundBefore": "Als je al hebt betaald, volgt een eventuele terugbetaling ons",
     "refundPolicy": "annuleringsbeleid",
     "refundAfter": ", en ons team neemt hierover contact met je op.",
     "viewOrders": "Bekijk je bestellingen",
-    "cancelledNote": "Had je dit niet verwacht, of wil je opnieuw bestellen? Stuur ons een bericht op WhatsApp via {phone}."
+    "cancelledNote": "Had je dit niet verwacht, of wil je opnieuw bestellen? Stuur ons een bericht op WhatsApp via {phone}.",
+    "deliveredSubject": "Je bestelling {no} is geleverd",
+    "deliveredIntro": "Goed nieuws: je bestelling {no} is geleverd.",
+    "revisionNote": "Aanpassingen nodig? Vraag via je profiel een gratis revisie aan, met je instructies en bestanden."
   },
   "servicePage": {
     "eyebrow": "Over deze dienst",
@@ -1314,10 +1332,11 @@ const nl: Dict = {
     "empty": "Nog geen meldingen. We laten het je hier weten zodra een bestelling klaar is of geannuleerd wordt.",
     "unread": "{n} ongelezen",
     "new": "Nieuw",
-    "completed": "Je bestelling {no} ({paper}) is klaar. Je bestanden staan klaar om te downloaden.",
+    "completed": "Je bestelling {no} ({paper}) is nu afgerond. Bedankt dat je voor EduWrites hebt gekozen!",
     "cancelled": "Je bestelling {no} ({paper}) is geannuleerd.",
     "profileTitle": "Updates over je bestellingen",
-    "markAll": "Alles als gelezen markeren"
+    "markAll": "Alles als gelezen markeren",
+    "delivered": "Je bestelling {no} ({paper}) is geleverd. Download je bestanden, of vraag een gratis revisie aan als je aanpassingen wilt."
   }
 };
 

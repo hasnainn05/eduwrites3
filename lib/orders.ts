@@ -2,8 +2,19 @@
 // already use (`_id`, camelCase, attachments/deliverables arrays).
 import { getDB, getFiles, newId, nowIso } from "@/lib/db";
 
-export const ORDER_STATUSES = ["pending", "in-progress", "completed", "cancelled"] as const;
+/**
+ * pending → in-progress → delivered ⇄ revision → completed (or cancelled).
+ * "delivered": files sent, the student may ask for a revision.
+ * "revision": the student asked for changes; the team is working on them.
+ * "completed": closed by the team; no more revisions.
+ */
+export const ORDER_STATUSES = ["pending", "in-progress", "delivered", "revision", "completed", "cancelled"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
+
+/** Revision requests per order, and files per revision. */
+export const MAX_REVISION_FILES = 10;
+export const REVISION_MESSAGE_MIN = 10;
+export const REVISION_MESSAGE_MAX = 5000;
 
 export const MAX_FILE_MB = 25;
 
@@ -46,7 +57,8 @@ type OrderRow = {
 type FileRow = {
   id: string;
   order_id: string;
-  kind: "attachment" | "deliverable";
+  kind: "attachment" | "deliverable" | "revision";
+  revision_id?: string | null;
   r2_key: string;
   filename: string;
   size: number | null;
@@ -62,7 +74,9 @@ const fileOut = (f: FileRow) => ({
   uploadedAt: f.uploaded_at,
 });
 
-function orderOut(o: OrderRow, files: FileRow[]) {
+type RevisionRow = { id: string; order_id: string; message: string; created_at: string };
+
+function orderOut(o: OrderRow, files: FileRow[], revisions: RevisionRow[] = []) {
   const mine = files.filter((f) => f.order_id === o.id);
   return {
     _id: o.id,
@@ -89,6 +103,15 @@ function orderOut(o: OrderRow, files: FileRow[]) {
     description: o.description ?? undefined,
     attachments: mine.filter((f) => f.kind === "attachment").map(fileOut),
     deliverables: mine.filter((f) => f.kind === "deliverable").map(fileOut),
+    /** The student's revision requests, oldest first, each with its files. */
+    revisions: revisions
+      .filter((r) => r.order_id === o.id)
+      .map((r) => ({
+        _id: r.id,
+        message: r.message,
+        createdAt: r.created_at,
+        files: mine.filter((f) => f.kind === "revision" && f.revision_id === r.id).map(fileOut),
+      })),
     status: o.status,
     createdAt: o.created_at,
     updatedAt: o.updated_at,
@@ -107,15 +130,18 @@ async function withFiles(rows: OrderRow[]) {
   const db = await getDB();
   // D1 limits bound parameters per query, so fetch files in chunks.
   const files: FileRow[] = [];
+  const revisions: RevisionRow[] = [];
   for (let i = 0; i < rows.length; i += 90) {
     const ids = rows.slice(i, i + 90).map((r) => r.id);
-    const res = await db
-      .prepare(`SELECT * FROM order_files WHERE order_id IN (${ids.map(() => "?").join(",")}) ORDER BY uploaded_at`)
-      .bind(...ids)
-      .all<FileRow>();
-    files.push(...res.results);
+    const marks = ids.map(() => "?").join(",");
+    const [f, r] = await db.batch([
+      db.prepare(`SELECT * FROM order_files WHERE order_id IN (${marks}) ORDER BY uploaded_at`).bind(...ids),
+      db.prepare(`SELECT * FROM revisions WHERE order_id IN (${marks}) ORDER BY created_at`).bind(...ids),
+    ]);
+    files.push(...(f.results as FileRow[]));
+    revisions.push(...(r.results as RevisionRow[]));
   }
-  return rows.map((r) => orderOut(r, files));
+  return rows.map((r) => orderOut(r, files, revisions));
 }
 
 export async function listAllOrders() {
@@ -261,7 +287,12 @@ function cleanFilename(name: string) {
 }
 
 /** Store an uploaded file in R2 and record it against the order. */
-export async function addOrderFile(orderId: string, kind: "attachment" | "deliverable", file: File) {
+export async function addOrderFile(
+  orderId: string,
+  kind: "attachment" | "deliverable" | "revision",
+  file: File,
+  revisionId?: string,
+) {
   const bucket = await getFiles();
   const db = await getDB();
   const id = newId();
@@ -272,9 +303,9 @@ export async function addOrderFile(orderId: string, kind: "attachment" | "delive
   });
   await db
     .prepare(
-      `INSERT INTO order_files (id, order_id, kind, r2_key, filename, size, content_type, uploaded_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO order_files (id, order_id, kind, r2_key, filename, size, content_type, uploaded_at, revision_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
-    .bind(id, orderId, kind, key, filename, file.size, file.type || null, nowIso())
+    .bind(id, orderId, kind, key, filename, file.size, file.type || null, nowIso(), revisionId ?? null)
     .run();
   return id;
 }
@@ -333,8 +364,10 @@ export async function hardDeleteOrder(orderId: string) {
     .bind(orderId)
     .all<{ r2_key: string }>();
   if (results.length) await (await getFiles()).delete(results.map((r) => r.r2_key));
-  const [, res] = await db.batch([
+  const [, , , res] = await db.batch([
     db.prepare(`DELETE FROM order_files WHERE order_id = ?`).bind(orderId),
+    db.prepare(`DELETE FROM revisions WHERE order_id = ?`).bind(orderId),
+    db.prepare(`DELETE FROM notifications WHERE order_id = ?`).bind(orderId),
     db.prepare(`DELETE FROM orders WHERE id = ?`).bind(orderId),
   ]);
   return (res?.meta?.changes ?? 0) > 0;
@@ -353,4 +386,30 @@ async function purgeExpiredOrders() {
   } catch (err) {
     console.error("Purging deleted orders failed:", err instanceof Error ? err.message : err);
   }
+}
+
+/**
+ * A student asks for a revision of a delivered order: saves the request and
+ * its files, and moves the order to "revision". Only a "delivered" order
+ * qualifies (the check and the status change happen in one statement, so
+ * two quick submissions can't both go through).
+ */
+export async function requestRevision(orderId: string, message: string, files: File[]) {
+  const db = await getDB();
+  const id = newId();
+  const now = nowIso();
+  const [, update] = await db.batch([
+    db
+      .prepare(
+        `INSERT INTO revisions (id, order_id, message, created_at)
+         SELECT ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM orders WHERE id = ? AND status = 'delivered' AND deleted_at IS NULL)`,
+      )
+      .bind(id, orderId, message, now, orderId),
+    db
+      .prepare(`UPDATE orders SET status = 'revision', updated_at = ? WHERE id = ? AND status = 'delivered' AND deleted_at IS NULL`)
+      .bind(now, orderId),
+  ]);
+  if (!update?.meta?.changes) return null;
+  for (const file of files) await addOrderFile(orderId, "revision", file, id);
+  return getOrder(orderId);
 }

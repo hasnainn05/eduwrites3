@@ -891,7 +891,7 @@ const en = {
     "bankAccountNumber": "Account number",
     "bankIban": "IBAN",
     "bankBic": "BIC / SWIFT",
-    "bankName": "Bank",
+    "bankName": "Bank & address",
     "bankHowTo": "Paying from a UK bank? Use the sort code and account number. Paying from abroad? Use the IBAN and BIC / SWIFT."
   },
   "order": {

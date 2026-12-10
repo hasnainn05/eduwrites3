@@ -892,7 +892,7 @@ const it: Dict = {
     "bankAccountNumber": "Numero di conto",
     "bankIban": "IBAN",
     "bankBic": "BIC / SWIFT",
-    "bankName": "Banca",
+    "bankName": "Banca e indirizzo",
     "bankHowTo": "Paghi da una banca del Regno Unito? Usa sort code e numero di conto. Dall'estero? Usa IBAN e BIC / SWIFT."
   },
   "order": {

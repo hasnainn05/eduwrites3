@@ -12,6 +12,7 @@ import { useI18n } from "@/components/i18n/I18n";
 import { fill } from "@/lib/i18n/format";
 import * as opt from "@/lib/i18n/options";
 import PagesInput from "@/components/PagesInput";
+import { DRAFT_KEY, CHECKOUT_KEY, clearOrderDraft, readCheckout, type SavedCheckout } from "@/lib/orderDraft";
 import {
   CITATION_STYLES,
   DEADLINES,
@@ -52,7 +53,6 @@ export interface OrderFormDefaults {
 }
 
 const STEP_COUNT = 3;
-const DRAFT_KEY = "eduwrites-order-draft";
 // Same limits as the server (lib/orders.ts, app/api/orders/route.ts).
 const MAX_FILE_MB = 25;
 const MAX_FILES = 10;
@@ -145,6 +145,17 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   const [submitting, setSubmitting] = useState(false);
   // On the way to Stripe's payment page: keep the button busy until it opens.
   const [redirecting, setRedirecting] = useState(false);
+  // Back from Stripe with the browser's Back button: the page is restored as
+  // it was left (button busy), so make it usable again.
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      setRedirecting(false);
+      setSubmitting(false);
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
   const [submitted, setSubmitted] = useState<{ id: string } | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loginOpen, setLoginOpen] = useState(false);
@@ -174,6 +185,9 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         /* storage unavailable */
       }
     }
+    // Back from Stripe after the page was reloaded: the same details are
+    // restored, so go straight to the last step (the order is reused).
+    if (restored && readCheckout()) setStep(STEP_COUNT - 1);
     setForm((f) => {
       const next = { ...f, ...(restored || {}) };
       // A calendar date passed from the price calculator wins.
@@ -368,8 +382,17 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     fd.append("description", description);
     for (const f of files) fd.append("attachment", f);
     if (method) fd.append("paymentMethod", method);
-    // Same id for every try of this checkout, so a retry never makes a duplicate.
-    checkoutRef.current ??= crypto.randomUUID();
+    // Same id for every try of this checkout (retries, or coming back from
+    // Stripe), so it never makes a duplicate; new details make a new order.
+    const fp = JSON.stringify([form, files.map((f) => `${f.name}:${f.size}`)]);
+    const saved = readCheckout();
+    if (saved?.fp === fp) checkoutRef.current = saved.ref;
+    else if (!checkoutRef.current || saved) checkoutRef.current = crypto.randomUUID();
+    try {
+      sessionStorage.setItem(CHECKOUT_KEY, JSON.stringify({ ref: checkoutRef.current, fp } satisfies SavedCheckout));
+    } catch {
+      /* storage unavailable: retries in this page still reuse the id */
+    }
     fd.append("clientRef", checkoutRef.current);
 
     try {
@@ -397,11 +420,11 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         throw new Error(data?.message || o.submitFailed);
       }
       const order = await res.json().catch(() => ({}));
-      checkoutRef.current = null;
-      try {
-        sessionStorage.removeItem(DRAFT_KEY);
-      } catch {
-        /* ignore */
+      // Going to Stripe: keep the draft and checkout so Back returns here with
+      // the same order. Any other outcome: the order is placed; start fresh.
+      if (!order?.checkoutUrl) {
+        checkoutRef.current = null;
+        clearOrderDraft();
       }
       // Bank transfer: the profile shows the account details and takes the receipt.
       if (order?.bankTransfer) {

@@ -15,8 +15,9 @@ const orderNo = (id: string) => `#${id.slice(-6).toUpperCase()}`;
  * it is still open; otherwise makes a new one. `origin` is the site's
  * address as the student sees it, for the return links.
  */
-export async function checkoutUrlFor(order: OrderOut, origin: string) {
-  const info = await getCheckoutInfo(order._id);
+export async function checkoutUrlFor(order: OrderOut, origin: string, fresh = false) {
+  // A brand-new order has no earlier session to look up.
+  const info = fresh ? null : await getCheckoutInfo(order._id);
   if (info?.stripe_session_id) {
     const last = await getCheckoutSession(info.stripe_session_id).catch(() => null);
     if (last?.status === "open" && last.url) return last.url;
@@ -37,7 +38,9 @@ export async function checkoutUrlFor(order: OrderOut, origin: string) {
     cancelUrl: `${profile}?payment=cancelled&order=${order._id}`,
     attempt: String(info?.checkout_attempt ?? 0),
   });
-  await setCheckoutSession(order._id, session.id);
+  // Saved after the reply so the student goes to Stripe sooner (the webhook
+  // and the return page find the order by its id, not this session id).
+  await afterResponse(setCheckoutSession(order._id, session.id));
   return session.url;
 }
 

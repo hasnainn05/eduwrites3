@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getUserFromToken, handle, unauthorized } from "@/lib/auth";
 import { getPrices } from "@/lib/pricingStore";
-import { MAX_FILE_MB, addOrderFile, checkUpload, createOrder, findOrderByClientRef, getOrder, type OrderOut } from "@/lib/orders";
+import { MAX_FILE_MB, addOrderFile, checkUpload, createOrder, findOrderByClientRef, getOrder, setPaymentChoice, type OrderOut } from "@/lib/orders";
 import { checkoutUrlFor } from "@/lib/payments";
 import { stripeEnabled } from "@/lib/stripe";
 import { bankDetailsFor, getBankSettings } from "@/lib/bankTransfer";
@@ -22,12 +22,12 @@ const text = (fd: FormData, key: string, max = 200) => {
  * Stripe Checkout link; it counts as placed (emails and all) once paid.
  * Without Stripe, it is placed straight away as before.
  */
-async function reply(req: Request, order: OrderOut | null, status: number) {
+async function reply(req: Request, order: OrderOut | null, status: number, fresh = false) {
   if (!order || order.status !== "unpaid") return NextResponse.json(order, { status });
   // Bank transfer: the profile shows the account details and takes the receipt.
   if (order.paymentChoice === "bank_transfer") return NextResponse.json({ ...order, bankTransfer: true }, { status });
   try {
-    const checkoutUrl = await checkoutUrlFor(order, new URL(req.url).origin);
+    const checkoutUrl = await checkoutUrlFor(order, new URL(req.url).origin, fresh);
     return NextResponse.json({ ...((checkoutUrl ? order : await getOrder(order._id)) ?? order), checkoutUrl }, { status });
   } catch (err) {
     console.error("Stripe checkout failed:", err instanceof Error ? err.message : err);
@@ -49,13 +49,32 @@ export const POST = handle(async (req: Request) => {
   }
 
   const fd = await req.formData();
-
-  // The browser retries if the connection drops. If this checkout already
-  // created an order, return that one instead of making a duplicate.
   const clientRef = text(fd, "clientRef", 64);
-  if (clientRef) {
-    const existing = await findOrderByClientRef(user.id, clientRef);
-    if (existing) return reply(req, await getOrder(existing), 200);
+  // Independent lookups at once (each is a round trip to the database).
+  const [existing, { prices }, bankSettings] = await Promise.all([
+    clientRef ? findOrderByClientRef(user.id, clientRef) : Promise.resolve(null),
+    getPrices(),
+    getBankSettings(),
+  ]);
+
+  // How to pay: bank transfer if chosen (and offered in this currency), else
+  // card through Stripe; with neither switched on, the order is placed as is.
+  const currency = currencyForRequest(req);
+  const bankOn = Boolean(bankDetailsFor(bankSettings, currency));
+  const cardOn = stripeEnabled();
+  const paymentChoice =
+    bankOn && (fd.get("paymentMethod") === "bank" || !cardOn) ? "bank_transfer" : cardOn ? "card" : undefined;
+
+  // The same checkout again (a retry after a dropped connection, or the
+  // student came back from Stripe and clicked again): return that order,
+  // with the way to pay they picked this time, instead of making a duplicate.
+  if (existing) {
+    const prev = await getOrder(existing);
+    if (prev?.status === "unpaid" && paymentChoice && prev.paymentChoice !== paymentChoice) {
+      await setPaymentChoice(existing, paymentChoice);
+      return reply(req, await getOrder(existing), 200);
+    }
+    return reply(req, prev, 200);
   }
   const uploads = fd
     .getAll("attachment")
@@ -81,7 +100,6 @@ export const POST = handle(async (req: Request) => {
   const hoursLeft = Math.max((deadlineDate.getTime() - Date.now()) / 3_600_000, 1);
   const perPageWords = WORDS_PER_PAGE * (singleSpaced ? 2 : 1);
   const pages = Math.max(1, Math.round(wordCount / perPageWords) || 1);
-  const { prices } = await getPrices();
   const { price } = calculatePrice({
     type: orderType,
     level: academicLevel,
@@ -94,14 +112,6 @@ export const POST = handle(async (req: Request) => {
     dataAnalysis: text(fd, "serviceType", 60) === "data-analysis",
     hours: hoursLeft,
   });
-
-  // How to pay: bank transfer if chosen (and offered in this currency), else
-  // card through Stripe; with neither switched on, the order is placed as is.
-  const currency = currencyForRequest(req);
-  const bankOn = Boolean(bankDetailsFor(await getBankSettings(), currency));
-  const cardOn = stripeEnabled();
-  const paymentChoice =
-    bankOn && (fd.get("paymentMethod") === "bank" || !cardOn) ? "bank_transfer" : cardOn ? "card" : undefined;
 
   let id: string;
   try {
@@ -132,15 +142,16 @@ export const POST = handle(async (req: Request) => {
     });
   } catch (err) {
     // Two copies of the same checkout arrived at once: return the first.
-    const existing = clientRef ? await findOrderByClientRef(user.id, clientRef) : null;
-    if (existing) return reply(req, await getOrder(existing), 200);
+    const again = clientRef ? await findOrderByClientRef(user.id, clientRef) : null;
+    if (again) return reply(req, await getOrder(again), 200);
     throw err;
   }
-  for (const file of uploads as File[]) await addOrderFile(id, "attachment", file);
+  // Files go to storage side by side rather than one after another.
+  await Promise.all((uploads as File[]).map((file) => addOrderFile(id, "attachment", file)));
 
   const order = await getOrder(id);
   // Paid straight away (no Stripe): emails go out after the reply, so the
   // student isn't kept waiting. With Stripe they go out once paid.
   if (order && order.status !== "unpaid") await afterResponse(sendNewOrderEmails(order));
-  return reply(req, order, 201);
+  return reply(req, order, 201, true);
 });

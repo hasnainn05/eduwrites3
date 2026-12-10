@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
+import { clearOrderDraft } from "@/lib/orderDraft";
 import {
   Bell,
   PackageCheck,
@@ -637,6 +638,8 @@ export default function Profile() {
     const id = q.get("order");
     if (!outcome || !id) return;
     paymentHandled.current = true;
+    // Paid, or left Stripe for here: that order is done with the order form.
+    clearOrderDraft();
     // Clean the address so a reload doesn't repeat this.
     window.history.replaceState(null, "", `${window.location.pathname}#order-${id}`);
     hashHandled.current = false;

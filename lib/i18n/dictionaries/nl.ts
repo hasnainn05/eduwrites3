@@ -859,7 +859,9 @@ const nl: Dict = {
     "deliveredHelp": "Niet helemaal goed? Vraag een gratis revisie aan.",
     "completedNote": "Deze bestelling is afgerond.",
     "statusDelivered": "Geleverd",
-    "statusRevision": "Revisie aangevraagd"
+    "statusRevision": "Revisie aangevraagd",
+    "teamMessage": "Bericht van ons team",
+    "earlierDeliveries": "Eerdere leveringen ({n})"
   },
   "order": {
     "loading": "Bestelformulier laden…",
@@ -1006,7 +1008,11 @@ const nl: Dict = {
     "cancelledNote": "Had je dit niet verwacht, of wil je opnieuw bestellen? Stuur ons een bericht op WhatsApp via {phone}.",
     "deliveredSubject": "Je bestelling {no} is geleverd",
     "deliveredIntro": "Goed nieuws: je bestelling {no} is geleverd.",
-    "revisionNote": "Aanpassingen nodig? Vraag via je profiel een gratis revisie aan, met je instructies en bestanden."
+    "revisionNote": "Aanpassingen nodig? Vraag via je profiel een gratis revisie aan, met je instructies en bestanden.",
+    "teamMessage": "Bericht van ons team:",
+    "completedSubject": "Je bestelling {no} is afgerond",
+    "completedIntro": "Je bestelling {no} is nu afgerond. Bedankt dat je voor EduWrites hebt gekozen.",
+    "completedFiles": "Je bestanden blijven in je profiel staan, zodat je ze altijd opnieuw kunt downloaden."
   },
   "servicePage": {
     "eyebrow": "Over deze dienst",

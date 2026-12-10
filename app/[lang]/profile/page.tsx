@@ -33,7 +33,7 @@ import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 import NotificationItem from "@/components/notifications/NotificationItem";
 import { OPEN_ORDER_EVENT, markNotificationsRead, useNotifications } from "@/components/notifications/store";
 import ChangePasswordForm from "@/components/auth/ChangePasswordForm";
-import { DeliveredFiles, RevisionForm, RevisionHistory, type FileRef, type Revision } from "@/components/profile/OrderRevision";
+import { Deliveries, RevisionForm, RevisionHistory, type Delivery, type FileRef, type Revision } from "@/components/profile/OrderRevision";
 
 type Status = "pending" | "in-progress" | "delivered" | "revision" | "completed" | "cancelled";
 
@@ -51,6 +51,7 @@ interface Order {
   createdAt?: string;
   updatedAt?: string;
   deliverables?: FileRef[];
+  deliveries?: Delivery[];
   revisions?: Revision[];
 }
 
@@ -197,7 +198,7 @@ function OrderCard({
     levelLabel(t.options, order.academicLevel),
     order.wordCount ? fill(t.calculator.words, { n: order.wordCount.toLocaleString(lang) }) : null,
   ].filter(Boolean);
-  const files = order.deliverables ?? [];
+  const deliveries = order.deliveries ?? [];
   const revisions = order.revisions ?? [];
   const lastRevision = revisions[revisions.length - 1];
   const hasFiles = ["delivered", "revision", "completed"].includes(order.status);
@@ -247,7 +248,7 @@ function OrderCard({
       {hasFiles && (
         <div className="mt-4 border-t border-dashed border-border pt-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{p.yourFiles}</p>
-          <DeliveredFiles files={files} />
+          <Deliveries deliveries={deliveries} />
           {order.status === "delivered" && <RevisionForm<Order> orderId={order._id} onDone={onUpdated} />}
           {order.status === "completed" && (
             <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-emerald-700">

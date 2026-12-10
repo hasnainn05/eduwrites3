@@ -859,7 +859,9 @@ const it: Dict = {
     "deliveredHelp": "Non proprio come volevi? Richiedi una revisione gratuita.",
     "completedNote": "Questo ordine è completato.",
     "statusDelivered": "Consegnato",
-    "statusRevision": "Revisione richiesta"
+    "statusRevision": "Revisione richiesta",
+    "teamMessage": "Messaggio dal nostro team",
+    "earlierDeliveries": "Consegne precedenti ({n})"
   },
   "order": {
     "loading": "Caricamento del modulo d'ordine…",
@@ -1006,7 +1008,11 @@ const it: Dict = {
     "cancelledNote": "Non te lo aspettavi o vuoi effettuarlo di nuovo? Scrivici su WhatsApp al {phone}.",
     "deliveredSubject": "Il tuo ordine {no} è stato consegnato",
     "deliveredIntro": "Buone notizie: il tuo ordine {no} è stato consegnato.",
-    "revisionNote": "Servono modifiche? Richiedi una revisione gratuita dal tuo profilo, con le tue istruzioni e i file."
+    "revisionNote": "Servono modifiche? Richiedi una revisione gratuita dal tuo profilo, con le tue istruzioni e i file.",
+    "teamMessage": "Messaggio dal nostro team:",
+    "completedSubject": "Il tuo ordine {no} è completato",
+    "completedIntro": "Il tuo ordine {no} è ora completato. Grazie per aver scelto EduWrites.",
+    "completedFiles": "I tuoi file restano nel tuo profilo, così puoi scaricarli di nuovo in qualsiasi momento."
   },
   "servicePage": {
     "eyebrow": "Informazioni sul servizio",

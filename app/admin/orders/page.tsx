@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdminActivity } from "@/components/admin/AdminActivity";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -78,12 +79,14 @@ function OrdersInner() {
   const [loading, setLoading] = useState(true);
   const now = useNow();
 
+  // Reload whenever an order changes (live refresh).
+  const activity = useAdminActivity();
   useEffect(() => {
     loadAdminOrders().then((data) => {
       setOrders(data);
       setLoading(false);
     });
-  }, []);
+  }, [activity]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();

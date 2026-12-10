@@ -859,7 +859,9 @@ const de: Dict = {
     "deliveredHelp": "Nicht ganz passend? Fordern Sie eine kostenlose Überarbeitung an.",
     "completedNote": "Diese Bestellung ist abgeschlossen.",
     "statusDelivered": "Geliefert",
-    "statusRevision": "Überarbeitung angefordert"
+    "statusRevision": "Überarbeitung angefordert",
+    "teamMessage": "Nachricht von unserem Team",
+    "earlierDeliveries": "Frühere Lieferungen ({n})"
   },
   "order": {
     "loading": "Bestellformular wird geladen…",
@@ -1006,7 +1008,11 @@ const de: Dict = {
     "cancelledNote": "Kam das unerwartet, oder möchten Sie erneut bestellen? Schreiben Sie uns auf WhatsApp unter {phone}.",
     "deliveredSubject": "Ihre Bestellung {no} wurde geliefert",
     "deliveredIntro": "Gute Nachrichten: Ihre Bestellung {no} wurde geliefert.",
-    "revisionNote": "Änderungen nötig? Fordern Sie in Ihrem Profil eine kostenlose Überarbeitung an, mit Ihren Anweisungen und Dateien."
+    "revisionNote": "Änderungen nötig? Fordern Sie in Ihrem Profil eine kostenlose Überarbeitung an, mit Ihren Anweisungen und Dateien.",
+    "teamMessage": "Nachricht von unserem Team:",
+    "completedSubject": "Ihre Bestellung {no} ist abgeschlossen",
+    "completedIntro": "Ihre Bestellung {no} ist jetzt abgeschlossen. Vielen Dank, dass Sie sich für EduWrites entschieden haben.",
+    "completedFiles": "Ihre Dateien bleiben in Ihrem Profil, sodass Sie sie jederzeit erneut herunterladen können."
   },
   "servicePage": {
     "eyebrow": "Über diese Leistung",

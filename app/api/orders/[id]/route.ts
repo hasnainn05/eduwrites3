@@ -10,7 +10,7 @@ import {
   updateOrder,
   type OrderStatus,
 } from "@/lib/orders";
-import { sendOrderCancelledEmail, sendOrderDeliveredEmail } from "@/lib/orderEmails";
+import { sendOrderCancelledEmail, sendOrderCompletedEmail } from "@/lib/orderEmails";
 import { afterResponse } from "@/lib/db";
 import { notifyOrder } from "@/lib/notifications";
 
@@ -41,21 +41,19 @@ export const PATCH = handle(async (req: NextRequest, { params }: Ctx) => {
   const id = (await params).id;
   const before = await getOrder(id);
   if (!before) return NextResponse.json({ message: "Order not found" }, { status: 404 });
-  // Delivering means the student can download something.
-  if (patch.status === "delivered" && !before.deliverables.length) {
-    return NextResponse.json({ message: "Upload the finished file before marking the order delivered." }, { status: 400 });
+  // Delivering goes through POST /api/orders/<id>/deliveries (files + message).
+  if (patch.status === "delivered" && before.status !== "delivered") {
+    return NextResponse.json({ message: "Use “Deliver order now” with the finished files." }, { status: 400 });
   }
   const order = await updateOrder(id, patch);
   if (!order) return NextResponse.json({ message: "Order not found" }, { status: 404 });
-  // Tell the student when the status changes: delivered (also after each
-  // revision) and cancelled by email and on the website; completed on the
-  // website only, since they already have their files.
+  // Tell the student when the status changes, by email and on the website.
+  // (Delivered is sent by the deliveries route.)
   const changedTo = (s: string) => order.status === s && before.status !== s;
-  if (changedTo("delivered")) {
-    await notifyOrder(order, "delivered");
-    await afterResponse(sendOrderDeliveredEmail(order));
+  if (changedTo("completed")) {
+    await notifyOrder(order, "completed");
+    await afterResponse(sendOrderCompletedEmail(order));
   }
-  if (changedTo("completed")) await notifyOrder(order, "completed");
   if (changedTo("cancelled")) {
     await notifyOrder(order, "cancelled");
     await afterResponse(sendOrderCancelledEmail(order));

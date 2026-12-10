@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useAdminAccount } from "@/components/admin/AdminAccount";
+import { useAdminActivity } from "@/components/admin/AdminActivity";
 import { toast } from "react-toastify";
 import {
   ArrowLeft,
@@ -15,12 +16,15 @@ import {
   Hourglass,
   Loader2,
   Mail,
+  MessageSquareText,
   PackageCheck,
+  Paperclip,
   Play,
   RotateCcw,
   Trash2,
   Upload,
   UserRound,
+  X,
   XCircle,
 } from "lucide-react";
 import { Badge, EmptyState, Panel, adminInput } from "@/components/admin/ui";
@@ -172,6 +176,173 @@ function Section({ title, children, action }: { title: string; children: React.R
   );
 }
 
+// Same limits as the server (lib/orders.ts).
+const MAX_DELIVERY_FILES = 10;
+const MAX_FILE_MB = 25;
+const MAX_MESSAGE = 5000;
+const MAX_TOTAL_MB = 95;
+
+const sizeLabel = (bytes: number) =>
+  bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+
+/**
+ * "Deliver order": pick one or more files, write a message, then send it all
+ * with one click. The order becomes Delivered and the student gets the files,
+ * the message, a notification and an email.
+ */
+function DeliverPanel({
+  order,
+  busy,
+  onDeliver,
+}: {
+  order: AdminOrder;
+  busy: boolean;
+  onDeliver: (files: File[], message: string) => Promise<boolean>;
+}) {
+  const [files, setFiles] = useState<File[]>([]);
+  const [message, setMessage] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const status = order.status;
+  const closed = status === "completed" || status === "cancelled";
+  const hasDelivered = (order.deliverables?.length ?? 0) > 0;
+  const label =
+    status === "revision" ? "Deliver revision now" : status === "delivered" ? "Send to the student now" : "Deliver order now";
+
+  const add = (list: FileList | null) => {
+    if (!list) return;
+    const picked = Array.from(list);
+    const tooBig = picked.filter((f) => f.size > MAX_FILE_MB * 1024 * 1024);
+    if (tooBig.length) toast.error(`Files must be ${MAX_FILE_MB} MB or smaller: ${tooBig.map((f) => f.name).join(", ")}`);
+    setFiles((cur) => {
+      const next = [...cur];
+      for (const f of picked) {
+        if (f.size > MAX_FILE_MB * 1024 * 1024) continue;
+        if (!next.some((x) => x.name === f.name && x.size === f.size)) next.push(f);
+      }
+      if (next.length > MAX_DELIVERY_FILES) toast.error(`You can send up to ${MAX_DELIVERY_FILES} files at once.`);
+      return next.slice(0, MAX_DELIVERY_FILES);
+    });
+  };
+
+  const total = files.reduce((n, f) => n + f.size, 0);
+  const problem = closed
+    ? `This order is ${status}. Reopen it to deliver again.`
+    : files.length === 0 && !(hasDelivered && message.trim())
+      ? "Choose at least one file"
+      : total > MAX_TOTAL_MB * 1024 * 1024
+        ? `Files together must be ${MAX_TOTAL_MB} MB or smaller`
+        : undefined;
+
+  const submit = async () => {
+    if (problem) return;
+    if (await onDeliver(files, message.trim())) {
+      setFiles([]);
+      setMessage("");
+    }
+  };
+
+  return (
+    <Section
+      title={status === "revision" ? "Deliver the revision" : status === "delivered" ? "Send more files" : "Deliver order"}
+      action={<span className="text-xs text-muted-foreground">The student gets the files, your message and an email</span>}
+    >
+      {closed ? (
+        <p className="text-sm text-muted-foreground">
+          This order is {STATUS_META[status].label.toLowerCase()}. Click <strong>Reopen</strong> above to deliver again.
+        </p>
+      ) : (
+        <div className="space-y-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Files ({files.length}/{MAX_DELIVERY_FILES})
+            </p>
+            {files.length > 0 && (
+              <ul className="mt-2 space-y-2">
+                {files.map((f, i) => (
+                  <li key={`${f.name}-${f.size}-${i}`} className="flex items-center gap-3 rounded-lg border border-border px-3 py-2">
+                    <Paperclip size={15} className="shrink-0 text-[#3d5afe]" />
+                    <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{f.name}</span>
+                    <span className="shrink-0 text-xs text-muted-foreground">{sizeLabel(f.size)}</span>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => setFiles((cur) => cur.filter((_, j) => j !== i))}
+                      aria-label={`Remove ${f.name}`}
+                      className="shrink-0 rounded-md p-1 text-muted-foreground hover:bg-red-50 hover:text-red-600"
+                    >
+                      <X size={15} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {files.length < MAX_DELIVERY_FILES && (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => input.current?.click()}
+                className="mt-2 flex w-full flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-border px-4 py-5 text-center transition-colors hover:border-[#3d5afe] hover:bg-[#eceeff]/50 disabled:opacity-60"
+              >
+                <Upload size={20} className="text-[#3d5afe]" />
+                <span className="text-sm font-semibold text-ink">{files.length ? "Add more files" : "Choose files"}</span>
+                <span className="text-xs text-muted-foreground">
+                  One or more files · Word, PDF, Excel, SPSS output or any document · up to {MAX_FILE_MB} MB each
+                </span>
+              </button>
+            )}
+            <input
+              ref={input}
+              type="file"
+              multiple
+              className="sr-only"
+              tabIndex={-1}
+              onChange={(e) => {
+                add(e.target.files);
+                e.target.value = "";
+              }}
+            />
+          </div>
+
+          <div>
+            <label htmlFor="delivery-message" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Message to the student <span className="font-normal normal-case">(optional)</span>
+            </label>
+            <textarea
+              id="delivery-message"
+              value={message}
+              maxLength={MAX_MESSAGE}
+              disabled={busy}
+              onChange={(e) => setMessage(e.target.value)}
+              rows={4}
+              placeholder="e.g. Here is your finished paper. The results chapter is in the second file. Let us know if you need any changes."
+              className={cn(adminInput, "mt-2 h-auto resize-y py-2.5 leading-relaxed")}
+            />
+          </div>
+
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-muted-foreground">
+              {problem && files.length === 0 && !closed
+                ? hasDelivered
+                  ? "Choose files, or write a message to send on its own."
+                  : "Choose the finished file(s) to deliver."
+                : problem ?? `The order will be marked Delivered and the student emailed.`}
+            </p>
+            <button
+              type="button"
+              disabled={busy || !!problem}
+              onClick={submit}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-violet-700 disabled:opacity-50"
+            >
+              {busy ? <Loader2 size={15} className="animate-spin" /> : <PackageCheck size={15} />}
+              {busy ? "Delivering…" : label}
+            </button>
+          </div>
+        </div>
+      )}
+    </Section>
+  );
+}
+
 export default function AdminOrderDetail() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
@@ -186,13 +357,20 @@ export default function AdminOrderDetail() {
     loadWriters().then(setWriterList);
   }, []);
 
+  // Load the order, and reload it whenever an order changes (live refresh).
+  // The writer picker keeps an unsaved choice.
+  const activity = useAdminActivity();
+  const savedWriter = useRef<string | null>(null);
   useEffect(() => {
     loadAdminOrder(id).then((data) => {
+      if (!data && savedWriter.current !== null) return; // keep showing it if a refresh fails
       setOrder(data);
-      setWriter(data?.assignedWriter ?? "");
+      const next = data?.assignedWriter ?? "";
+      setWriter((cur) => (savedWriter.current === null || cur === savedWriter.current ? next : cur));
+      savedWriter.current = next;
       setLoading(false);
     });
-  }, [id]);
+  }, [id, activity]);
 
   /**
    * Call an order API. On success the returned order replaces the one shown
@@ -204,7 +382,10 @@ export default function AdminOrderDetail() {
       const res = await fetch(url, { credentials: "include", ...init });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.message || "Something went wrong");
-      if (data?._id) setOrder(data);
+      if (data?._id) {
+        setOrder(data);
+        savedWriter.current = data.assignedWriter ?? "";
+      }
       toast.success(done);
       return true;
     } catch (e: any) {
@@ -224,15 +405,17 @@ export default function AdminOrderDetail() {
   const save = (patch: Partial<AdminOrder>, key: string, message: string) =>
     order && request(key, `/api/orders/${order._id}`, json("PATCH", patch), message);
 
-  const upload = (file: File | null) => {
-    if (!file || !order) return;
+  const deliver = async (files: File[], message: string) => {
+    if (!order) return false;
     const fd = new FormData();
-    fd.append("file", file);
-    request(
-      "upload",
-      `/api/orders/${order._id}/deliverables`,
+    fd.append("message", message);
+    for (const f of files) fd.append("file", f);
+    const revision = order.status === "revision";
+    return request(
+      "deliver",
+      `/api/orders/${order._id}/deliveries`,
       { method: "POST", body: fd },
-      "File delivered to the student",
+      revision ? "Revision delivered. The student has been emailed." : "Order delivered. The student has been emailed.",
     );
   };
 
@@ -313,7 +496,6 @@ export default function AdminOrderDetail() {
   }
 
   const status = order.status;
-  const hasDeliverables = (order.deliverables?.length ?? 0) > 0;
   const actions: {
     to: OrderStatus;
     label: string;
@@ -330,16 +512,7 @@ export default function AdminOrderDetail() {
       style: "bg-[#3d5afe] text-white hover:bg-[#3246e8]",
       done: "Order started",
     });
-  // Deliver: the student is notified and can download the files and ask for a revision.
-  if (status === "in-progress" || status === "revision")
-    actions.push({
-      to: "delivered",
-      label: status === "revision" ? "Deliver revision" : "Mark delivered",
-      icon: PackageCheck,
-      style: "bg-violet-600 text-white hover:bg-violet-700",
-      done: status === "revision" ? "Revision delivered" : "Order delivered",
-      disabled: hasDeliverables ? undefined : "Upload the finished file first",
-    });
+  // Delivering happens in the "Deliver order" panel (files + message).
   // Complete: closes the order; no more revisions.
   if (status === "delivered")
     actions.push({
@@ -347,7 +520,7 @@ export default function AdminOrderDetail() {
       label: "Mark completed",
       icon: CheckCircle2,
       style: "bg-emerald-600 text-white hover:bg-emerald-700",
-      done: "Order completed",
+      done: "Order completed. The student has been emailed.",
     });
   if (status === "delivered" || status === "completed" || status === "cancelled")
     actions.push({
@@ -528,50 +701,37 @@ export default function AdminOrderDetail() {
             </Section>
           )}
 
-          <Section
-            title="Delivered files"
-            action={
-              <span className="text-xs text-muted-foreground">
-                {status === "revision"
-                  ? "Upload the new version, then click Deliver revision"
-                  : "The student downloads these from their profile"}
-              </span>
-            }
-          >
-            {order.deliverables?.length ? (
-              <ul className="mb-3 space-y-2">
-                {order.deliverables.map((f, i) => (
-                  <FileRow key={f._id ?? i} f={f} onRemove={() => removeFile(f)} />
-                ))}
-              </ul>
-            ) : (
-              <p className="mb-3 text-sm text-muted-foreground">Nothing delivered yet.</p>
-            )}
-            <label
-              className={cn(
-                "flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-border px-4 py-6 text-center transition-colors hover:border-[#3d5afe] hover:bg-[#eceeff]/50",
-                saving === "upload" && "pointer-events-none opacity-60",
-              )}
+          <DeliverPanel order={order} busy={saving === "deliver"} onDeliver={deliver} />
+
+          {(order.deliveries?.length ?? 0) > 0 && (
+            <Section
+              title={`Sent to the student (${order.deliveries!.length})`}
+              action={<span className="text-xs text-muted-foreground">The student downloads these from their profile</span>}
             >
-              {saving === "upload" ? (
-                <Loader2 size={20} className="animate-spin text-[#3d5afe]" />
-              ) : (
-                <Upload size={20} className="text-[#3d5afe]" />
-              )}
-              <span className="text-sm font-semibold text-ink">
-                {saving === "upload" ? "Uploading…" : "Upload finished file"}
-              </span>
-              <span className="text-xs text-muted-foreground">Word, PDF or any document, up to 25 MB</span>
-              <input
-                type="file"
-                className="sr-only"
-                onChange={(e) => {
-                  upload(e.target.files?.[0] ?? null);
-                  e.target.value = "";
-                }}
-              />
-            </label>
-          </Section>
+              <ol className="space-y-4">
+                {[...order.deliveries!].reverse().map((d, i) => (
+                  <li key={d._id} className={cn("rounded-lg border p-4", i === 0 ? "border-violet-200 bg-violet-50/40" : "border-border")}>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                      {i === 0 ? "Latest delivery" : "Earlier delivery"} · {formatDue(d.createdAt)}
+                    </p>
+                    {d.message && (
+                      <div className="mt-2 flex gap-2 text-sm leading-relaxed text-ink">
+                        <MessageSquareText size={15} className="mt-0.5 shrink-0 text-violet-600" />
+                        <p className="whitespace-pre-wrap">{d.message}</p>
+                      </div>
+                    )}
+                    {d.files.length > 0 && (
+                      <ul className="mt-3 space-y-2">
+                        {d.files.map((f, j) => (
+                          <FileRow key={f._id ?? j} f={f} onRemove={() => removeFile(f)} />
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </Section>
+          )}
         </div>
 
         {/* Side column */}

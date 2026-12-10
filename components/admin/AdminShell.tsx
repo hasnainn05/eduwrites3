@@ -6,6 +6,7 @@ import { AdminSidebar } from "@/components/admin/Sidebar";
 import { AdminMobileNav } from "@/components/admin/MobileNav";
 import { AdminTopbar } from "@/components/admin/Topbar";
 import { AdminAccountProvider, type AdminAccount } from "@/components/admin/AdminAccount";
+import { AdminActivityProvider } from "@/components/admin/AdminActivity";
 
 /** The admin panel frame: checks the admin login, then shows the sidebar, top bar and page. */
 export default function AdminShell({ children }: { children: ReactNode }) {
@@ -37,6 +38,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <AdminAccountProvider value={{ account, setAccount }}>
+      <AdminActivityProvider>
       {/* Fixed, full-screen app shell; only the content area scrolls. */}
       <div className="fixed inset-0 flex bg-[#f6f8fb]">
         <aside className="hidden w-64 flex-shrink-0 overflow-hidden bg-[#0b1020] md:block">
@@ -48,6 +50,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         </div>
         <AdminMobileNav />
       </div>
+      </AdminActivityProvider>
     </AdminAccountProvider>
   );
 }

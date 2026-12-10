@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdminActivity } from "@/components/admin/AdminActivity";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, CheckCircle2, Clock, Loader2, ShoppingBag, Wallet, XCircle } from "lucide-react";
@@ -184,12 +185,14 @@ export default function AdminDashboard() {
   const [metric, setMetric] = useState<Metric>("revenue");
   const now = useNow();
 
+  // Reload whenever an order changes (live refresh).
+  const activity = useAdminActivity();
   useEffect(() => {
     loadAdminOrders().then((data) => {
       setOrders(data);
       setLoading(false);
     });
-  }, []);
+  }, [activity]);
 
   const m = useMemo(() => {
     const w = periodWindow(period, now, orders);

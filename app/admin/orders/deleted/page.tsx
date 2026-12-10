@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdminActivity } from "@/components/admin/AdminActivity";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { toast } from "react-toastify";
@@ -34,13 +35,15 @@ export default function DeletedOrders() {
   const isSuper = useAdminAccount().account?.role === "super_admin";
   const now = useNow();
 
+  // Reload whenever an order changes (live refresh).
+  const activity = useAdminActivity();
   useEffect(() => {
     fetch("/api/orders/deleted", { credentials: "include", cache: "no-store" })
       .then((r) => (r.ok ? r.json() : []))
       .then((list) => setOrders(Array.isArray(list) ? list : []))
       .catch(() => toast.error("Couldn't load deleted orders. Please refresh."))
       .finally(() => setLoading(false));
-  }, []);
+  }, [activity]);
 
   const restore = async (o: AdminOrder) => {
     setBusy(o._id);

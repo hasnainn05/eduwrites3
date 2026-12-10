@@ -16,6 +16,12 @@ export const MAX_REVISION_FILES = 10;
 export const REVISION_MESSAGE_MIN = 10;
 export const REVISION_MESSAGE_MAX = 5000;
 
+/** Files per delivery, and the longest message the team can send with one. */
+export const MAX_DELIVERY_FILES = 10;
+export const DELIVERY_MESSAGE_MAX = 5000;
+/** Statuses an order can be delivered from (again after a revision, or with extra files). */
+export const DELIVERABLE_FROM: OrderStatus[] = ["pending", "in-progress", "revision", "delivered"];
+
 export const MAX_FILE_MB = 25;
 
 /** Deleted orders stay in "Deleted orders" this long, then are removed for good. */
@@ -59,6 +65,7 @@ type FileRow = {
   order_id: string;
   kind: "attachment" | "deliverable" | "revision";
   revision_id?: string | null;
+  delivery_id?: string | null;
   r2_key: string;
   filename: string;
   size: number | null;
@@ -75,8 +82,29 @@ const fileOut = (f: FileRow) => ({
 });
 
 type RevisionRow = { id: string; order_id: string; message: string; created_at: string };
+type DeliveryRow = RevisionRow;
 
-function orderOut(o: OrderRow, files: FileRow[], revisions: RevisionRow[] = []) {
+/**
+ * The team's deliveries, oldest first, each with its message and files.
+ * Files uploaded before deliveries existed are shown as one delivery
+ * without a message.
+ */
+function deliveriesOf(orderId: string, files: FileRow[], deliveries: DeliveryRow[]) {
+  const out = deliveries
+    .filter((d) => d.order_id === orderId)
+    .map((d) => ({
+      _id: d.id,
+      message: d.message,
+      createdAt: d.created_at,
+      files: files.filter((f) => f.kind === "deliverable" && f.delivery_id === d.id).map(fileOut),
+    }));
+  const known = new Set(out.map((d) => d._id));
+  const loose = files.filter((f) => f.kind === "deliverable" && !(f.delivery_id && known.has(f.delivery_id)));
+  if (loose.length) out.push({ _id: "earlier", message: "", createdAt: loose[0].uploaded_at, files: loose.map(fileOut) });
+  return out.filter((d) => d.files.length || d.message).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+}
+
+function orderOut(o: OrderRow, files: FileRow[], revisions: RevisionRow[] = [], deliveries: DeliveryRow[] = []) {
   const mine = files.filter((f) => f.order_id === o.id);
   return {
     _id: o.id,
@@ -103,6 +131,8 @@ function orderOut(o: OrderRow, files: FileRow[], revisions: RevisionRow[] = []) 
     description: o.description ?? undefined,
     attachments: mine.filter((f) => f.kind === "attachment").map(fileOut),
     deliverables: mine.filter((f) => f.kind === "deliverable").map(fileOut),
+    /** What the team sent, oldest first: a message and files each time. */
+    deliveries: deliveriesOf(o.id, mine, deliveries),
     /** The student's revision requests, oldest first, each with its files. */
     revisions: revisions
       .filter((r) => r.order_id === o.id)
@@ -131,17 +161,20 @@ async function withFiles(rows: OrderRow[]) {
   // D1 limits bound parameters per query, so fetch files in chunks.
   const files: FileRow[] = [];
   const revisions: RevisionRow[] = [];
+  const deliveries: DeliveryRow[] = [];
   for (let i = 0; i < rows.length; i += 90) {
     const ids = rows.slice(i, i + 90).map((r) => r.id);
     const marks = ids.map(() => "?").join(",");
-    const [f, r] = await db.batch([
+    const [f, r, d] = await db.batch([
       db.prepare(`SELECT * FROM order_files WHERE order_id IN (${marks}) ORDER BY uploaded_at`).bind(...ids),
       db.prepare(`SELECT * FROM revisions WHERE order_id IN (${marks}) ORDER BY created_at`).bind(...ids),
+      db.prepare(`SELECT * FROM deliveries WHERE order_id IN (${marks}) ORDER BY created_at`).bind(...ids),
     ]);
     files.push(...(f.results as FileRow[]));
     revisions.push(...(r.results as RevisionRow[]));
+    deliveries.push(...(d.results as DeliveryRow[]));
   }
-  return rows.map((r) => orderOut(r, files, revisions));
+  return rows.map((r) => orderOut(r, files, revisions, deliveries));
 }
 
 export async function listAllOrders() {
@@ -292,6 +325,7 @@ export async function addOrderFile(
   kind: "attachment" | "deliverable" | "revision",
   file: File,
   revisionId?: string,
+  deliveryId?: string,
 ) {
   const bucket = await getFiles();
   const db = await getDB();
@@ -303,9 +337,9 @@ export async function addOrderFile(
   });
   await db
     .prepare(
-      `INSERT INTO order_files (id, order_id, kind, r2_key, filename, size, content_type, uploaded_at, revision_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO order_files (id, order_id, kind, r2_key, filename, size, content_type, uploaded_at, revision_id, delivery_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
-    .bind(id, orderId, kind, key, filename, file.size, file.type || null, nowIso(), revisionId ?? null)
+    .bind(id, orderId, kind, key, filename, file.size, file.type || null, nowIso(), revisionId ?? null, deliveryId ?? null)
     .run();
   return id;
 }
@@ -364,9 +398,10 @@ export async function hardDeleteOrder(orderId: string) {
     .bind(orderId)
     .all<{ r2_key: string }>();
   if (results.length) await (await getFiles()).delete(results.map((r) => r.r2_key));
-  const [, , , res] = await db.batch([
+  const [, , , , res] = await db.batch([
     db.prepare(`DELETE FROM order_files WHERE order_id = ?`).bind(orderId),
     db.prepare(`DELETE FROM revisions WHERE order_id = ?`).bind(orderId),
+    db.prepare(`DELETE FROM deliveries WHERE order_id = ?`).bind(orderId),
     db.prepare(`DELETE FROM notifications WHERE order_id = ?`).bind(orderId),
     db.prepare(`DELETE FROM orders WHERE id = ?`).bind(orderId),
   ]);
@@ -411,5 +446,32 @@ export async function requestRevision(orderId: string, message: string, files: F
   ]);
   if (!update?.meta?.changes) return null;
   for (const file of files) await addOrderFile(orderId, "revision", file, id);
+  return getOrder(orderId);
+}
+
+/**
+ * The team delivers an order: saves the message and files as one delivery
+ * and moves the order to "delivered". Works from pending, in progress,
+ * revision, and delivered (to send more files). The status check and change
+ * happen in one statement. Returns null if the order can't be delivered now.
+ */
+export async function deliverOrder(orderId: string, message: string, files: File[]) {
+  const db = await getDB();
+  const id = newId();
+  const now = nowIso();
+  const from = DELIVERABLE_FROM.map((s) => `'${s}'`).join(", ");
+  const [, update] = await db.batch([
+    db
+      .prepare(
+        `INSERT INTO deliveries (id, order_id, message, created_at)
+         SELECT ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM orders WHERE id = ? AND status IN (${from}) AND deleted_at IS NULL)`,
+      )
+      .bind(id, orderId, message, now, orderId),
+    db
+      .prepare(`UPDATE orders SET status = 'delivered', updated_at = ? WHERE id = ? AND status IN (${from}) AND deleted_at IS NULL`)
+      .bind(now, orderId),
+  ]);
+  if (!update?.meta?.changes) return null;
+  for (const file of files) await addOrderFile(orderId, "deliverable", file, undefined, id);
   return getOrder(orderId);
 }

@@ -858,7 +858,9 @@ const en = {
     "deliveredHelp": "Not quite right? Request a free revision.",
     "completedNote": "This order is complete.",
     "statusDelivered": "Delivered",
-    "statusRevision": "Revision requested"
+    "statusRevision": "Revision requested",
+    "teamMessage": "Message from our team",
+    "earlierDeliveries": "Earlier deliveries ({n})"
   },
   "order": {
     "loading": "Loading the order form…",
@@ -1005,7 +1007,11 @@ const en = {
     "cancelledNote": "Didn't expect this, or want to place it again? Message us on WhatsApp at {phone}.",
     "deliveredSubject": "Your order {no} has been delivered",
     "deliveredIntro": "Good news: your order {no} has been delivered.",
-    "revisionNote": "Need changes? Request a free revision from your profile, with your instructions and any files."
+    "revisionNote": "Need changes? Request a free revision from your profile, with your instructions and any files.",
+    "teamMessage": "Message from our team:",
+    "completedSubject": "Your order {no} is complete",
+    "completedIntro": "Your order {no} is now complete. Thank you for choosing EduWrites.",
+    "completedFiles": "Your files stay in your profile, so you can download them again at any time."
   },
   "servicePage": {
     "eyebrow": "About this service",

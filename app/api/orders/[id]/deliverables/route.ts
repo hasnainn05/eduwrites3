@@ -1,23 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { forbidden, handle, requireAdmin } from "@/lib/auth";
-import { addOrderFile, checkUpload, deleteOrderFile, getOrder, getOrderFile } from "@/lib/orders";
+import { deleteOrderFile, getOrder, getOrderFile } from "@/lib/orders";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-/** Admin uploads a finished file for an order (multipart field "file"). */
-export const POST = handle(async (req: NextRequest, { params }: Ctx) => {
-  if (!(await requireAdmin())) return forbidden();
-  const { id } = await params;
-  const file = checkUpload((await req.formData()).get("file"));
-  if (!file) return NextResponse.json({ message: "No file uploaded" }, { status: 400 });
-  if (typeof file === "string") return NextResponse.json({ message: file }, { status: 400 });
-  if (!(await getOrder(id))) return NextResponse.json({ message: "Order not found" }, { status: 404 });
+// Files are delivered with POST /api/orders/<id>/deliveries (files + message
+// in one step). This route only removes a file sent by mistake.
 
-  await addOrderFile(id, "deliverable", file);
-  return NextResponse.json(await getOrder(id));
-});
-
-/** Admin removes a finished file uploaded by mistake (?file=<id>). */
+/** Admin removes a delivered file uploaded by mistake (?file=<id>). */
 export const DELETE = handle(async (req: NextRequest, { params }: Ctx) => {
   if (!(await requireAdmin())) return forbidden();
   const { id } = await params;

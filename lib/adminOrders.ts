@@ -37,6 +37,8 @@ export interface AdminOrder {
   description?: string;
   attachments?: FileRef[];
   deliverables?: FileRef[];
+  /** What the team sent, oldest first: a message and files each time. */
+  deliveries?: { _id: string; message: string; createdAt: string; files: FileRef[] }[];
   /** The student's revision requests, oldest first. */
   revisions?: { _id: string; message: string; createdAt: string; files: FileRef[] }[];
   status: OrderStatus;

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { useAdminActivity } from "@/components/admin/AdminActivity";
 
 type OrderCounts = {
   active: number;
@@ -15,12 +16,13 @@ type OrderCounts = {
 
 /**
  * Order counts for the sidebar badges. Refreshed when the admin moves
- * between pages (so a status change shows up) and every minute.
+ * between pages, whenever an order changes (live refresh) and every minute.
  */
 export function useOrderCounts(): OrderCounts | null {
   const [counts, setCounts] = useState<OrderCounts | null>(null);
   const pathname = usePathname();
   const search = useSearchParams().toString();
+  const activity = useAdminActivity();
 
   useEffect(() => {
     let alive = true;
@@ -35,7 +37,7 @@ export function useOrderCounts(): OrderCounts | null {
       alive = false;
       clearInterval(t);
     };
-  }, [pathname, search]);
+  }, [pathname, search, activity]);
 
   return counts;
 }

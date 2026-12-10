@@ -1,6 +1,6 @@
 // Emails about orders: confirmation to the student, an alert to the team,
-// "delivered" and "cancelled" to the student when the admin changes the
-// status, and an alert to the team when a student asks for a revision. Student
+// "delivered", "completed" and "cancelled" to the student when the admin
+// changes the status, and an alert to the team when a student asks for a revision. Student
 // emails use the language the order was placed in; the team alert is
 // English. Sending never blocks or breaks the order; failures are logged.
 import { getDB } from "@/lib/db";
@@ -140,7 +140,10 @@ ${emailButton(`${SITE()}/admin/orders/${o._id}`, "Open in admin")}`),
   ]);
 }
 
-/** When the team delivers an order (or a revision): tell the student their files are ready. */
+/**
+ * When the team delivers an order (or a revision, or more files): tell the
+ * student, with the team's message and the files of this delivery.
+ */
 export async function sendOrderDeliveredEmail(o: OrderOut) {
   const { to, name } = studentOf(o);
   if (!to) return;
@@ -148,9 +151,15 @@ export async function sendOrderDeliveredEmail(o: OrderOut) {
   const e = getDictionary(lang).email;
   const no = orderNo(o._id);
   const profile = SITE() + localePath(lang, "/profile") + `#order-${o._id}`;
-  const files = o.deliverables ?? [];
+  const latest = o.deliveries[o.deliveries.length - 1];
+  const files = latest?.files ?? o.deliverables ?? [];
+  const message = latest?.message ?? "";
   const list = files.length
     ? `<ul style="padding-left:18px">${files.map((f) => `<li>${escape(f.filename)}</li>`).join("")}</ul>`
+    : "";
+  const note = message
+    ? `<p style="margin:16px 0 4px;color:#64748b">${escape(e.teamMessage)}</p>
+<p style="white-space:pre-wrap;border-left:4px solid #c9a14a;padding:8px 14px;background:#faf6ec;margin:0 0 16px">${escape(message)}</p>`
     : "";
   await safely("order delivered", () =>
     send(
@@ -160,12 +169,38 @@ export async function sendOrderDeliveredEmail(o: OrderOut) {
         `<p>${escape(fill(e.hi, { name }))}</p>
 <p>${escape(fill(e.deliveredIntro, { no }))}${files.length ? ` ${escape(e.filesReady)}` : ""}</p>
 ${list}
+${note}
 ${emailButton(profile, e.downloadFiles)}
 <p style="color:#64748b">${escape(e.revisionNote)}</p>
 <p style="color:#64748b">${escape(fill(e.questions, { phone: WHATSAPP_DISPLAY }))}</p>`,
         e.footer,
       ),
-      `${fill(e.hi, { name })}\n\n${fill(e.deliveredIntro, { no })}${files.length ? `\n${files.map((f) => f.filename).join(", ")}` : ""}\n\n${e.downloadFiles}: ${profile}\n\n${e.revisionNote}`,
+      `${fill(e.hi, { name })}\n\n${fill(e.deliveredIntro, { no })}${files.length ? `\n${files.map((f) => f.filename).join(", ")}` : ""}${message ? `\n\n${e.teamMessage}\n${message}` : ""}\n\n${e.downloadFiles}: ${profile}\n\n${e.revisionNote}`,
+    ),
+  );
+}
+
+/** When the team marks an order completed: thank the student; files stay in the profile. */
+export async function sendOrderCompletedEmail(o: OrderOut) {
+  const { to, name } = studentOf(o);
+  if (!to) return;
+  const lang = langOf(o);
+  const e = getDictionary(lang).email;
+  const no = orderNo(o._id);
+  const profile = SITE() + localePath(lang, "/profile") + `#order-${o._id}`;
+  await safely("order completed", () =>
+    send(
+      to,
+      fill(e.completedSubject, { no }),
+      layout(
+        `<p>${escape(fill(e.hi, { name }))}</p>
+<p>${escape(fill(e.completedIntro, { no }))}</p>
+<p>${escape(e.completedFiles)}</p>
+${emailButton(profile, e.viewOrder)}
+<p style="color:#64748b">${escape(fill(e.questions, { phone: WHATSAPP_DISPLAY }))}</p>`,
+        e.footer,
+      ),
+      `${fill(e.hi, { name })}\n\n${fill(e.completedIntro, { no })}\n\n${e.completedFiles}\n\n${e.viewOrder}: ${profile}`,
     ),
   );
 }

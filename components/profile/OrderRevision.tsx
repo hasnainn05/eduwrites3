@@ -3,7 +3,7 @@
 // The delivered files of an order, the student's revision requests, and the
 // form to ask for a revision (only while the order is "delivered").
 import { useRef, useState } from "react";
-import { Download, FileText, Paperclip, RotateCcw, Send, X } from "lucide-react";
+import { Download, FileText, MessageSquareText, Paperclip, RotateCcw, Send, X } from "lucide-react";
 import { toast } from "react-toastify";
 import { useI18n } from "@/components/i18n/I18n";
 import { fill } from "@/lib/i18n/format";
@@ -22,13 +22,16 @@ export interface Revision {
   files: FileRef[];
 }
 
+/** One delivery from the team: a message and the files sent with it. */
+export type Delivery = Revision;
+
 // Same limits as the server (lib/orders.ts).
 const MAX_FILES = 10;
 const MAX_FILE_MB = 25;
 const MIN_MESSAGE = 10;
 
 /** The finished files, newest first, each with a download button. */
-export function DeliveredFiles({ files }: { files: FileRef[] }) {
+export function DeliveredFiles({ files, dates = true }: { files: FileRef[]; dates?: boolean }) {
   const { t, lang } = useI18n();
   const p = t.profile;
   if (files.length === 0) return <p className="mt-2 text-sm text-muted-foreground">{p.preparing}</p>;
@@ -39,7 +42,7 @@ export function DeliveredFiles({ files }: { files: FileRef[] }) {
           <FileText size={16} className="shrink-0 text-gold" aria-hidden />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-ink">{f.filename}</p>
-            {f.uploadedAt && (
+            {dates && f.uploadedAt && (
               <p className="text-xs text-muted-foreground">{fill(p.delivered, { date: formatDate(f.uploadedAt, lang) })}</p>
             )}
           </div>
@@ -55,6 +58,56 @@ export function DeliveredFiles({ files }: { files: FileRef[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** One delivery: its date, the team's message and its files. */
+function DeliveryCard({ d }: { d: Delivery }) {
+  const { t, lang } = useI18n();
+  const p = t.profile;
+  return (
+    <div>
+      <p className="text-xs text-muted-foreground">{fill(p.delivered, { date: formatDate(d.createdAt, lang) })}</p>
+      {d.message && (
+        <div className="mt-2 rounded-lg bg-gold-soft/40 px-3 py-2.5 ring-1 ring-inset ring-gold/30">
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-ink">
+            <MessageSquareText size={14} className="text-gold" aria-hidden /> {p.teamMessage}
+          </p>
+          <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-ink">{d.message}</p>
+        </div>
+      )}
+      {d.files.length > 0 && <DeliveredFiles files={d.files} dates={false} />}
+    </div>
+  );
+}
+
+/** What the team delivered: the latest delivery, with earlier ones folded away. */
+export function Deliveries({ deliveries }: { deliveries: Delivery[] }) {
+  const { t } = useI18n();
+  const p = t.profile;
+  if (deliveries.length === 0) return <p className="mt-2 text-sm text-muted-foreground">{p.preparing}</p>;
+  const latest = deliveries[deliveries.length - 1];
+  const earlier = deliveries.slice(0, -1).reverse();
+  return (
+    <div className="mt-2">
+      <DeliveryCard d={latest} />
+      {earlier.length > 0 && (
+        <details className="group mt-3 rounded-lg border border-border">
+          <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2.5 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
+            <FileText size={14} className="text-gold" aria-hidden />
+            {fill(p.earlierDeliveries, { n: earlier.length })}
+            <span className="ml-auto text-muted-foreground transition-transform group-open:rotate-180" aria-hidden>
+              ▾
+            </span>
+          </summary>
+          <div className="space-y-4 border-t border-border px-3 py-3">
+            {earlier.map((d) => (
+              <DeliveryCard key={d._id} d={d} />
+            ))}
+          </div>
+        </details>
+      )}
+    </div>
   );
 }
 

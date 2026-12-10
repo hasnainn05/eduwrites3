@@ -88,9 +88,9 @@ export default function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-white">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href={href("/")} className="flex shrink-0 items-center gap-2.5" aria-label={t.nav.homeAria}>
-          <Image src="/logo.webp" alt="" width={34} height={34} priority className="h-[34px] w-[34px]" />
-          <span className="font-serif text-xl font-semibold tracking-tight text-ink">EduWrites</span>
+        <Link href={href("/")} className="flex shrink-0 items-center gap-2 sm:gap-2.5" aria-label={t.nav.homeAria}>
+          <Image src="/logo.webp" alt="" width={34} height={34} priority className="h-7 w-7 sm:h-[34px] sm:w-[34px]" />
+          <span className="font-serif text-lg font-semibold tracking-tight text-ink sm:text-xl">EduWrites</span>
         </Link>
 
         {/* Desktop navigation */}
@@ -149,7 +149,7 @@ export default function Header() {
         </nav>
 
         {/* Right side */}
-        <div className="ml-auto flex shrink-0 items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <div className="hidden sm:block">
             <LanguageMenu />
           </div>
@@ -209,7 +209,7 @@ export default function Header() {
           </Link>
           <Link
             href={href("/order")}
-            className="inline-flex whitespace-nowrap rounded-md bg-[#ff6d1b] px-3 py-2 text-sm font-semibold text-white hover:bg-[#f05f0e] sm:hidden"
+            className="inline-flex whitespace-nowrap rounded-md bg-[#ff6d1b] px-2.5 py-1.5 text-[13px] font-semibold text-white hover:bg-[#f05f0e] sm:hidden"
           >
             {t.nav.orderNow}
           </Link>
@@ -219,9 +219,9 @@ export default function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="rounded-md p-2 text-ink hover:bg-secondary lg:hidden"
+            className="rounded-md p-1.5 text-ink hover:bg-secondary sm:p-2 lg:hidden"
           >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>

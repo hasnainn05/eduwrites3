@@ -1,0 +1,971 @@
+import type { Dict } from "./en";
+
+const fr: Dict = {
+  "meta": {
+    "homeTitle": "Rédaction académique pour toutes les matières et tous les niveaux | EduWrites",
+    "homeDescription": "EduWrites est un service de rédaction académique : dissertations, devoirs, articles de recherche, mémoires et thèses rédigés par des experts titulaires d'un master ou d'un doctorat — originaux, entièrement sourcés, sans plagiat et livrés à temps, avec révisions illimitées.",
+    "loginTitle": "Connexion | EduWrites",
+    "loginDescription": "Connectez-vous à votre compte EduWrites pour suivre vos commandes et télécharger vos travaux terminés.",
+    "signupTitle": "Créer votre compte | EduWrites",
+    "signupDescription": "Créez votre compte EduWrites en quelques secondes pour passer commande et suivre vos projets académiques 24 h/24, 7 j/7.",
+    "forgotTitle": "Mot de passe oublié | EduWrites",
+    "resetTitle": "Réinitialiser le mot de passe | EduWrites",
+    "orderTitle": "Passer commande | EduWrites",
+    "orderDescription": "Passez votre commande de rédaction académique en 3 étapes simples et voyez votre prix immédiatement.",
+    "profileTitle": "Mon compte | EduWrites",
+    "profileDescription": "Suivez vos commandes en cours et téléchargez vos travaux terminés.",
+    "termsTitle": "Conditions d'utilisation | EduWrites",
+    "termsDescription": "Conditions d'utilisation d'EduWrites : commandes et tarifs, choix du rédacteur, livraison, révisions gratuites, garantie 100 % rédigé par un humain et remboursements en cas d'annulation (90 % sous 3 jours, 50 % ensuite).",
+    "privacyTitle": "Politique de confidentialité | EduWrites",
+    "privacyDescription": "Politique de confidentialité d'EduWrites : les données personnelles que nous collectons pour votre compte et vos commandes, pourquoi, avec qui nous les partageons, le seul cookie essentiel que nous utilisons et vos droits. Nous ne vendons jamais vos données.",
+    "notFoundTitle": "Page introuvable | EduWrites"
+  },
+  "nav": {
+    "services": "Services",
+    "howItWorks": "Comment ça marche",
+    "reviews": "Avis",
+    "about": "À propos",
+    "contact": "Contact",
+    "editingAny": "Correction et relecture de tout document",
+    "editing": "Correction et relecture",
+    "myProfile": "Mon profil",
+    "signingOut": "Déconnexion…",
+    "signOut": "Se déconnecter",
+    "logIn": "Se connecter",
+    "orderNow": "Commander",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "homeAria": "Accueil EduWrites",
+    "main": "Principal",
+    "mobile": "Mobile",
+    "language": "Langue"
+  },
+  "common": {
+    "tryAgain": "Une erreur s'est produite. Veuillez réessayer.",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "saving": "Enregistrement…",
+    "whatsappHelp": "Contactez-nous sur WhatsApp pour discuter en direct",
+    "whatsappQuestion": "Bonjour EduWrites, j'ai une question.",
+    "whatsappOrder": "Bonjour EduWrites, j'ai une question sur ma commande.",
+    "liveChat": "Discuter en direct",
+    "liveChatAria": "Contactez-nous sur WhatsApp pour discuter en direct"
+  },
+  "footer": {
+    "about": "À propos de nous",
+    "pricing": "Tarifs",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "tagline": "Rédaction et correction académiques par des spécialistes de chaque matière, choisies par plus de 50 000 étudiants.",
+    "moreServices": "Autres services",
+    "company": "Entreprise",
+    "rights": "Tous droits réservés."
+  },
+  "home": {
+    "eyebrow": "Rédaction académique pour toutes les matières et tous les niveaux",
+    "title": "Services de rédaction académique *pour toutes les matières et tous les niveaux.*",
+    "intro": "EduWrites est un service de rédaction académique : dissertations, devoirs, articles de recherche, mémoires et thèses — rédigés de A à Z par des experts titulaires d'un master ou d'un doctorat, cités dans le style de votre choix, sans plagiat et livrés à temps.",
+    "humanTitle": "100 % rédigé par un humain. Garanti.",
+    "humanText": "Aucun contenu généré par IA — chaque travail est rédigé par un véritable expert.",
+    "startOrder": "Commencer ma commande",
+    "whatsappCta": "Écrivez-nous sur WhatsApp",
+    "whatsappMessage": "Bonjour, je suis intéressé(e) par les services d'EduWrites",
+    "stats": [
+      {
+        "value": "50 000+",
+        "label": "étudiants aidés"
+      },
+      {
+        "value": "4,9 / 5",
+        "label": "sur plus de 15 000 avis"
+      },
+      {
+        "value": "98 %",
+        "label": "de satisfaction"
+      }
+    ],
+    "citationAria": "Styles de citation que nous utilisons",
+    "citationLabel": "Tous les styles de citation :",
+    "servicesEyebrow": "Nos services",
+    "servicesTitle": "Un accompagnement pour chaque type de travail académique",
+    "servicesIntro": "Chaque commande est confiée à un rédacteur qui a étudié votre matière à votre niveau ou au-delà. Pour un mémoire ou une thèse, vous pouvez commander le document complet ou un seul chapitre.",
+    "editingCard": "Correction et relecture",
+    "howEyebrow": "Comment ça marche",
+    "howTitle": "De votre consigne au travail terminé en trois étapes",
+    "steps": [
+      {
+        "title": "Envoyez votre consigne",
+        "description": "Indiquez le sujet, la longueur et la date limite, et joignez votre grille d'évaluation, vos lectures ou les notes de votre enseignant."
+      },
+      {
+        "title": "Rencontrez votre rédacteur",
+        "description": "Nous vous attribuons un spécialiste de votre domaine. Vous pouvez lui écrire directement pendant qu'il travaille."
+      },
+      {
+        "title": "Relisez et validez",
+        "description": "Recevez votre travail avant la date limite et demandez des révisions gratuites jusqu'à ce qu'il soit parfait."
+      }
+    ],
+    "whyEyebrow": "Pourquoi EduWrites",
+    "whyTitle": "Nos engagements sur chaque commande",
+    "whyIntro": "Une expertise fiable et un service qui tient parole.",
+    "guarantees": [
+      {
+        "title": "Rédacteurs qualifiés",
+        "description": "Chaque rédacteur est titulaire d'un master ou d'un doctorat et n'écrit que dans son propre domaine."
+      },
+      {
+        "title": "Travail original",
+        "description": "Rédigé de A à Z et vérifié par un logiciel anti-plagiat avant la livraison."
+      },
+      {
+        "title": "Livraison à temps",
+        "description": "Des délais de 24 heures à plusieurs semaines, et nous livrons avant votre échéance."
+      },
+      {
+        "title": "Révisions illimitées",
+        "description": "Demandez des modifications jusqu'à ce que le travail corresponde à votre consigne, sans frais supplémentaires."
+      },
+      {
+        "title": "Confidentialité stricte",
+        "description": "Vos données et votre travail ne sont jamais partagés avec personne, pas même avec votre rédacteur."
+      },
+      {
+        "title": "Assistance 24 h/24",
+        "description": "Discutez avec nous en direct sur WhatsApp ou par e-mail, à toute heure, tous les jours."
+      }
+    ],
+    "expertiseEyebrow": "Expertise",
+    "expertiseTitle": "Tous les niveaux, toutes les disciplines",
+    "expertiseIntro": "De la dissertation de lycée à la thèse de doctorat, notre équipe compte un rédacteur qui a déjà réalisé le même travail.",
+    "levelsTitle": "Niveaux d'études",
+    "levels": [
+      "Lycée",
+      "Licence",
+      "Master",
+      "Doctorat",
+      "Professionnel"
+    ],
+    "fieldsTitle": "Domaines d'études",
+    "fields": [
+      "Informatique et IT",
+      "Commerce et finance",
+      "Ingénierie",
+      "Médecine et santé",
+      "Droit et études juridiques",
+      "Psychologie et sciences sociales",
+      "Sciences de l'environnement",
+      "Lettres et sciences humaines",
+      "Arts et design"
+    ],
+    "fieldMissing": "Vous ne voyez pas votre domaine ?",
+    "fieldMissingLink": "Demandez-nous",
+    "fieldMissingAfter": "Nous le couvrons très probablement.",
+    "languagesTitle": "Langues",
+    "languages": [
+      "Anglais (US)",
+      "Anglais (UK)",
+      "Français",
+      "Allemand",
+      "Espagnol",
+      "Italien",
+      "Portugais",
+      "Néerlandais"
+    ],
+    "writersEyebrow": "Nos 10 meilleurs rédacteurs",
+    "writersTitle": "Découvrez nos 10 meilleurs rédacteurs",
+    "writersIntro": "Tous sont docteurs et chercheurs en activité. Ensemble, ils couvrent tous les grands domaines dans lesquels nous rédigeons — de l'informatique, de l'ingénierie et du commerce à la médecine, aux soins infirmiers, au droit et à la psychologie.",
+    "writerStats": [
+      {
+        "label": "Docteurs",
+        "value": "100 %"
+      },
+      {
+        "label": "Années d'expérience",
+        "value": "10+"
+      },
+      {
+        "label": "Taux de réussite",
+        "value": "98 %"
+      }
+    ],
+    "writers": [
+      {
+        "degree": "Doctorat en informatique",
+        "bio": "Ancien enseignant universitaire ayant publié sur l'apprentissage automatique ; rédige des articles techniques clairs et rigoureux ainsi que des rapports riches en code.",
+        "subjects": [
+          "Informatique",
+          "IT et technologie",
+          "Science des données"
+        ]
+      },
+      {
+        "degree": "Doctorat en administration des affaires",
+        "bio": "Consultant en stratégie et tuteur MBA qui transforme études de cas et business plans en argumentations précises et fondées sur des preuves.",
+        "subjects": [
+          "Commerce",
+          "Management",
+          "Marketing"
+        ]
+      },
+      {
+        "degree": "Doctorat en finance et économie",
+        "bio": "Chercheur en marchés financiers, à l'aise avec l'économétrie, la modélisation financière et les mémoires fondés sur les données.",
+        "subjects": [
+          "Finance",
+          "Économie",
+          "Comptabilité",
+          "Statistiques"
+        ]
+      },
+      {
+        "degree": "Doctorat en génie mécanique",
+        "bio": "Ingénieur agréé et chercheur publié qui rédige des rapports de laboratoire, projets de conception et thèses d'ingénierie rigoureux.",
+        "subjects": [
+          "Ingénierie",
+          "Mathématiques",
+          "Physique"
+        ]
+      },
+      {
+        "degree": "Doctorat en soins infirmiers et santé publique",
+        "bio": "Infirmière devenue chercheuse en santé publique ; rédige des plans de soins, des écrits réflexifs et des travaux infirmiers fondés sur les preuves.",
+        "subjects": [
+          "Soins infirmiers",
+          "Médecine et santé",
+          "Santé publique"
+        ]
+      },
+      {
+        "degree": "Doctorat en droit",
+        "bio": "Juriste universitaire qui rédige des analyses de jurisprudence, des cas pratiques et des mémoires de droit précis, cités selon OSCOLA.",
+        "subjects": [
+          "Droit",
+          "Études juridiques",
+          "Criminologie"
+        ]
+      },
+      {
+        "degree": "Doctorat en psychologie clinique",
+        "bio": "Psychologue clinicienne et chercheuse, experte en revues de littérature, méthodes de recherche et travaux parfaitement conformes aux normes APA.",
+        "subjects": [
+          "Psychologie",
+          "Sociologie",
+          "Travail social"
+        ]
+      },
+      {
+        "degree": "Doctorat en sciences de l'environnement",
+        "bio": "Scientifique de l'environnement ayant mené des recherches de terrain ; solide sur les données de laboratoire, le développement durable et les politiques publiques.",
+        "subjects": [
+          "Sciences de l'environnement",
+          "Chimie",
+          "Géographie",
+          "Agriculture"
+        ]
+      },
+      {
+        "degree": "Doctorat en sciences biomédicales",
+        "bio": "Chercheur biomédical expérimenté en laboratoire et en essais cliniques ; rédige des travaux précis en médecine, pharmacologie et sciences de la vie.",
+        "subjects": [
+          "Médecine",
+          "Pharmacologie",
+          "Biologie",
+          "Biochimie"
+        ]
+      },
+      {
+        "degree": "Doctorat en science politique",
+        "bio": "Politiste et chercheur en éducation qui rédige des essais solidement argumentés sur les politiques publiques, les relations internationales et l'histoire.",
+        "subjects": [
+          "Science politique",
+          "Relations internationales",
+          "Histoire",
+          "Éducation"
+        ]
+      }
+    ],
+    "ordersCount": "{n} commandes",
+    "verifiedPhd": "Doctorat vérifié",
+    "reviewsEyebrow": "Avis",
+    "reviewsTitle": "Ce que disent les étudiants",
+    "ratingFrom": "sur plus de 15 000 avis",
+    "reviews": [
+      {
+        "role": "Étudiant en master",
+        "paper": "Mémoire",
+        "content": "L'accompagnement pour mon mémoire a été exceptionnel. Mon rédacteur connaissait les exigences de mon département et la structure avait enfin du sens."
+      },
+      {
+        "role": "Étudiante de troisième cycle",
+        "paper": "Thèse",
+        "content": "Une aide remarquable pour ma thèse. L'équipe a tout de suite compris ma question de recherche et la revue de littérature était complète et bien sourcée."
+      },
+      {
+        "role": "Étudiant",
+        "paper": "Dissertation",
+        "content": "Délai rapide, qualité professionnelle et une équipe qui répond vraiment. Cela m'a aidé à garder ma moyenne pendant un semestre difficile."
+      },
+      {
+        "role": "Chercheuse doctorante",
+        "paper": "Article de recherche",
+        "content": "Mon rédacteur connaissait parfaitement mon domaine. Travailler avec lui sur l'article de recherche, c'était comme collaborer avec un collègue."
+      },
+      {
+        "role": "Étudiant en licence",
+        "paper": "Devoir",
+        "content": "J'étais submergé par les échéances et ils ont rendu mon devoir en deux jours. Une structure claire et exactement ce que demandait la consigne."
+      },
+      {
+        "role": "Étudiante en master",
+        "paper": "Étude de cas",
+        "content": "L'analyse de l'étude de cas était pointue et bien référencée. Mon professeur l'a citée parmi les meilleures de la promotion."
+      },
+      {
+        "role": "Étudiant",
+        "paper": "Dissertation",
+        "content": "Une dissertation vraiment solide à un prix juste. Une petite révision a été réglée le jour même, sans aucune difficulté."
+      },
+      {
+        "role": "Doctorante",
+        "paper": "Revue de littérature",
+        "content": "La revue de littérature m'a fait gagner des semaines. Des sources récentes, pertinentes et bien mieux synthétisées que dans mon premier jet."
+      },
+      {
+        "role": "Étudiant de troisième cycle",
+        "paper": "Mémoire",
+        "content": "Un vrai soutien, du projet de recherche jusqu'au dernier chapitre. La partie méthodologie tient enfin debout."
+      },
+      {
+        "role": "Étudiante en licence",
+        "paper": "Rapport",
+        "content": "Un rapport de laboratoire professionnel, chaque section à sa place. L'analyse des données était si claire que j'ai vraiment appris."
+      },
+      {
+        "role": "Étudiant en master",
+        "paper": "Thèse",
+        "content": "Mon rédacteur a été patient à chaque série de retours. L'argumentation est plus solide que je n'aurais jamais pu la rendre seul."
+      },
+      {
+        "role": "Étudiante",
+        "paper": "Dissertation",
+        "content": "Bien écrit et livré avant la date limite. La communication via le tableau de bord a été simple et rapide du début à la fin."
+      },
+      {
+        "role": "Chercheur doctorant",
+        "paper": "Article de recherche",
+        "content": "Ils ont traité un article quantitatif complexe avec beaucoup d'assurance. Les résultats étaient clairs et les citations impeccables."
+      },
+      {
+        "role": "Étudiant en licence",
+        "paper": "Devoir",
+        "content": "Des prix justes, aucun frais caché et un rédacteur qui a vraiment lu mes consignes. J'ai déjà passé ma deuxième commande."
+      },
+      {
+        "role": "Étudiante en master",
+        "paper": "Relecture",
+        "content": "Une relecture irréprochable. Ils ont repéré des incohérences qui m'échappaient depuis des semaines, tout en gardant mon style."
+      },
+      {
+        "role": "Doctorant",
+        "paper": "Projet de recherche",
+        "content": "Mon projet de recherche a été accepté dès la première soumission. La présentation du manque dans la littérature était exactement ce que mon comité attendait."
+      }
+    ],
+    "faqEyebrow": "Questions",
+    "faqTitle": "Questions fréquentes",
+    "faqMore": "Une autre question ?",
+    "faqContact": "Contactez notre équipe d'assistance",
+    "faqs": [
+      {
+        "question": "Votre travail est-il sans plagiat ?",
+        "answer": "Oui. Chaque travail est rédigé de A à Z par votre rédacteur et vérifié par un logiciel de détection du plagiat avant la livraison."
+      },
+      {
+        "question": "Combien de temps faut-il pour réaliser une commande ?",
+        "answer": "Les délais vont de 24 heures à plusieurs semaines selon la longueur et la complexité. Des commandes express sont possibles pour les rendus urgents."
+      },
+      {
+        "question": "Puis-je demander des révisions ?",
+        "answer": "Oui. Les révisions sont illimitées et gratuites jusqu'à ce que le travail corresponde à vos consignes initiales."
+      },
+      {
+        "question": "Comment préservez-vous la confidentialité de ma commande ?",
+        "answer": "Vos informations personnelles et les détails de votre commande restent strictement confidentiels et ne sont jamais partagés."
+      },
+      {
+        "question": "Quels moyens de paiement acceptez-vous ?",
+        "answer": "Nous acceptons les principales cartes de crédit et de débit ainsi que des plateformes de paiement en ligne sécurisées. Toutes les transactions sont chiffrées."
+      },
+      {
+        "question": "Pouvez-vous utiliser différents styles de citation ?",
+        "answer": "Oui. Nos rédacteurs maîtrisent APA, MLA, Chicago, Harvard et d'autres styles. Indiquez-nous lequel lors de votre commande."
+      }
+    ],
+    "ctaTitle": "Prêts avant votre échéance.",
+    "ctaText": "Dites-nous ce dont vous avez besoin et trouvez dès aujourd'hui un rédacteur de votre domaine.",
+    "ctaTalk": "Parlons-en d'abord",
+    "breadcrumbHome": "Accueil",
+    "starsAria": "{n} sur 5 étoiles",
+    "moreReviews": "Voir plus d'avis"
+  },
+  "services": {
+    "essay": {
+      "name": "Dissertation et essai",
+      "h1": "Rédaction de dissertation et d'essai",
+      "intro": "Notre service de rédaction de dissertations et d'essais livre des textes argumentatifs, analytiques et réflexifs originaux, sans plagiat, rédigés de A à Z par des experts de votre matière — structurés selon votre grille, cités dans le style voulu et livrés à temps.",
+      "metaTitle": "Rédaction de dissertation et d'essai par des experts | EduWrites"
+    },
+    "assignment": {
+      "name": "Devoir",
+      "h1": "Aide à la rédaction de devoirs",
+      "intro": "Notre service de rédaction de devoirs répond point par point à votre consigne et aux critères d'évaluation, sous la plume d'un spécialiste de votre matière — original, entièrement référencé et livré avant votre date limite.",
+      "metaTitle": "Aide à la rédaction de devoirs par des experts | EduWrites"
+    },
+    "research-proposal": {
+      "name": "Projet de recherche",
+      "h1": "Rédaction de projet de recherche",
+      "intro": "Notre service de rédaction de projets de recherche livre des projets avec une problématique claire, des objectifs, une méthodologie et un calendrier — rédigés par des experts académiques et prêts pour votre directeur, votre comité d'éthique ou un financeur.",
+      "metaTitle": "Rédaction de projet de recherche par des experts | EduWrites"
+    },
+    "report": {
+      "name": "Rapport",
+      "h1": "Rédaction de rapport",
+      "intro": "Notre service de rédaction de rapports produit des rapports professionnels, techniques et académiques avec synthèse, résultats clairs et recommandations concrètes — mis en forme selon votre consigne et livrés à temps.",
+      "metaTitle": "Rédaction de rapport par des experts | EduWrites"
+    },
+    "research": {
+      "name": "Article de recherche",
+      "h1": "Rédaction d'article de recherche",
+      "intro": "Notre service de rédaction d'articles de recherche s'appuie sur des sources évaluées par les pairs, avec une question de recherche précise, une analyse rigoureuse et des citations exactes en APA, MLA, Harvard ou Chicago — original et sans plagiat.",
+      "metaTitle": "Rédaction d'article de recherche par des experts | EduWrites"
+    },
+    "research-publication": {
+      "name": "Article scientifique pour publication",
+      "h1": "Rédaction d'article scientifique pour publication",
+      "intro": "Notre service de publication prépare des manuscrits prêts pour l'évaluation par les pairs, conformes aux consignes aux auteurs de la revue visée — une contribution nette, une structure aux standards de publication et une aide experte pour répondre aux relecteurs.",
+      "metaTitle": "Rédaction d'article scientifique pour publication | EduWrites"
+    },
+    "case-study": {
+      "name": "Étude de cas",
+      "h1": "Rédaction d'étude de cas",
+      "intro": "Notre service de rédaction d'études de cas en commerce, soins infirmiers, droit et psychologie identifie les vrais enjeux, applique les bons cadres d'analyse et défend des recommandations claires et fondées sur des preuves.",
+      "metaTitle": "Rédaction d'étude de cas par des experts | EduWrites"
+    },
+    "literature-review": {
+      "name": "Revue de littérature",
+      "h1": "Rédaction de revue de littérature",
+      "intro": "Notre service de rédaction de revues de littérature dresse l'état de l'art, compare les résultats et identifie le manque que votre étude viendra combler — en revue systématique ou narrative, avec des références complètes et exactes.",
+      "metaTitle": "Rédaction de revue de littérature par des experts | EduWrites"
+    },
+    "thesis": {
+      "name": "Thèse",
+      "h1": "Rédaction de thèse",
+      "intro": "Notre service de rédaction de thèse livre des thèses complètes ou des chapitres séparés, de l'introduction à la conclusion, rédigés par un spécialiste de votre domaine selon les normes de votre université — avec des versions intermédiaires pour les retours de votre directeur.",
+      "metaTitle": "Rédaction de thèse par des experts | EduWrites"
+    },
+    "dissertation": {
+      "name": "Mémoire",
+      "h1": "Rédaction de mémoire",
+      "intro": "Notre service de rédaction de mémoire livre des mémoires complets ou des chapitres séparés, de l'introduction à la conclusion, rédigés selon les normes de votre université avec une méthodologie solide et des références exactes.",
+      "metaTitle": "Rédaction de mémoire par des experts | EduWrites"
+    },
+    "article": {
+      "name": "Article",
+      "h1": "Rédaction d'article",
+      "intro": "Notre service de rédaction d'articles livre des articles académiques et professionnels bien documentés — de la tribune à l'article de synthèse — dans un style clair, prêt à publier dans la revue, le magazine ou le blog visé.",
+      "metaTitle": "Rédaction d'article par des experts | EduWrites"
+    }
+  },
+  "calculator": {
+    "typeAria": "Type de commande",
+    "title": "Passer commande",
+    "paper": "Type de travail",
+    "pages": "Pages",
+    "fewerPages": "Moins de pages",
+    "morePages": "Plus de pages",
+    "words": "{n} mots",
+    "spacing": "Interligne",
+    "double": "Interligne double",
+    "doubleHint": "Interligne double — comme l'interligne 2,0 dans Word. Environ 275 mots par page.",
+    "single": "Interligne simple",
+    "singleHint": "Interligne simple — comme l'interligne 1,0 dans Word. Environ 550 mots par page.",
+    "level": "Niveau d'études",
+    "language": "Langue",
+    "deadline": "Délai",
+    "firstOrder": "-{n} % sur votre première commande",
+    "estimate": "Prix estimé",
+    "perPageSingle": "{n} {pages} × {price} par page en interligne simple",
+    "perPageDouble": "{n} {pages} × {price} par page en interligne double",
+    "page": "page",
+    "pagesWord": "pages",
+    "proceed": "Continuer"
+  },
+  "options": {
+    "orderTypes": {
+      "writing": "Rédaction",
+      "editing": "Correction et relecture"
+    },
+    "papers": {
+      "essay": "Dissertation / essai",
+      "assignment": "Devoir",
+      "research-proposal": "Projet de recherche",
+      "report": "Rapport",
+      "research-paper": "Article de recherche",
+      "research-publication": "Article scientifique pour publication",
+      "case-study": "Étude de cas",
+      "literature-review": "Revue de littérature",
+      "article": "Article",
+      "thesis": "Thèse (complète)",
+      "dissertation": "Mémoire (complet)",
+      "other": "Autre"
+    },
+    "chapters": {
+      "introduction": "Introduction",
+      "literature-review": "Revue de littérature",
+      "methodology": "Méthodologie",
+      "results": "Résultats",
+      "discussion": "Discussion",
+      "conclusion": "Conclusion"
+    },
+    "thesis": "Thèse",
+    "dissertation": "Mémoire",
+    "chapterLabel": "{doc} : {chapter}",
+    "chaptersGroup": "Chapitres — {doc}",
+    "levels": {
+      "high-school": "Lycée",
+      "undergraduate": "Licence",
+      "masters": "Master",
+      "phd": "Doctorat"
+    },
+    "languages": {
+      "english": "Anglais",
+      "french": "Français",
+      "german": "Allemand",
+      "spanish": "Espagnol",
+      "italian": "Italien",
+      "portuguese": "Portugais",
+      "dutch": "Néerlandais",
+      "other": "Autre"
+    },
+    "deadlines": {
+      "14d": "14 jours",
+      "7d": "7 jours",
+      "3d": "3 jours",
+      "48h": "48 heures",
+      "24h": "24 heures"
+    },
+    "citation": {
+      "any": "Je ne sais pas / au choix du rédacteur",
+      "apa": "APA",
+      "mla": "MLA",
+      "harvard": "Harvard",
+      "chicago": "Chicago / Turabian",
+      "vancouver": "Vancouver",
+      "ieee": "IEEE",
+      "oscola": "OSCOLA",
+      "other": "Autre"
+    },
+    "tiers": {
+      "standard": {
+        "label": "Meilleur disponible",
+        "badge": "Même prix",
+        "note": "Le prochain expert qualifié dans votre matière prend en charge votre commande."
+      },
+      "premium": {
+        "label": "Premium",
+        "badge": "+30 %",
+        "note": "Un rédacteur très bien noté, avec d'excellents avis dans votre domaine."
+      },
+      "top": {
+        "label": "Top 10",
+        "badge": "+50 %",
+        "note": "L'un de nos rédacteurs les mieux classés, choisi spécialement pour votre commande."
+      }
+    },
+    "subjects": {
+      "Business & Management": "Commerce et management",
+      "Nursing & Healthcare": "Soins infirmiers et santé",
+      "Law": "Droit",
+      "Education": "Éducation",
+      "Psychology": "Psychologie",
+      "Sociology": "Sociologie",
+      "Economics": "Économie",
+      "Finance & Accounting": "Finance et comptabilité",
+      "Marketing": "Marketing",
+      "Computer Science & IT": "Informatique et IT",
+      "Engineering": "Ingénierie",
+      "Biology": "Biologie",
+      "Chemistry": "Chimie",
+      "Environmental Science": "Sciences de l'environnement",
+      "History": "Histoire",
+      "Political Science": "Science politique",
+      "Philosophy": "Philosophie",
+      "English & Literature": "Anglais et littérature",
+      "Arts & Design": "Arts et design",
+      "Other": "Autre"
+    }
+  },
+  "about": {
+    "metaTitle": "À propos | EduWrites - Rédacteurs académiques professionnels",
+    "metaDescription": "Découvrez la mission d'EduWrites : un service de rédaction académique professionnel. Plus de 50 000 étudiants nous font confiance, avec 98 % de satisfaction.",
+    "eyebrow": "À propos d'EduWrites",
+    "title": "Une aide académique, dirigée par des *universitaires.*",
+    "intro": "EduWrites met en relation les étudiants avec des rédacteurs et correcteurs diplômés de haut niveau dans les matières qu'ils traitent. Chaque commande est confiée à un spécialiste, vérifiée avant la livraison et révisée gratuitement jusqu'à ce qu'elle corresponde à votre consigne.",
+    "missionTitle": "Notre mission",
+    "mission1": "Notre mission est simple : offrir à chaque étudiant le type de retours attentifs et d'aide experte à la rédaction qu'on ne reçoit d'ordinaire que d'un bon directeur de recherche. Cela signifie des travaux fondés sur de vraies sources, rédigés selon votre grille et livrés quand vous en avez besoin.",
+    "mission2": "Nous travaillons avec des lycéens et des étudiants en licence, master et doctorat en commerce, santé, droit, ingénierie, sciences et sciences humaines.",
+    "values": [
+      {
+        "title": "La matière d'abord",
+        "description": "Une étude de cas infirmière va à une infirmière, un travail d'économétrie à un économiste. Les rédacteurs n'acceptent que des travaux dans leur domaine d'études."
+      },
+      {
+        "title": "Honnêtes sur ce qui est faisable",
+        "description": "Si un délai ou une consigne n'est pas réaliste, nous vous le disons avant le paiement plutôt que de livrer un travail bâclé."
+      },
+      {
+        "title": "Original, à chaque fois",
+        "description": "Chaque travail est rédigé de A à Z pour votre consigne et vérifié contre le plagiat avant de vous parvenir."
+      },
+      {
+        "title": "Votre vie privée",
+        "description": "Nous ne partageons jamais votre nom, votre université ni votre travail. Les rédacteurs voient la consigne, pas votre identité."
+      }
+    ],
+    "writersEyebrow": "Nos rédacteurs",
+    "writersTitle": "Chaque rédacteur est sélectionné avant de recevoir une commande.",
+    "writersIntro": "Voici le parcours d'un rédacteur avant de rejoindre EduWrites, et ce qui le fait rester.",
+    "vetting": [
+      {
+        "title": "Vérification du diplôme",
+        "description": "Chaque rédacteur est titulaire d'un master ou d'un doctorat dans le domaine pour lequel il écrit."
+      },
+      {
+        "title": "Test de rédaction",
+        "description": "Un travail chronométré dans son domaine, noté par un rédacteur en chef senior sur l'argumentation, les sources et le style."
+      },
+      {
+        "title": "Test de citation",
+        "description": "APA, MLA, Harvard et Chicago, car un bon travail aux références négligées perd quand même des points."
+      },
+      {
+        "title": "Évaluation continue",
+        "description": "Notes et contrôles ponctuels sur chaque commande. Les rédacteurs dont la qualité baisse ne reçoivent plus de travail."
+      }
+    ],
+    "includesTitle": "Ce que comprend chaque commande",
+    "ctaTitle": "Prêts avant votre échéance.",
+    "ctaText": "Obtenez un prix en quelques secondes. Aucun paiement avant que nous ayons étudié votre consigne.",
+    "ctaStart": "Commencer une commande",
+    "ctaTalk": "Nous contacter"
+  },
+  "contact": {
+    "metaTitle": "Contact | EduWrites - Aide à la rédaction académique",
+    "metaDescription": "Contactez EduWrites pour une aide professionnelle à la rédaction académique. Notre équipe est disponible 24 h/24, 7 j/7 sur WhatsApp et par e-mail.",
+    "eyebrow": "Contact",
+    "title": "Des questions ? Nous sommes là, jour et nuit.",
+    "intro": "Posez vos questions sur un délai, un prix ou une commande en cours. Une vraie personne de notre équipe vous répondra.",
+    "whatsappNote": "Discussion en direct — le plus rapide pour toute question",
+    "email": "E-mail",
+    "emailNote": "Idéal pour les fichiers et les consignes détaillées",
+    "hours": "L'assistance est ouverte 24 h/24, 7 j/7.",
+    "chatTitle": "Discuter en direct",
+    "chatText": "Discutez sur WhatsApp avec une vraie personne de notre équipe. Envoyez votre question, votre délai ou votre consigne — fichiers compris — et nous répondons généralement en quelques minutes.",
+    "chatButton": "Discuter sur WhatsApp",
+    "faqTitle": "Questions fréquentes",
+    "faqs": [
+      {
+        "question": "En combien de temps répondez-vous ?",
+        "answer": "Les messages WhatsApp reçoivent généralement une réponse en quelques minutes. Les e-mails, en quelques heures, à toute heure du jour."
+      },
+      {
+        "question": "Puis-je parler directement à mon rédacteur ?",
+        "answer": "Envoyez-nous vos notes, fichiers ou demandes de modification sur WhatsApp et nous les transmettons directement à votre rédacteur."
+      },
+      {
+        "question": "Puis-je obtenir un devis avant de commander ?",
+        "answer": "Utilisez le calculateur de prix pour une estimation immédiate, ou envoyez-nous votre consigne et nous confirmerons le prix exact avant le paiement."
+      },
+      {
+        "question": "Et si je ne suis pas satisfait de mon travail ?",
+        "answer": "Les révisions sont gratuites jusqu'à ce que le travail corresponde à vos consignes initiales. Dites-nous simplement ce qu'il faut changer."
+      }
+    ],
+    "cta": "Obtenir un prix pour mon travail"
+  },
+  "auth": {
+    "shellTitle": "Vos travaux, entre les mains de personnes qui *sont passées par là.*",
+    "shellPoints": [
+      "Des rédacteurs titulaires d'un master ou d'un doctorat dans votre domaine",
+      "Rédigé de A à Z, vérifié contre le plagiat",
+      "Révisions gratuites jusqu'à ce que tout corresponde à votre consigne",
+      "Privé et confidentiel, toujours"
+    ],
+    "shellQuote": "« Mon rédacteur connaissait parfaitement mon domaine. Travailler sur l'article de recherche, c'était comme collaborer avec un collègue. »",
+    "shellQuoteBy": "David K., chercheur doctorant",
+    "google": "Continuer avec Google",
+    "or": "ou",
+    "oneMoreStep": "Encore une étape",
+    "welcomeBack": "Bon retour",
+    "verifyTitle": "Vérifiez votre e-mail",
+    "loginTitle": "Connexion à EduWrites",
+    "verifyLoginSubtitle": "Confirmez votre adresse e-mail pour terminer la connexion.",
+    "loginSubtitle": "Suivez vos commandes, voyez le temps restant pour chacune et téléchargez vos travaux terminés.",
+    "newHere": "Nouveau sur EduWrites ?",
+    "createAccount": "Créer un compte",
+    "email": "E-mail",
+    "emailPlaceholder": "vous@universite.fr",
+    "password": "Mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "loggingIn": "Connexion…",
+    "logIn": "Se connecter",
+    "forgot": "Mot de passe oublié ?",
+    "googleFailed": "La connexion avec Google n'a pas abouti. Veuillez réessayer.",
+    "googleUnavailable": "La connexion avec Google n'est pas encore disponible. Utilisez votre e-mail et votre mot de passe.",
+    "loginFailed": "Échec de la connexion",
+    "signupEyebrow": "Créer votre compte",
+    "signupTitle": "Rejoindre EduWrites",
+    "verifySignupSubtitle": "Confirmez votre adresse e-mail pour terminer la création de votre compte.",
+    "signupSubtitle": "Un seul compte pour toutes vos commandes, échéances et fichiers terminés.",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "verifyContinue": "Vérifier et continuer",
+    "fullName": "Nom complet",
+    "confirmPassword": "Confirmer le mot de passe",
+    "passwordHint": "Au moins 6 caractères.",
+    "agreeBefore": "En créant un compte, vous acceptez nos",
+    "agreeTerms": "conditions d'utilisation",
+    "agreeAnd": "et notre",
+    "agreePrivacy": "politique de confidentialité",
+    "creatingAccount": "Création du compte…",
+    "createAccountButton": "Créer mon compte",
+    "passwordShort": "Le mot de passe doit contenir au moins 6 caractères.",
+    "passwordMismatch": "Les mots de passe ne correspondent pas.",
+    "signupFailed": "Échec de l'inscription",
+    "codeSendFailed": "Impossible d'envoyer un nouveau code. Veuillez réessayer.",
+    "codeResent": "Nous avons envoyé un nouveau code à {email}.",
+    "codeWrong": "Ce code n'a pas fonctionné. Veuillez réessayer.",
+    "codeSentBefore": "Nous avons envoyé un code à 6 chiffres à",
+    "codeSentAfter": ". Saisissez-le ci-dessous pour vérifier votre e-mail. Pensez à regarder dans vos spams si vous ne le voyez pas.",
+    "codeLabel": "Code de vérification",
+    "checking": "Vérification…",
+    "verifyEmail": "Vérifier l'e-mail",
+    "didntGet": "Vous ne l'avez pas reçu ?",
+    "resendIn": "Nouveau code dans {n} s",
+    "resend": "Envoyer un nouveau code",
+    "accountHelp": "Aide au compte",
+    "forgotTitle": "Réinitialiser votre mot de passe",
+    "forgotSubtitle": "Saisissez l'e-mail utilisé lors de l'inscription et nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+    "remembered": "Ça vous revient ?",
+    "backToLogin": "Retour à la connexion",
+    "resetSentBefore": "Si un compte existe pour",
+    "resetSentAfter": ", nous lui avons envoyé un lien pour réinitialiser le mot de passe. Le lien est valable 60 minutes. Pensez à regarder dans vos spams si vous ne le voyez pas.",
+    "differentEmail": "Utiliser une autre adresse",
+    "sending": "Envoi…",
+    "sendResetLink": "Envoyer le lien",
+    "resetTitle": "Choisir un nouveau mot de passe",
+    "resetSubtitle": "Choisissez un mot de passe que vous n'utilisez nulle part ailleurs. Vous serez connecté immédiatement.",
+    "needNewLink": "Besoin d'un nouveau lien ?",
+    "sendAnother": "En envoyer un autre",
+    "linkIncomplete": "Ce lien est incomplet. Rouvrez le lien depuis l'e-mail ou demandez-en un nouveau.",
+    "saveNewPassword": "Enregistrer le nouveau mot de passe",
+    "adminCantOrder": "Ceci est un compte administrateur. Les administrateurs ne peuvent pas passer commande ; connectez-vous avec un compte étudiant.",
+    "modalVerifyTitle": "Vérifiez votre e-mail pour continuer",
+    "modalTitle": "Connectez-vous pour payer votre commande",
+    "modalVerifyText": "Les détails de votre commande sont enregistrés. Confirmez votre e-mail, puis nous passerons au paiement.",
+    "modalText": "Les détails de votre commande sont enregistrés — connectez-vous pour passer au paiement.",
+    "logInContinue": "Se connecter et continuer"
+  },
+  "profile": {
+    "inProgress": "En cours",
+    "completed": "Terminées",
+    "cancelled": "Annulées",
+    "all": "Toutes",
+    "totalSpent": "Total dépensé",
+    "days": "Jours",
+    "hours": "Heures",
+    "min": "Min",
+    "sec": "Sec",
+    "deadlineReached": "Échéance atteinte",
+    "timeLeft": "Temps restant",
+    "due": "À rendre le {date}",
+    "finishing": "Votre rédacteur termine — les fichiers apparaîtront ici très bientôt.",
+    "order": "Commande",
+    "yourFiles": "Vos fichiers",
+    "delivered": "Livré le {date}",
+    "download": "Télécharger",
+    "preparing": "Vos fichiers sont en préparation et apparaîtront ici très bientôt.",
+    "hi": "Bonjour, {name}",
+    "memberSince": "Membre depuis le {date}",
+    "newOrder": "Nouvelle commande",
+    "verifyText": "Confirmez votre adresse e-mail avant de passer commande, afin que nous puissions vous tenir informé.",
+    "verifyNow": "Vérifier maintenant",
+    "noCompleted": "Aucune commande terminée pour le moment.",
+    "noCancelled": "Aucune commande annulée.",
+    "noActive": "Aucune commande en cours.",
+    "noOrders": "Vous n'avez pas encore de commande.",
+    "placeOrder": "Passer commande",
+    "chatText": "Une question sur une commande, une révision ou vos fichiers ? Discutez avec notre équipe sur WhatsApp — nous répondons généralement en quelques minutes.",
+    "setPassword": "Définir un mot de passe",
+    "change": "Modifier",
+    "googleOnly": "Vous vous connectez avec Google. Vous pouvez aussi définir un mot de passe.",
+    "changeNote": "Le modifier vous déconnecte de vos autres appareils.",
+    "passwordChanged": "Mot de passe modifié.",
+    "passwordSet": "Mot de passe défini.",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "confirmNewPassword": "Confirmer le nouveau mot de passe",
+    "changePassword": "Modifier le mot de passe",
+    "hidePasswords": "Masquer les mots de passe",
+    "showPasswords": "Afficher les mots de passe",
+    "newPasswordShort": "Le nouveau mot de passe doit contenir au moins 6 caractères.",
+    "newPasswordMismatch": "Les nouveaux mots de passe ne correspondent pas.",
+    "changeFailed": "Impossible de modifier votre mot de passe. Veuillez réessayer."
+  },
+  "order": {
+    "loading": "Chargement du formulaire de commande…",
+    "steps": [
+      "Exigences",
+      "Détails du travail",
+      "Préférences"
+    ],
+    "errSubject": "Choisissez la matière de votre travail.",
+    "errDeadline": "Choisissez une échéance d'au moins 12 heures à partir de maintenant.",
+    "errTopic": "Indiquez un sujet, ou laissez le rédacteur en choisir un.",
+    "errInstructions": "Décrivez votre besoin en une ou deux phrases au minimum.",
+    "errTerms": "Veuillez accepter les conditions pour continuer.",
+    "fileTooBig": "Les fichiers doivent faire {n} Mo maximum.",
+    "connectionDropped": "Votre connexion a été interrompue pendant la commande. Vérifiez votre connexion internet et réessayez.",
+    "submitFailed": "Nous n'avons pas pu envoyer votre commande. Veuillez réessayer.",
+    "receivedTitle": "Commande reçue",
+    "receivedText": "Merci. Nous vous attribuons un rédacteur et vous avons envoyé une confirmation par e-mail.",
+    "orderNumber": "Numéro de commande",
+    "paper": "Travail",
+    "due": "À rendre le",
+    "estimatedTotal": "Total estimé",
+    "viewOrders": "Voir mes commandes",
+    "backHome": "Retour à l'accueil",
+    "requirementsTitle": "Exigences de la commande",
+    "typeOfOrder": "Type de commande",
+    "paperType": "Type de travail",
+    "subject": "Matière",
+    "selectSubject": "Sélectionnez votre matière",
+    "level": "Niveau d'études",
+    "language": "Langue",
+    "numberOfPages": "Nombre de pages",
+    "doubleSpaced": "Interligne double",
+    "singleSpaced": "Interligne simple",
+    "deadline": "Échéance",
+    "detailsTitle": "Détails du travail",
+    "topic": "Sujet",
+    "topicPlaceholder": "ex. L'impact des réseaux sociaux sur la santé mentale des adolescents",
+    "writersChoice": "Au choix du rédacteur",
+    "letWriterChoose": "Laisser le rédacteur choisir le sujet",
+    "instructions": "Consignes",
+    "instructionsPlaceholder": "Qu'attend votre enseignant ? Indiquez la question ou le sujet, la structure demandée, le style de citation, le nombre de sources et ce qu'il faut éviter.",
+    "references": "Nombre de références",
+    "fewerRefs": "Moins de références",
+    "moreRefs": "Plus de références",
+    "refsHint": "Laissez 0 pour que le rédacteur décide.",
+    "citation": "Style de citation",
+    "files": "Fichiers (facultatif)",
+    "uploadTitle": "Joignez votre grille d'évaluation, vos lectures ou vos notes",
+    "uploadHint": "PDF, Word, PowerPoint, Excel ou texte, jusqu'à {n} Mo",
+    "removeFile": "Supprimer le fichier",
+    "preferencesTitle": "Préférences de commande",
+    "preferencesIntro": "Choisissez qui rédige votre travail. Gardez notre meilleur expert disponible, ou passez à un rédacteur mieux noté.",
+    "tierAria": "Rédacteur",
+    "agreeBefore": "J'accepte les",
+    "back": "Retour",
+    "nextStep": "Étape suivante",
+    "processing": "Traitement…",
+    "proceedToPay": "Passer au paiement",
+    "summaryTitle": "Récapitulatif de la commande",
+    "writer": "Rédacteur : {tier}",
+    "price": "Prix",
+    "plagiarism": "Vérification anti-plagiat",
+    "formatting": "Mise en forme et références",
+    "revisions": "Révisions illimitées",
+    "free": "Gratuit",
+    "firstOrderDiscount": "Remise première commande ({n} %)",
+    "secureNote": "Paiement sécurisé à l'étape suivante. Nous confirmons chaque détail avant de commencer."
+  },
+  "legal": {
+    "englishOnly": "Cette page est affichée en anglais, qui est la version officielle et juridiquement contraignante.",
+    "updated": "Dernière mise à jour :",
+    "onThisPage": "Sur cette page",
+    "questions": "Des questions ?",
+    "questionsText": "Contactez-nous à tout moment, un membre de notre équipe vous aidera.",
+    "seeAlso": "Voir aussi nos"
+  },
+  "notFound": {
+    "eyebrow": "Erreur 404",
+    "title": "Page introuvable",
+    "text": "Désolé, nous n'avons pas trouvé cette page. Elle a peut-être été déplacée, ou le lien est incorrect.",
+    "home": "Retour à l'accueil",
+    "order": "Passer commande"
+  },
+  "api": {
+    "emailTaken": "Un compte existe déjà avec cet e-mail. Connectez-vous, ou réinitialisez votre mot de passe.",
+    "googleOnly": "Ce compte utilise la connexion Google. Continuez avec Google, ou utilisez « Mot de passe oublié » pour définir un mot de passe.",
+    "wrongLogin": "E-mail ou mot de passe incorrect.",
+    "currentPasswordWrong": "Votre mot de passe actuel est incorrect.",
+    "resetExpired": "Ce lien de réinitialisation a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
+    "codeWrong": "Ce code n'est pas correct. Vérifiez l'e-mail et réessayez.",
+    "codeExpired": "Ce code a expiré. Demandez un nouveau code et réessayez.",
+    "verifyFirst": "Veuillez vérifier votre e-mail avant de passer commande.",
+    "fileTooBig": "Les fichiers doivent faire {n} Mo maximum.",
+    "tooManyFiles": "Joignez au maximum 10 fichiers.",
+    "deadlinePast": "Veuillez choisir une échéance dans le futur.",
+    "waitSeconds": "Veuillez patienter {n} secondes avant de demander un nouveau code.",
+    "nameInvalid": "Veuillez saisir votre nom.",
+    "emailInvalid": "Veuillez saisir une adresse e-mail valide.",
+    "passwordShort": "Le mot de passe doit contenir au moins 6 caractères.",
+    "codeFormat": "Saisissez le code à 6 chiffres reçu par e-mail.",
+    "invalidInput": "Certaines informations sont manquantes ou invalides. Vérifiez et réessayez."
+  },
+  "email": {
+    "footer": "Vous recevez cet e-mail suite à une action sur votre compte EduWrites.",
+    "hi": "Bonjour {name},",
+    "codeSubject": "Votre code EduWrites : {code}",
+    "codeIntro": "Saisissez ce code pour vérifier votre adresse e-mail :",
+    "codeExpires": "Le code expire dans {n} minutes. Si vous n'avez pas créé de compte EduWrites, vous pouvez ignorer cet e-mail.",
+    "codeText": "Votre code de vérification EduWrites est {code}. Il expire dans {n} minutes.",
+    "resetSubject": "Réinitialisez votre mot de passe EduWrites",
+    "resetIntro": "Nous avons reçu une demande de réinitialisation de votre mot de passe. Cliquez sur le bouton ci-dessous pour en choisir un nouveau.",
+    "resetButton": "Réinitialiser le mot de passe",
+    "resetExpires": "Le lien expire dans {n} minutes et ne fonctionne qu'une fois. Si vous n'avez rien demandé, ignorez cet e-mail ; votre mot de passe reste inchangé.",
+    "changedSubject": "Votre mot de passe EduWrites a été modifié",
+    "changedIntro": "Le mot de passe de votre compte EduWrites vient d'être modifié, et vos autres appareils ont été déconnectés.",
+    "changedWarning": "Si ce n'était pas vous, réinitialisez immédiatement votre mot de passe via « Mot de passe oublié » sur la page de connexion, et contactez-nous sur WhatsApp.",
+    "rows": {
+      "order": "Commande",
+      "service": "Service",
+      "paper": "Travail",
+      "subject": "Matière",
+      "level": "Niveau",
+      "length": "Longueur",
+      "deadline": "Échéance",
+      "price": "Prix"
+    },
+    "receivedSubject": "Nous avons bien reçu votre commande {no}",
+    "receivedIntro": "Merci pour votre commande. Nous l'avons bien reçue et notre équipe s'en occupe. Vous recevrez un autre e-mail lorsqu'elle sera terminée.",
+    "viewOrder": "Voir ma commande",
+    "questions": "Des questions ? Écrivez-nous sur WhatsApp au {phone}.",
+    "completedSubject": "Votre commande {no} est terminée",
+    "completedIntro": "Bonne nouvelle : votre commande {no} est terminée.",
+    "filesReady": "Vos fichiers sont prêts à être téléchargés :",
+    "downloadFiles": "Télécharger mes fichiers",
+    "revisionsNote": "Besoin de modifications ? Les révisions sont gratuites. Écrivez-nous sur WhatsApp au {phone}.",
+    "cancelledSubject": "Votre commande {no} a été annulée",
+    "cancelledIntro": "Votre commande {no} a été annulée.",
+    "refundBefore": "Si vous avez déjà payé, tout remboursement suit notre",
+    "refundPolicy": "politique d'annulation",
+    "refundAfter": ", et notre équipe vous contactera à ce sujet.",
+    "viewOrders": "Voir mes commandes",
+    "cancelledNote": "Vous ne vous y attendiez pas, ou souhaitez repasser commande ? Écrivez-nous sur WhatsApp au {phone}."
+  }
+};
+
+export default fr;

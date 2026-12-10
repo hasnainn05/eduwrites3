@@ -9,12 +9,11 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           "/admin",
           "/api/",
-          "/profile",
-          "/orders",
-          "/login",
-          "/signup",
-          "/forgot-password",
-          "/reset-password",
+          // Account pages, in English (no prefix) and in every other language.
+          ...["/profile", "/orders", "/login", "/signup", "/forgot-password", "/reset-password"].flatMap((p) => [
+            p,
+            `/*${p}`,
+          ]),
         ],
       },
     ],

@@ -1,13 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { appUrl } from "@/lib/email";
 import { safeNextPath } from "@/lib/safeNext";
+import { localePath, splitLocale } from "@/lib/i18n/config";
 
 const STATE_COOKIE = "g_state";
 
 /** Start "Continue with Google". `?next=/order` is where to land afterwards. */
 export async function GET(req: NextRequest) {
   const clientId = process.env.GOOGLE_CLIENT_ID;
-  if (!clientId) return NextResponse.redirect(new URL("/login?error=google_unavailable", req.url));
+  if (!clientId) {
+    const { lang } = splitLocale(safeNextPath(req.nextUrl.searchParams.get("next")));
+    return NextResponse.redirect(new URL(`${localePath(lang, "/login")}?error=google_unavailable`, req.url));
+  }
 
   const state = crypto.randomUUID();
   const next = safeNextPath(req.nextUrl.searchParams.get("next"));

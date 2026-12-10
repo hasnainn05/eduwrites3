@@ -192,13 +192,13 @@ export default function Header() {
           )}
           <Link
             href={href("/order")}
-            className="hidden rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-ink-soft sm:inline-flex"
+            className="hidden whitespace-nowrap rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-ink-soft sm:inline-flex"
           >
             {t.nav.orderNow}
           </Link>
           <Link
             href={href("/order")}
-            className="inline-flex rounded-md bg-[#ff6d1b] px-3 py-2 text-sm font-semibold text-white hover:bg-[#f05f0e] sm:hidden"
+            className="inline-flex whitespace-nowrap rounded-md bg-[#ff6d1b] px-3 py-2 text-sm font-semibold text-white hover:bg-[#f05f0e] sm:hidden"
           >
             {t.nav.orderNow}
           </Link>

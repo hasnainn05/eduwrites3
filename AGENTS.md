@@ -28,6 +28,7 @@ lib/                 server and shared logic
   users.ts orders.ts writers.ts pricingStore.ts   data access
   orderPricing.ts    price calculation (shared by the calculator and the server)
   email.ts orderEmails.ts   emails via Resend
+  i18n/              languages: config, dictionaries (en.ts is the source text)
 validators/          zod schemas
 types/               minimal Cloudflare binding types
 ```
@@ -40,6 +41,12 @@ types/               minimal Cloudflare binding types
   an old one.
 - Admin-only APIs call `requireAdmin()`; super-admin-only actions also check
   `isSuperAdmin()`.
+- The website is in 7 languages (en at the root, /fr /de /es /it /pt /nl).
+  Pages live in `app/[lang]`; `middleware.ts` maps unprefixed paths to English.
+  New text goes in `lib/i18n/dictionaries/en.ts` and in every other
+  dictionary (TypeScript fails if one is missing). The admin panel, the team
+  emails and stored order values stay English. Terms/Privacy text is English
+  only, with a translated note.
 - This repository is public: never commit secrets. Secrets live in the
   Cloudflare dashboard.
 

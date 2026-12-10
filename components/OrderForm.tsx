@@ -23,7 +23,6 @@ import {
   MAX_PAGES,
   ORDER_TYPES,
   PAPER_TYPES,
-  groupedPaperTypes,
   POPULAR_PAPER_TYPES,
   POPULAR_SUBJECTS,
   SUBJECTS,
@@ -200,7 +199,6 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   const o = t.order;
   const paperType = findPaperType(form.type, form.paper);
   const typeLabel = ORDER_TYPES.find((t) => t.value === form.type)?.label ?? "";
-  const levelLabel = LEVELS.find((l) => l.value === form.level)?.label ?? "";
   const hoursLeft = form.deadlineAt
     ? (new Date(form.deadlineAt).getTime() - Date.now()) / 3600_000
     : DEADLINES[1].hours;
@@ -364,7 +362,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
       }
       setSubmitted({
         id: String(order?._id || "")
-          .slice(-8)
+          .slice(-6)
           .toUpperCase(),
       });
       topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });

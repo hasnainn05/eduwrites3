@@ -1,0 +1,981 @@
+// English: the source text. Other languages copy this shape (type Dict).
+const en = {
+  "meta": {
+    "homeTitle": "Academic Writing Services for Every Subject & Level | EduWrites",
+    "homeDescription": "EduWrites is an academic writing service providing custom essays, assignments, research papers, theses and dissertations by master's- and PhD-qualified experts — original, fully cited, plagiarism-free and delivered on time, with unlimited revisions.",
+    "loginTitle": "Log in | EduWrites",
+    "loginDescription": "Log in to your EduWrites account to track your orders and download your finished papers.",
+    "signupTitle": "Create your account | EduWrites",
+    "signupDescription": "Create your EduWrites account in seconds to place orders and track your academic projects 24/7.",
+    "forgotTitle": "Forgot password | EduWrites",
+    "resetTitle": "Reset password | EduWrites",
+    "orderTitle": "Place an Order | EduWrites",
+    "orderDescription": "Place your academic writing order in 3 simple steps and see your price instantly.",
+    "profileTitle": "My account | EduWrites",
+    "profileDescription": "Track orders in progress and download your completed papers.",
+    "termsTitle": "Terms of Service | EduWrites",
+    "termsDescription": "EduWrites Terms of Service: ordering and pricing, writer preferences, delivery, free revisions, our 100% human-written guarantee, and cancellation refunds (90% within 3 days, 50% after).",
+    "privacyTitle": "Privacy Policy | EduWrites",
+    "privacyDescription": "EduWrites Privacy Policy: what personal data we collect for your account and orders, why, who we share it with, the one essential cookie we use, and your rights. We never sell your data.",
+    "notFoundTitle": "Page not found | EduWrites"
+  },
+  "nav": {
+    "services": "Services",
+    "howItWorks": "How it works",
+    "reviews": "Reviews",
+    "about": "About",
+    "contact": "Contact",
+    "editingAny": "Editing & proofreading for any paper",
+    "editing": "Editing & proofreading",
+    "myProfile": "My profile",
+    "signingOut": "Signing out…",
+    "signOut": "Sign out",
+    "logIn": "Log in",
+    "orderNow": "Order now",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "homeAria": "EduWrites home",
+    "main": "Main",
+    "mobile": "Mobile",
+    "language": "Language"
+  },
+  "common": {
+    "tryAgain": "Something went wrong. Please try again.",
+    "close": "Close",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "whatsappHelp": "Contact us on WhatsApp for live chat",
+    "whatsappQuestion": "Hi EduWrites, I have a question.",
+    "whatsappOrder": "Hi EduWrites, I have a question about my order.",
+    "liveChat": "Contact for live chat",
+    "liveChatAria": "Contact us on WhatsApp for live chat"
+  },
+  "footer": {
+    "about": "About us",
+    "pricing": "Pricing",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "tagline": "Academic writing and editing by subject specialists, trusted by more than 50,000 students.",
+    "moreServices": "More services",
+    "company": "Company",
+    "rights": "All rights reserved."
+  },
+  "home": {
+    "eyebrow": "Academic writing services for every subject and level",
+    "title": "Academic writing services *for every subject and level.*",
+    "intro": "EduWrites is an academic writing service offering essays, assignments, research papers, theses and dissertations — written from scratch by master's- and PhD-qualified experts, cited in any style, plagiarism-free and delivered on time.",
+    "humanTitle": "100% Human-Written. Guaranteed.",
+    "humanText": "No AI-generated content — every paper is written by a real expert.",
+    "startOrder": "Start your order",
+    "whatsappCta": "Message us on WhatsApp",
+    "whatsappMessage": "Hi, I'm interested in EduWrites services",
+    "stats": [
+      {
+        "value": "50,000+",
+        "label": "students helped"
+      },
+      {
+        "value": "4.9 / 5",
+        "label": "from 15,000+ reviews"
+      },
+      {
+        "value": "98%",
+        "label": "satisfaction rate"
+      }
+    ],
+    "citationAria": "Citation styles we write in",
+    "citationLabel": "Every citation style:",
+    "servicesEyebrow": "Our services",
+    "servicesTitle": "Support for every kind of academic paper",
+    "servicesIntro": "Each order goes to a writer who has studied your subject at your level or above. Thesis and dissertation orders can be the full document or any single chapter.",
+    "editingCard": "Editing & proofreading",
+    "howEyebrow": "How it works",
+    "howTitle": "From brief to finished paper in three steps",
+    "steps": [
+      {
+        "title": "Send your brief",
+        "description": "Tell us the topic, length and deadline, and upload your rubric, readings or tutor notes."
+      },
+      {
+        "title": "Meet your writer",
+        "description": "We match a specialist in your field. You can message them directly while they work."
+      },
+      {
+        "title": "Review and approve",
+        "description": "Get your paper before the deadline and request revisions free of charge until it's right."
+      }
+    ],
+    "whyEyebrow": "Why EduWrites",
+    "whyTitle": "What we promise on every order",
+    "whyIntro": "Expertise you can trust, and a service that keeps its word.",
+    "guarantees": [
+      {
+        "title": "Qualified writers",
+        "description": "Every writer holds a master's or PhD and writes only in their own field."
+      },
+      {
+        "title": "Original work",
+        "description": "Written from scratch and checked with plagiarism software before delivery."
+      },
+      {
+        "title": "On-time delivery",
+        "description": "Deadlines from 24 hours to several weeks, and we deliver before yours."
+      },
+      {
+        "title": "Unlimited revisions",
+        "description": "Ask for changes until the paper matches your brief, at no extra cost."
+      },
+      {
+        "title": "Strict confidentiality",
+        "description": "Your details and your paper are never shared with anyone, including your writer."
+      },
+      {
+        "title": "Support around the clock",
+        "description": "Chat with us live on WhatsApp, or email us, at any hour, any day."
+      }
+    ],
+    "expertiseEyebrow": "Expertise",
+    "expertiseTitle": "Every level, every discipline",
+    "expertiseIntro": "From a high-school essay to a doctoral dissertation, there is a writer on our team who has done the same work.",
+    "levelsTitle": "Academic levels",
+    "levels": [
+      "High school",
+      "Undergraduate",
+      "Master's",
+      "PhD",
+      "Professional"
+    ],
+    "fieldsTitle": "Fields of study",
+    "fields": [
+      "Computer Science & IT",
+      "Business & Finance",
+      "Engineering",
+      "Medicine & Healthcare",
+      "Law & Legal Studies",
+      "Psychology & Social Sciences",
+      "Environmental Science",
+      "Humanities & Literature",
+      "Arts & Design"
+    ],
+    "fieldMissing": "Don't see your field?",
+    "fieldMissingLink": "Ask us",
+    "fieldMissingAfter": "We very likely cover it.",
+    "languagesTitle": "Languages",
+    "languages": [
+      "English (US)",
+      "English (UK)",
+      "French",
+      "German",
+      "Spanish",
+      "Italian",
+      "Portuguese",
+      "Dutch"
+    ],
+    "writersEyebrow": "Our top 10 writers",
+    "writersTitle": "Meet our top 10 writers",
+    "writersIntro": "Every one holds a PhD and works as an active researcher. Together they cover every major field we write in — from computer science, engineering and business to medicine, nursing, law and psychology.",
+    "writerStats": [
+      {
+        "label": "PhD-qualified",
+        "value": "100%"
+      },
+      {
+        "label": "Years of experience",
+        "value": "10+"
+      },
+      {
+        "label": "Success rate",
+        "value": "98%"
+      }
+    ],
+    "writers": [
+      {
+        "degree": "PhD, Computer Science",
+        "bio": "Former university lecturer who has published on machine learning; writes clear, well-tested technical papers and code-heavy reports.",
+        "subjects": [
+          "Computer Science",
+          "IT & Technology",
+          "Data Science"
+        ]
+      },
+      {
+        "degree": "PhD, Business Administration",
+        "bio": "Strategy consultant and MBA tutor who turns case studies and business plans into sharp, evidence-based arguments.",
+        "subjects": [
+          "Business",
+          "Management",
+          "Marketing"
+        ]
+      },
+      {
+        "degree": "PhD, Finance & Economics",
+        "bio": "Researcher in financial markets, at home with econometrics, financial modelling and data-driven dissertations.",
+        "subjects": [
+          "Finance",
+          "Economics",
+          "Accounting",
+          "Statistics"
+        ]
+      },
+      {
+        "degree": "PhD, Mechanical Engineering",
+        "bio": "Chartered engineer and published researcher who writes rigorous lab reports, design projects and engineering theses.",
+        "subjects": [
+          "Engineering",
+          "Mathematics",
+          "Physics"
+        ]
+      },
+      {
+        "degree": "PhD, Nursing & Public Health",
+        "bio": "Registered nurse turned public-health researcher; writes care plans, reflective essays and evidence-based nursing papers.",
+        "subjects": [
+          "Nursing",
+          "Medicine & Healthcare",
+          "Public Health"
+        ]
+      },
+      {
+        "degree": "PhD, Law",
+        "bio": "Legal scholar who writes precise case analyses, problem questions and law dissertations cited in OSCOLA.",
+        "subjects": [
+          "Law",
+          "Legal Studies",
+          "Criminology"
+        ]
+      },
+      {
+        "degree": "PhD, Clinical Psychology",
+        "bio": "Clinical psychologist and researcher skilled in literature reviews, research methods and APA-perfect papers.",
+        "subjects": [
+          "Psychology",
+          "Sociology",
+          "Social Work"
+        ]
+      },
+      {
+        "degree": "PhD, Environmental Science",
+        "bio": "Environmental scientist who has worked on field research projects; strong on lab data, sustainability and policy.",
+        "subjects": [
+          "Environmental Science",
+          "Chemistry",
+          "Geography",
+          "Agriculture"
+        ]
+      },
+      {
+        "degree": "PhD, Biomedical Sciences",
+        "bio": "Biomedical researcher with lab and clinical-trial experience; writes precise medical, pharmacology and life-science papers.",
+        "subjects": [
+          "Medicine",
+          "Pharmacology",
+          "Biology",
+          "Biochemistry"
+        ]
+      },
+      {
+        "degree": "PhD, Political Science",
+        "bio": "Political scientist and education researcher who writes well-argued essays on policy, international relations and history.",
+        "subjects": [
+          "Political Science",
+          "International Relations",
+          "History",
+          "Education"
+        ]
+      }
+    ],
+    "ordersCount": "{n} orders",
+    "verifiedPhd": "Verified PhD",
+    "reviewsEyebrow": "Reviews",
+    "reviewsTitle": "What students say about us",
+    "ratingFrom": "from 15,000+ reviews",
+    "reviews": [
+      {
+        "role": "Master's student",
+        "paper": "Dissertation",
+        "content": "The dissertation support was exceptional. My writer understood the academic standards my department expects and the structure finally made sense."
+      },
+      {
+        "role": "Graduate student",
+        "paper": "Thesis",
+        "content": "Outstanding thesis help. The team understood my research question immediately and the literature review was thorough and well cited."
+      },
+      {
+        "role": "College student",
+        "paper": "Essay",
+        "content": "Quick turnaround, professional quality and a support team that actually replies. It helped me keep my GPA up during a hard semester."
+      },
+      {
+        "role": "PhD researcher",
+        "paper": "Research paper",
+        "content": "My writer clearly knew my field. Working with them on the research paper felt like collaborating with a colleague."
+      },
+      {
+        "role": "Undergraduate student",
+        "paper": "Assignment",
+        "content": "I was drowning in deadlines and they turned my assignment around in two days. Clear structure and exactly what the brief asked for."
+      },
+      {
+        "role": "Master's student",
+        "paper": "Case study",
+        "content": "The case study analysis was sharp and well referenced. My professor singled it out as one of the strongest in the cohort."
+      },
+      {
+        "role": "College student",
+        "paper": "Essay",
+        "content": "Really solid essay and a fair price. Needed one small revision and the team sorted it the same day without any fuss."
+      },
+      {
+        "role": "PhD candidate",
+        "paper": "Literature review",
+        "content": "The literature review saved me weeks. Sources were current, relevant and synthesised far better than my own first draft."
+      },
+      {
+        "role": "Graduate student",
+        "paper": "Dissertation",
+        "content": "Supportive from the proposal right through to the final chapter. The methodology section finally held together properly."
+      },
+      {
+        "role": "Undergraduate student",
+        "paper": "Report",
+        "content": "Professional lab report with every section where it should be. The data analysis was explained so clearly I actually learned from it."
+      },
+      {
+        "role": "Master's student",
+        "paper": "Thesis",
+        "content": "My thesis writer was patient with every round of feedback. The argument is tighter now than I could ever have made it alone."
+      },
+      {
+        "role": "College student",
+        "paper": "Essay",
+        "content": "Good writing, delivered ahead of the deadline. Communication through the dashboard was quick and easy the whole way."
+      },
+      {
+        "role": "PhD researcher",
+        "paper": "Research paper",
+        "content": "They handled a complex quantitative paper with real confidence. The results were presented clearly and the citations were spot on."
+      },
+      {
+        "role": "Undergraduate student",
+        "paper": "Assignment",
+        "content": "Fair pricing, no hidden fees and a writer who actually read my instructions. I've already placed my second order."
+      },
+      {
+        "role": "Master's student",
+        "paper": "Proofreading",
+        "content": "Flawless proofreading. They caught inconsistencies I'd missed for weeks and kept my voice intact throughout."
+      },
+      {
+        "role": "PhD candidate",
+        "paper": "Research proposal",
+        "content": "My research proposal was accepted on the first submission. The framing of the research gap was exactly what my committee wanted to see."
+      }
+    ],
+    "faqEyebrow": "Questions",
+    "faqTitle": "Frequently asked questions",
+    "faqMore": "Something else on your mind?",
+    "faqContact": "Contact our support team",
+    "faqs": [
+      {
+        "question": "Is your work plagiarism-free?",
+        "answer": "Yes. Every paper is written from scratch by your writer and checked with plagiarism detection software before delivery."
+      },
+      {
+        "question": "How long does it take to complete an order?",
+        "answer": "Deadlines range from 24 hours to several weeks depending on length and complexity. Rush orders are available for urgent submissions."
+      },
+      {
+        "question": "Can I request revisions?",
+        "answer": "Yes. Revisions are unlimited and free until the paper matches your original instructions."
+      },
+      {
+        "question": "How do you keep my order confidential?",
+        "answer": "Your personal information and order details are kept strictly confidential and are never shared with anyone."
+      },
+      {
+        "question": "What payment methods do you accept?",
+        "answer": "We accept major credit and debit cards and secure online payment platforms. All transactions are encrypted."
+      },
+      {
+        "question": "Can you write in different citation styles?",
+        "answer": "Yes. Our writers work in APA, MLA, Chicago, Harvard and other styles. Tell us which one when you order."
+      }
+    ],
+    "ctaTitle": "Ready when your deadline is.",
+    "ctaText": "Tell us what you need and get matched with a writer in your field today.",
+    "ctaTalk": "Talk to us first",
+    "breadcrumbHome": "Home",
+    "starsAria": "{n} out of 5 stars",
+    "moreReviews": "See more reviews"
+  },
+  "services": {
+    "essay": {
+      "name": "Essay",
+      "h1": "Essay writing service",
+      "intro": "Our essay writing service delivers original, plagiarism-free argumentative, analytical and reflective essays written from scratch by subject-expert writers — structured to your rubric, cited in any style and delivered on time.",
+      "metaTitle": "Essay writing service by Subject Experts | EduWrites"
+    },
+    "assignment": {
+      "name": "Assignment",
+      "h1": "Assignment writing service",
+      "intro": "Our assignment writing service answers any assignment point by point against your brief and marking criteria, written by a specialist in your subject — original, fully referenced and delivered before your deadline.",
+      "metaTitle": "Assignment writing service by Subject Experts | EduWrites"
+    },
+    "research-proposal": {
+      "name": "Research proposal",
+      "h1": "Research proposal writing",
+      "intro": "Our research proposal writing service delivers proposals with a clear problem statement, aims, methodology and timeline — written by academic experts and ready for your supervisor, ethics board or funding panel.",
+      "metaTitle": "Research proposal writing by Subject Experts | EduWrites"
+    },
+    "report": {
+      "name": "Report",
+      "h1": "Report writing service",
+      "intro": "Our report writing service produces business, technical and academic reports with an executive summary, clear findings and practical recommendations — formatted exactly to your brief and delivered on time.",
+      "metaTitle": "Report writing service by Subject Experts | EduWrites"
+    },
+    "research": {
+      "name": "Research paper",
+      "h1": "Research paper writing service",
+      "intro": "Our research paper writing service delivers papers built on peer-reviewed sources, with a focused research question, rigorous analysis and accurate citations in APA, MLA, Harvard or Chicago — original and plagiarism-free.",
+      "metaTitle": "Research paper writing service by Subject Experts | EduWrites"
+    },
+    "research-publication": {
+      "name": "Research paper for publication",
+      "h1": "Research paper writing for journal publication",
+      "intro": "Our journal publication service prepares peer-review-ready manuscripts written to your target journal's author guidelines — a sharp contribution, publication-standard structure and expert help responding to reviewers.",
+      "metaTitle": "Research paper writing for journal publication by Subject Experts | EduWrites"
+    },
+    "case-study": {
+      "name": "Case study",
+      "h1": "Case study writing",
+      "intro": "Our case study writing service delivers business, nursing, law and psychology case studies that pinpoint the real issues, apply the right frameworks and argue clear, evidence-based recommendations.",
+      "metaTitle": "Case study writing by Subject Experts | EduWrites"
+    },
+    "literature-review": {
+      "name": "Literature review",
+      "h1": "Literature review writing",
+      "intro": "Our literature review writing service maps the existing research, compares findings and identifies the gap your study will fill — delivered as a systematic or narrative review with full, accurate referencing.",
+      "metaTitle": "Literature review writing by Subject Experts | EduWrites"
+    },
+    "thesis": {
+      "name": "Thesis",
+      "h1": "Thesis writing service",
+      "intro": "Our thesis writing service delivers full theses or single chapters, from introduction to conclusion, written by a specialist in your field to your university's guidelines — with drafts along the way for your supervisor's feedback.",
+      "metaTitle": "Thesis writing service by Subject Experts | EduWrites"
+    },
+    "dissertation": {
+      "name": "Dissertation",
+      "h1": "Dissertation writing service",
+      "intro": "Our dissertation writing service delivers complete dissertations or individual chapters, from introduction to conclusion, written to your university's guidelines with sound methodology and accurate referencing throughout.",
+      "metaTitle": "Dissertation writing service by Subject Experts | EduWrites"
+    },
+    "article": {
+      "name": "Article",
+      "h1": "Article writing service",
+      "intro": "Our article writing service delivers well-researched academic and professional articles — from opinion pieces to review articles — written in a clear, publication-ready voice for your target journal, magazine or blog.",
+      "metaTitle": "Article writing service by Subject Experts | EduWrites"
+    }
+  },
+  "calculator": {
+    "typeAria": "Type of order",
+    "title": "Place an order",
+    "paper": "Type of paper",
+    "pages": "Pages",
+    "fewerPages": "Fewer pages",
+    "morePages": "More pages",
+    "words": "{n} words",
+    "spacing": "Line spacing",
+    "double": "Double line",
+    "doubleHint": "Double line spacing — like 2.0 line spacing in MS Word. About 275 words per page.",
+    "single": "Single line",
+    "singleHint": "Single line spacing — like 1.0 line spacing in MS Word. About 550 words per page.",
+    "level": "Academic level",
+    "language": "Language",
+    "deadline": "Deadline",
+    "firstOrder": "{n}% off your first order",
+    "estimate": "Estimated price",
+    "perPageSingle": "{n} {pages} × {price} per single-spaced page",
+    "perPageDouble": "{n} {pages} × {price} per double-spaced page",
+    "page": "page",
+    "pagesWord": "pages",
+    "proceed": "Proceed"
+  },
+  "options": {
+    "orderTypes": {
+      "writing": "Writing",
+      "editing": "Editing & Proofreading"
+    },
+    "papers": {
+      "essay": "Essay",
+      "assignment": "Assignment",
+      "research-proposal": "Research proposal",
+      "report": "Report",
+      "research-paper": "Research paper",
+      "research-publication": "Research paper for publication",
+      "case-study": "Case study",
+      "literature-review": "Literature review",
+      "article": "Article",
+      "thesis": "Thesis (full)",
+      "dissertation": "Dissertation (full)",
+      "other": "Other"
+    },
+    "chapters": {
+      "introduction": "Introduction",
+      "literature-review": "Literature review",
+      "methodology": "Methodology",
+      "results": "Results",
+      "discussion": "Discussion",
+      "conclusion": "Conclusion"
+    },
+    "thesis": "Thesis",
+    "dissertation": "Dissertation",
+    "chapterLabel": "{doc}: {chapter}",
+    "chaptersGroup": "{doc} chapters",
+    "levels": {
+      "high-school": "High school",
+      "undergraduate": "Undergraduate",
+      "masters": "Master's",
+      "phd": "PhD"
+    },
+    "languages": {
+      "english": "English",
+      "french": "French",
+      "german": "German",
+      "spanish": "Spanish",
+      "italian": "Italian",
+      "portuguese": "Portuguese",
+      "dutch": "Dutch",
+      "other": "Other"
+    },
+    "deadlines": {
+      "14d": "14 days",
+      "7d": "7 days",
+      "3d": "3 days",
+      "48h": "48 hours",
+      "24h": "24 hours"
+    },
+    "citation": {
+      "any": "Not sure / writer decides",
+      "apa": "APA",
+      "mla": "MLA",
+      "harvard": "Harvard",
+      "chicago": "Chicago / Turabian",
+      "vancouver": "Vancouver",
+      "ieee": "IEEE",
+      "oscola": "OSCOLA",
+      "other": "Other"
+    },
+    "tiers": {
+      "standard": {
+        "label": "Best available",
+        "badge": "Same price",
+        "note": "The next qualified expert in your subject picks up your order."
+      },
+      "premium": {
+        "label": "Premium",
+        "badge": "+30%",
+        "note": "A highly rated writer with strong reviews in your field."
+      },
+      "top": {
+        "label": "Top 10",
+        "badge": "+50%",
+        "note": "One of our top-ranked writers, hand-picked for your order."
+      }
+    },
+    "subjects": {
+      "Business & Management": "Business & Management",
+      "Nursing & Healthcare": "Nursing & Healthcare",
+      "Law": "Law",
+      "Education": "Education",
+      "Psychology": "Psychology",
+      "Sociology": "Sociology",
+      "Economics": "Economics",
+      "Finance & Accounting": "Finance & Accounting",
+      "Marketing": "Marketing",
+      "Computer Science & IT": "Computer Science & IT",
+      "Engineering": "Engineering",
+      "Biology": "Biology",
+      "Chemistry": "Chemistry",
+      "Environmental Science": "Environmental Science",
+      "History": "History",
+      "Political Science": "Political Science",
+      "Philosophy": "Philosophy",
+      "English & Literature": "English & Literature",
+      "Arts & Design": "Arts & Design",
+      "Other": "Other"
+    }
+  },
+  "about": {
+    "metaTitle": "About Us | EduWrites - Professional Academic Writers",
+    "metaDescription": "Learn about EduWrites' mission to provide professional academic writing services. Trusted by 50,000+ students with a 98% satisfaction rate.",
+    "eyebrow": "About EduWrites",
+    "title": "Academic help, run by *academics.*",
+    "intro": "EduWrites connects students with writers and editors who hold advanced degrees in the subjects they write about. Every order is matched to a specialist, checked before delivery and revised free until it fits your brief.",
+    "missionTitle": "What we're here to do",
+    "mission1": "Our mission is simple: give every student access to the kind of careful, expert feedback and writing support that usually only comes from a good supervisor. That means papers built on real sources, written to your rubric, and delivered when you need them.",
+    "mission2": "We work with high school, undergraduate, master's and PhD students across business, healthcare, law, engineering, the sciences and the humanities.",
+    "values": [
+      {
+        "title": "Subject first",
+        "description": "A nursing case study goes to a nurse, an econometrics paper to an economist. Writers only take work in the field they studied."
+      },
+      {
+        "title": "Honest about scope",
+        "description": "If a deadline or brief isn't realistic, we tell you before you pay rather than delivering something rushed."
+      },
+      {
+        "title": "Original, every time",
+        "description": "Every paper is written from scratch for your brief and checked for plagiarism before it reaches you."
+      },
+      {
+        "title": "Your privacy",
+        "description": "We never share your name, university or paper. Writers see the brief, not who you are."
+      }
+    ],
+    "writersEyebrow": "Our writers",
+    "writersTitle": "Every writer is vetted before they see an order.",
+    "writersIntro": "Here is what a writer goes through before joining EduWrites, and what keeps them here.",
+    "vetting": [
+      {
+        "title": "Degree check",
+        "description": "Every writer holds a master's or PhD in the field they write for."
+      },
+      {
+        "title": "Writing test",
+        "description": "A timed paper in their own field, graded by a senior editor for argument, sources and style."
+      },
+      {
+        "title": "Citation test",
+        "description": "APA, MLA, Harvard and Chicago, because a strong paper with sloppy references still loses marks."
+      },
+      {
+        "title": "Ongoing review",
+        "description": "Ratings and editor spot-checks on every order. Writers who slip stop receiving work."
+      }
+    ],
+    "includesTitle": "What every order includes",
+    "ctaTitle": "Ready when your deadline is.",
+    "ctaText": "Get a price in seconds. No payment until we've reviewed your brief.",
+    "ctaStart": "Start an order",
+    "ctaTalk": "Talk to us"
+  },
+  "contact": {
+    "metaTitle": "Contact Us | EduWrites - Get Academic Writing Help",
+    "metaDescription": "Contact EduWrites for professional academic writing help. Our support team is available 24/7 on WhatsApp and email.",
+    "eyebrow": "Contact us",
+    "title": "Questions? We're here, day and night.",
+    "intro": "Ask about a deadline, a price or an order in progress. A real person from our support team will answer.",
+    "whatsappNote": "Live chat — fastest for any question",
+    "email": "Email",
+    "emailNote": "Best for files and detailed briefs",
+    "hours": "Support is open 24 hours a day, 7 days a week.",
+    "chatTitle": "Contact for live chat",
+    "chatText": "Chat with a real person from our support team on WhatsApp. Send your question, deadline or brief — files too — and we usually reply within minutes.",
+    "chatButton": "Chat on WhatsApp",
+    "faqTitle": "Common questions",
+    "faqs": [
+      {
+        "question": "How quickly will you reply?",
+        "answer": "WhatsApp messages are usually answered within minutes. Emails get a reply within a few hours, at any time of day."
+      },
+      {
+        "question": "Can I talk to my writer directly?",
+        "answer": "Send your notes, files or change requests to us on WhatsApp and we pass them straight to your writer."
+      },
+      {
+        "question": "Can I get a quote before ordering?",
+        "answer": "Use the price calculator for an instant estimate, or send us your brief and we'll confirm the exact price before you pay."
+      },
+      {
+        "question": "What if I'm not happy with my paper?",
+        "answer": "Revisions are free until the paper matches your original instructions. Just tell us what needs to change."
+      }
+    ],
+    "cta": "Get a price for your paper"
+  },
+  "auth": {
+    "shellTitle": "Your coursework, in the hands of people who have *done it before.*",
+    "shellPoints": [
+      "Writers with a master's or PhD in your field",
+      "Written from scratch, checked for plagiarism",
+      "Free revisions until it matches your brief",
+      "Private and confidential, always"
+    ],
+    "shellQuote": "“My writer clearly knew my field. Working on the research paper felt like collaborating with a colleague.”",
+    "shellQuoteBy": "David K., PhD researcher",
+    "google": "Continue with Google",
+    "or": "or",
+    "oneMoreStep": "One more step",
+    "welcomeBack": "Welcome back",
+    "verifyTitle": "Verify your email",
+    "loginTitle": "Log in to EduWrites",
+    "verifyLoginSubtitle": "Confirm it's your email address to finish logging in.",
+    "loginSubtitle": "Track your orders, see time left on each one and download finished papers.",
+    "newHere": "New to EduWrites?",
+    "createAccount": "Create an account",
+    "email": "Email",
+    "emailPlaceholder": "you@university.edu",
+    "password": "Password",
+    "hidePassword": "Hide password",
+    "showPassword": "Show password",
+    "loggingIn": "Logging in…",
+    "logIn": "Log in",
+    "forgot": "Forgot your password?",
+    "googleFailed": "Google sign-in didn't complete. Please try again.",
+    "googleUnavailable": "Google sign-in isn't available yet. Please use your email and password.",
+    "loginFailed": "Login failed",
+    "signupEyebrow": "Create your account",
+    "signupTitle": "Join EduWrites",
+    "verifySignupSubtitle": "Confirm it's your email address to finish creating your account.",
+    "signupSubtitle": "One account for all your orders, deadlines and finished files.",
+    "haveAccount": "Already have an account?",
+    "verifyContinue": "Verify & continue",
+    "fullName": "Full name",
+    "confirmPassword": "Confirm password",
+    "passwordHint": "At least 6 characters.",
+    "agreeBefore": "By creating an account, you agree to our",
+    "agreeTerms": "terms of service",
+    "agreeAnd": "and",
+    "agreePrivacy": "privacy policy",
+    "creatingAccount": "Creating account…",
+    "createAccountButton": "Create account",
+    "passwordShort": "Password must be at least 6 characters.",
+    "passwordMismatch": "Passwords do not match.",
+    "signupFailed": "Signup failed",
+    "codeSendFailed": "We couldn't send a new code. Please try again.",
+    "codeResent": "We sent a new code to {email}.",
+    "codeWrong": "That code didn't work. Please try again.",
+    "codeSentBefore": "We sent a 6-digit code to",
+    "codeSentAfter": ". Enter it below to verify your email. Check your spam folder if you can't see it.",
+    "codeLabel": "Verification code",
+    "checking": "Checking…",
+    "verifyEmail": "Verify email",
+    "didntGet": "Didn't get it?",
+    "resendIn": "Send a new code in {n}s",
+    "resend": "Send a new code",
+    "accountHelp": "Account help",
+    "forgotTitle": "Reset your password",
+    "forgotSubtitle": "Enter the email you signed up with and we'll send you a link to choose a new password.",
+    "remembered": "Remembered it?",
+    "backToLogin": "Back to log in",
+    "resetSentBefore": "If an account exists for",
+    "resetSentAfter": ", we've emailed it a link to reset the password. The link works for 60 minutes. Check your spam folder if you can't see it.",
+    "differentEmail": "Use a different email",
+    "sending": "Sending…",
+    "sendResetLink": "Send reset link",
+    "resetTitle": "Choose a new password",
+    "resetSubtitle": "Pick a password you don't use anywhere else. You'll be logged in straight away.",
+    "needNewLink": "Need a new link?",
+    "sendAnother": "Send another",
+    "linkIncomplete": "This link is incomplete. Open the link from the email again, or ask for a new one.",
+    "saveNewPassword": "Save new password",
+    "adminCantOrder": "This is an admin account. Admin accounts can't place orders; log in with a student account.",
+    "modalVerifyTitle": "Verify your email to continue",
+    "modalTitle": "Log in to pay for your order",
+    "modalVerifyText": "Your order details are saved. Confirm your email, then we'll continue to payment.",
+    "modalText": "Your order details are saved — log in to continue to payment.",
+    "logInContinue": "Log in & continue"
+  },
+  "profile": {
+    "inProgress": "In progress",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "all": "All",
+    "totalSpent": "Total spent",
+    "days": "Days",
+    "hours": "Hours",
+    "min": "Min",
+    "sec": "Sec",
+    "deadlineReached": "Deadline reached",
+    "timeLeft": "Time left",
+    "due": "Due {date}",
+    "finishing": "Your writer is finishing up — files will appear here shortly.",
+    "order": "Order",
+    "yourFiles": "Your files",
+    "delivered": "Delivered {date}",
+    "download": "Download",
+    "preparing": "Your files are being prepared and will appear here shortly.",
+    "hi": "Hi, {name}",
+    "memberSince": "Member since {date}",
+    "newOrder": "New order",
+    "verifyText": "Confirm your email address before placing an order, so we can send you updates.",
+    "verifyNow": "Verify now",
+    "noCompleted": "No completed orders yet.",
+    "noCancelled": "No cancelled orders.",
+    "noActive": "No orders in progress.",
+    "noOrders": "You have no orders yet.",
+    "placeOrder": "Place an order",
+    "chatText": "Questions about an order, a revision or your files? Chat with our team on WhatsApp — we usually reply within minutes.",
+    "setPassword": "Set password",
+    "change": "Change",
+    "googleOnly": "You sign in with Google. You can also set a password.",
+    "changeNote": "Changing it signs you out on your other devices.",
+    "passwordChanged": "Password changed.",
+    "passwordSet": "Password set.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmNewPassword": "Confirm new password",
+    "changePassword": "Change password",
+    "hidePasswords": "Hide passwords",
+    "showPasswords": "Show passwords",
+    "newPasswordShort": "The new password must be at least 6 characters.",
+    "newPasswordMismatch": "The new passwords do not match.",
+    "changeFailed": "We couldn't change your password. Please try again."
+  },
+  "order": {
+    "loading": "Loading the order form…",
+    "steps": [
+      "Requirements",
+      "Paper details",
+      "Order preferences"
+    ],
+    "errSubject": "Choose the subject area of your paper.",
+    "errDeadline": "Choose a deadline at least 12 hours from now.",
+    "errTopic": "Add a topic, or let the writer choose one.",
+    "errInstructions": "Describe what you need in at least a sentence or two.",
+    "errTerms": "Please accept the terms to continue.",
+    "fileTooBig": "Files must be {n} MB or smaller.",
+    "connectionDropped": "Your connection dropped while placing the order. Please check your internet and try again.",
+    "submitFailed": "We couldn't submit your order. Please try again.",
+    "receivedTitle": "Order received",
+    "receivedText": "Thank you. We're matching you with a writer and have emailed you a confirmation.",
+    "orderNumber": "Order number",
+    "paper": "Paper",
+    "due": "Due",
+    "estimatedTotal": "Estimated total",
+    "viewOrders": "View my orders",
+    "backHome": "Back to home",
+    "requirementsTitle": "Order requirements",
+    "typeOfOrder": "Type of order",
+    "paperType": "Type of paper",
+    "subject": "Subject",
+    "selectSubject": "Select your subject area",
+    "level": "Academic level",
+    "language": "Language",
+    "numberOfPages": "Number of pages",
+    "doubleSpaced": "Double-spaced",
+    "singleSpaced": "Single-spaced",
+    "deadline": "Deadline",
+    "detailsTitle": "Paper details",
+    "topic": "Topic",
+    "topicPlaceholder": "e.g. The impact of social media on adolescent mental health",
+    "writersChoice": "Writer's choice",
+    "letWriterChoose": "Let the writer choose a topic",
+    "instructions": "Instructions",
+    "instructionsPlaceholder": "What does your tutor expect? Include the question or prompt, required structure, citation style, number of sources, and anything to avoid.",
+    "references": "Number of references",
+    "fewerRefs": "Fewer references",
+    "moreRefs": "More references",
+    "refsHint": "Leave at 0 to let the writer decide.",
+    "citation": "Citation style",
+    "files": "Files (optional)",
+    "uploadTitle": "Upload your rubric, readings or notes",
+    "uploadHint": "PDF, Word, PowerPoint, Excel or text, up to {n} MB",
+    "removeFile": "Remove file",
+    "preferencesTitle": "Order preferences",
+    "preferencesIntro": "Choose who writes your paper. You can stay with our best available expert, or upgrade for a higher-rated writer.",
+    "tierAria": "Writer",
+    "agreeBefore": "I agree to the",
+    "back": "Back",
+    "nextStep": "Next step",
+    "processing": "Processing…",
+    "proceedToPay": "Proceed to pay",
+    "summaryTitle": "Your order summary",
+    "writer": "Writer: {tier}",
+    "price": "Price",
+    "plagiarism": "Plagiarism check",
+    "formatting": "Formatting & references",
+    "revisions": "Unlimited revisions",
+    "free": "Free",
+    "firstOrderDiscount": "First-order discount ({n}%)",
+    "secureNote": "Secure checkout on the next step. We confirm every detail before work starts."
+  },
+  "legal": {
+    "englishOnly": "This page is shown in English, which is the official, legally binding version.",
+    "updated": "Last updated:",
+    "onThisPage": "On this page",
+    "questions": "Questions?",
+    "questionsText": "Contact us any time and a member of our team will help.",
+    "seeAlso": "See also our"
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "Page not found",
+    "text": "Sorry, we couldn't find that page. It may have moved, or the link may be wrong.",
+    "home": "Back to home",
+    "order": "Place an order"
+  },
+  "api": {
+    "emailTaken": "An account with this email already exists. Log in instead, or reset your password.",
+    "googleOnly": "This account uses Google sign-in. Continue with Google, or use “Forgot password” to set a password.",
+    "wrongLogin": "Incorrect email or password.",
+    "currentPasswordWrong": "Your current password is incorrect.",
+    "resetExpired": "This reset link has expired or was already used. Ask for a new one.",
+    "codeWrong": "That code isn't right. Check the email and try again.",
+    "codeExpired": "This code has expired. Send a new code and try again.",
+    "verifyFirst": "Please verify your email before placing an order.",
+    "fileTooBig": "Files must be {n} MB or smaller.",
+    "tooManyFiles": "Attach up to 10 files.",
+    "deadlinePast": "Please choose a deadline in the future.",
+    "waitSeconds": "Please wait {n} seconds before asking for another code.",
+    "nameInvalid": "Please enter your name.",
+    "emailInvalid": "Please enter a valid email address.",
+    "passwordShort": "Password must be at least 6 characters.",
+    "codeFormat": "Enter the 6-digit code from the email.",
+    "invalidInput": "Some details are missing or not valid. Please check and try again."
+  },
+  "email": {
+    "footer": "You received this email because of an action on your EduWrites account.",
+    "hi": "Hi {name},",
+    "codeSubject": "Your EduWrites code: {code}",
+    "codeIntro": "Enter this code to verify your email address:",
+    "codeExpires": "The code expires in {n} minutes. If you didn't create an EduWrites account, you can ignore this email.",
+    "codeText": "Your EduWrites verification code is {code}. It expires in {n} minutes.",
+    "resetSubject": "Reset your EduWrites password",
+    "resetIntro": "We received a request to reset your password. Click the button below to choose a new one.",
+    "resetButton": "Reset password",
+    "resetExpires": "The link expires in {n} minutes and works once. If you didn't ask to reset your password, you can ignore this email; your password stays the same.",
+    "changedSubject": "Your EduWrites password was changed",
+    "changedIntro": "The password for your EduWrites account was just changed, and other devices were signed out.",
+    "changedWarning": "If this wasn't you, reset your password straight away using “Forgot password” on the login page, and contact us on WhatsApp.",
+    "rows": {
+      "order": "Order",
+      "service": "Service",
+      "paper": "Paper",
+      "subject": "Subject",
+      "level": "Level",
+      "length": "Length",
+      "deadline": "Deadline",
+      "price": "Price"
+    },
+    "receivedSubject": "We've received your order {no}",
+    "receivedIntro": "Thank you for your order. We've received it and our team is on it. You'll get another email when it's complete.",
+    "viewOrder": "View your order",
+    "questions": "Questions? Reply on WhatsApp at {phone}.",
+    "completedSubject": "Your order {no} is complete",
+    "completedIntro": "Good news: your order {no} is complete.",
+    "filesReady": "Your files are ready to download:",
+    "downloadFiles": "Download your files",
+    "revisionsNote": "Need changes? Free revisions are included. Message us on WhatsApp at {phone}.",
+    "cancelledSubject": "Your order {no} has been cancelled",
+    "cancelledIntro": "Your order {no} has been cancelled.",
+    "refundBefore": "If you've already paid, any refund follows our",
+    "refundPolicy": "cancellation policy",
+    "refundAfter": ", and our team will contact you about it.",
+    "viewOrders": "View your orders",
+    "cancelledNote": "Didn't expect this, or want to place it again? Message us on WhatsApp at {phone}."
+  }
+};
+
+export default en as Dict;
+type En = typeof en;
+type ServiceText = En["services"]["essay"];
+
+/**
+ * Every language has the same keys as English. Services and subjects can
+ * also be looked up by a plain string (slugs and subject names from data).
+ */
+export type Dict = Omit<En, "services" | "options"> & {
+  services: En["services"] & Record<string, ServiceText>;
+  options: Omit<En["options"], "subjects"> & { subjects: En["options"]["subjects"] & Record<string, string> };
+};

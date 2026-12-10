@@ -3,12 +3,14 @@ import { setSession } from "@/lib/auth";
 import { appUrl } from "@/lib/email";
 import { applySuperAdmin, createUser, findUserByEmail, updateUser } from "@/lib/users";
 import { safeNextPath } from "@/lib/safeNext";
-import { splitLocale } from "@/lib/i18n/config";
+import { localePath, splitLocale } from "@/lib/i18n/config";
 
 const STATE_COOKIE = "g_state";
 
-function fail(req: NextRequest, reason: string) {
-  const res = NextResponse.redirect(new URL(`/login?error=${reason}`, req.url));
+/** Back to the login page, in the language the student started from. */
+function fail(req: NextRequest, reason: string, next?: string) {
+  const { lang } = splitLocale(safeNextPath(next));
+  const res = NextResponse.redirect(new URL(`${localePath(lang, "/login")}?error=${reason}`, req.url));
   res.cookies.set(STATE_COOKIE, "", { expires: new Date(0), path: "/api/auth/google" });
   return res;
 }
@@ -20,7 +22,7 @@ export async function GET(req: NextRequest) {
   try {
     saved = JSON.parse(req.cookies.get(STATE_COOKIE)?.value ?? "{}");
   } catch {}
-  if (!code || !state || state !== saved.state) return fail(req, "google");
+  if (!code || !state || state !== saved.state) return fail(req, "google", saved.next);
 
   try {
     const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
@@ -35,7 +37,7 @@ export async function GET(req: NextRequest) {
       }),
     });
     const tokenData = (await tokenRes.json()) as { access_token?: string };
-    if (!tokenRes.ok || !tokenData.access_token) return fail(req, "google");
+    if (!tokenRes.ok || !tokenData.access_token) return fail(req, "google", saved.next);
 
     const profileRes = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
       headers: { Authorization: `Bearer ${tokenData.access_token}` },
@@ -46,7 +48,7 @@ export async function GET(req: NextRequest) {
       name?: string;
       picture?: string;
     };
-    if (!profileRes.ok || !profile.email || !profile.email_verified) return fail(req, "google");
+    if (!profileRes.ok || !profile.email || !profile.email_verified) return fail(req, "google", saved.next);
 
     let user = await findUserByEmail(profile.email);
     if (!user) {
@@ -72,6 +74,6 @@ export async function GET(req: NextRequest) {
     return setSession(res, user);
   } catch (err) {
     console.error("Google sign-in failed:", err);
-    return fail(req, "google");
+    return fail(req, "google", saved.next);
   }
 }

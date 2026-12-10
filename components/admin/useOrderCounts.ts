@@ -7,6 +7,7 @@ import { useAdminActivity } from "@/components/admin/AdminActivity";
 type OrderCounts = {
   active: number;
   pending: number;
+  unpaid: number;
   revision: number;
   delivered: number;
   completed: number;

@@ -143,6 +143,8 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   // A deadline the student chose (or brought from the calculator) is kept as is.
   const [deadlineTouched, setDeadlineTouched] = useState(Boolean(defaults.deadlineAt));
   const [submitting, setSubmitting] = useState(false);
+  // On the way to Stripe's payment page: keep the button busy until it opens.
+  const [redirecting, setRedirecting] = useState(false);
   const [submitted, setSubmitted] = useState<{ id: string } | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loginOpen, setLoginOpen] = useState(false);
@@ -395,6 +397,18 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         sessionStorage.removeItem(DRAFT_KEY);
       } catch {
         /* ignore */
+      }
+      // Payments on: the order is saved as unpaid; pay on Stripe's page.
+      if (order?.checkoutUrl) {
+        setRedirecting(true);
+        window.location.assign(order.checkoutUrl);
+        return;
+      }
+      if (order?.status === "unpaid") {
+        // Saved, but the payment page didn't open: pay from the profile.
+        toast.error(o.checkoutFailed);
+        window.location.assign(`${href("/profile")}#order-${order._id}`);
+        return;
       }
       setSubmitted({
         id: String(order?._id || "")
@@ -1034,16 +1048,16 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                 <button
                   type="button"
                   onClick={submit}
-                  disabled={submitting || !pricesReady}
+                  disabled={submitting || redirecting || !pricesReady}
                   className="inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors bg-[#ff6d1b] text-white hover:bg-[#f05f0e] disabled:opacity-60"
                 >
-                  {submitting && (
+                  {(submitting || redirecting) && (
                     <span
                       className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
                       aria-hidden
                     />
                   )}
-                  {submitting ? o.processing : o.proceedToPay}
+                  {redirecting ? o.redirectingToPay : submitting ? o.processing : o.proceedToPay}
                 </button>
               )}
             </div>

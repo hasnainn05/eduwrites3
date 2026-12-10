@@ -22,17 +22,22 @@ import {
   type AdminOrder,
 } from "@/lib/adminOrders";
 
-type Filter = "all" | "active" | "pending" | "revision" | "delivered" | "completed" | "cancelled";
+type Filter = "all" | "active" | "pending" | "unpaid" | "revision" | "delivered" | "completed" | "cancelled";
 type Sort = "deadline" | "newest" | "price";
 
 const VIEWS: Record<Filter, { title: string; subtitle: string; empty: string }> = {
-  all: { title: "All orders", subtitle: "Every order, with full details one click away.", empty: "No orders yet." },
+  all: { title: "All orders", subtitle: "Every placed order (paid), with full details one click away.", empty: "No orders yet." },
   active: {
     title: "Active orders",
     subtitle: "Paid orders a writer is working on, nearest deadline first.",
     empty: "No active orders right now.",
   },
-  pending: { title: "Pending orders", subtitle: "Orders placed but not started yet.", empty: "No pending orders." },
+  pending: { title: "Pending orders", subtitle: "Paid orders not started yet.", empty: "No pending orders." },
+  unpaid: {
+    title: "Awaiting payment",
+    subtitle: "Checkout started but not paid yet. They are cancelled automatically after 7 days. Don't start work until paid.",
+    empty: "No orders waiting for payment.",
+  },
   revision: {
     title: "Revision requests",
     subtitle: "Students asked for changes. Upload the new version, then deliver it.",
@@ -54,7 +59,9 @@ const VIEWS: Record<Filter, { title: string; subtitle: string; empty: string }> 
 /** The original deadline only matters until the first delivery. */
 const beforeDelivery = (o: AdminOrder) => o.status === "pending" || o.status === "in-progress";
 
-const matches = (o: AdminOrder, f: Filter) => (f === "all" ? true : f === "active" ? isActive(o) : o.status === f);
+// "All" leaves out orders still waiting for payment; they have their own view.
+const matches = (o: AdminOrder, f: Filter) =>
+  f === "all" ? o.status !== "unpaid" : f === "active" ? isActive(o) : o.status === f;
 
 function OrdersInner() {
   const params = useSearchParams();

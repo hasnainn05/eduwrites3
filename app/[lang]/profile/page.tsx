@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 import {
   Bell,
   PackageCheck,
@@ -10,6 +11,7 @@ import {
   CalendarDays,
   CheckCircle2,
   Clock,
+  CreditCard,
   FileText,
   Hourglass,
   KeyRound,
@@ -35,7 +37,7 @@ import { OPEN_ORDER_EVENT, markNotificationsRead, useNotifications } from "@/com
 import ChangePasswordForm from "@/components/auth/ChangePasswordForm";
 import { Deliveries, RevisionForm, RevisionHistory, type Delivery, type FileRef, type Revision } from "@/components/profile/OrderRevision";
 
-type Status = "pending" | "in-progress" | "delivered" | "revision" | "completed" | "cancelled";
+type Status = "unpaid" | "pending" | "in-progress" | "delivered" | "revision" | "completed" | "cancelled";
 
 interface Order {
   _id: string;
@@ -67,8 +69,8 @@ type TUser = {
 
 type Tab = "active" | "delivered" | "completed" | "cancelled" | "all";
 
-/** Being worked on: new orders and requested revisions. */
-const isActive = (o: Order) => o.status === "pending" || o.status === "in-progress" || o.status === "revision";
+/** Being worked on (or waiting for payment): new orders and requested revisions. */
+const isActive = (o: Order) => o.status === "unpaid" || o.status === "pending" || o.status === "in-progress" || o.status === "revision";
 
 const orderNo = (id: string) => `#${id.slice(-6).toUpperCase()}`;
 const dueText = (iso: string, lang: string) =>
@@ -83,8 +85,9 @@ const dueText = (iso: string, lang: string) =>
 // "awaiting writer" stage for the student.
 const STATUS_STYLE: Record<
   Status,
-  { key: "inProgress" | "statusDelivered" | "statusRevision" | "completed" | "cancelled"; className: string }
+  { key: "statusUnpaid" | "inProgress" | "statusDelivered" | "statusRevision" | "completed" | "cancelled"; className: string }
 > = {
+  unpaid: { key: "statusUnpaid", className: "bg-slate-100 text-slate-700 ring-slate-300" },
   pending: { key: "inProgress", className: "bg-blue-50 text-blue-700 ring-blue-200" },
   "in-progress": { key: "inProgress", className: "bg-blue-50 text-blue-700 ring-blue-200" },
   delivered: { key: "statusDelivered", className: "bg-violet-50 text-violet-700 ring-violet-200" },
@@ -181,6 +184,56 @@ function Countdown({ deadline, createdAt }: { deadline: string; createdAt?: stri
   );
 }
 
+/** "Pay now": opens Stripe's payment page for an unpaid order. */
+function PayNow({ order, onUpdated }: { order: Order; onUpdated: (order: Order) => void }) {
+  const { t } = useI18n();
+  const p = t.profile;
+  const [busy, setBusy] = useState(false);
+  const pay = async () => {
+    setBusy(true);
+    try {
+      const res = await fetch(`/api/orders/${order._id}/payment`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "checkout" }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data?.url) {
+        window.location.assign(data.url);
+        return;
+      }
+      // Turned out to be paid already.
+      const updated = data?.order;
+      if (updated?._id) {
+        onUpdated(updated);
+        if (updated.status !== "unpaid") toast.success(p.paymentReceived);
+      } else toast.error(data?.message || p.paymentFailed);
+      setBusy(false);
+    } catch {
+      toast.error(p.paymentFailed);
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="mt-4 flex flex-col gap-3 rounded-lg bg-slate-50 px-3 py-3 ring-1 ring-inset ring-slate-200 sm:flex-row sm:items-center sm:justify-between">
+      <p className="flex gap-2 text-sm leading-relaxed text-slate-700">
+        <CreditCard size={16} className="mt-0.5 shrink-0" aria-hidden />
+        {p.unpaidNote}
+      </p>
+      <button
+        type="button"
+        onClick={pay}
+        disabled={busy}
+        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#ff6d1b] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#f05f0e] disabled:opacity-60"
+      >
+        {busy && <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden />}
+        {busy ? p.openingPayment : `${p.payNow} · ${formatMoney(order.budget || 0, order.currency)}`}
+      </button>
+    </div>
+  );
+}
+
 function OrderCard({
   order,
   focused,
@@ -231,6 +284,8 @@ function OrderCard({
           ) : null}
         </div>
       </div>
+
+      {order.status === "unpaid" && <PayNow order={order} onUpdated={onUpdated} />}
 
       {(order.status === "pending" || order.status === "in-progress") && (
         <div className="mt-4">
@@ -338,6 +393,39 @@ export default function Profile() {
     };
   }, [router]);
 
+  // Back from Stripe (?payment=success|cancelled&order=<id>&session_id=…):
+  // record the payment, say how it went, and show the order.
+  const paymentHandled = useRef(false);
+  useEffect(() => {
+    if (loading === 1 || paymentHandled.current) return;
+    const q = new URLSearchParams(window.location.search);
+    const outcome = q.get("payment");
+    const id = q.get("order");
+    if (!outcome || !id) return;
+    paymentHandled.current = true;
+    // Clean the address so a reload doesn't repeat this.
+    window.history.replaceState(null, "", `${window.location.pathname}#order-${id}`);
+    hashHandled.current = false;
+    if (outcome === "cancelled") {
+      toast.info(p.paymentCancelled);
+      return;
+    }
+    fetch(`/api/orders/${id}/payment`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "confirm", sessionId: q.get("session_id") ?? undefined }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((o: Order | null) => {
+        if (!o?._id) return;
+        setOrders((list) => list.map((x) => (x._id === o._id ? { ...x, ...o } : x)));
+        if (o.status === "unpaid") toast.info(p.paymentProcessing);
+        else toast.success(p.paymentReceived);
+      })
+      .catch(() => toast.info(p.paymentProcessing));
+  }, [loading, p]);
+
   // Open an order from a notification: from the address (#order-<id>) when the
   // page loads, or from a click on a notification while already here.
   const hashHandled = useRef(false);
@@ -372,8 +460,10 @@ export default function Profile() {
   const deliveredOrders = orders.filter((o) => o.status === "delivered");
   const completedOrders = orders.filter((o) => o.status === "completed");
   const cancelledOrders = orders.filter((o) => o.status === "cancelled");
-  // Everything not cancelled has been paid for.
-  const totalSpent = orders.filter((o) => o.status !== "cancelled").reduce((sum, o) => sum + (o.budget || 0), 0);
+  // What the student has paid: everything except unpaid and cancelled orders.
+  const totalSpent = orders
+    .filter((o) => o.status !== "cancelled" && o.status !== "unpaid")
+    .reduce((sum, o) => sum + (o.budget || 0), 0);
 
   const tabs: { id: Tab; label: string; count: number }[] = [
     { id: "active", label: p.inProgress, count: activeOrders.length },

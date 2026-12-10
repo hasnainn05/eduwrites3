@@ -3,7 +3,7 @@
 
 import { LEVELS, WRITER_TIERS, CITATION_STYLES } from "@/lib/orderPricing";
 
-export type OrderStatus = "pending" | "in-progress" | "delivered" | "revision" | "completed" | "cancelled";
+export type OrderStatus = "unpaid" | "pending" | "in-progress" | "delivered" | "revision" | "completed" | "cancelled";
 
 export interface FileRef {
   _id?: string;
@@ -42,6 +42,8 @@ export interface AdminOrder {
   /** The student's revision requests, oldest first. */
   revisions?: { _id: string; message: string; createdAt: string; files: FileRef[] }[];
   status: OrderStatus;
+  /** Set once paid (by Stripe, or marked paid by the team). */
+  payment?: { paidAt: string; amount: number; currency: string; method: string; stripePaymentIntent?: string };
   createdAt?: string;
   updatedAt?: string;
   /** Set while the order is in "Deleted orders". */
@@ -52,6 +54,7 @@ export interface AdminOrder {
 }
 
 export const STATUS_META: Record<OrderStatus, { label: string; tone: OrderStatus }> = {
+  unpaid: { label: "Awaiting payment", tone: "unpaid" },
   pending: { label: "Pending", tone: "pending" },
   "in-progress": { label: "Active", tone: "in-progress" },
   delivered: { label: "Delivered", tone: "delivered" },
@@ -64,6 +67,11 @@ export const orderNo = (id: string) => `#${id.slice(-6).toUpperCase()}`;
 export const levelLabel = (v?: string) => LEVELS.find((l) => l.value === v)?.label ?? v ?? "—";
 export const tierLabel = (v?: string) => WRITER_TIERS.find((t) => t.value === v)?.label ?? "Best available";
 export const citationLabel = (v?: string) => CITATION_STYLES.find((c) => c.value === v)?.label ?? "Writer decides";
+/** Has the student paid? (Orders from before payments count as paid once started.) */
+export const isPaid = (o: AdminOrder) =>
+  Boolean(o.payment) || !["unpaid", "pending", "cancelled"].includes(o.status);
+/** What the order brought in: the amount paid, else its price. */
+export const paidAmount = (o: AdminOrder) => o.payment?.amount ?? o.budget ?? 0;
 /** Active = paid and being worked on. */
 export const isActive = (o: AdminOrder) => o.status === "in-progress";
 /** Open = still to be delivered (pending, in progress, or a requested revision). */

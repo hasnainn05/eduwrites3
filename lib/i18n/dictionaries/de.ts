@@ -644,7 +644,7 @@ const de: Dict = {
       },
       {
         "title": "Ehrlich beim Umfang",
-        "description": "Wenn eine Frist oder Aufgabe nicht realistisch ist, sagen wir es Ihnen vor der Zahlung, statt etwas Überhastetes zu liefern."
+        "description": "Wenn eine Frist oder Aufgabenstellung nicht realistisch ist, sagen wir es Ihnen sofort, statt etwas Überhastetes zu liefern."
       },
       {
         "title": "Immer originell",
@@ -678,7 +678,7 @@ const de: Dict = {
     ],
     "includesTitle": "Das ist in jeder Bestellung enthalten",
     "ctaTitle": "Bereit, wenn Ihre Frist es ist.",
-    "ctaText": "Erhalten Sie in Sekunden einen Preis. Keine Zahlung, bevor wir Ihre Aufgabenstellung geprüft haben.",
+    "ctaText": "Preis in Sekunden erhalten und sicher per Karte bezahlen.",
     "ctaStart": "Bestellung starten",
     "ctaTalk": "Mit uns sprechen"
   },
@@ -861,7 +861,15 @@ const de: Dict = {
     "statusDelivered": "Geliefert",
     "statusRevision": "Überarbeitung angefordert",
     "teamMessage": "Nachricht von unserem Team",
-    "earlierDeliveries": "Frühere Lieferungen ({n})"
+    "earlierDeliveries": "Frühere Lieferungen ({n})",
+    "statusUnpaid": "Zahlung ausstehend",
+    "unpaidNote": "Zahlung ausstehend. Ihre Bestellung beginnt, sobald sie bezahlt ist; unbezahlte Bestellungen werden nach 7 Tagen storniert.",
+    "payNow": "Jetzt bezahlen",
+    "openingPayment": "Sichere Zahlung wird geöffnet…",
+    "paymentReceived": "Zahlung erhalten. Vielen Dank, Ihre Bestellung ist aufgegeben.",
+    "paymentProcessing": "Wir bestätigen Ihre Zahlung. Das kann eine Minute dauern.",
+    "paymentCancelled": "Zahlung nicht abgeschlossen. Ihre Bestellung ist gespeichert: Sie können jederzeit hier bezahlen.",
+    "paymentFailed": "Die Zahlungsseite konnte nicht geöffnet werden. Bitte versuchen Sie es erneut."
   },
   "order": {
     "loading": "Bestellformular wird geladen…",
@@ -933,7 +941,9 @@ const de: Dict = {
     "daDeliveryHint": "Standardlieferzeit für diesen Umfang: {days} Tage. Ein späterer Termin kostet nichts extra, ein früherer mehr.",
     "maxFiles": "Sie können bis zu {max} Dateien anhängen.",
     "addMoreFiles": "Weitere Dateien hinzufügen",
-    "filesTooLarge": "Alle Dateien zusammen dürfen höchstens {n} MB groß sein."
+    "filesTooLarge": "Alle Dateien zusammen dürfen höchstens {n} MB groß sein.",
+    "redirectingToPay": "Sichere Zahlung wird geöffnet…",
+    "checkoutFailed": "Ihre Bestellung ist gespeichert, aber die Zahlungsseite hat sich nicht geöffnet. Sie können in Ihrem Profil bezahlen."
   },
   "legal": {
     "englishOnly": "Diese Seite wird auf Englisch angezeigt; die englische Fassung ist die offizielle, rechtsverbindliche Version.",
@@ -970,7 +980,9 @@ const de: Dict = {
     "invalidInput": "Einige Angaben fehlen oder sind ungültig. Bitte prüfen Sie sie und versuchen Sie es erneut.",
     "orderNotFound": "Bestellung nicht gefunden.",
     "revisionClosed": "Eine Überarbeitung kann nur für eine gelieferte Bestellung angefordert werden.",
-    "revisionMessage": "Bitte beschreiben Sie die gewünschten Änderungen in mindestens 10 Zeichen."
+    "revisionMessage": "Bitte beschreiben Sie die gewünschten Änderungen in mindestens 10 Zeichen.",
+    "paymentUnavailable": "Online-Zahlung ist gerade nicht verfügbar. Bitte kontaktieren Sie uns über WhatsApp.",
+    "alreadyPaid": "Diese Bestellung ist bereits bezahlt."
   },
   "email": {
     "footer": "Sie erhalten diese E-Mail aufgrund einer Aktion in Ihrem EduWrites-Konto.",

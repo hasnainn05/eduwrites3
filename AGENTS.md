@@ -39,6 +39,10 @@ types/               minimal Cloudflare binding types
 
 - Never trust a price from the browser: the server recomputes it
   (`app/api/orders/route.ts`).
+- Payments: Stripe Checkout (`lib/stripe.ts`, `lib/payments.ts`). New orders
+  are "unpaid" until Stripe confirms (return page or signed webhook, which
+  must match the order's amount and currency); only then do the order emails
+  go out. Without `STRIPE_SECRET_KEY` orders are placed straight away, as before.
 - Schema changes: add a new entry to `MIGRATIONS` in `lib/db.ts`; never edit
   an old one.
 - Admin-only APIs call `requireAdmin()`; super-admin-only actions also check

@@ -644,7 +644,7 @@ const nl: Dict = {
       },
       {
         "title": "Eerlijk over wat haalbaar is",
-        "description": "Als een deadline of opdracht niet realistisch is, zeggen we dat vóór je betaalt, in plaats van iets haastigs te leveren."
+        "description": "Als een deadline of opdracht niet haalbaar is, zeggen we dat meteen in plaats van iets overhaasts te leveren."
       },
       {
         "title": "Altijd origineel",
@@ -678,7 +678,7 @@ const nl: Dict = {
     ],
     "includesTitle": "Wat elke bestelling bevat",
     "ctaTitle": "Klaar wanneer jouw deadline dat is.",
-    "ctaText": "Zie binnen seconden je prijs. Je betaalt pas als we je opdracht hebben bekeken.",
+    "ctaText": "Krijg binnen seconden een prijs en betaal veilig met je kaart.",
     "ctaStart": "Start een bestelling",
     "ctaTalk": "Neem contact op"
   },
@@ -861,7 +861,15 @@ const nl: Dict = {
     "statusDelivered": "Geleverd",
     "statusRevision": "Revisie aangevraagd",
     "teamMessage": "Bericht van ons team",
-    "earlierDeliveries": "Eerdere leveringen ({n})"
+    "earlierDeliveries": "Eerdere leveringen ({n})",
+    "statusUnpaid": "Wacht op betaling",
+    "unpaidNote": "Wacht op betaling. Je bestelling start zodra die betaald is; onbetaalde bestellingen worden na 7 dagen geannuleerd.",
+    "payNow": "Nu betalen",
+    "openingPayment": "Veilige betaling openen…",
+    "paymentReceived": "Betaling ontvangen. Bedankt, je bestelling is geplaatst.",
+    "paymentProcessing": "We bevestigen je betaling. Dit kan een minuut duren.",
+    "paymentCancelled": "Betaling niet afgerond. Je bestelling is bewaard: je kunt hier altijd betalen.",
+    "paymentFailed": "De betaalpagina kon niet worden geopend. Probeer het opnieuw."
   },
   "order": {
     "loading": "Bestelformulier laden…",
@@ -933,7 +941,9 @@ const nl: Dict = {
     "daDeliveryHint": "Standaardlevertijd voor deze lengte: {days} dagen. Een latere datum kost niets extra, een eerdere meer.",
     "maxFiles": "Je kunt tot {max} bestanden toevoegen.",
     "addMoreFiles": "Meer bestanden toevoegen",
-    "filesTooLarge": "Alle bestanden samen mogen maximaal {n} MB zijn."
+    "filesTooLarge": "Alle bestanden samen mogen maximaal {n} MB zijn.",
+    "redirectingToPay": "Veilige betaling openen…",
+    "checkoutFailed": "Je bestelling is bewaard, maar de betaalpagina opende niet. Je kunt betalen vanuit je profiel."
   },
   "legal": {
     "englishOnly": "Deze pagina wordt in het Engels getoond; de Engelse versie is de officiële, juridisch bindende versie.",
@@ -970,7 +980,9 @@ const nl: Dict = {
     "invalidInput": "Er ontbreken gegevens of ze zijn ongeldig. Controleer ze en probeer het opnieuw.",
     "orderNotFound": "Bestelling niet gevonden.",
     "revisionClosed": "Een revisie kan alleen worden aangevraagd voor een geleverde bestelling.",
-    "revisionMessage": "Beschrijf de gewenste aanpassingen in minstens 10 tekens."
+    "revisionMessage": "Beschrijf de gewenste aanpassingen in minstens 10 tekens.",
+    "paymentUnavailable": "Online betalen is nu niet beschikbaar. Neem contact op via WhatsApp.",
+    "alreadyPaid": "Deze bestelling is al betaald."
   },
   "email": {
     "footer": "Je ontvangt deze e-mail vanwege een actie in je EduWrites-account.",

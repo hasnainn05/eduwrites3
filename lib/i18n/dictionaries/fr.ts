@@ -644,7 +644,7 @@ const fr: Dict = {
       },
       {
         "title": "Honnêtes sur ce qui est faisable",
-        "description": "Si un délai ou une consigne n'est pas réaliste, nous vous le disons avant le paiement plutôt que de livrer un travail bâclé."
+        "description": "Si un délai ou une consigne n'est pas réaliste, nous vous le disons tout de suite plutôt que de livrer un travail bâclé."
       },
       {
         "title": "Original, à chaque fois",
@@ -678,7 +678,7 @@ const fr: Dict = {
     ],
     "includesTitle": "Ce que comprend chaque commande",
     "ctaTitle": "Prêts avant votre échéance.",
-    "ctaText": "Obtenez un prix en quelques secondes. Aucun paiement avant que nous ayons étudié votre consigne.",
+    "ctaText": "Obtenez un prix en quelques secondes et payez par carte en toute sécurité.",
     "ctaStart": "Commencer une commande",
     "ctaTalk": "Nous contacter"
   },
@@ -861,7 +861,15 @@ const fr: Dict = {
     "statusDelivered": "Livrée",
     "statusRevision": "Révision demandée",
     "teamMessage": "Message de notre équipe",
-    "earlierDeliveries": "Livraisons précédentes ({n})"
+    "earlierDeliveries": "Livraisons précédentes ({n})",
+    "statusUnpaid": "En attente de paiement",
+    "unpaidNote": "En attente de paiement. Votre commande démarre dès qu'elle est payée ; les commandes non payées sont annulées après 7 jours.",
+    "payNow": "Payer maintenant",
+    "openingPayment": "Ouverture du paiement sécurisé…",
+    "paymentReceived": "Paiement reçu. Merci, votre commande est passée.",
+    "paymentProcessing": "Nous confirmons votre paiement. Cela peut prendre une minute.",
+    "paymentCancelled": "Paiement non finalisé. Votre commande est enregistrée : vous pouvez payer à tout moment ici.",
+    "paymentFailed": "Impossible d'ouvrir la page de paiement. Veuillez réessayer."
   },
   "order": {
     "loading": "Chargement du formulaire de commande…",
@@ -933,7 +941,9 @@ const fr: Dict = {
     "daDeliveryHint": "Délai standard pour cette longueur : {days} jours. Une date plus tardive ne coûte rien de plus ; une date plus proche coûte plus cher.",
     "maxFiles": "Vous pouvez joindre jusqu'à {max} fichiers.",
     "addMoreFiles": "Ajouter d'autres fichiers",
-    "filesTooLarge": "L'ensemble des fichiers ne doit pas dépasser {n} Mo."
+    "filesTooLarge": "L'ensemble des fichiers ne doit pas dépasser {n} Mo.",
+    "redirectingToPay": "Ouverture du paiement sécurisé…",
+    "checkoutFailed": "Votre commande est enregistrée, mais la page de paiement ne s'est pas ouverte. Vous pouvez payer depuis votre profil."
   },
   "legal": {
     "englishOnly": "Cette page est affichée en anglais, qui est la version officielle et juridiquement contraignante.",
@@ -970,7 +980,9 @@ const fr: Dict = {
     "invalidInput": "Certaines informations sont manquantes ou invalides. Vérifiez et réessayez.",
     "orderNotFound": "Commande introuvable.",
     "revisionClosed": "Une révision ne peut être demandée que pour une commande livrée.",
-    "revisionMessage": "Décrivez les modifications souhaitées en au moins 10 caractères."
+    "revisionMessage": "Décrivez les modifications souhaitées en au moins 10 caractères.",
+    "paymentUnavailable": "Le paiement en ligne est indisponible pour le moment. Contactez-nous sur WhatsApp.",
+    "alreadyPaid": "Cette commande est déjà payée."
   },
   "email": {
     "footer": "Vous recevez cet e-mail suite à une action sur votre compte EduWrites.",

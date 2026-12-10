@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { getUserFromToken, handle, unauthorized } from "@/lib/auth";
 import { getPrices } from "@/lib/pricingStore";
-import { MAX_FILE_MB, addOrderFile, checkUpload, createOrder, findOrderByClientRef, getOrder } from "@/lib/orders";
+import { MAX_FILE_MB, addOrderFile, checkUpload, createOrder, findOrderByClientRef, getOrder, type OrderOut } from "@/lib/orders";
+import { checkoutUrlFor } from "@/lib/payments";
+import { stripeEnabled } from "@/lib/stripe";
 import { sendNewOrderEmails } from "@/lib/orderEmails";
 import { afterResponse } from "@/lib/db";
 import { currencyForRequest } from "@/lib/currency";
@@ -13,6 +15,23 @@ const text = (fd: FormData, key: string, max = 200) => {
   const v = fd.get(key);
   return typeof v === "string" && v.trim() ? v.trim().slice(0, max) : undefined;
 };
+
+/**
+ * With Stripe on, the order is saved as "unpaid" and the reply carries a
+ * Stripe Checkout link; it counts as placed (emails and all) once paid.
+ * Without Stripe, it is placed straight away as before.
+ */
+async function reply(req: Request, order: OrderOut | null, status: number) {
+  if (!order || order.status !== "unpaid") return NextResponse.json(order, { status });
+  try {
+    const checkoutUrl = await checkoutUrlFor(order, new URL(req.url).origin);
+    return NextResponse.json({ ...((checkoutUrl ? order : await getOrder(order._id)) ?? order), checkoutUrl }, { status });
+  } catch (err) {
+    console.error("Stripe checkout failed:", err instanceof Error ? err.message : err);
+    // The order is saved; the student can pay from their profile.
+    return NextResponse.json({ ...order, checkoutUrl: null, checkoutError: true }, { status });
+  }
+}
 
 /** Place an order. The student must be signed in with a verified email. */
 export const POST = handle(async (req: Request) => {
@@ -33,7 +52,7 @@ export const POST = handle(async (req: Request) => {
   const clientRef = text(fd, "clientRef", 64);
   if (clientRef) {
     const existing = await findOrderByClientRef(user.id, clientRef);
-    if (existing) return NextResponse.json(await getOrder(existing), { status: 200 });
+    if (existing) return reply(req, await getOrder(existing), 200);
   }
   const uploads = fd
     .getAll("attachment")
@@ -97,17 +116,19 @@ export const POST = handle(async (req: Request) => {
       citationStyle,
       writerTier,
       description: text(fd, "description", 20_000),
+      status: stripeEnabled() ? "unpaid" : "pending",
     });
   } catch (err) {
     // Two copies of the same checkout arrived at once: return the first.
     const existing = clientRef ? await findOrderByClientRef(user.id, clientRef) : null;
-    if (existing) return NextResponse.json(await getOrder(existing), { status: 200 });
+    if (existing) return reply(req, await getOrder(existing), 200);
     throw err;
   }
   for (const file of uploads as File[]) await addOrderFile(id, "attachment", file);
 
   const order = await getOrder(id);
-  // Emails go out after the reply, so the student isn't kept waiting.
-  if (order) await afterResponse(sendNewOrderEmails(order));
-  return NextResponse.json(order, { status: 201 });
+  // Paid straight away (no Stripe): emails go out after the reply, so the
+  // student isn't kept waiting. With Stripe they go out once paid.
+  if (order && order.status !== "unpaid") await afterResponse(sendNewOrderEmails(order));
+  return reply(req, order, 201);
 });

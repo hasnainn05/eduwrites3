@@ -643,7 +643,7 @@ const en = {
       },
       {
         "title": "Honest about scope",
-        "description": "If a deadline or brief isn't realistic, we tell you before you pay rather than delivering something rushed."
+        "description": "If a deadline or brief isn't realistic, we tell you straight away rather than delivering something rushed."
       },
       {
         "title": "Original, every time",
@@ -677,7 +677,7 @@ const en = {
     ],
     "includesTitle": "What every order includes",
     "ctaTitle": "Ready when your deadline is.",
-    "ctaText": "Get a price in seconds. No payment until we've reviewed your brief.",
+    "ctaText": "Get a price in seconds and pay securely by card.",
     "ctaStart": "Start an order",
     "ctaTalk": "Talk to us"
   },
@@ -860,7 +860,15 @@ const en = {
     "statusDelivered": "Delivered",
     "statusRevision": "Revision requested",
     "teamMessage": "Message from our team",
-    "earlierDeliveries": "Earlier deliveries ({n})"
+    "earlierDeliveries": "Earlier deliveries ({n})",
+    "statusUnpaid": "Awaiting payment",
+    "unpaidNote": "Waiting for payment. Your order starts as soon as it's paid; unpaid orders are cancelled after 7 days.",
+    "payNow": "Pay now",
+    "openingPayment": "Opening secure payment…",
+    "paymentReceived": "Payment received. Thank you, your order is placed.",
+    "paymentProcessing": "We're confirming your payment. This can take a minute.",
+    "paymentCancelled": "Payment not completed. Your order is saved: you can pay any time from here.",
+    "paymentFailed": "Couldn't open the payment page. Please try again."
   },
   "order": {
     "loading": "Loading the order form…",
@@ -932,7 +940,9 @@ const en = {
     "daDeliveryHint": "Standard delivery for this length: {days} days. A later date costs nothing extra; an earlier one costs more.",
     "maxFiles": "You can attach up to {max} files.",
     "addMoreFiles": "Add more files",
-    "filesTooLarge": "All files together must be {n} MB or smaller."
+    "filesTooLarge": "All files together must be {n} MB or smaller.",
+    "redirectingToPay": "Opening secure payment…",
+    "checkoutFailed": "Your order is saved, but the payment page didn't open. You can pay from your profile."
   },
   "legal": {
     "englishOnly": "This page is shown in English, which is the official, legally binding version.",
@@ -969,7 +979,9 @@ const en = {
     "invalidInput": "Some details are missing or not valid. Please check and try again.",
     "orderNotFound": "Order not found.",
     "revisionClosed": "A revision can only be requested for a delivered order.",
-    "revisionMessage": "Please describe the changes you need in at least 10 characters."
+    "revisionMessage": "Please describe the changes you need in at least 10 characters.",
+    "paymentUnavailable": "Online payment isn't available right now. Please contact us on WhatsApp.",
+    "alreadyPaid": "This order is already paid."
   },
   "email": {
     "footer": "You received this email because of an action on your EduWrites account.",

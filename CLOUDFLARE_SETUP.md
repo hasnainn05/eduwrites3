@@ -25,10 +25,28 @@ Set these in **Workers & Pages → eduwrites → Settings → Variables and Secr
 | `APP_URL` | Variable | The live address, e.g. `https://eduwrites.com` |
 | `EMAIL_FROM` | Variable | e.g. `EduWrites <no-reply@eduwrites.com>` (domain verified in Resend) |
 | `SUPER_ADMIN_EMAIL` | Secret | The owner's email. That account becomes super admin once its email is verified. |
+| `STRIPE_SECRET_KEY` | Secret | Stripe → Developers → API keys: `sk_test_…` to test, `sk_live_…` to take real payments. Without it, orders are placed without payment. |
+| `STRIPE_WEBHOOK_SECRET` | Secret | `whsec_…` of the Stripe webhook below |
 
 `GOOGLE_CLIENT_ID` is public and set in `wrangler.jsonc`.
 
 Google sign-in redirect URI: `<APP_URL>/api/auth/google/callback`.
+
+### Stripe payments
+
+"Proceed to pay" saves the order as **Awaiting payment** and opens Stripe
+Checkout. The order is placed (confirmation and team emails) once Stripe
+confirms the payment, either when the student returns or through the webhook.
+Unpaid orders are cancelled after 7 days; the team can also mark an order paid.
+
+Webhook (Stripe → Developers → Webhooks → Add endpoint), in test and in live mode:
+
+- URL: `<APP_URL>/api/stripe/webhook`
+- Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`
+- Copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
+
+Test card: `4242 4242 4242 4242`, any future date, any CVC. Test and live
+mode have separate keys and webhook secrets: switch both together.
 
 ## Commands
 

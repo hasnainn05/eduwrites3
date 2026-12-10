@@ -644,7 +644,7 @@ const pt: Dict = {
       },
       {
         "title": "Honestos sobre o escopo",
-        "description": "Se um prazo ou um enunciado não for realista, avisamos antes do pagamento em vez de entregar algo apressado."
+        "description": "Se um prazo ou briefing não for realista, avisamos na hora em vez de entregar algo apressado."
       },
       {
         "title": "Sempre original",
@@ -678,7 +678,7 @@ const pt: Dict = {
     ],
     "includesTitle": "O que cada pedido inclui",
     "ctaTitle": "Prontos para o seu prazo.",
-    "ctaText": "Receba um preço em segundos. Nenhum pagamento antes de analisarmos suas instruções.",
+    "ctaText": "Receba um preço em segundos e pague com cartão com segurança.",
     "ctaStart": "Começar um pedido",
     "ctaTalk": "Fale com a gente"
   },
@@ -861,7 +861,15 @@ const pt: Dict = {
     "statusDelivered": "Entregue",
     "statusRevision": "Revisão solicitada",
     "teamMessage": "Mensagem da nossa equipe",
-    "earlierDeliveries": "Entregas anteriores ({n})"
+    "earlierDeliveries": "Entregas anteriores ({n})",
+    "statusUnpaid": "Aguardando pagamento",
+    "unpaidNote": "Aguardando pagamento. Seu pedido começa assim que for pago; pedidos não pagos são cancelados após 7 dias.",
+    "payNow": "Pagar agora",
+    "openingPayment": "Abrindo o pagamento seguro…",
+    "paymentReceived": "Pagamento recebido. Obrigado, seu pedido foi feito.",
+    "paymentProcessing": "Estamos confirmando seu pagamento. Isso pode levar um minuto.",
+    "paymentCancelled": "Pagamento não concluído. Seu pedido está salvo: você pode pagar quando quiser por aqui.",
+    "paymentFailed": "Não foi possível abrir a página de pagamento. Tente novamente."
   },
   "order": {
     "loading": "Carregando o formulário de pedido…",
@@ -933,7 +941,9 @@ const pt: Dict = {
     "daDeliveryHint": "Prazo padrão para esta extensão: {days} dias. Uma data posterior não custa nada a mais; uma anterior custa mais.",
     "maxFiles": "Você pode anexar até {max} arquivos.",
     "addMoreFiles": "Adicionar mais arquivos",
-    "filesTooLarge": "Todos os arquivos juntos devem ter no máximo {n} MB."
+    "filesTooLarge": "Todos os arquivos juntos devem ter no máximo {n} MB.",
+    "redirectingToPay": "Abrindo o pagamento seguro…",
+    "checkoutFailed": "Seu pedido está salvo, mas a página de pagamento não abriu. Você pode pagar pelo seu perfil."
   },
   "legal": {
     "englishOnly": "Esta página é exibida em inglês, que é a versão oficial e juridicamente vinculativa.",
@@ -970,7 +980,9 @@ const pt: Dict = {
     "invalidInput": "Alguns dados estão faltando ou são inválidos. Confira e tente novamente.",
     "orderNotFound": "Pedido não encontrado.",
     "revisionClosed": "Só é possível pedir revisão de um pedido entregue.",
-    "revisionMessage": "Descreva os ajustes de que precisa em pelo menos 10 caracteres."
+    "revisionMessage": "Descreva os ajustes de que precisa em pelo menos 10 caracteres.",
+    "paymentUnavailable": "O pagamento online não está disponível no momento. Fale conosco pelo WhatsApp.",
+    "alreadyPaid": "Este pedido já está pago."
   },
   "email": {
     "footer": "Você recebeu este e-mail por causa de uma ação na sua conta EduWrites.",

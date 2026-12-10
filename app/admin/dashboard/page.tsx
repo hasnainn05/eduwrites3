@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils";
 import { formatMoney } from "@/lib/orderPricing";
 import {
   STATUS_META,
+  isPaid,
+  paidAmount,
   isActive,
   isOpen,
   loadAdminOrders,
@@ -30,7 +32,6 @@ const PERIODS: { id: Period; label: string }[] = [
 ];
 
 const DAY = 86_400_000;
-const isPaid = (o: AdminOrder) => o.status !== "pending" && o.status !== "cancelled";
 const created = (o: AdminOrder) => new Date(o.createdAt ?? 0).getTime();
 const startOfDay = (t: number) => {
   const d = new Date(t);
@@ -170,6 +171,7 @@ function Kpi({
 }
 
 const STATUS_COLOR: Record<OrderStatus, string> = {
+  unpaid: "bg-slate-400",
   pending: "bg-amber-400",
   "in-progress": "bg-[#3d5afe]",
   delivered: "bg-violet-500",
@@ -189,7 +191,8 @@ export default function AdminDashboard() {
   const activity = useAdminActivity();
   useEffect(() => {
     loadAdminOrders().then((data) => {
-      setOrders(data);
+      // Orders still waiting for payment aren't placed yet: leave them out.
+      setOrders(data.filter((o) => o.status !== "unpaid"));
       setLoading(false);
     });
   }, [activity]);
@@ -199,7 +202,7 @@ export default function AdminDashboard() {
     const inRange = (o: AdminOrder, a: number, b: number) => created(o) >= a && created(o) < b;
     const cur = orders.filter((o) => inRange(o, w.start, w.end));
     const prev = period === "all" ? null : orders.filter((o) => inRange(o, w.prevStart, w.prevEnd));
-    const revenue = (list: AdminOrder[]) => list.filter(isPaid).reduce((s, o) => s + (o.budget || 0), 0);
+    const revenue = (list: AdminOrder[]) => list.filter(isPaid).reduce((s, o) => s + paidAmount(o), 0);
     const chart: BarDatum[] = w.buckets.map((b) => {
       const list = orders.filter((o) => inRange(o, b.start, b.end));
       return { label: b.label, title: b.title, value: metric === "revenue" ? revenue(list) : list.length };
@@ -223,7 +226,7 @@ export default function AdminDashboard() {
         return ms < 24 * 3_600_000;
       }).length,
       chart,
-      byStatus: (Object.keys(STATUS_META) as OrderStatus[]).map((s) => ({
+      byStatus: (Object.keys(STATUS_META) as OrderStatus[]).filter((s) => s !== "unpaid").map((s) => ({
         status: s,
         count: cur.filter((o) => o.status === s).length,
       })),

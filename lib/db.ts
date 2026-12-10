@@ -167,6 +167,18 @@ const MIGRATIONS: string[][] = [
     `CREATE INDEX IF NOT EXISTS deliveries_order ON deliveries(order_id, created_at)`,
     `ALTER TABLE order_files ADD COLUMN delivery_id TEXT`,
   ],
+  // 10 — Stripe payments: new orders start as "unpaid" until Stripe confirms
+  // the payment; the payment's details are kept on the order
+  [
+    `ALTER TABLE orders ADD COLUMN paid_at TEXT`,
+    `ALTER TABLE orders ADD COLUMN amount_paid REAL`,
+    `ALTER TABLE orders ADD COLUMN paid_currency TEXT`,
+    `ALTER TABLE orders ADD COLUMN payment_method TEXT`,
+    `ALTER TABLE orders ADD COLUMN stripe_session_id TEXT`,
+    `ALTER TABLE orders ADD COLUMN stripe_payment_intent TEXT`,
+    `ALTER TABLE orders ADD COLUMN checkout_attempt INTEGER NOT NULL DEFAULT 0`,
+    `CREATE INDEX IF NOT EXISTS orders_stripe_session ON orders(stripe_session_id)`,
+  ],
 ];
 
 let ready: Promise<void> | null = null;

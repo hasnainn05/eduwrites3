@@ -41,6 +41,15 @@ export const PATCH = handle(async (req: NextRequest, { params }: Ctx) => {
   const id = (await params).id;
   const before = await getOrder(id);
   if (!before) return NextResponse.json({ message: "Order not found" }, { status: 404 });
+  // An unpaid order can only be cancelled here; it is marked paid through
+  // /api/orders/<id>/payment, and nothing goes back to "unpaid".
+  if (patch.status === "unpaid" || (before.status === "unpaid" && patch.status && patch.status !== "cancelled")) {
+    return NextResponse.json({ message: "This order isn't paid yet. Mark it as paid first." }, { status: 400 });
+  }
+  // A cancelled order that was never paid can't be reopened (that would skip payment).
+  if (before.status === "cancelled" && !before.payment && patch.status && patch.status !== "cancelled") {
+    return NextResponse.json({ message: "This order was never paid, so it can't be reopened." }, { status: 400 });
+  }
   // Delivering goes through POST /api/orders/<id>/deliveries (files + message).
   if (patch.status === "delivered" && before.status !== "delivered") {
     return NextResponse.json({ message: "Use “Deliver order now” with the finished files." }, { status: 400 });
@@ -54,7 +63,8 @@ export const PATCH = handle(async (req: NextRequest, { params }: Ctx) => {
     await notifyOrder(order, "completed");
     await afterResponse(sendOrderCompletedEmail(order));
   }
-  if (changedTo("cancelled")) {
+  // An unpaid order cancelled: nothing was charged, so no email.
+  if (changedTo("cancelled") && before.status !== "unpaid") {
     await notifyOrder(order, "cancelled");
     await afterResponse(sendOrderCancelledEmail(order));
   }

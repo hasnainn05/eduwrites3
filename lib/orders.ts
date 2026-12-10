@@ -3,12 +3,14 @@
 import { getDB, getFiles, newId, nowIso } from "@/lib/db";
 
 /**
- * pending → in-progress → delivered ⇄ revision → completed (or cancelled).
+ * unpaid → pending → in-progress → delivered ⇄ revision → completed (or cancelled).
+ * "unpaid": placed, waiting for the Stripe payment (cancelled after UNPAID_DAYS).
+ * "pending": paid, not started yet.
  * "delivered": files sent, the student may ask for a revision.
  * "revision": the student asked for changes; the team is working on them.
  * "completed": closed by the team; no more revisions.
  */
-export const ORDER_STATUSES = ["pending", "in-progress", "delivered", "revision", "completed", "cancelled"] as const;
+export const ORDER_STATUSES = ["unpaid", "pending", "in-progress", "delivered", "revision", "completed", "cancelled"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 /** Revision requests per order, and files per revision. */
@@ -23,6 +25,9 @@ export const DELIVERY_MESSAGE_MAX = 5000;
 export const DELIVERABLE_FROM: OrderStatus[] = ["pending", "in-progress", "revision", "delivered"];
 
 export const MAX_FILE_MB = 25;
+
+/** Unpaid orders are cancelled after this many days. */
+export const UNPAID_DAYS = 7;
 
 /** Deleted orders stay in "Deleted orders" this long, then are removed for good. */
 export const DELETE_AFTER_DAYS = 3;
@@ -56,6 +61,13 @@ type OrderRow = {
   updated_at: string;
   deleted_at?: string | null;
   deleted_by?: string | null;
+  paid_at?: string | null;
+  amount_paid?: number | null;
+  paid_currency?: string | null;
+  payment_method?: string | null;
+  stripe_session_id?: string | null;
+  stripe_payment_intent?: string | null;
+  checkout_attempt?: number | null;
   user_email?: string | null;
   user_name?: string | null;
 };
@@ -143,6 +155,16 @@ function orderOut(o: OrderRow, files: FileRow[], revisions: RevisionRow[] = [], 
         files: mine.filter((f) => f.kind === "revision" && f.revision_id === r.id).map(fileOut),
       })),
     status: o.status,
+    /** Set once the order is paid (Stripe, or marked paid by the team). */
+    payment: o.paid_at
+      ? {
+          paidAt: o.paid_at,
+          amount: o.amount_paid ?? o.budget ?? 0,
+          currency: o.paid_currency === "EUR" ? "EUR" : "USD",
+          method: o.payment_method ?? "stripe",
+          stripePaymentIntent: o.stripe_payment_intent ?? undefined,
+        }
+      : undefined,
     createdAt: o.created_at,
     updatedAt: o.updated_at,
     deletedAt: o.deleted_at ?? undefined,
@@ -179,6 +201,7 @@ async function withFiles(rows: OrderRow[]) {
 
 export async function listAllOrders() {
   await purgeExpiredOrders();
+  await cancelStaleUnpaid();
   const db = await getDB();
   const { results } = await db
     .prepare(`${SELECT} WHERE o.deleted_at IS NULL ORDER BY o.created_at DESC`)
@@ -197,6 +220,7 @@ export async function listDeletedOrders() {
 }
 
 export async function listOrdersForUser(userId: string) {
+  await cancelStaleUnpaid();
   const db = await getDB();
   const { results } = await db
     .prepare(`${SELECT} WHERE o.user_id = ? AND o.deleted_at IS NULL ORDER BY o.created_at DESC`)
@@ -234,6 +258,8 @@ export type NewOrder = {
   citationStyle?: string;
   writerTier?: string;
   description?: string;
+  /** "unpaid" when the student pays by Stripe; "pending" when payments are off. */
+  status?: "unpaid" | "pending";
 };
 
 export async function createOrder(o: NewOrder) {
@@ -245,7 +271,7 @@ export async function createOrder(o: NewOrder) {
       `INSERT INTO orders (id, user_id, full_name, email, whatsapp, service, package_type, word_count, deadline, budget,
         academic_level, language, subject, paper_type, references_count, citation_style, writer_tier, description,
         status, created_at, updated_at, client_ref, order_type, currency, locale)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
       id,
@@ -266,6 +292,7 @@ export async function createOrder(o: NewOrder) {
       o.citationStyle ?? null,
       o.writerTier ?? null,
       o.description ?? null,
+      o.status ?? "pending",
       now,
       now,
       o.clientRef ?? null,
@@ -474,4 +501,68 @@ export async function deliverOrder(orderId: string, message: string, files: File
   if (!update?.meta?.changes) return null;
   for (const file of files) await addOrderFile(orderId, "deliverable", file, undefined, id);
   return getOrder(orderId);
+}
+
+/** Remember the Stripe Checkout session made for an order (and count attempts). */
+export async function setCheckoutSession(orderId: string, sessionId: string) {
+  const db = await getDB();
+  await db
+    .prepare(`UPDATE orders SET stripe_session_id = ?, checkout_attempt = checkout_attempt + 1, updated_at = ? WHERE id = ?`)
+    .bind(sessionId, nowIso(), orderId)
+    .run();
+}
+
+/** The Stripe Checkout session last made for an order, and how many were made. */
+export async function getCheckoutInfo(orderId: string) {
+  const db = await getDB();
+  return db
+    .prepare(`SELECT stripe_session_id, checkout_attempt FROM orders WHERE id = ?`)
+    .bind(orderId)
+    .first<{ stripe_session_id: string | null; checkout_attempt: number }>();
+}
+
+/**
+ * Record a payment and move the order from "unpaid" to "pending" (placed).
+ * Only the first call changes anything, so the webhook and the student's
+ * return can both report the same payment. Returns the order if this call
+ * marked it paid, otherwise null.
+ */
+export async function markOrderPaid(
+  orderId: string,
+  p: { amount: number; currency: string; method: "stripe" | "manual"; sessionId?: string; paymentIntent?: string },
+) {
+  const db = await getDB();
+  const now = nowIso();
+  const res = await db
+    .prepare(
+      `UPDATE orders SET status = 'pending', paid_at = ?, amount_paid = ?, paid_currency = ?, payment_method = ?,
+        stripe_session_id = COALESCE(?, stripe_session_id), stripe_payment_intent = COALESCE(?, stripe_payment_intent), updated_at = ?
+       WHERE id = ? AND status = 'unpaid' AND paid_at IS NULL AND deleted_at IS NULL`,
+    )
+    .bind(
+      now,
+      p.amount,
+      p.currency.toUpperCase() === "EUR" ? "EUR" : "USD",
+      p.method,
+      p.sessionId ?? null,
+      p.paymentIntent ?? null,
+      now,
+      orderId,
+    )
+    .run();
+  return res.meta.changes ? getOrder(orderId) : null;
+}
+
+/** Cancel orders left unpaid for UNPAID_DAYS (no emails: nothing was charged). */
+async function cancelStaleUnpaid() {
+  try {
+    const db = await getDB();
+    const cutoff = new Date(Date.now() - UNPAID_DAYS * 24 * 60 * 60 * 1000).toISOString();
+    await db
+      .prepare(`UPDATE orders SET status = 'cancelled', updated_at = ? WHERE status = 'unpaid' AND created_at <= ?`)
+      .bind(nowIso(), cutoff)
+      .run();
+  } catch (err) {
+    console.error("Cancelling unpaid orders failed:", err instanceof Error ? err.message : err);
+  }
 }

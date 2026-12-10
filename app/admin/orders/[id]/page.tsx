@@ -11,6 +11,7 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  CreditCard,
   Download,
   FileText,
   Hourglass,
@@ -203,7 +204,7 @@ function DeliverPanel({
   const [message, setMessage] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const status = order.status;
-  const closed = status === "completed" || status === "cancelled";
+  const closed = status === "completed" || status === "cancelled" || status === "unpaid";
   const hasDelivered = (order.deliverables?.length ?? 0) > 0;
   const label =
     status === "revision" ? "Deliver revision now" : status === "delivered" ? "Send to the student now" : "Deliver order now";
@@ -226,7 +227,9 @@ function DeliverPanel({
 
   const total = files.reduce((n, f) => n + f.size, 0);
   const problem = closed
-    ? `This order is ${status}. Reopen it to deliver again.`
+    ? status === "unpaid"
+      ? "This order isn't paid yet."
+      : `This order is ${status}. Reopen it to deliver again.`
     : files.length === 0 && !(hasDelivered && message.trim())
       ? "Choose at least one file"
       : total > MAX_TOTAL_MB * 1024 * 1024
@@ -246,7 +249,12 @@ function DeliverPanel({
       title={status === "revision" ? "Deliver the revision" : status === "delivered" ? "Send more files" : "Deliver order"}
       action={<span className="text-xs text-muted-foreground">The student gets the files, your message and an email</span>}
     >
-      {closed ? (
+      {status === "unpaid" ? (
+        <p className="text-sm text-muted-foreground">
+          This order is <strong>waiting for payment</strong>. You can deliver it once the student has paid (or you mark
+          it as paid).
+        </p>
+      ) : closed ? (
         <p className="text-sm text-muted-foreground">
           This order is {STATUS_META[status].label.toLowerCase()}. Click <strong>Reopen</strong> above to deliver again.
         </p>
@@ -522,7 +530,8 @@ export default function AdminOrderDetail() {
       style: "bg-emerald-600 text-white hover:bg-emerald-700",
       done: "Order completed. The student has been emailed.",
     });
-  if (status === "delivered" || status === "completed" || status === "cancelled")
+  // A cancelled order that was never paid stays closed (reopening would skip payment).
+  if (status === "delivered" || status === "completed" || (status === "cancelled" && order.payment))
     actions.push({
       to: "in-progress",
       label: "Reopen",
@@ -530,7 +539,7 @@ export default function AdminOrderDetail() {
       style: "border border-border bg-white text-ink hover:bg-secondary",
       done: "Order reopened",
     });
-  if (isOpen(order))
+  if (isOpen(order) || status === "unpaid")
     actions.push({
       to: "cancelled",
       label: "Cancel",
@@ -538,6 +547,14 @@ export default function AdminOrderDetail() {
       style: "border border-red-200 bg-white text-red-600 hover:bg-red-50",
       done: "Order cancelled",
     });
+
+  const markPaid = () => {
+    if (!order) return;
+    const ok = window.confirm(
+      `Mark order ${orderNo(order._id)} as paid (${formatMoney(order.budget || 0, order.currency)})?\n\nOnly do this if you received the payment another way, e.g. bank transfer. The student gets the order confirmation email.`,
+    );
+    if (ok) request("paid", `/api/orders/${order._id}/payment`, json("POST", { action: "mark-paid" }), "Marked as paid");
+  };
 
   const instructions = instructionsOf(order);
 
@@ -596,6 +613,16 @@ export default function AdminOrderDetail() {
         </div>
         <div className="flex flex-wrap gap-2">
           <CopyButton text={copyText} label="Copy order details" className="px-4 py-2.5 text-sm" />
+          {status === "unpaid" && (
+            <button
+              disabled={saving !== null}
+              onClick={markPaid}
+              className="inline-flex items-center gap-2 rounded-md border border-border bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-secondary disabled:opacity-60"
+            >
+              {saving === "paid" ? <Loader2 size={15} className="animate-spin" /> : <CreditCard size={15} />}
+              Mark as paid
+            </button>
+          )}
           {actions.map((a) => (
             <button
               key={a.to + a.label}
@@ -788,6 +815,32 @@ export default function AdminOrderDetail() {
             <p className="mt-1 font-serif text-3xl font-medium text-ink tabular-nums">
               {formatMoney(order.budget || 0, order.currency)}
             </p>
+            {order.payment ? (
+              <div className="mt-3 rounded-lg bg-emerald-50 px-3 py-2.5 text-sm text-emerald-800 ring-1 ring-inset ring-emerald-200">
+                <p className="flex items-center gap-1.5 font-semibold">
+                  <CheckCircle2 size={15} /> Paid {formatMoney(order.payment.amount, order.payment.currency)}
+                </p>
+                <p className="mt-0.5 text-xs">
+                  {formatDue(order.payment.paidAt)} ·{" "}
+                  {order.payment.method === "manual" ? "marked paid by the team" : "card payment (Stripe)"}
+                </p>
+                {order.payment.stripePaymentIntent && (
+                  <a
+                    href={`https://dashboard.stripe.com/payments/${order.payment.stripePaymentIntent}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-block text-xs font-semibold underline"
+                  >
+                    View in Stripe
+                  </a>
+                )}
+              </div>
+            ) : status === "unpaid" ? (
+              <p className="mt-3 rounded-lg bg-slate-50 px-3 py-2.5 text-sm text-slate-700 ring-1 ring-inset ring-slate-200">
+                <strong>Not paid yet.</strong> The student can pay from their profile. Unpaid orders are cancelled
+                after 7 days.
+              </p>
+            ) : null}
           </Panel>
 
           <Panel className="p-5">

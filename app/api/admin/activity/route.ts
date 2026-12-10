@@ -23,7 +23,11 @@ export const GET = handle(async () => {
         (SELECT COUNT(*) FROM order_files) AS files,
         (SELECT MAX(uploaded_at) FROM order_files) AS uploaded`,
     ),
-    db.prepare(`SELECT id, created_at FROM orders WHERE deleted_at IS NULL ORDER BY created_at DESC LIMIT 1`),
+    // A new order is announced once it is placed: paid, or placed without payment.
+    db.prepare(
+      `SELECT id, COALESCE(paid_at, created_at) AS created_at FROM orders
+       WHERE deleted_at IS NULL AND status != 'unpaid' ORDER BY COALESCE(paid_at, created_at) DESC LIMIT 1`,
+    ),
     db.prepare(
       `SELECT r.order_id, r.created_at FROM revisions r JOIN orders o ON o.id = r.order_id
        WHERE o.deleted_at IS NULL ORDER BY r.created_at DESC LIMIT 1`,

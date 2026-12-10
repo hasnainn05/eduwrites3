@@ -487,6 +487,13 @@ const de: Dict = {
       "intro": "Unser Service für Artikel liefert gut recherchierte akademische und berufliche Artikel – vom Meinungsbeitrag bis zum Übersichtsartikel – in einem klaren, veröffentlichungsreifen Stil für Ihr Journal, Magazin oder Ihren Blog.",
       "metaTitle": "Artikel schreiben lassen von Fachexperten | EduWrites",
       "metaDescription": "Gut recherchierte wissenschaftliche und berufliche Artikel, vom Übersichtsartikel bis zum Blogbeitrag, im Stil Ihrer Publikation."
+    },
+    "data-analysis": {
+      "name": "Datenanalyse (Interviews, SPSS, R)",
+      "h1": "Datenanalyse: Interviews auswerten, SPSS, R, NVivo und mehr",
+      "intro": "Unser Service für Datenanalyse macht aus Ihren Umfrage-, Experiment- oder Interviewdaten klare, korrekt berichtete Ergebnisse: Statistik mit SPSS, R, Stata oder Python, qualitative Auswertung mit NVivo, ATLAS.ti oder MAXQDA und ein Ergebniskapitel nach den Vorgaben Ihrer Hochschule.",
+      "metaTitle": "SPSS-Auswertung, R, NVivo & Interviews auswerten | EduWrites",
+      "metaDescription": "Statistische Auswertung mit SPSS, R, Stata oder Python und Interviewauswertung mit NVivo, mit Tabellen, Abbildungen und fertigem Ergebniskapitel."
     }
   },
   "calculator": {
@@ -530,7 +537,8 @@ const de: Dict = {
       "article": "Artikel",
       "thesis": "Abschlussarbeit (komplett)",
       "dissertation": "Dissertation (komplett)",
-      "other": "Sonstiges"
+      "other": "Sonstiges",
+      "data-analysis": "Datenanalyse (Interviews, SPSS, R, NVivo)"
     },
     "chapters": {
       "introduction": "Einleitung",
@@ -1308,6 +1316,34 @@ const de: Dict = {
         {
           "question": "Schreiben Sie Artikel auch in anderen Sprachen?",
           "answer": "Ja. Wir schreiben auf Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch und Niederländisch. Wählen Sie die Sprache im Bestellformular."
+        }
+      ]
+    },
+    "data-analysis": {
+      "title": "Was bietet unser Service für Datenanalyse?",
+      "summary": "EduWrites wertet quantitative und qualitative Daten für Abschlussarbeiten, Dissertationen, Forschungsarbeiten und Berichte aus. Sie senden Ihren Datensatz oder Ihre Interviewtranskripte und Forschungsfragen; ein Analyst mit Master- oder Doktortitel in Ihrem Fach wählt die passenden Methoden, führt die Auswertung durch und stellt die Ergebnisse mit Tabellen, Abbildungen und klarer Interpretation dar.",
+      "includes": [
+        "Statistik mit SPSS, R, Stata, Python oder Excel: deskriptive Statistik, t-Tests, ANOVA, Chi-Quadrat, Korrelation, Regression und mehr",
+        "Auswertung von Interviews und Fokusgruppen: Kodierung und qualitative Inhaltsanalyse mit NVivo, ATLAS.ti oder MAXQDA",
+        "Tabellen und Abbildungen im APA-Format oder nach Ihren Vorgaben",
+        "Ein geschriebenes Ergebnis- (und Diskussions-)kapitel sowie Ihre Output-, Syntax- oder Code-Dateien"
+      ],
+      "faqs": [
+        {
+          "question": "Welche Software verwenden Sie?",
+          "answer": "SPSS, R, Stata, Python, Excel und JASP für Statistik sowie NVivo, ATLAS.ti und MAXQDA für qualitative Daten. Nennen Sie uns einfach die Software, die Ihr Studiengang verlangt."
+        },
+        {
+          "question": "Können Sie meine Interviews auswerten?",
+          "answer": "Ja. Ihr Analyst kodiert die Transkripte, bildet Kategorien (zum Beispiel nach Mayring oder mit thematischer Analyse) und beschreibt die Ergebnisse mit passenden Zitaten."
+        },
+        {
+          "question": "Bekomme ich die Output-Dateien?",
+          "answer": "Ja. Zusätzlich zu den geschriebenen Ergebnissen erhalten Sie den Output und die verwendete Syntax bzw. den Code, damit Sie Ihrer Betreuung genau zeigen können, wie ausgewertet wurde."
+        },
+        {
+          "question": "Bleiben meine Daten vertraulich?",
+          "answer": "Ja. Ihre Daten werden nur für Ihre Bestellung verwendet und nie weitergegeben; Sie können Teilnehmernamen vor dem Hochladen entfernen. Bis zu 10 Dateien pro Bestellung."
         }
       ]
     }

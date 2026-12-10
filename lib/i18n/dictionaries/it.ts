@@ -487,6 +487,13 @@ const it: Dict = {
       "intro": "Il nostro servizio di scrittura di articoli offre articoli accademici e professionali ben documentati, dagli articoli d'opinione a quelli di rassegna, con una voce chiara e pronta per la pubblicazione su rivista, magazine o blog.",
       "metaTitle": "Scrittura di articoli da esperti | EduWrites",
       "metaDescription": "Articoli accademici e professionali ben documentati, dalla rassegna al post per blog, scritti nello stile della tua pubblicazione."
+    },
+    "data-analysis": {
+      "name": "Analisi dei dati (interviste, SPSS, R)",
+      "h1": "Analisi dei dati: interviste, SPSS, R, NVivo e altro",
+      "intro": "Il nostro servizio di analisi dei dati trasforma i dati di questionari, esperimenti o interviste in risultati chiari e presentati correttamente: statistica con SPSS, R, Stata o Python, codifica qualitativa con NVivo, ATLAS.ti o MAXQDA e un capitolo dei risultati scritto secondo le linee guida del tuo ateneo.",
+      "metaTitle": "Analisi dei dati: SPSS, R, NVivo e interviste | EduWrites",
+      "metaDescription": "Analisi statistica con SPSS, R, Stata o Python e analisi di interviste con NVivo, con tabelle, grafici e il capitolo dei risultati già scritto."
     }
   },
   "calculator": {
@@ -530,7 +537,8 @@ const it: Dict = {
       "article": "Articolo",
       "thesis": "Tesi di laurea (completa)",
       "dissertation": "Tesi di dottorato (completa)",
-      "other": "Altro"
+      "other": "Altro",
+      "data-analysis": "Analisi dei dati (interviste, SPSS, R, NVivo)"
     },
     "chapters": {
       "introduction": "Introduzione",
@@ -1308,6 +1316,34 @@ const it: Dict = {
         {
           "question": "Scrivete articoli anche in altre lingue?",
           "answer": "Sì. Scriviamo in italiano, inglese, francese, tedesco, spagnolo, portoghese e olandese. Scegli la lingua nel modulo d'ordine."
+        }
+      ]
+    },
+    "data-analysis": {
+      "title": "In cosa consiste il nostro servizio di analisi dei dati?",
+      "summary": "EduWrites analizza dati quantitativi e qualitativi per tesi di laurea, tesi di dottorato, articoli e relazioni. Ci invii il tuo dataset o le trascrizioni delle interviste e le domande di ricerca; un analista con laurea magistrale o dottorato nel tuo settore sceglie i metodi giusti, esegue l'analisi e presenta i risultati con tabelle, grafici e un'interpretazione chiara.",
+      "includes": [
+        "Statistica con SPSS, R, Stata, Python o Excel: statistiche descrittive, t-test, ANOVA, chi-quadrato, correlazione, regressione e altro",
+        "Analisi di interviste e focus group: codifica e analisi tematica con NVivo, ATLAS.ti o MAXQDA",
+        "Tabelle e grafici formattati in stile APA o secondo le tue indicazioni",
+        "Un capitolo dei risultati (e della discussione) scritto, con i file di output e la sintassi o il codice"
+      ],
+      "faqs": [
+        {
+          "question": "Quali software usate?",
+          "answer": "SPSS, R, Stata, Python, Excel e JASP per la statistica, e NVivo, ATLAS.ti e MAXQDA per i dati qualitativi. Indicaci quello richiesto dal tuo corso e lo useremo."
+        },
+        {
+          "question": "Potete analizzare le trascrizioni delle mie interviste?",
+          "answer": "Sì. Il tuo analista codifica le trascrizioni, individua i temi (ad esempio con l'analisi tematica di Braun e Clarke) e scrive i risultati con citazioni a supporto."
+        },
+        {
+          "question": "Ricevo i file di output?",
+          "answer": "Sì. Oltre ai risultati scritti, ricevi gli output e la sintassi o il codice usati, così puoi mostrare al relatore esattamente come è stata fatta l'analisi."
+        },
+        {
+          "question": "I miei dati restano riservati?",
+          "answer": "Sì. I tuoi dati sono usati solo per il tuo ordine e mai condivisi; puoi anonimizzare i partecipanti prima del caricamento. Fino a 10 file per ordine."
         }
       ]
     }

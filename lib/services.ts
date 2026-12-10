@@ -108,6 +108,14 @@ export const SERVICES: Service[] = [
       "Our article writing service delivers well-researched academic and professional articles — from opinion pieces to review articles — written in a clear, publication-ready voice for your target journal, magazine or blog.",
     order: w("article"),
   },
+  {
+    slug: "data-analysis",
+    name: "Data analysis (interviews, SPSS, R)",
+    h1: "Data analysis help: interviews, SPSS, R, NVivo and more",
+    intro:
+      "Our data analysis service turns your survey, experimental or interview data into clear, correctly reported results — statistics in SPSS, R, Stata or Python, qualitative coding in NVivo, ATLAS.ti or MAXQDA, and a results chapter written to your university's guidelines.",
+    order: w("data-analysis"),
+  },
 ];
 
 export function getService(slug: string) {

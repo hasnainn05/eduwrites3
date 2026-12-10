@@ -487,6 +487,13 @@ const nl: Dict = {
       "intro": "Onze artikelservice levert goed onderbouwde academische en professionele artikelen, van opiniestuk tot overzichtsartikel, in een heldere, publicatieklare stijl voor jouw tijdschrift, magazine of blog.",
       "metaTitle": "Artikel laten schrijven door vakexperts | EduWrites",
       "metaDescription": "Goed onderbouwde academische en professionele artikelen, van overzichtsartikel tot blog, in de stijl van jouw publicatie."
+    },
+    "data-analysis": {
+      "name": "Data-analyse (interviews, SPSS, R)",
+      "h1": "Hulp bij data-analyse: interviews, SPSS, R, NVivo en meer",
+      "intro": "Onze dienst voor data-analyse maakt van je enquête-, experiment- of interviewdata heldere, correct gerapporteerde resultaten: statistiek in SPSS, R, Stata of Python, kwalitatieve codering in NVivo, ATLAS.ti of MAXQDA, en een resultatenhoofdstuk volgens de richtlijnen van je opleiding.",
+      "metaTitle": "Data-analyse: SPSS, R, NVivo en interviews | EduWrites",
+      "metaDescription": "Statistische analyse in SPSS, R, Stata of Python en interviewanalyse in NVivo, met tabellen, figuren en een uitgeschreven resultatenhoofdstuk."
     }
   },
   "calculator": {
@@ -530,7 +537,8 @@ const nl: Dict = {
       "article": "Artikel",
       "thesis": "Scriptie (volledig)",
       "dissertation": "Proefschrift (volledig)",
-      "other": "Overig"
+      "other": "Overig",
+      "data-analysis": "Data-analyse (interviews, SPSS, R, NVivo)"
     },
     "chapters": {
       "introduction": "Inleiding",
@@ -1308,6 +1316,34 @@ const nl: Dict = {
         {
           "question": "Schrijven jullie ook artikelen in andere talen?",
           "answer": "Ja. We schrijven in het Nederlands, Engels, Frans, Duits, Spaans, Italiaans en Portugees. Kies de taal in het bestelformulier."
+        }
+      ]
+    },
+    "data-analysis": {
+      "title": "Wat houdt onze dienst voor data-analyse in?",
+      "summary": "EduWrites analyseert kwantitatieve en kwalitatieve data voor scripties, proefschriften, onderzoekspapers en verslagen. Je stuurt je dataset of interviewtranscripten en onderzoeksvragen; een analist met een master of PhD in jouw vakgebied kiest de juiste methoden, voert de analyse uit en presenteert de resultaten met tabellen, figuren en een duidelijke interpretatie.",
+      "includes": [
+        "Statistiek in SPSS, R, Stata, Python of Excel: beschrijvende statistiek, t-toetsen, ANOVA, chikwadraat, correlatie, regressie en meer",
+        "Analyse van interviews en focusgroepen: coderen en thematische analyse in NVivo, ATLAS.ti of MAXQDA",
+        "Tabellen en figuren opgemaakt volgens APA of de gevraagde stijl",
+        "Een uitgeschreven resultaten- (en discussie)hoofdstuk, plus je output- en syntax- of codebestanden"
+      ],
+      "faqs": [
+        {
+          "question": "Welke software gebruiken jullie?",
+          "answer": "SPSS, R, Stata, Python, Excel en JASP voor statistiek, en NVivo, ATLAS.ti en MAXQDA voor kwalitatieve data. Laat weten welke je opleiding vereist, dan gebruiken we die."
+        },
+        {
+          "question": "Kunnen jullie mijn interviews analyseren?",
+          "answer": "Ja. Je analist codeert de transcripten, ontwikkelt thema's (bijvoorbeeld met de thematische analyse van Braun en Clarke) en schrijft de resultaten uit met ondersteunende citaten."
+        },
+        {
+          "question": "Krijg ik de outputbestanden?",
+          "answer": "Ja. Naast de uitgeschreven resultaten ontvang je de output en de gebruikte syntax of code, zodat je je begeleider precies kunt laten zien hoe de analyse is gedaan."
+        },
+        {
+          "question": "Blijven mijn data vertrouwelijk?",
+          "answer": "Ja. Je data worden alleen voor jouw bestelling gebruikt en nooit gedeeld; je kunt deelnemers anonimiseren voordat je uploadt. Tot 10 bestanden per bestelling."
         }
       ]
     }

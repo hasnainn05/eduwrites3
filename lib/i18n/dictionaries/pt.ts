@@ -487,6 +487,13 @@ const pt: Dict = {
       "intro": "Nosso serviço de redação de artigos entrega artigos acadêmicos e profissionais bem pesquisados, de opinião ou de revisão, com uma linguagem clara e pronta para publicar na revista, no veículo ou no blog escolhido.",
       "metaTitle": "Redação de artigos por especialistas | EduWrites",
       "metaDescription": "Artigos acadêmicos e profissionais bem pesquisados, de revisão, opinião ou blog, escritos no estilo da sua publicação."
+    },
+    "data-analysis": {
+      "name": "Análise de dados (entrevistas, SPSS, R)",
+      "h1": "Análise de dados: entrevistas, SPSS, R, NVivo e mais",
+      "intro": "Nosso serviço de análise de dados transforma os dados da sua pesquisa, experimento ou entrevistas em resultados claros e bem apresentados: estatística no SPSS, R, Stata ou Python, codificação qualitativa no NVivo, ATLAS.ti ou MAXQDA e um capítulo de resultados escrito conforme as normas da sua universidade.",
+      "metaTitle": "Análise de dados: SPSS, R, NVivo e entrevistas | EduWrites",
+      "metaDescription": "Análise estatística no SPSS, R, Stata ou Python e análise de entrevistas no NVivo, com tabelas, gráficos e o capítulo de resultados escrito."
     }
   },
   "calculator": {
@@ -530,7 +537,8 @@ const pt: Dict = {
       "article": "Artigo",
       "thesis": "TCC / tese (completo)",
       "dissertation": "Dissertação (completa)",
-      "other": "Outro"
+      "other": "Outro",
+      "data-analysis": "Análise de dados (entrevistas, SPSS, R, NVivo)"
     },
     "chapters": {
       "introduction": "Introdução",
@@ -1308,6 +1316,34 @@ const pt: Dict = {
         {
           "question": "Vocês escrevem artigos em outros idiomas?",
           "answer": "Sim. Escrevemos em português, inglês, francês, alemão, espanhol, italiano e holandês. Escolha o idioma no formulário de pedido."
+        }
+      ]
+    },
+    "data-analysis": {
+      "title": "Como funciona nosso serviço de análise de dados?",
+      "summary": "A EduWrites analisa dados quantitativos e qualitativos para TCC, dissertações, teses, artigos e relatórios. Você envia sua base de dados ou as transcrições das entrevistas e suas perguntas de pesquisa; um analista com mestrado ou doutorado na sua área escolhe os métodos certos, faz a análise e apresenta os resultados com tabelas, gráficos e uma interpretação clara.",
+      "includes": [
+        "Estatística no SPSS, R, Stata, Python ou Excel: estatística descritiva, teste t, ANOVA, qui-quadrado, correlação, regressão e mais",
+        "Análise de entrevistas e grupos focais: codificação e análise temática ou de conteúdo no NVivo, ATLAS.ti ou MAXQDA",
+        "Tabelas e gráficos formatados em APA, ABNT ou no padrão exigido",
+        "Um capítulo de resultados (e discussão) escrito, com os arquivos de saída e a sintaxe ou o código"
+      ],
+      "faqs": [
+        {
+          "question": "Quais programas vocês usam?",
+          "answer": "SPSS, R, Stata, Python, Excel e JASP para estatística, e NVivo, ATLAS.ti e MAXQDA para dados qualitativos. Diga qual o seu curso exige e usamos esse."
+        },
+        {
+          "question": "Vocês analisam as transcrições das minhas entrevistas?",
+          "answer": "Sim. Seu analista codifica as transcrições, identifica as categorias ou temas (por exemplo, com a análise de conteúdo de Bardin) e escreve os resultados com trechos de apoio."
+        },
+        {
+          "question": "Eu recebo os arquivos de saída?",
+          "answer": "Sim. Além dos resultados escritos, você recebe as saídas e a sintaxe ou o código usados, para mostrar ao orientador exatamente como a análise foi feita."
+        },
+        {
+          "question": "Meus dados ficam em sigilo?",
+          "answer": "Sim. Seus dados são usados apenas no seu pedido e nunca compartilhados; você pode anonimizar os participantes antes de enviar. Até 10 arquivos por pedido."
         }
       ]
     }

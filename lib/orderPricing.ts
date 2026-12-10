@@ -59,6 +59,7 @@ const WRITING_PAPERS: PaperType[] = [
   { value: "case-study", label: "Case study", service: "assignment" },
   { value: "literature-review", label: "Literature review", service: "research" },
   { value: "article", label: "Article", service: "research" },
+  { value: "data-analysis", label: "Data analysis (interviews, SPSS, R, NVivo)", service: "data-analysis" },
   { value: "thesis", label: "Thesis (full)", service: "thesis" },
   { value: "dissertation", label: "Dissertation (full)", service: "dissertation" },
   ...chapters("thesis", "Thesis"),
@@ -69,7 +70,8 @@ const WRITING_PAPERS: PaperType[] = [
 // Editing covers the same documents; every editing order is "proofreading".
 export const PAPER_TYPES: Record<OrderType, PaperType[]> = {
   writing: WRITING_PAPERS,
-  editing: WRITING_PAPERS.map((p) => ({ ...p, service: "proofreading" })),
+  // (Data analysis is writing only: there is nothing to proofread.)
+  editing: WRITING_PAPERS.filter((p) => p.value !== "data-analysis").map((p) => ({ ...p, service: "proofreading" })),
 };
 
 /** Paper types split into ungrouped items and named groups, for <optgroup>. */

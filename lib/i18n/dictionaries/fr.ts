@@ -487,6 +487,13 @@ const fr: Dict = {
       "intro": "Notre service de rédaction d'articles livre des articles académiques et professionnels bien documentés — de la tribune à l'article de synthèse — dans un style clair, prêt à publier dans la revue, le magazine ou le blog visé.",
       "metaTitle": "Rédaction d'article par des experts | EduWrites",
       "metaDescription": "Articles académiques et professionnels bien documentés, de l'article de synthèse au billet de blog, dans le style de votre publication."
+    },
+    "data-analysis": {
+      "name": "Analyse de données (entretiens, SPSS, R)",
+      "h1": "Analyse de données : entretiens, SPSS, R, NVivo et plus",
+      "intro": "Notre service d'analyse de données transforme vos données d'enquête, d'expérience ou d'entretiens en résultats clairs et correctement présentés : statistiques sous SPSS, R, Stata ou Python, codage qualitatif sous NVivo, ATLAS.ti ou MAXQDA, et une partie résultats rédigée selon les normes de votre université.",
+      "metaTitle": "Analyse de données : SPSS, R, NVivo, entretiens | EduWrites",
+      "metaDescription": "Analyses statistiques sous SPSS, R, Stata ou Python et analyse d'entretiens sous NVivo, avec tableaux, graphiques et partie résultats rédigée."
     }
   },
   "calculator": {
@@ -530,7 +537,8 @@ const fr: Dict = {
       "article": "Article",
       "thesis": "Thèse (complète)",
       "dissertation": "Mémoire (complet)",
-      "other": "Autre"
+      "other": "Autre",
+      "data-analysis": "Analyse de données (entretiens, SPSS, R, NVivo)"
     },
     "chapters": {
       "introduction": "Introduction",
@@ -1308,6 +1316,34 @@ const fr: Dict = {
         {
           "question": "Pouvez-vous rédiger des articles dans d'autres langues ?",
           "answer": "Oui. Nous écrivons en français, anglais, allemand, espagnol, italien, portugais et néerlandais. Choisissez la langue dans le formulaire de commande."
+        }
+      ]
+    },
+    "data-analysis": {
+      "title": "En quoi consiste notre service d'analyse de données ?",
+      "summary": "EduWrites analyse des données quantitatives et qualitatives pour les mémoires, thèses, articles et rapports. Vous envoyez votre base de données ou vos retranscriptions d'entretiens et vos questions de recherche ; un analyste titulaire d'un master ou d'un doctorat dans votre domaine choisit les bonnes méthodes, réalise l'analyse et présente les résultats avec tableaux, graphiques et interprétation claire.",
+      "includes": [
+        "Statistiques sous SPSS, R, Stata, Python ou Excel : statistiques descriptives, tests t, ANOVA, khi-deux, corrélations, régressions…",
+        "Analyse d'entretiens et de focus groups : codage et analyse thématique sous NVivo, ATLAS.ti ou MAXQDA",
+        "Tableaux et graphiques mis en forme selon les normes APA ou celles demandées",
+        "Une partie résultats (et discussion) rédigée, avec vos fichiers de sortie et la syntaxe ou le code"
+      ],
+      "faqs": [
+        {
+          "question": "Quels logiciels utilisez-vous ?",
+          "answer": "SPSS, R, Stata, Python, Excel et JASP pour les statistiques, et NVivo, ATLAS.ti et MAXQDA pour les données qualitatives. Indiquez-nous celui qu'exige votre formation."
+        },
+        {
+          "question": "Pouvez-vous analyser mes retranscriptions d'entretiens ?",
+          "answer": "Oui. Votre analyste code les retranscriptions, dégage les thèmes (par exemple avec l'analyse thématique de Braun et Clarke) et rédige les résultats avec des extraits à l'appui."
+        },
+        {
+          "question": "Est-ce que je reçois les fichiers de sortie ?",
+          "answer": "Oui. En plus des résultats rédigés, vous recevez les sorties et la syntaxe ou le code utilisés, pour montrer à votre directeur exactement comment l'analyse a été faite."
+        },
+        {
+          "question": "Mes données restent-elles confidentielles ?",
+          "answer": "Oui. Vos données servent uniquement à votre commande et ne sont jamais partagées ; vous pouvez anonymiser les participants avant l'envoi. Jusqu'à 10 fichiers par commande."
         }
       ]
     }

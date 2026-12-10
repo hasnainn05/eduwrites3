@@ -486,6 +486,13 @@ const en = {
       "intro": "Our article writing service delivers well-researched academic and professional articles — from opinion pieces to review articles — written in a clear, publication-ready voice for your target journal, magazine or blog.",
       "metaTitle": "Article writing service by Subject Experts | EduWrites",
       "metaDescription": "Well-researched academic and professional articles, from review articles to blog posts, written in your publication's style."
+    },
+    "data-analysis": {
+      "name": "Data analysis (interviews, SPSS, R)",
+      "h1": "Data analysis help: interviews, SPSS, R, NVivo and more",
+      "intro": "Our data analysis service turns your survey, experimental or interview data into clear, correctly reported results: statistics in SPSS, R, Stata or Python, qualitative coding in NVivo, ATLAS.ti or MAXQDA, and a results chapter written to your university's guidelines.",
+      "metaTitle": "Data Analysis Help: SPSS, R, NVivo & Interviews | EduWrites",
+      "metaDescription": "Statistical analysis in SPSS, R, Stata or Python and interview analysis in NVivo, with tables, figures and a results chapter written up for you."
     }
   },
   "calculator": {
@@ -529,7 +536,8 @@ const en = {
       "article": "Article",
       "thesis": "Thesis (full)",
       "dissertation": "Dissertation (full)",
-      "other": "Other"
+      "other": "Other",
+      "data-analysis": "Data analysis (interviews, SPSS, R, NVivo)"
     },
     "chapters": {
       "introduction": "Introduction",
@@ -1307,6 +1315,34 @@ const en = {
         {
           "question": "Can you write articles in other languages?",
           "answer": "Yes. We write in English, French, German, Spanish, Italian, Portuguese and Dutch. Choose the language in the order form."
+        }
+      ]
+    },
+    "data-analysis": {
+      "title": "What is our data analysis service?",
+      "summary": "EduWrites analyses quantitative and qualitative data for dissertations, theses, research papers and reports. You send your data set or interview transcripts and research questions; an analyst with a master's or PhD in your field chooses the right methods, runs the analysis, and reports the results with tables, figures and a clear interpretation.",
+      "includes": [
+        "Statistics in SPSS, R, Stata, Python or Excel: descriptive statistics, t-tests, ANOVA, chi-square, correlation, regression and more",
+        "Interview and focus group analysis: coding and thematic analysis in NVivo, ATLAS.ti or MAXQDA",
+        "Tables and figures formatted in APA or your required style",
+        "A written results (and discussion) chapter, plus your output and syntax or code files"
+      ],
+      "faqs": [
+        {
+          "question": "Which software do you use?",
+          "answer": "SPSS, R, Stata, Python, Excel and JASP for statistics, and NVivo, ATLAS.ti and MAXQDA for qualitative data. Tell us which one your course requires and we use it."
+        },
+        {
+          "question": "Can you analyse my interview transcripts?",
+          "answer": "Yes. Your analyst codes the transcripts, develops themes (for example using Braun and Clarke's thematic analysis) and writes up the findings with supporting quotations."
+        },
+        {
+          "question": "Do I get the output files?",
+          "answer": "Yes. Along with the written results, you receive the output and the syntax or code used, so you can show your supervisor exactly how the analysis was done."
+        },
+        {
+          "question": "Is my data kept confidential?",
+          "answer": "Yes. Your data is used only for your order, never shared, and you can remove participant names before uploading. Up to 10 files can be attached to an order."
         }
       ]
     }

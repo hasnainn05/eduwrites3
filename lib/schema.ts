@@ -1,62 +1,67 @@
-// JSON-LD Schema Markup for SEO
-// Implements structured data for Google, Bing, and other search engines
+// Structured data (JSON-LD) for search engines and AI assistants. Everything
+// here must be true and visible on the site: no made-up profiles or ratings.
+import { LOCALES, LOCALE_TAGS, SITE_URL, localePath, type Locale } from "@/lib/i18n/config";
+import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
-export const organizationSchema = {
+const ORG_ID = `${SITE_URL}/#organization`;
+const SITE_ID = `${SITE_URL}/#website`;
+const LANGUAGE_TAGS = LOCALES.map((l) => LOCALE_TAGS[l].replace("_", "-"));
+
+/** The business behind the site, in the page's language. */
+export const organizationSchema = (lang: Locale, description: string) => ({
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": ORG_ID,
   name: "EduWrites",
-  url: "https://eduwrites.com",
-  logo: "https://eduwrites.com/logo.png",
-  description:
-    "Professional academic writing services including essays, research papers, theses, and dissertations. 50,000+ satisfied students worldwide.",
-  sameAs: [
-    "https://www.facebook.com/eduwrites",
-    "https://www.twitter.com/eduwrites",
-    "https://www.linkedin.com/company/eduwrites",
-  ],
+  url: SITE_URL + localePath(lang, "/"),
+  logo: `${SITE_URL}/logo.png`,
+  image: `${SITE_URL}/og-image.jpg`,
+  description,
+  email: "info@eduwrites.com",
+  telephone: WHATSAPP_DISPLAY,
   contactPoint: {
     "@type": "ContactPoint",
-    contactType: "Customer Support",
-    telephone: "+44-7490-324140",
+    contactType: "customer support",
     email: "info@eduwrites.com",
-    availableLanguage: ["en-US", "en-GB", "fr", "de", "it", "nl"],
+    telephone: WHATSAPP_DISPLAY,
+    availableLanguage: LANGUAGE_TAGS,
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "00:00",
+      closes: "23:59",
+    },
   },
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "US",
-  },
-};
+  knowsLanguage: LANGUAGE_TAGS,
+  areaServed: "Worldwide",
+});
 
-export const websiteSchema = {
+export const websiteSchema = (lang: Locale) => ({
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "EduWrites - Professional Academic Writing Services",
-  url: "https://eduwrites.com",
-  description:
-    "Professional academic writing services for essays, research papers, theses, dissertations, and assignments.",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: "https://eduwrites.com/services?q={search_term_string}",
-    },
-    "query-input": "required name=search_term_string",
-  },
-};
+  "@id": SITE_ID,
+  name: "EduWrites",
+  url: SITE_URL + localePath(lang, "/"),
+  inLanguage: LOCALE_TAGS[lang].replace("_", "-"),
+  publisher: { "@id": ORG_ID },
+});
 
-export const serviceSchema = (slug: string, serviceName: string, description: string, url?: string) => ({
+export const serviceSchema = (lang: Locale, name: string, description: string, url: string, includes: string[]) => ({
   "@context": "https://schema.org",
   "@type": "Service",
-  name: serviceName,
-  serviceType: serviceName,
-  url: url ?? `https://eduwrites.com/services/${slug}`,
+  name,
+  serviceType: name,
+  url,
   description,
-  provider: {
-    "@type": "Organization",
-    name: "EduWrites",
-    url: "https://eduwrites.com",
+  inLanguage: LOCALE_TAGS[lang].replace("_", "-"),
+  provider: { "@id": ORG_ID },
+  areaServed: "Worldwide",
+  availableLanguage: LANGUAGE_TAGS,
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name,
+    itemListElement: includes.map((item) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: item } })),
   },
-  areaServed: { "@type": "Place", name: "Worldwide" },
 });
 
 export const breadcrumbSchema = (items: Array<{ name: string; url: string }>) => ({
@@ -76,9 +81,6 @@ export const faqSchema = (faqs: Array<{ question: string; answer: string }>) => 
   mainEntity: faqs.map((faq) => ({
     "@type": "Question",
     name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
-    },
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
   })),
 });

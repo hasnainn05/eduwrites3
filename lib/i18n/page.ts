@@ -1,7 +1,7 @@
 // Helpers for pages under app/[lang].
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { LOCALE_TAGS, SITE_URL, isLocale, languageAlternates, localePath, type Locale } from "@/lib/i18n/config";
+import { LOCALES, LOCALE_TAGS, SITE_URL, isLocale, languageAlternates, localePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
 export type LangParams = { params: Promise<{ lang: string }> };
@@ -26,7 +26,18 @@ export function pageMetadata(
     title,
     description,
     alternates: languageAlternates(lang, path),
-    openGraph: { title, description, url, type: "website", locale: LOCALE_TAGS[lang], siteName: "EduWrites" },
+    // Set in full on every page: Next.js replaces the layout's openGraph rather than merging it.
+    openGraph: {
+      title,
+      description,
+      url,
+      type: "website",
+      siteName: "EduWrites",
+      locale: LOCALE_TAGS[lang],
+      alternateLocale: LOCALES.filter((l) => l !== lang).map((l) => LOCALE_TAGS[l]),
+      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "EduWrites" }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
     ...(opts.index === false ? { robots: { index: false, follow: true } } : {}),
   };
 }

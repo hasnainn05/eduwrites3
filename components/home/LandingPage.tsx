@@ -66,6 +66,7 @@ export default function LandingPage({
   intro,
   calculator,
   service,
+  detail,
 }: {
   lang: Locale;
   t: Dict;
@@ -75,6 +76,8 @@ export default function LandingPage({
   calculator?: { type: OrderType; paper: string };
   /** Set on service pages: adds a breadcrumb and related services. */
   service?: Service;
+  /** Service pages: a summary, what's included and questions about this service. */
+  detail?: Dict["serviceContent"][string];
 }) {
   const h = t.home;
   const href = (path: string) => localePath(lang, path);
@@ -85,6 +88,7 @@ export default function LandingPage({
   const reviews = service
     ? [...allReviews].sort((a, b) => Number(b.service === service.slug) - Number(a.service === service.slug))
     : allReviews;
+  const faqs = detail ? [...detail.faqs, ...h.faqs] : h.faqs;
 
   return (
     <>
@@ -178,6 +182,32 @@ export default function LandingPage({
           ))}
         </div>
       </section>
+
+      {/* About this service: answer first, for readers, search engines and AI assistants */}
+      {detail && service && (
+        <section id="about-service" className="border-t border-border py-16 sm:py-20">
+          <div className={`${container} grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16`}>
+            <div>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-gold">{t.servicePage.eyebrow}</p>
+              <h2 className="font-serif text-3xl font-medium leading-tight text-ink sm:text-4xl">{detail.title}</h2>
+              <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">{detail.summary}</p>
+            </div>
+            <div className="rounded-xl border border-border bg-white p-6">
+              <h3 className="font-semibold text-ink">{t.servicePage.includesTitle}</h3>
+              <ul className="mt-4 space-y-3">
+                {detail.includes.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-foreground">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink">
+                      <Check size={12} aria-hidden />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Services */}
       <section id="services" className="border-y border-border bg-secondary py-16 sm:py-24">
@@ -402,7 +432,10 @@ export default function LandingPage({
       <section id="faq" className="border-t border-border bg-secondary py-16 sm:py-24">
         <div className={`${container} grid gap-12 lg:grid-cols-[0.8fr_1.2fr]`}>
           <div>
-            <SectionHeading eyebrow={h.faqEyebrow} title={h.faqTitle} />
+            <SectionHeading
+              eyebrow={detail && service ? fill(t.servicePage.faqEyebrow, { name: t.services[service.slug].name }) : h.faqEyebrow}
+              title={h.faqTitle}
+            />
             <p className="mt-4 text-sm text-muted-foreground">
               {h.faqMore}{" "}
               <Link href={href("/contact")} className="font-semibold text-ink underline underline-offset-4">
@@ -412,7 +445,7 @@ export default function LandingPage({
             </p>
           </div>
           <div className="divide-y divide-border rounded-lg border border-border bg-white">
-            {h.faqs.map((faq) => (
+            {faqs.map((faq) => (
               <details key={faq.question} className="group px-6 py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
                   {faq.question}

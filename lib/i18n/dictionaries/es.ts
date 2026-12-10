@@ -965,6 +965,321 @@ const es: Dict = {
     "refundAfter": ", y nuestro equipo se pondrá en contacto contigo.",
     "viewOrders": "Ver tus pedidos",
     "cancelledNote": "¿No te lo esperabas o quieres volver a hacerlo? Escríbenos por WhatsApp al {phone}."
+  },
+  "servicePage": {
+    "eyebrow": "Sobre este servicio",
+    "includesTitle": "Qué incluye",
+    "faqEyebrow": "{name}: preguntas"
+  },
+  "serviceContent": {
+    "essay": {
+      "title": "¿En qué consiste nuestro servicio de redacción de ensayos?",
+      "summary": "EduWrites redacta ensayos personalizados desde cero para estudiantes de bachillerato, grado, máster y doctorado. Nos envías el enunciado, el número de palabras, la fecha de entrega y los criterios de evaluación; un redactor titulado en tu materia escribe un ensayo original con una tesis clara, párrafos bien estructurados y fuentes citadas correctamente, revisado contra el plagio y corregido gratis hasta que se ajuste a tus instrucciones.",
+      "includes": [
+        "Ensayos argumentativos, analíticos, reflexivos, comparativos y cartas de motivación",
+        "Una tesis clara y un argumento basado en fuentes académicas fiables",
+        "Citas y bibliografía en APA, MLA, Harvard, Chicago o cualquier estilo",
+        "Control de plagio antes de la entrega y revisiones gratuitas ilimitadas"
+      ],
+      "faqs": [
+        {
+          "question": "¿En cuánto tiempo podéis escribir un ensayo?",
+          "answer": "La mayoría de los ensayos se entregan en 24 a 72 horas, y los más largos en 3 a 7 días. Elige tu plazo en el formulario y la calculadora te muestra el precio para esa entrega."
+        },
+        {
+          "question": "¿Quién escribe mi ensayo?",
+          "answer": "Un redactor con máster o doctorado en tu materia. Los redactores solo aceptan ensayos de su campo: un ensayo de derecho lo escribe un jurista y uno de enfermería, una enfermera."
+        },
+        {
+          "question": "¿Podéis seguir la rúbrica de mi profesor?",
+          "answer": "Sí. Sube la rúbrica, el enunciado y las lecturas al hacer el pedido. El redactor estructura el ensayo según los criterios de evaluación y el estilo de citación que necesites."
+        },
+        {
+          "question": "¿El ensayo es original?",
+          "answer": "Sí. Cada ensayo se escribe desde cero para tus instrucciones, nunca se reutiliza y se revisa con software antiplagio antes de llegar a ti."
+        }
+      ]
+    },
+    "assignment": {
+      "title": "¿En qué consiste nuestro servicio de trabajos académicos?",
+      "summary": "EduWrites realiza trabajos universitarios de cualquier tipo, desde ejercicios y preguntas cortas hasta informes y trabajos reflexivos. Un especialista en tu materia resuelve el enunciado y los criterios de evaluación punto por punto, para que cada parte quede respondida, referenciada y entregada antes de tu fecha límite.",
+      "includes": [
+        "Trabajos de asignatura, ejercicios, preguntas cortas, reflexiones y portafolios",
+        "Cada pregunta del enunciado respondida según los criterios de evaluación",
+        "Cálculos, tablas y figuras cuando el trabajo lo requiere",
+        "Referencias en el estilo pedido y revisiones gratuitas"
+      ],
+      "faqs": [
+        {
+          "question": "¿Qué tipos de trabajos hacéis?",
+          "answer": "Trabajos de cualquier materia: empresa, enfermería, derecho, ingeniería, informática, psicología y más. Si tienes dudas, envíanos el enunciado por WhatsApp y te lo confirmamos antes de pagar."
+        },
+        {
+          "question": "¿Podéis hacer trabajos con cálculos o código?",
+          "answer": "Sí. Los trabajos cuantitativos y técnicos van a redactores del área, que muestran el desarrollo, explican cada paso e incluyen las tablas, figuras o el código que se pide."
+        },
+        {
+          "question": "¿Cómo os envío el enunciado?",
+          "answer": "Sube el enunciado, la rúbrica y tus apuntes en el formulario de pedido o envíanoslos por WhatsApp. Puedes adjuntar hasta 10 archivos por pedido."
+        },
+        {
+          "question": "¿Y si mi profesor pide cambios?",
+          "answer": "Envíanos sus comentarios y tu redactor revisa el trabajo gratis hasta que se ajuste a las instrucciones originales."
+        }
+      ]
+    },
+    "research-proposal": {
+      "title": "¿En qué consiste nuestro servicio de propuestas de investigación?",
+      "summary": "EduWrites redacta propuestas de investigación para máster, doctorado y convocatorias de financiación. Tu redactor define el problema y las preguntas de investigación, revisa la literatura clave, justifica la metodología y plantea un cronograma realista, para que la propuesta esté lista para tu director, la comisión de admisión, el comité de ética o el financiador.",
+      "includes": [
+        "Título, antecedentes y planteamiento del problema",
+        "Objetivos, preguntas o hipótesis de investigación",
+        "Breve estado de la cuestión que muestra el vacío de investigación",
+        "Metodología, ética, cronograma y bibliografía"
+      ],
+      "faqs": [
+        {
+          "question": "¿Qué extensión tiene una propuesta de investigación?",
+          "answer": "Normalmente de 1.500 a 3.000 palabras para un máster y de 2.500 a 5.000 para un doctorado, aunque cada universidad es distinta. Indícanos el límite y la plantilla y el redactor los respeta."
+        },
+        {
+          "question": "¿Me ayudáis a elegir el tema?",
+          "answer": "Sí. Cuéntanos tu área e intereses y el redactor te propondrá un tema concreto y preguntas de investigación adecuadas a tu programa."
+        },
+        {
+          "question": "¿Redactáis propuestas de doctorado?",
+          "answer": "Sí. Las escriben doctores de tu área que saben lo que buscan los directores y las comisiones académicas."
+        },
+        {
+          "question": "¿La propuesta puede seguir la plantilla de mi universidad?",
+          "answer": "Sí. Sube la plantilla o las normas y la propuesta se estructura y maqueta según ellas."
+        }
+      ]
+    },
+    "report": {
+      "title": "¿En qué consiste nuestro servicio de redacción de informes?",
+      "summary": "EduWrites redacta informes empresariales, técnicos, de laboratorio y académicos. Tu redactor analiza el caso, los datos o el experimento, presenta resultados claros con tablas y figuras y los convierte en recomendaciones prácticas, con los apartados, el resumen ejecutivo y el formato que exige tu enunciado.",
+      "includes": [
+        "Informes empresariales, de laboratorio, técnicos, de investigación y de prácticas",
+        "Resumen ejecutivo, resultados y recomendaciones",
+        "Análisis de datos con tablas, gráficos y figuras",
+        "Formato y referencias exactamente según tu enunciado"
+      ],
+      "faqs": [
+        {
+          "question": "¿Qué tipos de informes redactáis?",
+          "answer": "Informes de empresa y gestión, informes de laboratorio, informes técnicos y de ingeniería, informes de investigación, memorias de prácticas y más."
+        },
+        {
+          "question": "¿Podéis analizar mis datos?",
+          "answer": "Sí. Sube tu conjunto de datos o resultados de laboratorio y el redactor los analiza, los presenta en tablas y gráficos y explica lo que significan."
+        },
+        {
+          "question": "¿El informe seguirá la estructura que pide mi profesor?",
+          "answer": "Sí. Envía el enunciado o la plantilla y el redactor usa los apartados exigidos, del resumen ejecutivo a los anexos."
+        },
+        {
+          "question": "¿Los informes incluyen resumen ejecutivo?",
+          "answer": "Siempre que el enunciado lo pida. El resumen presenta el objetivo, los resultados principales y las recomendaciones en pocos párrafos."
+        }
+      ]
+    },
+    "research": {
+      "title": "¿En qué consiste nuestro servicio de artículos de investigación?",
+      "summary": "EduWrites redacta artículos de investigación basados en fuentes revisadas por pares. Tu redactor acota el tema a una pregunta de investigación concreta, revisa la literatura, analiza las evidencias y presenta un argumento claro, con citas exactas en APA, MLA, Harvard, Chicago o el estilo que necesites.",
+      "includes": [
+        "Una pregunta de investigación y una tesis concretas",
+        "Fuentes académicas recientes revisadas por pares",
+        "Introducción, método, resultados y discusión cuando se requiera",
+        "Citas y bibliografía exactas"
+      ],
+      "faqs": [
+        {
+          "question": "¿Qué fuentes usan vuestros redactores?",
+          "answer": "Artículos de revistas revisadas por pares, libros académicos y fuentes de datos fiables, normalmente de los últimos 5 a 10 años salvo que tu enunciado diga otra cosa. También puedes indicarnos qué fuentes incluir."
+        },
+        {
+          "question": "¿Podéis trabajar con mis propios datos?",
+          "answer": "Sí. Si tienes datos de encuestas, entrevistas o experimentos, súbelos y el redactor los analiza y presenta los resultados."
+        },
+        {
+          "question": "¿Cuántas fuentes tendrá mi trabajo?",
+          "answer": "Las que pidas. Indica el número de referencias en el formulario, o déjalo en 0 y el redactor elegirá un número adecuado a la extensión y el nivel."
+        },
+        {
+          "question": "¿Qué estilos de citación usáis?",
+          "answer": "APA, MLA, Harvard, Chicago/Turabian, Vancouver, IEEE, OSCOLA y otros. Elige el estilo al hacer el pedido."
+        }
+      ]
+    },
+    "research-publication": {
+      "title": "¿En qué consiste nuestro servicio de artículos científicos para publicar?",
+      "summary": "EduWrites ayuda a investigadores a preparar manuscritos para revistas con revisión por pares. Un redactor doctor en tu área estructura el artículo según las normas para autores de la revista elegida, afina la aportación y el argumento y te ayuda a responder a los revisores tras el envío.",
+      "includes": [
+        "Manuscrito según las normas para autores de la revista elegida",
+        "Resumen, palabras clave y una aportación bien definida",
+        "Estructura IMRyD o la que exija la revista",
+        "Ayuda con la carta de presentación y las respuestas a los revisores"
+      ],
+      "faqs": [
+        {
+          "question": "¿Garantizáis la publicación de mi artículo?",
+          "answer": "Nadie puede garantizar honestamente una publicación: la decisión es de la revista. Escribimos con nivel de publicación y seguimos de cerca las normas de la revista para darte las máximas opciones."
+        },
+        {
+          "question": "¿Me ayudáis a elegir revista?",
+          "answer": "Sí. Cuéntanos tu tema y tus resultados y el redactor te sugerirá revistas adecuadas y adaptará el manuscrito a la que elijas."
+        },
+        {
+          "question": "¿Podéis ayudarme con los comentarios de los revisores?",
+          "answer": "Sí. Envía los comentarios y el redactor revisa el manuscrito y redacta una carta de respuesta punto por punto."
+        },
+        {
+          "question": "¿Quién redacta los manuscritos para publicación?",
+          "answer": "Doctores con publicaciones en tu área, que conocen las convenciones de las revistas de tu disciplina."
+        }
+      ]
+    },
+    "case-study": {
+      "title": "¿En qué consiste nuestro servicio de casos prácticos?",
+      "summary": "EduWrites redacta casos prácticos de empresa, enfermería, derecho, psicología y otras áreas. Tu redactor identifica los problemas clave del caso, aplica los marcos adecuados, como DAFO, PESTEL o un modelo de cuidados, y defiende recomendaciones claras respaldadas por evidencias.",
+      "includes": [
+        "Casos prácticos de empresa, enfermería, derecho, psicología y educación",
+        "Identificación y análisis de problemas",
+        "Marcos como DAFO, PESTEL, las cinco fuerzas de Porter o modelos de cuidados",
+        "Recomendaciones basadas en evidencias y referencias"
+      ],
+      "faqs": [
+        {
+          "question": "¿Qué marcos usáis en los casos prácticos?",
+          "answer": "Los que espera tu asignatura, por ejemplo DAFO, PESTEL, las cinco fuerzas de Porter y el marketing mix en empresa, o el proceso enfermero y el ciclo de Gibbs en ciencias de la salud."
+        },
+        {
+          "question": "¿Podéis redactar un caso práctico de enfermería?",
+          "answer": "Sí. Los escriben redactores con formación en enfermería o salud, siguiendo la práctica basada en la evidencia y anonimizando los datos del paciente."
+        },
+        {
+          "question": "¿Hacéis casos prácticos para un MBA?",
+          "answer": "Sí. Los redactan titulados en empresa que analizan la situación de la compañía y recomiendan una estrategia clara."
+        },
+        {
+          "question": "¿Puedo enviar el material del caso?",
+          "answer": "Sí. Sube el caso, los artículos o los datos en el formulario y el redactor basará el análisis en ellos."
+        }
+      ]
+    },
+    "literature-review": {
+      "title": "¿En qué consiste nuestro servicio de revisión bibliográfica?",
+      "summary": "EduWrites redacta revisiones bibliográficas como trabajo independiente o como capítulo de un TFG, TFM o tesis. Tu redactor busca en las bases de datos académicas, agrupa los estudios por temas, compara sus resultados y métodos e identifica el vacío que cubrirá tu investigación.",
+      "includes": [
+        "Revisiones sistemáticas, narrativas, de alcance o temáticas",
+        "Búsqueda de estudios relevantes en bases de datos académicas",
+        "Síntesis crítica por temas, no una lista de resúmenes",
+        "Un vacío de investigación claro y referencias completas"
+      ],
+      "faqs": [
+        {
+          "question": "¿Qué diferencia hay entre una revisión sistemática y una narrativa?",
+          "answer": "La revisión sistemática sigue un método de búsqueda y selección definido, a menudo con un diagrama PRISMA. La narrativa ofrece una visión temática más amplia. Indícanos cuál necesitas."
+        },
+        {
+          "question": "¿Podéis redactar el marco teórico de mi TFM?",
+          "answer": "Sí. Elige ese capítulo en el formulario y el redactor lo adaptará a tu tema, a tus preguntas de investigación y al resto del trabajo."
+        },
+        {
+          "question": "¿Qué antigüedad tendrán las fuentes?",
+          "answer": "Sobre todo de los últimos 5 a 10 años, junto con los estudios clásicos clave de tu área, salvo que tu enunciado marque otras reglas."
+        },
+        {
+          "question": "¿Incluís un diagrama PRISMA?",
+          "answer": "Sí, en revisiones sistemáticas cuando el enunciado lo pide, junto con los términos de búsqueda y los criterios de inclusión."
+        }
+      ]
+    },
+    "thesis": {
+      "title": "¿En qué consiste nuestra ayuda con tesis y TFG?",
+      "summary": "EduWrites ayuda con el Trabajo Fin de Grado y la tesis doctoral, completos o capítulo a capítulo. Un redactor titulado en tu área sigue las normas de tu universidad, desde la propuesta y el marco teórico hasta la metodología, los resultados y las conclusiones, y comparte borradores para que puedas incorporar los comentarios de tu tutor o director.",
+      "includes": [
+        "TFG o tesis completa, o cualquier capítulo",
+        "Tema, preguntas de investigación y estructura acordados contigo",
+        "Borradores capítulo a capítulo para los comentarios del tutor",
+        "Formato y referencias según las normas de tu universidad"
+      ],
+      "faqs": [
+        {
+          "question": "¿Puedo pedir solo un capítulo?",
+          "answer": "Sí. Elige el capítulo que necesitas en el formulario: introducción, marco teórico, metodología, resultados, discusión o conclusiones."
+        },
+        {
+          "question": "¿Cuánto se tarda en un TFG o una tesis?",
+          "answer": "Depende de la extensión y el nivel. Un capítulo puede llevar unos días; un trabajo completo suele llevar varias semanas y se entrega por partes para que revises cada una."
+        },
+        {
+          "question": "¿Se tendrán en cuenta los comentarios de mi tutor?",
+          "answer": "Sí. Envíanos sus comentarios sobre cualquier borrador y tu redactor lo revisa gratis."
+        },
+        {
+          "question": "¿Podéis trabajar con mis propios datos?",
+          "answer": "Sí. Sube tus datos de encuestas, entrevistas o experimentos y el redactor los analiza y redacta los resultados y la discusión."
+        }
+      ]
+    },
+    "dissertation": {
+      "title": "¿En qué consiste nuestra ayuda con el TFM?",
+      "summary": "EduWrites ayuda con el Trabajo Fin de Máster, completo o por capítulos. Tu redactor sigue la normativa de tu universidad, construye una metodología sólida, analiza datos cualitativos o cuantitativos y cuida las referencias de principio a fin, con borradores que puedes compartir con tu tutor.",
+      "includes": [
+        "TFM completo o cualquier capítulo",
+        "Investigación cualitativa, cuantitativa o mixta",
+        "Análisis de datos con SPSS, R, NVivo o Excel si hace falta",
+        "Resumen, bibliografía y anexos con el formato de tu universidad"
+      ],
+      "faqs": [
+        {
+          "question": "¿Quién redacta mi TFM?",
+          "answer": "Un redactor con máster como mínimo, y a menudo doctorado, en tu área de estudio."
+        },
+        {
+          "question": "¿Podéis ayudarme con la metodología?",
+          "answer": "Sí. El redactor explica y justifica el diseño de investigación, la muestra, la recogida y el análisis de datos, y los conecta con tus preguntas de investigación."
+        },
+        {
+          "question": "¿Podéis analizar mis datos con SPSS, R o NVivo?",
+          "answer": "Sí. Sube tu conjunto de datos y el redactor hace el análisis, presenta los resultados en tablas y figuras y los interpreta en la discusión."
+        },
+        {
+          "question": "¿Cómo se entrega un TFM largo?",
+          "answer": "Por partes, normalmente capítulo a capítulo, para que revises cada uno y pidas cambios antes de que se escriba el siguiente."
+        }
+      ]
+    },
+    "article": {
+      "title": "¿En qué consiste nuestro servicio de redacción de artículos?",
+      "summary": "EduWrites redacta artículos académicos y profesionales bien documentados: artículos de revisión, de opinión, reportajes y entradas de blog. Tu redactor investiga el tema, construye un argumento claro y escribe con el tono y la extensión que espera tu publicación.",
+      "includes": [
+        "Artículos de revisión, de opinión, reportajes y entradas de blog",
+        "Investigación en fuentes académicas y profesionales fiables",
+        "Redactado según el estilo y la extensión de tu publicación",
+        "Encabezados optimizados para SEO en artículos online, si lo pides"
+      ],
+      "faqs": [
+        {
+          "question": "¿Qué tipos de artículos redactáis?",
+          "answer": "Artículos académicos de revisión, artículos de opinión, reportajes, boletines profesionales y entradas de blog sobre temas académicos y especializados."
+        },
+        {
+          "question": "¿Podéis escribir con el estilo de mi publicación?",
+          "answer": "Sí. Comparte la guía de estilo o artículos de ejemplo y el redactor adaptará el tono, la estructura y el formato."
+        },
+        {
+          "question": "¿Los artículos incluyen fuentes?",
+          "answer": "Sí. Los académicos incluyen bibliografía completa; los artículos online pueden enlazar a las fuentes, si lo prefieres."
+        },
+        {
+          "question": "¿Redactáis artículos en otros idiomas?",
+          "answer": "Sí. Escribimos en español, inglés, francés, alemán, italiano, portugués y neerlandés. Elige el idioma en el formulario de pedido."
+        }
+      ]
+    }
   }
 };
 

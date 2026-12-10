@@ -965,6 +965,321 @@ const fr: Dict = {
     "refundAfter": ", et notre équipe vous contactera à ce sujet.",
     "viewOrders": "Voir mes commandes",
     "cancelledNote": "Vous ne vous y attendiez pas, ou souhaitez repasser commande ? Écrivez-nous sur WhatsApp au {phone}."
+  },
+  "servicePage": {
+    "eyebrow": "À propos de ce service",
+    "includesTitle": "Ce qui est inclus",
+    "faqEyebrow": "{name} : questions"
+  },
+  "serviceContent": {
+    "essay": {
+      "title": "En quoi consiste notre service de rédaction de dissertation ?",
+      "summary": "EduWrites rédige sur mesure des dissertations et essais pour lycéens, étudiants en licence, en master et doctorants. Vous envoyez le sujet, le nombre de mots, la date limite et les critères d'évaluation ; un rédacteur diplômé dans votre matière rédige un texte original avec une problématique claire, un plan structuré et des sources correctement citées, vérifié contre le plagiat et révisé gratuitement jusqu'à ce qu'il corresponde à votre consigne.",
+      "includes": [
+        "Dissertations argumentatives, analytiques, réflexives, comparatives et lettres de motivation",
+        "Une problématique claire et une argumentation fondée sur des sources académiques fiables",
+        "Citations et bibliographie en APA, MLA, Harvard, Chicago ou tout autre style",
+        "Vérification anti-plagiat avant livraison et révisions gratuites illimitées"
+      ],
+      "faqs": [
+        {
+          "question": "En combien de temps pouvez-vous rédiger une dissertation ?",
+          "answer": "La plupart des dissertations sont livrées en 24 à 72 heures, et les plus longues en 3 à 7 jours. Choisissez votre échéance dans le formulaire : le calculateur affiche le prix correspondant."
+        },
+        {
+          "question": "Qui rédige ma dissertation ?",
+          "answer": "Un rédacteur titulaire d'un master ou d'un doctorat dans votre matière. Les rédacteurs n'acceptent que des sujets de leur domaine : une dissertation de droit va à un juriste, une dissertation de soins infirmiers à une infirmière."
+        },
+        {
+          "question": "Pouvez-vous suivre la grille de mon professeur ?",
+          "answer": "Oui. Joignez la grille, le sujet et vos lectures lors de la commande. Le rédacteur construit la dissertation autour des critères d'évaluation et du style de citation demandé."
+        },
+        {
+          "question": "La dissertation est-elle originale ?",
+          "answer": "Oui. Chaque texte est rédigé de A à Z pour votre consigne, jamais réutilisé, et vérifié par un logiciel anti-plagiat avant de vous être livré."
+        }
+      ]
+    },
+    "assignment": {
+      "title": "En quoi consiste notre aide aux devoirs universitaires ?",
+      "summary": "EduWrites réalise des devoirs universitaires de tout type, des exercices et questions courtes aux rapports et travaux réflexifs. Un spécialiste de votre matière traite votre consigne et les critères d'évaluation point par point, pour que chaque partie soit traitée, référencée et livrée avant votre date limite.",
+      "includes": [
+        "Devoirs maison, exercices, questions courtes, écrits réflexifs et portfolios",
+        "Chaque question de la consigne traitée selon les critères d'évaluation",
+        "Calculs, tableaux et figures lorsque le devoir l'exige",
+        "Références dans le style demandé et révisions gratuites"
+      ],
+      "faqs": [
+        {
+          "question": "Quels types de devoirs rédigez-vous ?",
+          "answer": "Des devoirs dans toutes les matières : gestion, soins infirmiers, droit, ingénierie, informatique, psychologie et bien d'autres. En cas de doute, envoyez la consigne sur WhatsApp et nous confirmons avant le paiement."
+        },
+        {
+          "question": "Pouvez-vous faire un devoir avec des calculs ou du code ?",
+          "answer": "Oui. Les devoirs quantitatifs et techniques sont confiés à des rédacteurs du domaine, qui détaillent leur raisonnement, expliquent chaque étape et fournissent les tableaux, figures ou le code demandés."
+        },
+        {
+          "question": "Comment envoyer ma consigne ?",
+          "answer": "Joignez la consigne, la grille et vos notes de cours dans le formulaire de commande, ou envoyez-les-nous sur WhatsApp. Vous pouvez joindre jusqu'à 10 fichiers par commande."
+        },
+        {
+          "question": "Et si mon enseignant demande des modifications ?",
+          "answer": "Envoyez-nous ses remarques : votre rédacteur révise le devoir gratuitement jusqu'à ce qu'il corresponde aux consignes initiales."
+        }
+      ]
+    },
+    "research-proposal": {
+      "title": "En quoi consiste notre service de rédaction de projet de recherche ?",
+      "summary": "EduWrites rédige des projets de recherche pour le master, le doctorat et les demandes de financement. Votre rédacteur définit la problématique et les questions de recherche, présente la littérature clé, justifie la méthodologie et établit un calendrier réaliste, pour un projet prêt à envoyer à un directeur, un jury d'admission, un comité d'éthique ou un financeur.",
+      "includes": [
+        "Titre, contexte et problématique claire",
+        "Objectifs, questions ou hypothèses de recherche",
+        "Courte revue de littérature mettant en évidence le manque",
+        "Méthodologie, éthique, calendrier et bibliographie"
+      ],
+      "faqs": [
+        {
+          "question": "Quelle est la longueur d'un projet de recherche ?",
+          "answer": "En général 1 500 à 3 000 mots pour un master et 2 500 à 5 000 mots pour un doctorat, mais cela varie selon les universités. Indiquez-nous la limite et le modèle : le rédacteur les respecte exactement."
+        },
+        {
+          "question": "Pouvez-vous m'aider à choisir un sujet ?",
+          "answer": "Oui. Indiquez votre domaine et vos centres d'intérêt : le rédacteur peut proposer un sujet précis et des questions de recherche adaptés à votre formation."
+        },
+        {
+          "question": "Rédigez-vous des projets de thèse de doctorat ?",
+          "answer": "Oui. Ils sont rédigés par des docteurs de votre domaine, qui savent ce qu'attendent les directeurs de thèse et les écoles doctorales."
+        },
+        {
+          "question": "Le projet peut-il suivre le modèle de mon université ?",
+          "answer": "Oui. Joignez le modèle ou les consignes : le projet est structuré et mis en forme en conséquence."
+        }
+      ]
+    },
+    "report": {
+      "title": "En quoi consiste notre service de rédaction de rapport ?",
+      "summary": "EduWrites rédige des rapports professionnels, techniques, de laboratoire et académiques. Votre rédacteur analyse le cas, les données ou l'expérience, présente des résultats clairs avec tableaux et figures, et en tire des recommandations concrètes, avec les rubriques, la synthèse et la mise en forme exigées par votre consigne.",
+      "includes": [
+        "Rapports de gestion, de laboratoire, techniques, de recherche et de stage",
+        "Synthèse, résultats et recommandations",
+        "Analyse de données avec tableaux, graphiques et figures",
+        "Mise en forme et références exactement selon votre consigne"
+      ],
+      "faqs": [
+        {
+          "question": "Quels types de rapports rédigez-vous ?",
+          "answer": "Rapports de gestion, rapports de laboratoire, rapports techniques et d'ingénierie, rapports de recherche, rapports de stage, et plus encore."
+        },
+        {
+          "question": "Pouvez-vous analyser mes données ?",
+          "answer": "Oui. Joignez votre jeu de données ou vos résultats de laboratoire : le rédacteur les analyse, les présente en tableaux et graphiques et en explique la signification."
+        },
+        {
+          "question": "Le rapport suivra-t-il la structure demandée ?",
+          "answer": "Oui. Envoyez la consigne ou le modèle : le rédacteur reprend les parties demandées, de la synthèse aux annexes."
+        },
+        {
+          "question": "Les rapports comprennent-ils une synthèse ?",
+          "answer": "Chaque fois que la consigne le demande. La synthèse présente l'objectif, les principaux résultats et les recommandations en quelques paragraphes."
+        }
+      ]
+    },
+    "research": {
+      "title": "En quoi consiste notre service de rédaction d'article de recherche ?",
+      "summary": "EduWrites rédige des articles de recherche fondés sur des sources évaluées par les pairs. Votre rédacteur resserre le sujet autour d'une question de recherche précise, analyse la littérature et les données, et présente une argumentation claire, avec des citations exactes en APA, MLA, Harvard, Chicago ou le style demandé.",
+      "includes": [
+        "Une question de recherche et une problématique précises",
+        "Des sources académiques récentes évaluées par les pairs",
+        "Introduction, méthode, résultats et discussion si nécessaire",
+        "Citations et bibliographie exactes"
+      ],
+      "faqs": [
+        {
+          "question": "Quelles sources vos rédacteurs utilisent-ils ?",
+          "answer": "Des articles de revues à comité de lecture, des ouvrages universitaires et des sources de données fiables, généralement des 5 à 10 dernières années sauf consigne contraire. Vous pouvez aussi nous indiquer les sources à inclure."
+        },
+        {
+          "question": "Pouvez-vous rédiger un article avec mes propres données ?",
+          "answer": "Oui. Si vous avez des données d'enquête, d'entretiens ou d'expériences, joignez-les : le rédacteur les analyse et présente les résultats."
+        },
+        {
+          "question": "Combien de sources contiendra mon travail ?",
+          "answer": "Autant que vous le souhaitez. Indiquez le nombre de références dans le formulaire, ou laissez 0 et le rédacteur choisit un nombre adapté à la longueur et au niveau."
+        },
+        {
+          "question": "Quels styles de citation utilisez-vous ?",
+          "answer": "APA, MLA, Harvard, Chicago/Turabian, Vancouver, IEEE, OSCOLA et d'autres. Choisissez le style lors de la commande."
+        }
+      ]
+    },
+    "research-publication": {
+      "title": "En quoi consiste notre aide à la publication scientifique ?",
+      "summary": "EduWrites aide les chercheurs à préparer des manuscrits pour des revues à comité de lecture. Un rédacteur docteur dans votre domaine structure l'article selon les consignes aux auteurs de la revue visée, affine la contribution et l'argumentation, et vous aide à répondre aux relecteurs après la soumission.",
+      "includes": [
+        "Manuscrit conforme aux consignes aux auteurs de la revue visée",
+        "Résumé, mots-clés et contribution clairement énoncée",
+        "Structure IMRaD ou celle exigée par la revue",
+        "Aide pour la lettre de soumission et les réponses aux relecteurs"
+      ],
+      "faqs": [
+        {
+          "question": "Pouvez-vous garantir la publication de mon article ?",
+          "answer": "Personne ne peut honnêtement garantir une publication : la décision revient à la revue. Nous rédigeons aux standards de publication et suivons de près les consignes de la revue pour maximiser vos chances."
+        },
+        {
+          "question": "Aidez-vous à choisir une revue ?",
+          "answer": "Oui. Présentez votre sujet et vos résultats : le rédacteur peut proposer des revues adaptées et ajuster le manuscrit à celle que vous choisissez."
+        },
+        {
+          "question": "Pouvez-vous m'aider avec les commentaires des relecteurs ?",
+          "answer": "Oui. Envoyez les commentaires : le rédacteur révise le manuscrit et rédige une lettre de réponse point par point."
+        },
+        {
+          "question": "Qui rédige les manuscrits pour publication ?",
+          "answer": "Des docteurs ayant publié dans votre domaine, qui connaissent les conventions des revues de votre discipline."
+        }
+      ]
+    },
+    "case-study": {
+      "title": "En quoi consiste notre service de rédaction d'étude de cas ?",
+      "summary": "EduWrites rédige des études de cas en gestion, soins infirmiers, droit, psychologie et d'autres domaines. Votre rédacteur identifie les problèmes clés du cas, applique les bons cadres théoriques, comme SWOT, PESTEL ou un modèle de soins, et défend des recommandations claires appuyées sur des preuves.",
+      "includes": [
+        "Études de cas en gestion, soins infirmiers, droit, psychologie et éducation",
+        "Identification et analyse des problèmes",
+        "Outils comme SWOT, PESTEL, les cinq forces de Porter ou les modèles de soins",
+        "Recommandations fondées sur des preuves et références"
+      ],
+      "faqs": [
+        {
+          "question": "Quels outils d'analyse utilisez-vous ?",
+          "answer": "Ceux qu'attend votre cours, par exemple SWOT, PESTEL, les cinq forces de Porter et le marketing mix en gestion, ou la démarche de soins et le cycle de Gibbs en santé."
+        },
+        {
+          "question": "Pouvez-vous rédiger une étude de cas infirmière ?",
+          "answer": "Oui. Elles sont rédigées par des rédacteurs issus des soins infirmiers ou de la santé, selon la pratique fondée sur les preuves et en anonymisant le patient."
+        },
+        {
+          "question": "Rédigez-vous des études de cas pour un MBA ?",
+          "answer": "Oui. Elles sont confiées à des rédacteurs diplômés en gestion, qui analysent la situation de l'entreprise et recommandent une stratégie claire."
+        },
+        {
+          "question": "Puis-je envoyer les documents du cas ?",
+          "answer": "Oui. Joignez le cas, les articles ou les données dans le formulaire : le rédacteur fonde son analyse sur ces documents."
+        }
+      ]
+    },
+    "literature-review": {
+      "title": "En quoi consiste notre service de rédaction de revue de littérature ?",
+      "summary": "EduWrites rédige des revues de littérature, en tant que travail autonome ou chapitre de mémoire ou de thèse. Votre rédacteur interroge les bases de données académiques, regroupe les études par thème, compare leurs résultats et leurs méthodes, et met en évidence le manque que votre recherche viendra combler.",
+      "includes": [
+        "Revues systématiques, narratives, exploratoires ou thématiques",
+        "Recherche des études pertinentes dans les bases académiques",
+        "Synthèse critique par thème, pas une liste de résumés",
+        "Un manque de recherche clairement identifié et une bibliographie complète"
+      ],
+      "faqs": [
+        {
+          "question": "Quelle différence entre une revue systématique et une revue narrative ?",
+          "answer": "Une revue systématique suit une méthode de recherche et de sélection définie, souvent présentée avec un diagramme PRISMA. Une revue narrative offre une vue d'ensemble thématique plus large. Indiquez-nous celle qu'il vous faut."
+        },
+        {
+          "question": "Pouvez-vous rédiger le chapitre de revue de littérature de mon mémoire ?",
+          "answer": "Oui. Choisissez ce chapitre dans le formulaire : le rédacteur l'adapte à votre sujet, à vos questions de recherche et au reste de votre mémoire."
+        },
+        {
+          "question": "Les sources seront-elles récentes ?",
+          "answer": "Principalement des 5 à 10 dernières années, avec les études classiques incontournables de votre domaine, sauf si votre consigne fixe d'autres règles."
+        },
+        {
+          "question": "Incluez-vous un diagramme PRISMA ?",
+          "answer": "Oui, pour les revues systématiques lorsque la consigne le demande, avec les mots-clés de recherche et les critères d'inclusion."
+        }
+      ]
+    },
+    "thesis": {
+      "title": "En quoi consiste notre aide à la rédaction de thèse ?",
+      "summary": "EduWrites accompagne les doctorants dans la rédaction de leur thèse, en entier ou chapitre par chapitre. Un rédacteur docteur dans votre domaine suit les normes de votre école doctorale, du projet et de l'état de l'art à la méthodologie, aux résultats et à la conclusion, en partageant des versions intermédiaires pour intégrer les retours de votre directeur.",
+      "includes": [
+        "Thèse complète ou n'importe quel chapitre",
+        "Sujet, questions de recherche et plan définis avec vous",
+        "Versions chapitre par chapitre pour les retours du directeur",
+        "Mise en forme et références selon les normes de votre université"
+      ],
+      "faqs": [
+        {
+          "question": "Puis-je commander un seul chapitre de ma thèse ?",
+          "answer": "Oui. Choisissez le chapitre souhaité dans le formulaire : introduction, revue de littérature, méthodologie, résultats, discussion ou conclusion."
+        },
+        {
+          "question": "Combien de temps faut-il pour une thèse ?",
+          "answer": "Cela dépend de la longueur. Un chapitre peut prendre quelques jours ; une thèse complète demande généralement plusieurs semaines, livrée en plusieurs parties pour que vous puissiez relire chacune."
+        },
+        {
+          "question": "Les remarques de mon directeur seront-elles prises en compte ?",
+          "answer": "Oui. Envoyez-nous ses commentaires sur n'importe quelle version : votre rédacteur la révise gratuitement."
+        },
+        {
+          "question": "Pouvez-vous travailler avec mes propres données ?",
+          "answer": "Oui. Joignez vos données d'enquête, d'entretiens ou d'expériences : le rédacteur les analyse et rédige les résultats et la discussion."
+        }
+      ]
+    },
+    "dissertation": {
+      "title": "En quoi consiste notre aide à la rédaction de mémoire ?",
+      "summary": "EduWrites accompagne les étudiants dans la rédaction de leur mémoire de master ou de fin d'études, en entier ou par chapitre. Votre rédacteur suit les consignes de votre université, construit une méthodologie solide, analyse des données qualitatives ou quantitatives et soigne les références du début à la fin, avec des versions à partager avec votre directeur de mémoire.",
+      "includes": [
+        "Mémoire complet ou n'importe quel chapitre",
+        "Recherche qualitative, quantitative ou mixte",
+        "Analyse de données sous SPSS, R, NVivo ou Excel si besoin",
+        "Résumé, bibliographie et annexes mis en forme selon vos consignes"
+      ],
+      "faqs": [
+        {
+          "question": "Rédigez-vous des mémoires de master ?",
+          "answer": "Oui. Les mémoires de master et leurs chapitres sont confiés à des rédacteurs titulaires au minimum d'un master dans votre domaine, souvent d'un doctorat."
+        },
+        {
+          "question": "Pouvez-vous m'aider pour la partie méthodologie ?",
+          "answer": "Oui. Le rédacteur présente et justifie votre démarche de recherche, l'échantillon, la collecte et l'analyse des données, en lien avec votre problématique."
+        },
+        {
+          "question": "Pouvez-vous analyser mes données sous SPSS, R ou NVivo ?",
+          "answer": "Oui. Joignez votre jeu de données : le rédacteur réalise l'analyse, présente les résultats en tableaux et figures et les interprète dans la discussion."
+        },
+        {
+          "question": "Comment un mémoire long est-il livré ?",
+          "answer": "En plusieurs parties, généralement chapitre par chapitre, pour que vous puissiez relire chacune et demander des modifications avant la suivante."
+        }
+      ]
+    },
+    "article": {
+      "title": "En quoi consiste notre service de rédaction d'article ?",
+      "summary": "EduWrites rédige des articles académiques et professionnels bien documentés : articles de synthèse, tribunes, articles de magazine et billets de blog. Votre rédacteur se documente sur le sujet, construit une argumentation claire et écrit dans le ton et la longueur attendus par votre publication.",
+      "includes": [
+        "Articles de synthèse, tribunes, articles de fond et billets de blog",
+        "Recherche à partir de sources académiques et professionnelles fiables",
+        "Rédigé selon le style et le nombre de mots de votre publication",
+        "Intertitres optimisés pour le référencement sur demande"
+      ],
+      "faqs": [
+        {
+          "question": "Quels types d'articles rédigez-vous ?",
+          "answer": "Articles de synthèse académiques, tribunes et commentaires, articles de magazine, lettres d'information professionnelles et billets de blog sur des sujets académiques et spécialisés."
+        },
+        {
+          "question": "Pouvez-vous écrire dans le style de ma publication ?",
+          "answer": "Oui. Partagez la charte éditoriale ou des exemples d'articles : le rédacteur reprend le ton, la structure et la mise en forme."
+        },
+        {
+          "question": "Les articles comportent-ils des sources ?",
+          "answer": "Oui. Les articles académiques comprennent une bibliographie complète ; les articles en ligne peuvent plutôt renvoyer vers les sources par des liens."
+        },
+        {
+          "question": "Pouvez-vous rédiger des articles dans d'autres langues ?",
+          "answer": "Oui. Nous écrivons en français, anglais, allemand, espagnol, italien, portugais et néerlandais. Choisissez la langue dans le formulaire de commande."
+        }
+      ]
+    }
   }
 };
 

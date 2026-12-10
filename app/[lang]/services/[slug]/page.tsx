@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SchemaScript from "@/components/SchemaScript";
 import LandingPage from "@/components/home/LandingPage";
-import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { SERVICES, getService } from "@/lib/services";
 import { LOCALES, SITE_URL, localePath } from "@/lib/i18n/config";
 import { pageLang, pageMetadata } from "@/lib/i18n/page";
@@ -28,12 +28,14 @@ export default async function ServicePage({ params }: Props) {
   const { lang, t } = await pageLang(params);
   const service = getService(slug);
   const text = t.services[slug];
-  if (!service || !text) notFound();
+  const content = t.serviceContent[slug];
+  if (!service || !text || !content) notFound();
 
   const url = SITE_URL + localePath(lang, `/services/${slug}`);
   return (
     <>
-      <SchemaScript schema={serviceSchema(slug, text.h1, text.intro, url)} />
+      <SchemaScript schema={serviceSchema(lang, text.h1, content.summary, url, content.includes)} />
+      <SchemaScript schema={faqSchema([...content.faqs, ...t.home.faqs])} />
       <SchemaScript
         schema={breadcrumbSchema([
           { name: t.home.breadcrumbHome, url: SITE_URL + localePath(lang, "/") },
@@ -48,6 +50,7 @@ export default async function ServicePage({ params }: Props) {
         intro={text.intro}
         calculator={service.order}
         service={service}
+        detail={content}
       />
     </>
   );

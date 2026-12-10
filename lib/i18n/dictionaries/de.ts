@@ -965,6 +965,321 @@ const de: Dict = {
     "refundAfter": "; unser Team wird Sie dazu kontaktieren.",
     "viewOrders": "Bestellungen ansehen",
     "cancelledNote": "Kam das unerwartet, oder möchten Sie erneut bestellen? Schreiben Sie uns auf WhatsApp unter {phone}."
+  },
+  "servicePage": {
+    "eyebrow": "Über diese Leistung",
+    "includesTitle": "Das ist enthalten",
+    "faqEyebrow": "{name}: Fragen"
+  },
+  "serviceContent": {
+    "essay": {
+      "title": "Was bietet unser Essay-Service?",
+      "summary": "EduWrites schreibt individuelle Essays von Grund auf – für Schüler, Bachelor-, Master- und Promotionsstudierende. Sie senden Fragestellung, Wortzahl, Abgabetermin und Bewertungskriterien; ein Autor mit Abschluss in Ihrem Fach schreibt einen originellen Essay mit klarer These, sauberer Gliederung und korrekt zitierten Quellen, auf Plagiate geprüft und kostenlos überarbeitet, bis er Ihrer Aufgabenstellung entspricht.",
+      "includes": [
+        "Argumentative, analytische, reflektierende und vergleichende Essays sowie Motivationsschreiben",
+        "Eine klare These und eine Argumentation auf Basis seriöser wissenschaftlicher Quellen",
+        "Zitate und Literaturverzeichnis in APA, MLA, Harvard, Chicago oder jedem anderen Stil",
+        "Plagiatsprüfung vor der Lieferung und unbegrenzte kostenlose Überarbeitungen"
+      ],
+      "faqs": [
+        {
+          "question": "Wie schnell können Sie einen Essay schreiben?",
+          "answer": "Die meisten Essays liefern wir in 24 bis 72 Stunden, längere in 3 bis 7 Tagen. Wählen Sie Ihre Frist im Bestellformular – der Preisrechner zeigt den Preis für diese Bearbeitungszeit."
+        },
+        {
+          "question": "Wer schreibt meinen Essay?",
+          "answer": "Ein Autor mit Master- oder Doktortitel in Ihrem Fach. Autoren übernehmen nur Essays aus ihrem Studienfach – ein juristischer Essay geht an einen Juristen, ein Pflege-Essay an eine Pflegekraft."
+        },
+        {
+          "question": "Können Sie die Bewertungskriterien meines Dozenten einhalten?",
+          "answer": "Ja. Laden Sie Kriterien, Fragestellung und Literatur bei der Bestellung hoch. Der Autor baut den Essay entlang der Bewertungskriterien und im gewünschten Zitierstil auf."
+        },
+        {
+          "question": "Ist der Essay originell?",
+          "answer": "Ja. Jeder Essay wird für Ihre Aufgabe neu geschrieben, nie wiederverwendet und vor der Lieferung mit Plagiatssoftware geprüft."
+        }
+      ]
+    },
+    "assignment": {
+      "title": "Was bietet unser Service für Hausarbeiten?",
+      "summary": "EduWrites erstellt Hausarbeiten und Studienleistungen jeder Art – von Übungsaufgaben und Kurzantworten bis zu Berichten und Reflexionen. Ein Spezialist Ihres Fachs bearbeitet Aufgabenstellung und Bewertungskriterien Punkt für Punkt, sodass jeder Teil beantwortet, belegt und vor Ihrer Frist geliefert wird.",
+      "includes": [
+        "Hausarbeiten, Übungsaufgaben, Kurzantworten, Reflexionen und Portfolios",
+        "Jede Teilaufgabe nach den Bewertungskriterien beantwortet",
+        "Berechnungen, Tabellen und Abbildungen, wo die Aufgabe sie verlangt",
+        "Quellenangaben im geforderten Stil und kostenlose Überarbeitungen"
+      ],
+      "faqs": [
+        {
+          "question": "Welche Arten von Hausarbeiten schreiben Sie?",
+          "answer": "Arbeiten in jedem Fach: BWL, Pflege, Jura, Ingenieurwesen, Informatik, Psychologie und mehr. Wenn Sie unsicher sind, senden Sie die Aufgabe per WhatsApp – wir bestätigen vor der Zahlung."
+        },
+        {
+          "question": "Können Sie Aufgaben mit Berechnungen oder Code erledigen?",
+          "answer": "Ja. Quantitative und technische Aufgaben gehen an Autoren aus dem Fach, die den Rechenweg zeigen, jeden Schritt erklären und die verlangten Tabellen, Abbildungen oder den Code liefern."
+        },
+        {
+          "question": "Wie sende ich meine Aufgabenstellung?",
+          "answer": "Laden Sie Aufgabe, Bewertungskriterien und Vorlesungsunterlagen im Bestellformular hoch oder senden Sie sie per WhatsApp. Pro Bestellung sind bis zu 10 Dateien möglich."
+        },
+        {
+          "question": "Was, wenn mein Dozent Änderungen verlangt?",
+          "answer": "Senden Sie uns das Feedback – Ihr Autor überarbeitet die Arbeit kostenlos, bis sie den ursprünglichen Vorgaben entspricht."
+        }
+      ]
+    },
+    "research-proposal": {
+      "title": "Was bietet unser Service für Exposés?",
+      "summary": "EduWrites schreibt Exposés und Forschungsanträge für Masterarbeit, Promotion und Förderanträge. Ihr Autor formuliert Problemstellung und Forschungsfragen, stellt den Forschungsstand dar, begründet die Methodik und erstellt einen realistischen Zeitplan – bereit für Betreuung, Promotionsausschuss, Ethikkommission oder Förderer.",
+      "includes": [
+        "Titel, Hintergrund und klare Problemstellung",
+        "Forschungsziele, -fragen oder Hypothesen",
+        "Kurzer Forschungsstand mit erkennbarer Forschungslücke",
+        "Methodik, Ethik, Zeitplan und Literaturverzeichnis"
+      ],
+      "faqs": [
+        {
+          "question": "Wie lang ist ein Exposé?",
+          "answer": "Meist 1.500 bis 3.000 Wörter für eine Masterarbeit und 2.500 bis 5.000 Wörter für eine Promotion, je nach Hochschule. Nennen Sie uns Umfang und Vorlage – der Autor hält sie genau ein."
+        },
+        {
+          "question": "Helfen Sie bei der Themenfindung?",
+          "answer": "Ja. Nennen Sie Fachgebiet und Interessen – der Autor schlägt ein fokussiertes Thema und passende Forschungsfragen für Ihren Studiengang vor."
+        },
+        {
+          "question": "Schreiben Sie Exposés für die Promotion?",
+          "answer": "Ja. Promotions-Exposés schreiben promovierte Autoren aus Ihrem Fach, die wissen, worauf Betreuer und Promotionsausschüsse achten."
+        },
+        {
+          "question": "Kann das Exposé der Vorlage meiner Hochschule folgen?",
+          "answer": "Ja. Laden Sie Vorlage oder Richtlinien hoch – das Exposé wird entsprechend gegliedert und formatiert."
+        }
+      ]
+    },
+    "report": {
+      "title": "Was bietet unser Service für Berichte?",
+      "summary": "EduWrites schreibt betriebswirtschaftliche, technische, Labor- und wissenschaftliche Berichte. Ihr Autor analysiert Fall, Daten oder Versuch, stellt klare Ergebnisse mit Tabellen und Abbildungen dar und leitet praktische Empfehlungen ab – mit den Abschnitten, der Zusammenfassung und der Formatierung, die Ihre Aufgabe verlangt.",
+      "includes": [
+        "Betriebswirtschaftliche, Labor-, technische, Forschungs- und Praktikumsberichte",
+        "Management Summary, Ergebnisse und Empfehlungen",
+        "Datenanalyse mit Tabellen, Diagrammen und Abbildungen",
+        "Formatierung und Quellenangaben genau nach Vorgabe"
+      ],
+      "faqs": [
+        {
+          "question": "Welche Arten von Berichten schreiben Sie?",
+          "answer": "Betriebswirtschaftliche Berichte, Laborberichte, technische und ingenieurwissenschaftliche Berichte, Forschungsberichte, Praktikumsberichte und mehr."
+        },
+        {
+          "question": "Können Sie meine Daten auswerten?",
+          "answer": "Ja. Laden Sie Datensatz oder Messergebnisse hoch – der Autor wertet sie aus, stellt sie in Tabellen und Diagrammen dar und erklärt ihre Bedeutung."
+        },
+        {
+          "question": "Folgt der Bericht der gewünschten Gliederung?",
+          "answer": "Ja. Senden Sie Aufgabe oder Vorlage – der Autor verwendet die geforderten Abschnitte, von der Zusammenfassung bis zum Anhang."
+        },
+        {
+          "question": "Enthalten Berichte eine Zusammenfassung?",
+          "answer": "Immer, wenn die Aufgabe eine verlangt. Sie nennt Zweck, wichtigste Ergebnisse und Empfehlungen in wenigen Absätzen."
+        }
+      ]
+    },
+    "research": {
+      "title": "Was bietet unser Service für Forschungsarbeiten?",
+      "summary": "EduWrites schreibt Forschungsarbeiten auf Basis begutachteter Quellen. Ihr Autor grenzt das Thema auf eine klare Forschungsfrage ein, wertet Literatur und Daten aus und entwickelt eine nachvollziehbare Argumentation – mit korrekten Zitaten in APA, MLA, Harvard, Chicago oder dem gewünschten Stil.",
+      "includes": [
+        "Eine fokussierte Forschungsfrage und These",
+        "Aktuelle begutachtete wissenschaftliche Quellen",
+        "Einleitung, Methode, Ergebnisse und Diskussion, falls gefordert",
+        "Korrekte Zitate und Literaturverzeichnis"
+      ],
+      "faqs": [
+        {
+          "question": "Welche Quellen nutzen Ihre Autoren?",
+          "answer": "Begutachtete Fachartikel, wissenschaftliche Bücher und seriöse Datenquellen, meist aus den letzten 5 bis 10 Jahren, sofern Ihre Vorgaben nichts anderes sagen. Sie können uns auch Quellen nennen."
+        },
+        {
+          "question": "Können Sie mit eigenen Daten arbeiten?",
+          "answer": "Ja. Wenn Sie Umfrage-, Interview- oder Versuchsdaten haben, laden Sie sie hoch – der Autor wertet sie aus und stellt die Ergebnisse dar."
+        },
+        {
+          "question": "Wie viele Quellen enthält meine Arbeit?",
+          "answer": "So viele, wie Sie wünschen. Geben Sie die Anzahl im Bestellformular an oder lassen Sie 0 stehen – dann wählt der Autor eine passende Anzahl für Umfang und Niveau."
+        },
+        {
+          "question": "Welche Zitierstile verwenden Sie?",
+          "answer": "APA, MLA, Harvard, Chicago/Turabian, Vancouver, IEEE, OSCOLA und weitere. Wählen Sie den Stil bei der Bestellung."
+        }
+      ]
+    },
+    "research-publication": {
+      "title": "Was bietet unser Service für Fachartikel?",
+      "summary": "EduWrites unterstützt Forschende bei Manuskripten für begutachtete Fachzeitschriften. Ein promovierter Autor aus Ihrem Fach gliedert den Artikel nach den Autorenrichtlinien Ihres Zieljournals, schärft Beitrag und Argumentation und hilft Ihnen nach der Einreichung bei der Antwort auf die Gutachter.",
+      "includes": [
+        "Manuskript nach den Autorenrichtlinien des Zieljournals",
+        "Abstract, Schlüsselwörter und klar benannter Beitrag",
+        "IMRaD-Struktur oder die vom Journal geforderte Gliederung",
+        "Hilfe beim Anschreiben und bei Antworten an Gutachter"
+      ],
+      "faqs": [
+        {
+          "question": "Können Sie eine Veröffentlichung garantieren?",
+          "answer": "Niemand kann eine Veröffentlichung ehrlich garantieren – das entscheidet das Journal. Wir schreiben auf Publikationsniveau und halten uns eng an die Richtlinien, um Ihre Chancen bestmöglich zu erhöhen."
+        },
+        {
+          "question": "Helfen Sie bei der Wahl des Journals?",
+          "answer": "Ja. Teilen Sie Thema und Ergebnisse mit – der Autor schlägt passende Journals vor und passt das Manuskript an Ihre Wahl an."
+        },
+        {
+          "question": "Helfen Sie bei Gutachterkommentaren?",
+          "answer": "Ja. Senden Sie die Kommentare – der Autor überarbeitet das Manuskript und entwirft ein Antwortschreiben Punkt für Punkt."
+        },
+        {
+          "question": "Wer schreibt Manuskripte zur Veröffentlichung?",
+          "answer": "Promovierte Autoren, die in Ihrem Fach publiziert haben und die Gepflogenheiten der Journals Ihrer Disziplin kennen."
+        }
+      ]
+    },
+    "case-study": {
+      "title": "Was bietet unser Service für Fallstudien?",
+      "summary": "EduWrites schreibt Fallstudien in BWL, Pflege, Jura, Psychologie und weiteren Fächern. Ihr Autor erkennt die Kernprobleme des Falls, wendet die passenden Modelle an – etwa SWOT, PESTEL oder ein Pflegemodell – und begründet klare, evidenzbasierte Empfehlungen.",
+      "includes": [
+        "Fallstudien in BWL, Pflege, Jura, Psychologie und Pädagogik",
+        "Problemerkennung und Analyse",
+        "Modelle wie SWOT, PESTEL, Porters Five Forces oder Pflegemodelle",
+        "Evidenzbasierte Empfehlungen und Quellen"
+      ],
+      "faqs": [
+        {
+          "question": "Welche Modelle verwenden Sie in Fallstudien?",
+          "answer": "Die, die Ihr Kurs erwartet – zum Beispiel SWOT, PESTEL, Porters Five Forces und den Marketing-Mix in BWL oder den Pflegeprozess und Gibbs' Reflexionszyklus im Gesundheitswesen."
+        },
+        {
+          "question": "Können Sie eine Pflege-Fallstudie schreiben?",
+          "answer": "Ja. Pflege-Fallstudien schreiben Autoren mit Pflege- oder Gesundheitshintergrund, evidenzbasiert und mit anonymisierten Patientendaten."
+        },
+        {
+          "question": "Schreiben Sie Fallstudien für MBA-Kurse?",
+          "answer": "Ja. MBA-Fallstudien schreiben Autoren mit wirtschaftswissenschaftlichem Abschluss, die die Lage des Unternehmens analysieren und eine klare Strategie empfehlen."
+        },
+        {
+          "question": "Kann ich die Fallunterlagen senden?",
+          "answer": "Ja. Laden Sie Fall, Artikel oder Daten im Bestellformular hoch – der Autor stützt seine Analyse darauf."
+        }
+      ]
+    },
+    "literature-review": {
+      "title": "Was bietet unser Service für Literaturübersichten?",
+      "summary": "EduWrites schreibt Literaturübersichten als eigenständige Arbeit oder als Kapitel einer Abschlussarbeit oder Dissertation. Ihr Autor durchsucht wissenschaftliche Datenbanken, ordnet die Studien nach Themen, vergleicht Ergebnisse und Methoden und zeigt die Forschungslücke auf, die Ihre Arbeit schließt.",
+      "includes": [
+        "Systematische, narrative, Scoping- oder thematische Reviews",
+        "Recherche in wissenschaftlichen Datenbanken",
+        "Kritische Synthese nach Themen statt aneinandergereihter Zusammenfassungen",
+        "Eine klar benannte Forschungslücke und vollständige Quellenangaben"
+      ],
+      "faqs": [
+        {
+          "question": "Was ist der Unterschied zwischen systematischem und narrativem Review?",
+          "answer": "Ein systematisches Review folgt einer festgelegten Such- und Auswahlmethode, oft mit PRISMA-Diagramm. Ein narratives Review gibt einen breiteren, thematischen Überblick. Sagen Sie uns, welches Sie brauchen."
+        },
+        {
+          "question": "Können Sie das Literaturkapitel meiner Masterarbeit schreiben?",
+          "answer": "Ja. Wählen Sie dieses Kapitel im Bestellformular – der Autor passt es an Thema, Forschungsfragen und den Rest Ihrer Arbeit an."
+        },
+        {
+          "question": "Wie aktuell sind die Quellen?",
+          "answer": "Überwiegend aus den letzten 5 bis 10 Jahren, ergänzt um die wichtigsten Grundlagenstudien Ihres Fachs, sofern Ihre Vorgaben nichts anderes festlegen."
+        },
+        {
+          "question": "Enthält das Review ein PRISMA-Diagramm?",
+          "answer": "Ja, bei systematischen Reviews, wenn Ihre Vorgaben es verlangen – zusammen mit Suchbegriffen und Einschlusskriterien."
+        }
+      ]
+    },
+    "thesis": {
+      "title": "Was bietet unser Service für Bachelor- und Masterarbeiten?",
+      "summary": "EduWrites unterstützt bei Bachelor- und Masterarbeiten – komplett oder Kapitel für Kapitel. Ein Autor mit Abschluss in Ihrem Fach arbeitet nach den Vorgaben Ihrer Hochschule, vom Exposé und Forschungsstand über die Methodik bis zu Ergebnissen und Fazit, und teilt Zwischenstände, damit Sie das Feedback Ihrer Betreuung einarbeiten können.",
+      "includes": [
+        "Komplette Abschlussarbeit oder einzelne Kapitel",
+        "Thema, Forschungsfragen und Gliederung mit Ihnen abgestimmt",
+        "Zwischenstände Kapitel für Kapitel für das Feedback der Betreuung",
+        "Formatierung und Zitierweise nach den Vorgaben Ihrer Hochschule"
+      ],
+      "faqs": [
+        {
+          "question": "Kann ich nur ein Kapitel meiner Abschlussarbeit bestellen?",
+          "answer": "Ja. Wählen Sie das gewünschte Kapitel im Bestellformular, zum Beispiel Einleitung, Literaturübersicht, Methodik, Ergebnisse, Diskussion oder Fazit."
+        },
+        {
+          "question": "Wie lange dauert eine Bachelor- oder Masterarbeit?",
+          "answer": "Das hängt von Umfang und Niveau ab. Ein Kapitel kann wenige Tage dauern; eine komplette Arbeit meist mehrere Wochen, geliefert in Teilen, damit Sie jeden prüfen können."
+        },
+        {
+          "question": "Wird das Feedback meiner Betreuung berücksichtigt?",
+          "answer": "Ja. Senden Sie uns die Kommentare zu jedem Zwischenstand – Ihr Autor überarbeitet ihn kostenlos."
+        },
+        {
+          "question": "Können Sie mit meinen eigenen Daten arbeiten?",
+          "answer": "Ja. Laden Sie Umfrage-, Interview- oder Versuchsdaten hoch – der Autor wertet sie aus und schreibt Ergebnis- und Diskussionsteil."
+        }
+      ]
+    },
+    "dissertation": {
+      "title": "Was bietet unser Service für Dissertationen?",
+      "summary": "EduWrites unterstützt Promovierende bei der Dissertation – komplett oder in einzelnen Kapiteln. Ein promovierter Autor aus Ihrem Fach folgt den Vorgaben Ihrer Fakultät, entwickelt eine solide Methodik, wertet qualitative oder quantitative Daten aus und achtet durchgehend auf korrekte Quellenangaben, mit Zwischenständen für Ihre Betreuung.",
+      "includes": [
+        "Komplette Dissertation oder einzelne Kapitel",
+        "Qualitative, quantitative oder Mixed-Methods-Forschung",
+        "Datenanalyse mit SPSS, R, NVivo oder Excel bei Bedarf",
+        "Abstract, Literaturverzeichnis und Anhänge nach Ihren Vorgaben formatiert"
+      ],
+      "faqs": [
+        {
+          "question": "Wer schreibt an meiner Dissertation mit?",
+          "answer": "Ausschließlich promovierte Autoren aus Ihrem Fachgebiet, die selbst eine Dissertation verfasst haben."
+        },
+        {
+          "question": "Helfen Sie beim Methodenkapitel?",
+          "answer": "Ja. Der Autor beschreibt und begründet Forschungsdesign, Stichprobe, Datenerhebung und Auswertung und verknüpft sie mit Ihren Forschungsfragen."
+        },
+        {
+          "question": "Können Sie meine Daten mit SPSS, R oder NVivo auswerten?",
+          "answer": "Ja. Laden Sie Ihren Datensatz hoch – der Autor führt die Analyse durch, stellt die Ergebnisse in Tabellen und Abbildungen dar und interpretiert sie in der Diskussion."
+        },
+        {
+          "question": "Wie wird eine umfangreiche Dissertation geliefert?",
+          "answer": "In Teilen, meist Kapitel für Kapitel, damit Sie jedes prüfen und Änderungen anfordern können, bevor das nächste entsteht."
+        }
+      ]
+    },
+    "article": {
+      "title": "Was bietet unser Service für Artikel?",
+      "summary": "EduWrites schreibt gut recherchierte wissenschaftliche und berufliche Artikel – Übersichtsartikel, Meinungsbeiträge, Magazinartikel und Blogbeiträge. Ihr Autor recherchiert das Thema, baut eine klare Argumentation auf und schreibt in Ton und Umfang, die Ihre Publikation erwartet.",
+      "includes": [
+        "Übersichtsartikel, Meinungsbeiträge, Fachartikel und Blogbeiträge",
+        "Recherche in seriösen wissenschaftlichen und Fachquellen",
+        "Geschrieben nach Stil und Umfang Ihrer Publikation",
+        "SEO-freundliche Zwischenüberschriften für Online-Artikel auf Wunsch"
+      ],
+      "faqs": [
+        {
+          "question": "Welche Arten von Artikeln schreiben Sie?",
+          "answer": "Wissenschaftliche Übersichtsartikel, Meinungs- und Kommentarbeiträge, Magazinartikel, Fach-Newsletter und Blogbeiträge zu wissenschaftlichen und fachlichen Themen."
+        },
+        {
+          "question": "Können Sie im Stil meiner Publikation schreiben?",
+          "answer": "Ja. Teilen Sie Styleguide oder Beispielartikel – der Autor übernimmt Ton, Aufbau und Formatierung."
+        },
+        {
+          "question": "Enthalten Artikel Quellen?",
+          "answer": "Ja. Wissenschaftliche Artikel enthalten ein vollständiges Literaturverzeichnis; Online-Artikel können stattdessen auf die Quellen verlinken."
+        },
+        {
+          "question": "Schreiben Sie Artikel auch in anderen Sprachen?",
+          "answer": "Ja. Wir schreiben auf Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch und Niederländisch. Wählen Sie die Sprache im Bestellformular."
+        }
+      ]
+    }
   }
 };
 

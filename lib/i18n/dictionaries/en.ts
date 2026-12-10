@@ -964,18 +964,337 @@ const en = {
     "refundAfter": ", and our team will contact you about it.",
     "viewOrders": "View your orders",
     "cancelledNote": "Didn't expect this, or want to place it again? Message us on WhatsApp at {phone}."
+  },
+  "servicePage": {
+    "eyebrow": "About this service",
+    "includesTitle": "What's included",
+    "faqEyebrow": "{name}: questions"
+  },
+  "serviceContent": {
+    "essay": {
+      "title": "What is our essay writing service?",
+      "summary": "EduWrites writes custom essays from scratch for high school, undergraduate, master's and PhD students. You send the question, word count, deadline and marking criteria; a writer with a degree in your subject writes an original essay with a clear thesis, structured paragraphs and properly cited sources, checked for plagiarism and revised free until it matches your brief.",
+      "includes": [
+        "Argumentative, analytical, reflective, compare-and-contrast and admissions essays",
+        "A clear thesis and an argument built on credible academic sources",
+        "In-text citations and a reference list in APA, MLA, Harvard, Chicago or any style",
+        "Plagiarism check before delivery and unlimited free revisions"
+      ],
+      "faqs": [
+        {
+          "question": "How fast can you write an essay?",
+          "answer": "Most essays can be delivered in 24 to 72 hours, and longer essays in 3 to 7 days. Choose your deadline in the order form and the price calculator shows the cost for that turnaround."
+        },
+        {
+          "question": "Who writes my essay?",
+          "answer": "A writer with a master's or PhD in your subject. Writers only take essays in the field they studied, so a nursing essay goes to a nurse and a law essay to a lawyer."
+        },
+        {
+          "question": "Can you follow my professor's rubric?",
+          "answer": "Yes. Upload the rubric, the question and any readings when you order. The writer structures the essay around the marking criteria and the citation style you need."
+        },
+        {
+          "question": "Is the essay original?",
+          "answer": "Yes. Every essay is written from scratch for your brief, never reused, and checked with plagiarism software before it reaches you."
+        }
+      ]
+    },
+    "assignment": {
+      "title": "What is our assignment writing service?",
+      "summary": "EduWrites completes university and college assignments of any type, from problem sets and short-answer tasks to reports and reflective pieces. A specialist in your subject works through your brief and marking criteria point by point, so every part of the task is answered, referenced and delivered before your deadline.",
+      "includes": [
+        "Coursework, problem sets, short-answer tasks, reflections and portfolios",
+        "Every question in the brief answered against the marking criteria",
+        "Calculations, tables and figures where the task needs them",
+        "References in your required style and free revisions"
+      ],
+      "faqs": [
+        {
+          "question": "What kinds of assignments do you write?",
+          "answer": "Coursework in any subject: business, nursing, law, engineering, computer science, psychology and more. If you're not sure, send the brief on WhatsApp and we'll confirm before you pay."
+        },
+        {
+          "question": "Can you do an assignment with calculations or code?",
+          "answer": "Yes. Quantitative and technical assignments go to writers from that field, who show their working, explain each step and include the tables, figures or code the task asks for."
+        },
+        {
+          "question": "How do I send my assignment brief?",
+          "answer": "Upload the brief, rubric and any lecture notes in the order form, or send them to us on WhatsApp. Up to 10 files can be attached to an order."
+        },
+        {
+          "question": "What if my tutor asks for changes?",
+          "answer": "Send us the feedback and your writer revises the assignment free of charge until it matches the original instructions."
+        }
+      ]
+    },
+    "research-proposal": {
+      "title": "What is our research proposal writing service?",
+      "summary": "EduWrites writes research proposals for master's, PhD and funding applications. Your writer defines the research problem and questions, reviews the key literature, justifies the methodology and sets out a realistic timeline, so the proposal is ready to send to a supervisor, admissions panel, ethics board or funder.",
+      "includes": [
+        "Title, background and a clear problem statement",
+        "Research aims, questions or hypotheses",
+        "Short literature review that shows the research gap",
+        "Methodology, ethics, timeline and reference list"
+      ],
+      "faqs": [
+        {
+          "question": "How long is a research proposal?",
+          "answer": "Usually 1,500 to 3,000 words for a master's and 2,500 to 5,000 words for a PhD, but universities differ. Tell us the word limit and template and the writer follows it exactly."
+        },
+        {
+          "question": "Can you help me choose a research topic?",
+          "answer": "Yes. Tell us your field and interests and the writer can suggest a focused topic and research questions that fit your programme."
+        },
+        {
+          "question": "Do you write PhD proposals?",
+          "answer": "Yes. PhD proposals are written by writers who hold a PhD in your field and know what supervisors and admissions panels look for."
+        },
+        {
+          "question": "Can the proposal follow my university's template?",
+          "answer": "Yes. Upload the template or guidelines and the proposal is structured and formatted to match them."
+        }
+      ]
+    },
+    "report": {
+      "title": "What is our report writing service?",
+      "summary": "EduWrites writes business, technical, lab and academic reports. Your writer analyses the case, data or experiment, presents clear findings with tables and figures, and turns them into practical recommendations, using the headings, executive summary and formatting your brief requires.",
+      "includes": [
+        "Business, lab, technical, research and placement reports",
+        "Executive summary, findings and recommendations",
+        "Data analysis with tables, charts and figures",
+        "Formatting and references exactly to your brief"
+      ],
+      "faqs": [
+        {
+          "question": "What types of reports do you write?",
+          "answer": "Business and management reports, lab reports, technical and engineering reports, research reports, internship and placement reports, and more."
+        },
+        {
+          "question": "Can you analyse my data?",
+          "answer": "Yes. Upload your data set or lab results and the writer analyses it, presents the results in tables and charts, and explains what they mean."
+        },
+        {
+          "question": "Will the report use the structure my lecturer wants?",
+          "answer": "Yes. Send the brief or template and the writer uses the required sections, from executive summary to appendices."
+        },
+        {
+          "question": "Do reports include an executive summary?",
+          "answer": "Whenever the brief asks for one. The summary states the purpose, key findings and recommendations in a few short paragraphs."
+        }
+      ]
+    },
+    "research": {
+      "title": "What is our research paper writing service?",
+      "summary": "EduWrites writes research papers built on peer-reviewed sources. Your writer narrows the topic to a focused research question, reviews the literature, analyses the evidence and presents a clear argument, with accurate citations in APA, MLA, Harvard, Chicago or the style you need.",
+      "includes": [
+        "A focused research question and thesis",
+        "Recent peer-reviewed and scholarly sources",
+        "Introduction, methods, results and discussion where required",
+        "Accurate in-text citations and bibliography"
+      ],
+      "faqs": [
+        {
+          "question": "What sources do your writers use?",
+          "answer": "Peer-reviewed journal articles, academic books and reputable data sources, usually from the last 5 to 10 years unless your brief says otherwise. You can also tell us which sources to include."
+        },
+        {
+          "question": "Can you write a research paper with primary data?",
+          "answer": "Yes. If you have survey, interview or experimental data, upload it and the writer analyses it and reports the results."
+        },
+        {
+          "question": "How many sources will my paper have?",
+          "answer": "As many as you ask for. Set the number of references in the order form, or leave it at 0 and the writer chooses a number suited to the length and level."
+        },
+        {
+          "question": "Which citation styles do you use?",
+          "answer": "APA, MLA, Harvard, Chicago/Turabian, Vancouver, IEEE, OSCOLA and others. Choose the style when you order."
+        }
+      ]
+    },
+    "research-publication": {
+      "title": "What is our journal publication writing service?",
+      "summary": "EduWrites helps researchers prepare manuscripts for peer-reviewed journals. A writer with a PhD in your field structures the paper to your target journal's author guidelines, sharpens the contribution and argument, and helps you respond to reviewers' comments after submission.",
+      "includes": [
+        "Manuscript written to the target journal's author guidelines",
+        "Abstract, keywords and a clear statement of contribution",
+        "IMRaD or the journal's required structure",
+        "Help with cover letters and responses to reviewers"
+      ],
+      "faqs": [
+        {
+          "question": "Can you guarantee my paper will be published?",
+          "answer": "No one can honestly guarantee publication; that decision is the journal's. We write to publication standard and follow the journal's guidelines closely to give your paper the best chance."
+        },
+        {
+          "question": "Do you help choose a journal?",
+          "answer": "Yes. Share your topic and findings and the writer can suggest suitable journals and tailor the manuscript to the one you choose."
+        },
+        {
+          "question": "Can you help with reviewer comments?",
+          "answer": "Yes. Send the reviewers' comments and the writer revises the manuscript and drafts a point-by-point response letter."
+        },
+        {
+          "question": "Who writes publication manuscripts?",
+          "answer": "Writers who hold a PhD and have published in your field, so they know the conventions of your discipline's journals."
+        }
+      ]
+    },
+    "case-study": {
+      "title": "What is our case study writing service?",
+      "summary": "EduWrites writes case studies in business, nursing, law, psychology and other fields. Your writer identifies the key problems in the case, applies the right theories and frameworks, such as SWOT, PESTLE or a nursing care model, and argues clear recommendations backed by evidence.",
+      "includes": [
+        "Business, nursing, law, psychology and education case studies",
+        "Problem identification and analysis",
+        "Frameworks such as SWOT, PESTLE, Porter's Five Forces or care models",
+        "Evidence-based recommendations and references"
+      ],
+      "faqs": [
+        {
+          "question": "Which frameworks do you use in case studies?",
+          "answer": "Whatever your course expects, for example SWOT, PESTLE, Porter's Five Forces and the 7Ps in business, or the nursing process and Gibbs' reflective cycle in healthcare."
+        },
+        {
+          "question": "Can you write a nursing case study?",
+          "answer": "Yes. Nursing case studies are written by writers with a nursing or healthcare background, using evidence-based practice and keeping patient details anonymous."
+        },
+        {
+          "question": "Do you write case studies for MBA courses?",
+          "answer": "Yes. MBA case studies are written by writers with business degrees, who analyse the company's situation and recommend a clear strategy."
+        },
+        {
+          "question": "Can I send the case material?",
+          "answer": "Yes. Upload the case, articles or data in the order form and the writer bases the analysis on them."
+        }
+      ]
+    },
+    "literature-review": {
+      "title": "What is our literature review writing service?",
+      "summary": "EduWrites writes literature reviews as standalone papers or as chapters of a thesis or dissertation. Your writer searches the academic databases, groups the studies by theme, compares their findings and methods, and identifies the gap your research will fill.",
+      "includes": [
+        "Systematic, narrative, scoping or thematic reviews",
+        "Searches of academic databases for relevant studies",
+        "Critical synthesis by theme, not a list of summaries",
+        "A clear research gap and complete references"
+      ],
+      "faqs": [
+        {
+          "question": "What is the difference between a systematic and a narrative review?",
+          "answer": "A systematic review follows a set search and selection method, often reported with a PRISMA diagram. A narrative review gives a broader, thematic overview of the research. Tell us which one you need."
+        },
+        {
+          "question": "Can you write the literature review chapter of my dissertation?",
+          "answer": "Yes. Choose the literature review chapter in the order form and the writer fits it to your topic, research questions and the rest of your dissertation."
+        },
+        {
+          "question": "How recent will the sources be?",
+          "answer": "Mostly from the last 5 to 10 years, plus the key classic studies in your field, unless your brief sets other rules."
+        },
+        {
+          "question": "Do you include a PRISMA diagram?",
+          "answer": "Yes, for systematic reviews when your brief asks for it, together with the search terms and inclusion criteria."
+        }
+      ]
+    },
+    "thesis": {
+      "title": "What is our thesis writing service?",
+      "summary": "EduWrites helps with bachelor's and master's theses, as a full thesis or one chapter at a time. A writer with a degree in your field works to your university's guidelines, from the proposal and literature review to methodology, results and conclusion, sharing drafts along the way so you can take your supervisor's feedback into account.",
+      "includes": [
+        "Full thesis or any single chapter",
+        "Topic, research questions and structure agreed with you",
+        "Drafts chapter by chapter for supervisor feedback",
+        "Formatting and referencing to your university's guidelines"
+      ],
+      "faqs": [
+        {
+          "question": "Can I order just one chapter of my thesis?",
+          "answer": "Yes. Choose the chapter you need in the order form, for example the introduction, literature review, methodology, results, discussion or conclusion."
+        },
+        {
+          "question": "How long does a thesis take?",
+          "answer": "It depends on length and level. A single chapter can take a few days; a full thesis usually takes several weeks, delivered in parts so you can review each one."
+        },
+        {
+          "question": "Will my supervisor's feedback be included?",
+          "answer": "Yes. Send us your supervisor's comments on any draft and your writer revises it free of charge."
+        },
+        {
+          "question": "Can you work with my own data?",
+          "answer": "Yes. Upload your survey, interview or experimental data and the writer analyses it and writes up the results and discussion."
+        }
+      ]
+    },
+    "dissertation": {
+      "title": "What is our dissertation writing service?",
+      "summary": "EduWrites helps with master's and PhD dissertations, as a complete document or individual chapters. Your writer follows your university's guidelines, builds a sound methodology, analyses qualitative or quantitative data and keeps the referencing accurate throughout, with drafts you can share with your supervisor.",
+      "includes": [
+        "Complete dissertation or any chapter",
+        "Qualitative, quantitative or mixed-methods research",
+        "Data analysis in SPSS, R, NVivo or Excel where needed",
+        "Abstract, references and appendices formatted to your guidelines"
+      ],
+      "faqs": [
+        {
+          "question": "Do you write PhD dissertations?",
+          "answer": "Yes. PhD dissertations and chapters are written by writers who hold a PhD in your field."
+        },
+        {
+          "question": "Can you help with the methodology chapter?",
+          "answer": "Yes. The writer explains and justifies your research design, sampling, data collection and analysis, and links them to your research questions."
+        },
+        {
+          "question": "Can you analyse my data in SPSS, R or NVivo?",
+          "answer": "Yes. Upload your data set and the writer runs the analysis, reports the results with tables and figures, and interprets them in the discussion."
+        },
+        {
+          "question": "How is a long dissertation delivered?",
+          "answer": "In parts, usually chapter by chapter, so you can review each one and request changes before the next one is written."
+        }
+      ]
+    },
+    "article": {
+      "title": "What is our article writing service?",
+      "summary": "EduWrites writes well-researched academic and professional articles, including review articles, opinion pieces, magazine features and blog posts. Your writer researches the topic, structures a clear argument and writes in the voice and length your publication expects.",
+      "includes": [
+        "Review articles, opinion pieces, features and blog posts",
+        "Research from reliable academic and industry sources",
+        "Written to your publication's style and word count",
+        "SEO-friendly headings for online articles on request"
+      ],
+      "faqs": [
+        {
+          "question": "What kinds of articles do you write?",
+          "answer": "Academic review articles, opinion and commentary pieces, magazine features, professional newsletters and blog posts on academic and specialist topics."
+        },
+        {
+          "question": "Can you write in my publication's style?",
+          "answer": "Yes. Share the style guide or example articles and the writer matches the tone, structure and formatting."
+        },
+        {
+          "question": "Do articles include sources?",
+          "answer": "Yes. Academic articles include full references; online articles can link to sources instead, if you prefer."
+        },
+        {
+          "question": "Can you write articles in other languages?",
+          "answer": "Yes. We write in English, French, German, Spanish, Italian, Portuguese and Dutch. Choose the language in the order form."
+        }
+      ]
+    }
   }
 };
 
-export default en as Dict;
 type En = typeof en;
 type ServiceText = En["services"]["essay"];
+type ServiceContent = En["serviceContent"]["essay"];
 
 /**
- * Every language has the same keys as English. Services and subjects can
- * also be looked up by a plain string (slugs and subject names from data).
+ * Every language has the same keys as English. Services, service content and
+ * subjects can also be looked up by a plain string (slugs and subject names
+ * from data).
  */
-export type Dict = Omit<En, "services" | "options"> & {
+export type Dict = Omit<En, "services" | "serviceContent" | "options"> & {
   services: En["services"] & Record<string, ServiceText>;
+  serviceContent: En["serviceContent"] & Record<string, ServiceContent>;
   options: Omit<En["options"], "subjects"> & { subjects: En["options"]["subjects"] & Record<string, string> };
 };
+
+export default en as Dict;

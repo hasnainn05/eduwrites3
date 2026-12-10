@@ -965,6 +965,321 @@ const it: Dict = {
     "refundAfter": " e il nostro team ti contatterà al riguardo.",
     "viewOrders": "Vedi i tuoi ordini",
     "cancelledNote": "Non te lo aspettavi o vuoi effettuarlo di nuovo? Scrivici su WhatsApp al {phone}."
+  },
+  "servicePage": {
+    "eyebrow": "Informazioni sul servizio",
+    "includesTitle": "Cosa è incluso",
+    "faqEyebrow": "{name}: domande"
+  },
+  "serviceContent": {
+    "essay": {
+      "title": "In cosa consiste il nostro servizio di scrittura di saggi?",
+      "summary": "EduWrites scrive saggi e tesine su misura, da zero, per studenti delle superiori, della triennale, della magistrale e del dottorato. Ci invii la traccia, il numero di parole, la scadenza e i criteri di valutazione; un autore laureato nella tua materia scrive un testo originale con una tesi chiara, paragrafi ben strutturati e fonti citate correttamente, controllato contro il plagio e rivisto gratis finché non corrisponde alla traccia.",
+      "includes": [
+        "Saggi argomentativi, analitici, riflessivi, comparativi e lettere motivazionali",
+        "Una tesi chiara e un'argomentazione basata su fonti accademiche affidabili",
+        "Citazioni e bibliografia in APA, MLA, Harvard, Chicago o qualsiasi stile",
+        "Controllo antiplagio prima della consegna e revisioni gratuite illimitate"
+      ],
+      "faqs": [
+        {
+          "question": "In quanto tempo potete scrivere un saggio?",
+          "answer": "La maggior parte dei saggi viene consegnata in 24-72 ore, quelli più lunghi in 3-7 giorni. Scegli la scadenza nel modulo d'ordine e il calcolatore mostra il prezzo per quei tempi."
+        },
+        {
+          "question": "Chi scrive il mio saggio?",
+          "answer": "Un autore con laurea magistrale o dottorato nella tua materia. Gli autori accettano solo saggi del loro campo: un saggio di diritto va a un giurista, uno di infermieristica a un'infermiera."
+        },
+        {
+          "question": "Potete seguire i criteri del mio docente?",
+          "answer": "Sì. Carica i criteri, la traccia e le letture al momento dell'ordine. L'autore struttura il saggio sui criteri di valutazione e sullo stile di citazione richiesto."
+        },
+        {
+          "question": "Il saggio è originale?",
+          "answer": "Sì. Ogni saggio è scritto da zero per la tua traccia, mai riutilizzato, e controllato con un software antiplagio prima della consegna."
+        }
+      ]
+    },
+    "assignment": {
+      "title": "In cosa consiste il nostro servizio per elaborati universitari?",
+      "summary": "EduWrites svolge elaborati universitari di ogni tipo, da esercizi e domande brevi a relazioni e testi riflessivi. Uno specialista della tua materia affronta la traccia e i criteri di valutazione punto per punto, così ogni parte viene svolta, documentata e consegnata prima della scadenza.",
+      "includes": [
+        "Elaborati, esercitazioni, domande brevi, riflessioni e portfolio",
+        "Ogni punto della traccia svolto secondo i criteri di valutazione",
+        "Calcoli, tabelle e figure quando l'elaborato li richiede",
+        "Riferimenti nello stile richiesto e revisioni gratuite"
+      ],
+      "faqs": [
+        {
+          "question": "Che tipi di elaborati scrivete?",
+          "answer": "Elaborati in ogni materia: economia, infermieristica, giurisprudenza, ingegneria, informatica, psicologia e altro. Se hai dubbi, inviaci la traccia su WhatsApp e ti confermiamo prima del pagamento."
+        },
+        {
+          "question": "Potete svolgere elaborati con calcoli o codice?",
+          "answer": "Sì. Gli elaborati quantitativi e tecnici vanno ad autori del settore, che mostrano i passaggi, spiegano ogni fase e includono le tabelle, le figure o il codice richiesti."
+        },
+        {
+          "question": "Come invio la traccia?",
+          "answer": "Carica traccia, criteri e appunti del corso nel modulo d'ordine, oppure inviaceli su WhatsApp. Puoi allegare fino a 10 file per ordine."
+        },
+        {
+          "question": "E se il docente chiede modifiche?",
+          "answer": "Inviaci il suo feedback e il tuo autore rivede l'elaborato gratuitamente finché non corrisponde alle istruzioni iniziali."
+        }
+      ]
+    },
+    "research-proposal": {
+      "title": "In cosa consiste il nostro servizio per progetti di ricerca?",
+      "summary": "EduWrites scrive progetti di ricerca per la laurea magistrale, il dottorato e i bandi di finanziamento. Il tuo autore definisce il problema e le domande di ricerca, presenta la letteratura chiave, giustifica la metodologia e propone un cronoprogramma realistico, per un progetto pronto per il relatore, la commissione di ammissione, il comitato etico o il finanziatore.",
+      "includes": [
+        "Titolo, contesto e definizione chiara del problema",
+        "Obiettivi, domande o ipotesi di ricerca",
+        "Breve rassegna della letteratura che evidenzia il gap",
+        "Metodologia, aspetti etici, cronoprogramma e bibliografia"
+      ],
+      "faqs": [
+        {
+          "question": "Quanto è lungo un progetto di ricerca?",
+          "answer": "Di solito 1.500-3.000 parole per la magistrale e 2.500-5.000 per il dottorato, ma ogni ateneo è diverso. Indicaci il limite e il modello e l'autore li rispetta."
+        },
+        {
+          "question": "Potete aiutarmi a scegliere l'argomento?",
+          "answer": "Sì. Indicaci il tuo settore e i tuoi interessi e l'autore ti proporrà un argomento mirato e domande di ricerca adatte al tuo corso."
+        },
+        {
+          "question": "Scrivete progetti per il dottorato?",
+          "answer": "Sì. Li scrivono autori con dottorato nel tuo settore, che sanno cosa cercano supervisori e commissioni."
+        },
+        {
+          "question": "Il progetto può seguire il modello del mio ateneo?",
+          "answer": "Sì. Carica il modello o le linee guida e il progetto viene strutturato e formattato di conseguenza."
+        }
+      ]
+    },
+    "report": {
+      "title": "In cosa consiste il nostro servizio di scrittura di relazioni?",
+      "summary": "EduWrites scrive relazioni aziendali, tecniche, di laboratorio e accademiche. Il tuo autore analizza il caso, i dati o l'esperimento, presenta risultati chiari con tabelle e figure e ne ricava raccomandazioni pratiche, con le sezioni, l'executive summary e la formattazione richiesti dalla traccia.",
+      "includes": [
+        "Relazioni aziendali, di laboratorio, tecniche, di ricerca e di tirocinio",
+        "Executive summary, risultati e raccomandazioni",
+        "Analisi dei dati con tabelle, grafici e figure",
+        "Formattazione e riferimenti esattamente secondo la traccia"
+      ],
+      "faqs": [
+        {
+          "question": "Che tipi di relazioni scrivete?",
+          "answer": "Relazioni aziendali e di management, relazioni di laboratorio, relazioni tecniche e di ingegneria, relazioni di ricerca, relazioni di tirocinio e altro."
+        },
+        {
+          "question": "Potete analizzare i miei dati?",
+          "answer": "Sì. Carica il tuo dataset o i risultati di laboratorio: l'autore li analizza, li presenta in tabelle e grafici e ne spiega il significato."
+        },
+        {
+          "question": "La relazione seguirà la struttura richiesta dal docente?",
+          "answer": "Sì. Invia la traccia o il modello e l'autore userà le sezioni richieste, dall'executive summary agli allegati."
+        },
+        {
+          "question": "Le relazioni includono un executive summary?",
+          "answer": "Ogni volta che la traccia lo richiede. Il summary presenta scopo, risultati principali e raccomandazioni in pochi paragrafi."
+        }
+      ]
+    },
+    "research": {
+      "title": "In cosa consiste il nostro servizio per articoli di ricerca?",
+      "summary": "EduWrites scrive articoli di ricerca basati su fonti sottoposte a revisione paritaria. Il tuo autore restringe l'argomento a una domanda di ricerca precisa, esamina la letteratura, analizza le evidenze e presenta un'argomentazione chiara, con citazioni accurate in APA, MLA, Harvard, Chicago o nello stile richiesto.",
+      "includes": [
+        "Una domanda di ricerca e una tesi mirate",
+        "Fonti accademiche recenti sottoposte a peer review",
+        "Introduzione, metodi, risultati e discussione dove richiesto",
+        "Citazioni e bibliografia accurate"
+      ],
+      "faqs": [
+        {
+          "question": "Quali fonti usano i vostri autori?",
+          "answer": "Articoli di riviste peer-reviewed, libri accademici e fonti di dati affidabili, di solito degli ultimi 5-10 anni salvo diversa indicazione. Puoi anche indicarci le fonti da includere."
+        },
+        {
+          "question": "Potete lavorare con i miei dati?",
+          "answer": "Sì. Se hai dati da questionari, interviste o esperimenti, caricali: l'autore li analizza e presenta i risultati."
+        },
+        {
+          "question": "Quante fonti avrà il mio lavoro?",
+          "answer": "Quante ne chiedi. Indica il numero di riferimenti nel modulo d'ordine, oppure lascia 0 e l'autore sceglierà un numero adatto a lunghezza e livello."
+        },
+        {
+          "question": "Quali stili di citazione usate?",
+          "answer": "APA, MLA, Harvard, Chicago/Turabian, Vancouver, IEEE, OSCOLA e altri. Scegli lo stile al momento dell'ordine."
+        }
+      ]
+    },
+    "research-publication": {
+      "title": "In cosa consiste il nostro servizio per pubblicazioni scientifiche?",
+      "summary": "EduWrites aiuta i ricercatori a preparare manoscritti per riviste con peer review. Un autore con dottorato nel tuo settore struttura l'articolo secondo le linee guida per gli autori della rivista scelta, rende più netto il contributo e l'argomentazione e ti aiuta a rispondere ai revisori dopo l'invio.",
+      "includes": [
+        "Manoscritto conforme alle linee guida della rivista scelta",
+        "Abstract, parole chiave e contributo chiaramente esplicitato",
+        "Struttura IMRaD o quella richiesta dalla rivista",
+        "Aiuto con la cover letter e le risposte ai revisori"
+      ],
+      "faqs": [
+        {
+          "question": "Potete garantire la pubblicazione?",
+          "answer": "Nessuno può garantire onestamente una pubblicazione: la decisione spetta alla rivista. Scriviamo secondo gli standard di pubblicazione e seguiamo da vicino le linee guida per darti le migliori possibilità."
+        },
+        {
+          "question": "Mi aiutate a scegliere la rivista?",
+          "answer": "Sì. Condividi argomento e risultati e l'autore ti suggerirà riviste adatte, adattando il manoscritto a quella che scegli."
+        },
+        {
+          "question": "Potete aiutarmi con i commenti dei revisori?",
+          "answer": "Sì. Inviaci i commenti e l'autore rivede il manoscritto e prepara una lettera di risposta punto per punto."
+        },
+        {
+          "question": "Chi scrive i manoscritti per la pubblicazione?",
+          "answer": "Autori con dottorato che hanno pubblicato nel tuo settore e conoscono le convenzioni delle riviste della tua disciplina."
+        }
+      ]
+    },
+    "case-study": {
+      "title": "In cosa consiste il nostro servizio per casi studio?",
+      "summary": "EduWrites scrive casi studio di economia, infermieristica, diritto, psicologia e altri ambiti. Il tuo autore individua i problemi chiave del caso, applica i modelli giusti, come SWOT, PESTEL o un modello assistenziale, e sostiene raccomandazioni chiare supportate dalle evidenze.",
+      "includes": [
+        "Casi studio di economia, infermieristica, diritto, psicologia ed educazione",
+        "Individuazione e analisi dei problemi",
+        "Modelli come SWOT, PESTEL, le cinque forze di Porter o modelli assistenziali",
+        "Raccomandazioni basate sulle evidenze e bibliografia"
+      ],
+      "faqs": [
+        {
+          "question": "Quali modelli usate nei casi studio?",
+          "answer": "Quelli previsti dal tuo corso, ad esempio SWOT, PESTEL, le cinque forze di Porter e il marketing mix in economia, o il processo di nursing e il ciclo di Gibbs in ambito sanitario."
+        },
+        {
+          "question": "Potete scrivere un caso studio infermieristico?",
+          "answer": "Sì. Lo scrivono autori con formazione infermieristica o sanitaria, secondo la pratica basata sulle evidenze e rendendo anonimi i dati del paziente."
+        },
+        {
+          "question": "Scrivete casi studio per master MBA?",
+          "answer": "Sì. Li scrivono autori laureati in economia, che analizzano la situazione dell'azienda e raccomandano una strategia chiara."
+        },
+        {
+          "question": "Posso inviare il materiale del caso?",
+          "answer": "Sì. Carica il caso, gli articoli o i dati nel modulo d'ordine e l'autore baserà l'analisi su di essi."
+        }
+      ]
+    },
+    "literature-review": {
+      "title": "In cosa consiste il nostro servizio per revisioni della letteratura?",
+      "summary": "EduWrites scrive revisioni della letteratura come lavoro autonomo o come capitolo di una tesi. Il tuo autore consulta le banche dati accademiche, raggruppa gli studi per temi, ne confronta risultati e metodi e individua la lacuna che la tua ricerca andrà a colmare.",
+      "includes": [
+        "Revisioni sistematiche, narrative, scoping o tematiche",
+        "Ricerca degli studi rilevanti nelle banche dati accademiche",
+        "Sintesi critica per temi, non un elenco di riassunti",
+        "Un gap di ricerca chiaro e una bibliografia completa"
+      ],
+      "faqs": [
+        {
+          "question": "Che differenza c'è tra revisione sistematica e narrativa?",
+          "answer": "La revisione sistematica segue un metodo di ricerca e selezione definito, spesso con un diagramma PRISMA. Quella narrativa offre una panoramica tematica più ampia. Dicci quale ti serve."
+        },
+        {
+          "question": "Potete scrivere il capitolo sulla letteratura della mia tesi?",
+          "answer": "Sì. Scegli quel capitolo nel modulo d'ordine e l'autore lo adatterà al tuo argomento, alle tue domande di ricerca e al resto della tesi."
+        },
+        {
+          "question": "Quanto saranno recenti le fonti?",
+          "answer": "Soprattutto degli ultimi 5-10 anni, più gli studi classici fondamentali del tuo settore, salvo regole diverse nella traccia."
+        },
+        {
+          "question": "Includete un diagramma PRISMA?",
+          "answer": "Sì, per le revisioni sistematiche quando la traccia lo richiede, insieme alle parole chiave di ricerca e ai criteri di inclusione."
+        }
+      ]
+    },
+    "thesis": {
+      "title": "In cosa consiste il nostro aiuto per la tesi di laurea?",
+      "summary": "EduWrites aiuta con la tesi di laurea triennale e magistrale, completa o un capitolo alla volta. Un autore laureato nel tuo settore segue le linee guida del tuo ateneo, dal progetto e dallo stato dell'arte alla metodologia, ai risultati e alle conclusioni, condividendo bozze intermedie per integrare i commenti del relatore.",
+      "includes": [
+        "Tesi completa o singoli capitoli",
+        "Argomento, domande di ricerca e indice concordati con te",
+        "Bozze capitolo per capitolo per i commenti del relatore",
+        "Formattazione e bibliografia secondo le linee guida del tuo ateneo"
+      ],
+      "faqs": [
+        {
+          "question": "Posso ordinare solo un capitolo della tesi?",
+          "answer": "Sì. Scegli il capitolo che ti serve nel modulo d'ordine, ad esempio introduzione, revisione della letteratura, metodologia, risultati, discussione o conclusioni."
+        },
+        {
+          "question": "Quanto tempo richiede una tesi di laurea?",
+          "answer": "Dipende da lunghezza e livello. Un capitolo può richiedere pochi giorni; una tesi completa di solito diverse settimane, consegnata in parti per poterle rivedere una alla volta."
+        },
+        {
+          "question": "I commenti del relatore verranno integrati?",
+          "answer": "Sì. Inviaci i suoi commenti su qualsiasi bozza e il tuo autore la rivede gratuitamente."
+        },
+        {
+          "question": "Potete lavorare con i miei dati?",
+          "answer": "Sì. Carica i dati di questionari, interviste o esperimenti e l'autore li analizza e scrive risultati e discussione."
+        }
+      ]
+    },
+    "dissertation": {
+      "title": "In cosa consiste il nostro aiuto per la tesi di dottorato?",
+      "summary": "EduWrites aiuta i dottorandi con la tesi di dottorato, completa o per capitoli. Un autore con dottorato nel tuo settore segue le regole della tua scuola di dottorato, costruisce una metodologia solida, analizza dati qualitativi o quantitativi e cura la bibliografia dall'inizio alla fine, con bozze da condividere con il tuo supervisore.",
+      "includes": [
+        "Tesi di dottorato completa o singoli capitoli",
+        "Ricerca qualitativa, quantitativa o a metodi misti",
+        "Analisi dei dati con SPSS, R, NVivo o Excel se necessario",
+        "Abstract, bibliografia e appendici formattati secondo le tue linee guida"
+      ],
+      "faqs": [
+        {
+          "question": "Chi lavora alla mia tesi di dottorato?",
+          "answer": "Solo autori con dottorato nel tuo settore, che hanno già scritto una tesi di dottorato."
+        },
+        {
+          "question": "Potete aiutarmi con il capitolo sulla metodologia?",
+          "answer": "Sì. L'autore descrive e giustifica disegno di ricerca, campionamento, raccolta e analisi dei dati, collegandoli alle tue domande di ricerca."
+        },
+        {
+          "question": "Potete analizzare i miei dati con SPSS, R o NVivo?",
+          "answer": "Sì. Carica il tuo dataset: l'autore esegue l'analisi, presenta i risultati in tabelle e figure e li interpreta nella discussione."
+        },
+        {
+          "question": "Come viene consegnata una tesi lunga?",
+          "answer": "In parti, di solito capitolo per capitolo, così puoi rivedere ognuna e chiedere modifiche prima che venga scritta la successiva."
+        }
+      ]
+    },
+    "article": {
+      "title": "In cosa consiste il nostro servizio di scrittura di articoli?",
+      "summary": "EduWrites scrive articoli accademici e professionali ben documentati: articoli di rassegna, d'opinione, approfondimenti per riviste e post per blog. Il tuo autore studia l'argomento, costruisce un'argomentazione chiara e scrive con il tono e la lunghezza attesi dalla tua pubblicazione.",
+      "includes": [
+        "Articoli di rassegna, d'opinione, approfondimenti e post per blog",
+        "Ricerca su fonti accademiche e professionali affidabili",
+        "Scritto secondo lo stile e la lunghezza della tua pubblicazione",
+        "Titoli ottimizzati per la SEO negli articoli online, su richiesta"
+      ],
+      "faqs": [
+        {
+          "question": "Che tipi di articoli scrivete?",
+          "answer": "Articoli accademici di rassegna, articoli d'opinione e commento, approfondimenti per riviste, newsletter professionali e post per blog su temi accademici e specialistici."
+        },
+        {
+          "question": "Potete scrivere nello stile della mia pubblicazione?",
+          "answer": "Sì. Condividi la guida di stile o alcuni articoli di esempio e l'autore ne riprenderà tono, struttura e formattazione."
+        },
+        {
+          "question": "Gli articoli includono le fonti?",
+          "answer": "Sì. Gli articoli accademici includono una bibliografia completa; quelli online possono invece rimandare alle fonti tramite link."
+        },
+        {
+          "question": "Scrivete articoli anche in altre lingue?",
+          "answer": "Sì. Scriviamo in italiano, inglese, francese, tedesco, spagnolo, portoghese e olandese. Scegli la lingua nel modulo d'ordine."
+        }
+      ]
+    }
   }
 };
 

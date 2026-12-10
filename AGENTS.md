@@ -47,6 +47,11 @@ types/               minimal Cloudflare binding types
   dictionary (TypeScript fails if one is missing). The admin panel, the team
   emails and stored order values stay English. Terms/Privacy text is English
   only, with a translated note.
+- SEO: each service page has its own summary, "what's included" list and
+  FAQs (`serviceContent` in the dictionaries), with matching JSON-LD from
+  `lib/schema.ts`. Structured data must stay truthful: no invented social
+  profiles, addresses or star ratings. `/llms.txt` is built from the English
+  dictionary.
 - This repository is public: never commit secrets. Secrets live in the
   Cloudflare dashboard.
 

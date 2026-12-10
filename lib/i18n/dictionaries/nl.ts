@@ -965,6 +965,321 @@ const nl: Dict = {
     "refundAfter": ", en ons team neemt hierover contact met je op.",
     "viewOrders": "Bekijk je bestellingen",
     "cancelledNote": "Had je dit niet verwacht, of wil je opnieuw bestellen? Stuur ons een bericht op WhatsApp via {phone}."
+  },
+  "servicePage": {
+    "eyebrow": "Over deze dienst",
+    "includesTitle": "Wat is inbegrepen",
+    "faqEyebrow": "{name}: vragen"
+  },
+  "serviceContent": {
+    "essay": {
+      "title": "Wat houdt onze essayservice in?",
+      "summary": "EduWrites schrijft essays op maat, vanaf nul, voor scholieren en bachelor-, master- en promotiestudenten. Je stuurt de vraag, het aantal woorden, de deadline en de beoordelingscriteria; een schrijver met een diploma in jouw vak schrijft een origineel essay met een heldere stelling, goed opgebouwde alinea's en correct gerefereerde bronnen, gecontroleerd op plagiaat en gratis herzien tot het aansluit bij je opdracht.",
+      "includes": [
+        "Betogende, analytische, reflecterende en vergelijkende essays en motivatiebrieven",
+        "Een heldere stelling en een betoog op basis van betrouwbare wetenschappelijke bronnen",
+        "Bronvermelding en literatuurlijst in APA, MLA, Harvard, Chicago of elke andere stijl",
+        "Plagiaatcontrole vóór levering en onbeperkt gratis revisies"
+      ],
+      "faqs": [
+        {
+          "question": "Hoe snel kunnen jullie een essay schrijven?",
+          "answer": "De meeste essays leveren we binnen 24 tot 72 uur, langere essays binnen 3 tot 7 dagen. Kies je deadline in het bestelformulier; de prijscalculator toont de prijs voor die levertijd."
+        },
+        {
+          "question": "Wie schrijft mijn essay?",
+          "answer": "Een schrijver met een master of PhD in jouw vak. Schrijvers nemen alleen essays aan in hun eigen vakgebied: een rechtenessay gaat naar een jurist, een verpleegkunde-essay naar een verpleegkundige."
+        },
+        {
+          "question": "Kunnen jullie de beoordelingscriteria van mijn docent volgen?",
+          "answer": "Ja. Upload de criteria, de vraag en je literatuur bij je bestelling. De schrijver bouwt het essay op rond de beoordelingscriteria en de gevraagde citatiestijl."
+        },
+        {
+          "question": "Is het essay origineel?",
+          "answer": "Ja. Elk essay wordt vanaf nul voor jouw opdracht geschreven, nooit hergebruikt en vóór levering gecontroleerd met plagiaatsoftware."
+        }
+      ]
+    },
+    "assignment": {
+      "title": "Wat houdt onze service voor opdrachten in?",
+      "summary": "EduWrites maakt universitaire en hbo-opdrachten van elk type, van oefenopgaven en korte vragen tot verslagen en reflecties. Een specialist in jouw vak werkt je opdracht en de beoordelingscriteria punt voor punt uit, zodat elk onderdeel beantwoord, onderbouwd en vóór je deadline geleverd wordt.",
+      "includes": [
+        "Opdrachten, oefenopgaven, korte vragen, reflecties en portfolio's",
+        "Elk onderdeel van de opdracht uitgewerkt volgens de beoordelingscriteria",
+        "Berekeningen, tabellen en figuren waar de opdracht om vraagt",
+        "Bronvermelding in de gevraagde stijl en gratis revisies"
+      ],
+      "faqs": [
+        {
+          "question": "Welke soorten opdrachten maken jullie?",
+          "answer": "Opdrachten in elk vak: bedrijfskunde, verpleegkunde, rechten, techniek, informatica, psychologie en meer. Twijfel je? Stuur de opdracht via WhatsApp en we bevestigen het vóór je betaalt."
+        },
+        {
+          "question": "Kunnen jullie opdrachten met berekeningen of code maken?",
+          "answer": "Ja. Kwantitatieve en technische opdrachten gaan naar schrijvers uit dat vakgebied, die hun uitwerking laten zien, elke stap uitleggen en de gevraagde tabellen, figuren of code toevoegen."
+        },
+        {
+          "question": "Hoe stuur ik mijn opdracht?",
+          "answer": "Upload de opdracht, beoordelingscriteria en collegeaantekeningen in het bestelformulier, of stuur ze via WhatsApp. Je kunt tot 10 bestanden per bestelling toevoegen."
+        },
+        {
+          "question": "Wat als mijn docent om aanpassingen vraagt?",
+          "answer": "Stuur ons de feedback en je schrijver past de opdracht gratis aan tot die aansluit bij de oorspronkelijke instructies."
+        }
+      ]
+    },
+    "research-proposal": {
+      "title": "Wat houdt onze service voor onderzoeksvoorstellen in?",
+      "summary": "EduWrites schrijft onderzoeksvoorstellen voor masterscripties, promotietrajecten en subsidieaanvragen. Je schrijver formuleert de probleemstelling en onderzoeksvragen, bespreekt de belangrijkste literatuur, onderbouwt de methode en maakt een realistische planning, zodat het voorstel klaar is voor je begeleider, toelatingscommissie, ethische commissie of financier.",
+      "includes": [
+        "Titel, achtergrond en een heldere probleemstelling",
+        "Onderzoeksdoelen, -vragen of hypothesen",
+        "Korte literatuurverkenning die de kennislacune laat zien",
+        "Methode, ethiek, planning en literatuurlijst"
+      ],
+      "faqs": [
+        {
+          "question": "Hoe lang is een onderzoeksvoorstel?",
+          "answer": "Meestal 1.500 tot 3.000 woorden voor een master en 2.500 tot 5.000 woorden voor een promotie, maar dat verschilt per instelling. Geef ons de woordlimiet en het format en de schrijver houdt zich er precies aan."
+        },
+        {
+          "question": "Helpen jullie bij het kiezen van een onderwerp?",
+          "answer": "Ja. Vertel ons je vakgebied en interesses en de schrijver stelt een afgebakend onderwerp en passende onderzoeksvragen voor."
+        },
+        {
+          "question": "Schrijven jullie voorstellen voor een promotietraject?",
+          "answer": "Ja. Die worden geschreven door gepromoveerde schrijvers uit jouw vakgebied, die weten waar promotoren en commissies op letten."
+        },
+        {
+          "question": "Kan het voorstel het format van mijn universiteit volgen?",
+          "answer": "Ja. Upload het format of de richtlijnen en het voorstel wordt daarop ingericht en opgemaakt."
+        }
+      ]
+    },
+    "report": {
+      "title": "Wat houdt onze service voor verslagen in?",
+      "summary": "EduWrites schrijft zakelijke, technische, labo- en academische verslagen. Je schrijver analyseert de casus, data of het experiment, presenteert heldere resultaten met tabellen en figuren en vertaalt die naar praktische aanbevelingen, met de hoofdstukken, managementsamenvatting en opmaak die je opdracht vereist.",
+      "includes": [
+        "Zakelijke, labo-, technische, onderzoeks- en stageverslagen",
+        "Managementsamenvatting, resultaten en aanbevelingen",
+        "Data-analyse met tabellen, grafieken en figuren",
+        "Opmaak en bronvermelding precies volgens je opdracht"
+      ],
+      "faqs": [
+        {
+          "question": "Welke soorten verslagen schrijven jullie?",
+          "answer": "Zakelijke en managementrapporten, labverslagen, technische rapporten, onderzoeksverslagen, stageverslagen en meer."
+        },
+        {
+          "question": "Kunnen jullie mijn data analyseren?",
+          "answer": "Ja. Upload je dataset of labresultaten en de schrijver analyseert ze, zet ze in tabellen en grafieken en legt uit wat ze betekenen."
+        },
+        {
+          "question": "Volgt het verslag de opbouw die mijn docent wil?",
+          "answer": "Ja. Stuur de opdracht of het format en de schrijver gebruikt de vereiste onderdelen, van managementsamenvatting tot bijlagen."
+        },
+        {
+          "question": "Bevatten verslagen een managementsamenvatting?",
+          "answer": "Altijd als de opdracht erom vraagt. De samenvatting geeft het doel, de belangrijkste resultaten en de aanbevelingen in een paar alinea's."
+        }
+      ]
+    },
+    "research": {
+      "title": "Wat houdt onze service voor onderzoekspapers in?",
+      "summary": "EduWrites schrijft onderzoekspapers op basis van peer-reviewed bronnen. Je schrijver bakent het onderwerp af tot een duidelijke onderzoeksvraag, bestudeert de literatuur, analyseert het bewijs en presenteert een helder betoog, met correcte bronvermelding in APA, MLA, Harvard, Chicago of de stijl die je nodig hebt.",
+      "includes": [
+        "Een afgebakende onderzoeksvraag en stelling",
+        "Recente peer-reviewed wetenschappelijke bronnen",
+        "Inleiding, methode, resultaten en discussie waar nodig",
+        "Correcte bronvermelding en literatuurlijst"
+      ],
+      "faqs": [
+        {
+          "question": "Welke bronnen gebruiken jullie schrijvers?",
+          "answer": "Artikelen uit peer-reviewed tijdschriften, wetenschappelijke boeken en betrouwbare databronnen, meestal uit de afgelopen 5 tot 10 jaar, tenzij je opdracht iets anders zegt. Je kunt ook zelf bronnen aangeven."
+        },
+        {
+          "question": "Kunnen jullie met mijn eigen data werken?",
+          "answer": "Ja. Heb je enquête-, interview- of experimentdata, upload ze dan; de schrijver analyseert ze en rapporteert de resultaten."
+        },
+        {
+          "question": "Hoeveel bronnen krijgt mijn paper?",
+          "answer": "Zoveel als je wilt. Vul het aantal bronnen in het bestelformulier in, of laat het op 0 staan en de schrijver kiest een aantal dat past bij lengte en niveau."
+        },
+        {
+          "question": "Welke citatiestijlen gebruiken jullie?",
+          "answer": "APA, MLA, Harvard, Chicago/Turabian, Vancouver, IEEE, OSCOLA en andere. Kies de stijl bij je bestelling."
+        }
+      ]
+    },
+    "research-publication": {
+      "title": "Wat houdt onze service voor wetenschappelijke publicaties in?",
+      "summary": "EduWrites helpt onderzoekers manuscripten voor te bereiden voor peer-reviewed tijdschriften. Een gepromoveerde schrijver uit jouw vakgebied bouwt het artikel op volgens de auteursrichtlijnen van het gekozen tijdschrift, scherpt de bijdrage en het betoog aan en helpt je na indiening bij het beantwoorden van reviewers.",
+      "includes": [
+        "Manuscript volgens de auteursrichtlijnen van het gekozen tijdschrift",
+        "Abstract, trefwoorden en een duidelijk benoemde bijdrage",
+        "IMRaD-structuur of de opbouw die het tijdschrift vereist",
+        "Hulp bij de begeleidende brief en antwoorden aan reviewers"
+      ],
+      "faqs": [
+        {
+          "question": "Kunnen jullie publicatie garanderen?",
+          "answer": "Niemand kan eerlijk publicatie garanderen; dat beslist het tijdschrift. We schrijven op publicatieniveau en volgen de richtlijnen nauwkeurig om je de beste kans te geven."
+        },
+        {
+          "question": "Helpen jullie bij het kiezen van een tijdschrift?",
+          "answer": "Ja. Deel je onderwerp en resultaten en de schrijver stelt passende tijdschriften voor en stemt het manuscript af op je keuze."
+        },
+        {
+          "question": "Helpen jullie met commentaar van reviewers?",
+          "answer": "Ja. Stuur het commentaar en de schrijver herziet het manuscript en stelt een puntsgewijze antwoordbrief op."
+        },
+        {
+          "question": "Wie schrijft de manuscripten voor publicatie?",
+          "answer": "Gepromoveerde schrijvers die in jouw vakgebied hebben gepubliceerd en de gewoonten van de tijdschriften in jouw discipline kennen."
+        }
+      ]
+    },
+    "case-study": {
+      "title": "Wat houdt onze service voor casussen in?",
+      "summary": "EduWrites schrijft casusuitwerkingen in bedrijfskunde, verpleegkunde, rechten, psychologie en andere vakgebieden. Je schrijver benoemt de kernproblemen van de casus, past de juiste modellen toe, zoals SWOT, DESTEP of een zorgmodel, en onderbouwt heldere aanbevelingen met bewijs.",
+      "includes": [
+        "Casussen in bedrijfskunde, verpleegkunde, rechten, psychologie en onderwijs",
+        "Probleemanalyse",
+        "Modellen zoals SWOT, DESTEP, Porters vijfkrachtenmodel of zorgmodellen",
+        "Evidence-based aanbevelingen en bronvermelding"
+      ],
+      "faqs": [
+        {
+          "question": "Welke modellen gebruiken jullie bij casussen?",
+          "answer": "Die je opleiding verwacht, bijvoorbeeld SWOT, DESTEP, Porters vijfkrachtenmodel en de marketingmix in bedrijfskunde, of het verpleegkundig proces en de reflectiecyclus van Gibbs in de zorg."
+        },
+        {
+          "question": "Kunnen jullie een verpleegkundige casus schrijven?",
+          "answer": "Ja. Die schrijven schrijvers met een achtergrond in verpleegkunde of zorg, evidence-based en met geanonimiseerde patiëntgegevens."
+        },
+        {
+          "question": "Schrijven jullie casussen voor een MBA?",
+          "answer": "Ja. Die schrijven schrijvers met een bedrijfskundige opleiding, die de situatie van het bedrijf analyseren en een duidelijke strategie aanbevelen."
+        },
+        {
+          "question": "Kan ik het casusmateriaal sturen?",
+          "answer": "Ja. Upload de casus, artikelen of data in het bestelformulier en de schrijver baseert de analyse daarop."
+        }
+      ]
+    },
+    "literature-review": {
+      "title": "Wat houdt onze service voor literatuurstudies in?",
+      "summary": "EduWrites schrijft literatuurstudies als zelfstandig stuk of als hoofdstuk van een scriptie of proefschrift. Je schrijver doorzoekt wetenschappelijke databases, groepeert de studies per thema, vergelijkt resultaten en methoden en benoemt de kennislacune die jouw onderzoek gaat vullen.",
+      "includes": [
+        "Systematische, narratieve, scoping- of thematische reviews",
+        "Zoeken naar relevante studies in wetenschappelijke databases",
+        "Kritische synthese per thema, geen opsomming van samenvattingen",
+        "Een duidelijke kennislacune en een volledige literatuurlijst"
+      ],
+      "faqs": [
+        {
+          "question": "Wat is het verschil tussen een systematische en een narratieve review?",
+          "answer": "Een systematische review volgt een vaste zoek- en selectiemethode, vaak met een PRISMA-stroomdiagram. Een narratieve review geeft een breder, thematisch overzicht. Laat ons weten welke je nodig hebt."
+        },
+        {
+          "question": "Kunnen jullie het theoretisch kader van mijn scriptie schrijven?",
+          "answer": "Ja. Kies dat hoofdstuk in het bestelformulier en de schrijver stemt het af op je onderwerp, onderzoeksvragen en de rest van je scriptie."
+        },
+        {
+          "question": "Hoe recent zijn de bronnen?",
+          "answer": "Vooral uit de afgelopen 5 tot 10 jaar, aangevuld met de belangrijke klassieke studies in je vakgebied, tenzij je opdracht andere regels stelt."
+        },
+        {
+          "question": "Voegen jullie een PRISMA-stroomdiagram toe?",
+          "answer": "Ja, bij systematische reviews als je opdracht erom vraagt, samen met de zoektermen en inclusiecriteria."
+        }
+      ]
+    },
+    "thesis": {
+      "title": "Wat houdt onze scriptiehulp in?",
+      "summary": "EduWrites helpt met bachelor- en masterscripties, volledig of hoofdstuk voor hoofdstuk. Een schrijver met een diploma in jouw vakgebied werkt volgens de richtlijnen van je onderwijsinstelling, van onderzoeksvoorstel en theoretisch kader tot methode, resultaten en conclusie, en deelt tussenversies zodat je de feedback van je begeleider kunt verwerken.",
+      "includes": [
+        "Volledige scriptie of elk los hoofdstuk",
+        "Onderwerp, onderzoeksvragen en opbouw in overleg met jou",
+        "Tussenversies per hoofdstuk voor feedback van je begeleider",
+        "Opmaak en bronvermelding volgens de richtlijnen van je instelling"
+      ],
+      "faqs": [
+        {
+          "question": "Kan ik één hoofdstuk van mijn scriptie bestellen?",
+          "answer": "Ja. Kies het hoofdstuk in het bestelformulier, bijvoorbeeld inleiding, theoretisch kader, methode, resultaten, discussie of conclusie."
+        },
+        {
+          "question": "Hoe lang duurt een scriptie?",
+          "answer": "Dat hangt af van lengte en niveau. Eén hoofdstuk kan een paar dagen duren; een volledige scriptie meestal enkele weken, geleverd in delen zodat je elk deel kunt nalezen."
+        },
+        {
+          "question": "Wordt de feedback van mijn begeleider verwerkt?",
+          "answer": "Ja. Stuur ons het commentaar op een tussenversie en je schrijver past die gratis aan."
+        },
+        {
+          "question": "Kunnen jullie met mijn eigen data werken?",
+          "answer": "Ja. Upload je enquête-, interview- of experimentdata en de schrijver analyseert ze en schrijft de resultaten en discussie."
+        }
+      ]
+    },
+    "dissertation": {
+      "title": "Wat houdt onze hulp bij een proefschrift in?",
+      "summary": "EduWrites helpt promovendi met hun proefschrift, volledig of per hoofdstuk. Een gepromoveerde schrijver uit jouw vakgebied volgt de regels van je graduate school, bouwt een solide methodologie, analyseert kwalitatieve of kwantitatieve data en zorgt van begin tot eind voor correcte bronvermelding, met tussenversies voor je promotor.",
+      "includes": [
+        "Volledig proefschrift of elk los hoofdstuk",
+        "Kwalitatief, kwantitatief of mixed-methods onderzoek",
+        "Data-analyse in SPSS, R, NVivo of Excel indien nodig",
+        "Samenvatting, literatuurlijst en bijlagen volgens je richtlijnen opgemaakt"
+      ],
+      "faqs": [
+        {
+          "question": "Wie werkt aan mijn proefschrift?",
+          "answer": "Alleen gepromoveerde schrijvers uit jouw vakgebied, die zelf een proefschrift hebben geschreven."
+        },
+        {
+          "question": "Helpen jullie met het methodehoofdstuk?",
+          "answer": "Ja. De schrijver beschrijft en onderbouwt je onderzoeksopzet, steekproef, dataverzameling en analyse, en koppelt ze aan je onderzoeksvragen."
+        },
+        {
+          "question": "Kunnen jullie mijn data analyseren in SPSS, R of NVivo?",
+          "answer": "Ja. Upload je dataset en de schrijver voert de analyse uit, presenteert de resultaten in tabellen en figuren en interpreteert ze in de discussie."
+        },
+        {
+          "question": "Hoe wordt een lang proefschrift geleverd?",
+          "answer": "In delen, meestal per hoofdstuk, zodat je elk deel kunt nalezen en aanpassingen kunt vragen voordat het volgende wordt geschreven."
+        }
+      ]
+    },
+    "article": {
+      "title": "Wat houdt onze artikelservice in?",
+      "summary": "EduWrites schrijft goed onderbouwde academische en professionele artikelen: overzichtsartikelen, opiniestukken, achtergrondartikelen en blogs. Je schrijver onderzoekt het onderwerp, bouwt een helder betoog op en schrijft in de toon en lengte die jouw publicatie verwacht.",
+      "includes": [
+        "Overzichtsartikelen, opiniestukken, achtergrondartikelen en blogs",
+        "Onderzoek in betrouwbare wetenschappelijke en vakbronnen",
+        "Geschreven volgens de stijl en lengte van jouw publicatie",
+        "SEO-vriendelijke tussenkoppen voor online artikelen op verzoek"
+      ],
+      "faqs": [
+        {
+          "question": "Welke soorten artikelen schrijven jullie?",
+          "answer": "Wetenschappelijke overzichtsartikelen, opiniestukken en commentaren, tijdschriftartikelen, vakbladen en nieuwsbrieven, en blogs over academische en specialistische onderwerpen."
+        },
+        {
+          "question": "Kunnen jullie in de stijl van mijn publicatie schrijven?",
+          "answer": "Ja. Deel de stijlgids of voorbeeldartikelen en de schrijver neemt de toon, opbouw en opmaak over."
+        },
+        {
+          "question": "Bevatten artikelen bronnen?",
+          "answer": "Ja. Academische artikelen hebben een volledige literatuurlijst; online artikelen kunnen in plaats daarvan naar de bronnen linken."
+        },
+        {
+          "question": "Schrijven jullie ook artikelen in andere talen?",
+          "answer": "Ja. We schrijven in het Nederlands, Engels, Frans, Duits, Spaans, Italiaans en Portugees. Kies de taal in het bestelformulier."
+        }
+      ]
+    }
   }
 };
 

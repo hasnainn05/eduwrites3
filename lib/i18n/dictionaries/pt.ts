@@ -965,6 +965,321 @@ const pt: Dict = {
     "refundAfter": ", e nossa equipe entrará em contato com você.",
     "viewOrders": "Ver seus pedidos",
     "cancelledNote": "Não esperava por isso ou quer fazer o pedido de novo? Fale conosco pelo WhatsApp: {phone}."
+  },
+  "servicePage": {
+    "eyebrow": "Sobre este serviço",
+    "includesTitle": "O que está incluído",
+    "faqEyebrow": "{name}: dúvidas"
+  },
+  "serviceContent": {
+    "essay": {
+      "title": "Como funciona nosso serviço de redação de ensaios?",
+      "summary": "A EduWrites escreve ensaios personalizados do zero para estudantes do ensino médio, graduação, mestrado e doutorado. Você envia o enunciado, o número de palavras, o prazo e os critérios de avaliação; um redator formado na sua disciplina escreve um texto original com tese clara, parágrafos bem estruturados e fontes citadas corretamente, verificado contra plágio e revisado gratuitamente até atender às suas instruções.",
+      "includes": [
+        "Ensaios argumentativos, analíticos, reflexivos, comparativos e cartas de motivação",
+        "Uma tese clara e argumentação baseada em fontes acadêmicas confiáveis",
+        "Citações e referências em APA, MLA, Harvard, Chicago, ABNT ou qualquer norma",
+        "Verificação de plágio antes da entrega e revisões gratuitas ilimitadas"
+      ],
+      "faqs": [
+        {
+          "question": "Em quanto tempo vocês escrevem um ensaio?",
+          "answer": "A maioria dos ensaios é entregue em 24 a 72 horas, e os mais longos em 3 a 7 dias. Escolha o prazo no formulário e a calculadora mostra o preço para essa entrega."
+        },
+        {
+          "question": "Quem escreve meu ensaio?",
+          "answer": "Um redator com mestrado ou doutorado na sua disciplina. Os redatores só aceitam ensaios da sua área: um ensaio de direito vai para um jurista, e um de enfermagem, para uma enfermeira."
+        },
+        {
+          "question": "Vocês seguem os critérios do meu professor?",
+          "answer": "Sim. Envie os critérios, o enunciado e as leituras ao fazer o pedido. O redator estrutura o ensaio de acordo com os critérios de avaliação e a norma de citação exigida."
+        },
+        {
+          "question": "O ensaio é original?",
+          "answer": "Sim. Cada ensaio é escrito do zero para as suas instruções, nunca é reaproveitado e passa por software antiplágio antes da entrega."
+        }
+      ]
+    },
+    "assignment": {
+      "title": "Como funciona nosso serviço de trabalhos acadêmicos?",
+      "summary": "A EduWrites faz trabalhos universitários de todo tipo, de exercícios e questões curtas a relatórios e textos reflexivos. Um especialista na sua disciplina resolve o enunciado e os critérios de avaliação ponto por ponto, para que cada parte seja respondida, referenciada e entregue antes do seu prazo.",
+      "includes": [
+        "Trabalhos de disciplina, listas de exercícios, questões curtas, reflexões e portfólios",
+        "Cada questão do enunciado respondida segundo os critérios de avaliação",
+        "Cálculos, tabelas e figuras quando o trabalho pede",
+        "Referências na norma exigida e revisões gratuitas"
+      ],
+      "faqs": [
+        {
+          "question": "Que tipos de trabalhos vocês fazem?",
+          "answer": "Trabalhos de qualquer disciplina: administração, enfermagem, direito, engenharia, computação, psicologia e muito mais. Na dúvida, mande o enunciado pelo WhatsApp e confirmamos antes do pagamento."
+        },
+        {
+          "question": "Vocês fazem trabalhos com cálculos ou código?",
+          "answer": "Sim. Trabalhos quantitativos e técnicos vão para redatores da área, que mostram o desenvolvimento, explicam cada passo e incluem as tabelas, figuras ou o código pedidos."
+        },
+        {
+          "question": "Como envio o enunciado?",
+          "answer": "Envie o enunciado, os critérios e suas anotações de aula no formulário de pedido ou pelo WhatsApp. É possível anexar até 10 arquivos por pedido."
+        },
+        {
+          "question": "E se meu professor pedir alterações?",
+          "answer": "Mande os comentários dele e o seu redator revisa o trabalho gratuitamente até atender às instruções originais."
+        }
+      ]
+    },
+    "research-proposal": {
+      "title": "Como funciona nosso serviço de projeto de pesquisa?",
+      "summary": "A EduWrites escreve projetos de pesquisa para mestrado, doutorado e editais de financiamento. Seu redator define o problema e as perguntas de pesquisa, apresenta a literatura principal, justifica a metodologia e monta um cronograma realista, para que o projeto fique pronto para o orientador, a banca de seleção, o comitê de ética ou o financiador.",
+      "includes": [
+        "Título, contextualização e problema de pesquisa bem definido",
+        "Objetivos, perguntas ou hipóteses de pesquisa",
+        "Breve revisão de literatura que mostra a lacuna",
+        "Metodologia, ética, cronograma e referências"
+      ],
+      "faqs": [
+        {
+          "question": "Qual a extensão de um projeto de pesquisa?",
+          "answer": "Em geral, de 1.500 a 3.000 palavras para o mestrado e de 2.500 a 5.000 para o doutorado, mas cada universidade tem suas regras. Informe o limite e o modelo e o redator segue exatamente."
+        },
+        {
+          "question": "Vocês ajudam a escolher o tema?",
+          "answer": "Sim. Conte sua área e seus interesses e o redator sugere um tema focado e perguntas de pesquisa adequadas ao seu programa."
+        },
+        {
+          "question": "Vocês escrevem projetos para o doutorado?",
+          "answer": "Sim. Quem escreve são doutores da sua área, que sabem o que orientadores e bancas de seleção procuram."
+        },
+        {
+          "question": "O projeto pode seguir o modelo da minha universidade?",
+          "answer": "Sim. Envie o modelo ou as normas e o projeto é estruturado e formatado de acordo com eles."
+        }
+      ]
+    },
+    "report": {
+      "title": "Como funciona nosso serviço de relatórios?",
+      "summary": "A EduWrites escreve relatórios empresariais, técnicos, de laboratório e acadêmicos. Seu redator analisa o caso, os dados ou o experimento, apresenta resultados claros com tabelas e figuras e os transforma em recomendações práticas, com as seções, o sumário executivo e a formatação que o enunciado exige.",
+      "includes": [
+        "Relatórios empresariais, de laboratório, técnicos, de pesquisa e de estágio",
+        "Sumário executivo, resultados e recomendações",
+        "Análise de dados com tabelas, gráficos e figuras",
+        "Formatação e referências exatamente como no enunciado"
+      ],
+      "faqs": [
+        {
+          "question": "Que tipos de relatórios vocês escrevem?",
+          "answer": "Relatórios de administração e gestão, de laboratório, técnicos e de engenharia, de pesquisa, de estágio e outros."
+        },
+        {
+          "question": "Vocês analisam meus dados?",
+          "answer": "Sim. Envie sua base de dados ou resultados de laboratório e o redator os analisa, apresenta em tabelas e gráficos e explica o que significam."
+        },
+        {
+          "question": "O relatório vai seguir a estrutura pedida pelo professor?",
+          "answer": "Sim. Envie o enunciado ou o modelo e o redator usa as seções exigidas, do sumário executivo aos anexos."
+        },
+        {
+          "question": "Os relatórios têm sumário executivo?",
+          "answer": "Sempre que o enunciado pedir. O sumário apresenta o objetivo, os principais resultados e as recomendações em poucos parágrafos."
+        }
+      ]
+    },
+    "research": {
+      "title": "Como funciona nosso serviço de artigos científicos?",
+      "summary": "A EduWrites escreve artigos científicos baseados em fontes revisadas por pares. Seu redator delimita o tema em uma pergunta de pesquisa clara, revisa a literatura, analisa as evidências e apresenta um argumento consistente, com citações exatas em APA, MLA, Harvard, Chicago, ABNT ou a norma que você precisar.",
+      "includes": [
+        "Uma pergunta de pesquisa e uma tese bem delimitadas",
+        "Fontes acadêmicas recentes revisadas por pares",
+        "Introdução, método, resultados e discussão quando exigido",
+        "Citações e referências exatas"
+      ],
+      "faqs": [
+        {
+          "question": "Quais fontes seus redatores usam?",
+          "answer": "Artigos de periódicos revisados por pares, livros acadêmicos e fontes de dados confiáveis, geralmente dos últimos 5 a 10 anos, salvo indicação contrária. Você também pode indicar as fontes que quer incluir."
+        },
+        {
+          "question": "Vocês trabalham com meus próprios dados?",
+          "answer": "Sim. Se você tem dados de questionários, entrevistas ou experimentos, envie-os e o redator faz a análise e apresenta os resultados."
+        },
+        {
+          "question": "Quantas fontes meu trabalho terá?",
+          "answer": "Quantas você pedir. Informe o número de referências no formulário ou deixe em 0 para o redator escolher um número adequado à extensão e ao nível."
+        },
+        {
+          "question": "Quais normas de citação vocês usam?",
+          "answer": "APA, MLA, Harvard, Chicago/Turabian, Vancouver, IEEE, OSCOLA e outras. Para ABNT, escolha “Outra” no formulário e indique ABNT nas instruções."
+        }
+      ]
+    },
+    "research-publication": {
+      "title": "Como funciona nosso serviço de artigos para publicação?",
+      "summary": "A EduWrites ajuda pesquisadores a preparar manuscritos para periódicos com revisão por pares. Um redator doutor na sua área estrutura o artigo segundo as normas para autores do periódico escolhido, deixa a contribuição e o argumento mais claros e ajuda você a responder aos revisores depois da submissão.",
+      "includes": [
+        "Manuscrito segundo as normas para autores do periódico escolhido",
+        "Resumo, palavras-chave e contribuição bem definida",
+        "Estrutura IMRaD ou a exigida pelo periódico",
+        "Ajuda com a carta de submissão e as respostas aos revisores"
+      ],
+      "faqs": [
+        {
+          "question": "Vocês garantem a publicação do meu artigo?",
+          "answer": "Ninguém pode garantir uma publicação com honestidade: a decisão é do periódico. Escrevemos no padrão de publicação e seguimos de perto as normas do periódico para dar ao seu artigo as melhores chances."
+        },
+        {
+          "question": "Vocês ajudam a escolher o periódico?",
+          "answer": "Sim. Compartilhe seu tema e seus resultados e o redator sugere periódicos adequados e adapta o manuscrito ao escolhido."
+        },
+        {
+          "question": "Vocês ajudam com os comentários dos revisores?",
+          "answer": "Sim. Envie os comentários e o redator revisa o manuscrito e redige uma carta de resposta ponto por ponto."
+        },
+        {
+          "question": "Quem escreve os manuscritos para publicação?",
+          "answer": "Doutores com publicações na sua área, que conhecem as convenções dos periódicos da sua disciplina."
+        }
+      ]
+    },
+    "case-study": {
+      "title": "Como funciona nosso serviço de estudos de caso?",
+      "summary": "A EduWrites escreve estudos de caso de administração, enfermagem, direito, psicologia e outras áreas. Seu redator identifica os principais problemas do caso, aplica os modelos certos, como SWOT, PESTEL ou um modelo de cuidado, e defende recomendações claras apoiadas em evidências.",
+      "includes": [
+        "Estudos de caso de administração, enfermagem, direito, psicologia e educação",
+        "Identificação e análise dos problemas",
+        "Modelos como SWOT, PESTEL, as cinco forças de Porter ou modelos de cuidado",
+        "Recomendações baseadas em evidências e referências"
+      ],
+      "faqs": [
+        {
+          "question": "Quais modelos vocês usam nos estudos de caso?",
+          "answer": "Os que sua disciplina espera, por exemplo SWOT, PESTEL, as cinco forças de Porter e o mix de marketing em administração, ou o processo de enfermagem e o ciclo de Gibbs na saúde."
+        },
+        {
+          "question": "Vocês escrevem estudo de caso de enfermagem?",
+          "answer": "Sim. Quem escreve são redatores com formação em enfermagem ou saúde, seguindo a prática baseada em evidências e mantendo os dados do paciente anônimos."
+        },
+        {
+          "question": "Vocês fazem estudos de caso para MBA?",
+          "answer": "Sim. São escritos por redatores formados em administração, que analisam a situação da empresa e recomendam uma estratégia clara."
+        },
+        {
+          "question": "Posso enviar o material do caso?",
+          "answer": "Sim. Envie o caso, os artigos ou os dados no formulário e o redator baseia a análise neles."
+        }
+      ]
+    },
+    "literature-review": {
+      "title": "Como funciona nosso serviço de revisão de literatura?",
+      "summary": "A EduWrites escreve revisões de literatura como trabalho independente ou como capítulo de TCC, dissertação ou tese. Seu redator pesquisa nas bases de dados acadêmicas, agrupa os estudos por tema, compara resultados e métodos e aponta a lacuna que a sua pesquisa vai preencher.",
+      "includes": [
+        "Revisões sistemáticas, narrativas, de escopo ou temáticas",
+        "Busca de estudos relevantes em bases de dados acadêmicas",
+        "Síntese crítica por tema, e não uma lista de resumos",
+        "Uma lacuna de pesquisa clara e referências completas"
+      ],
+      "faqs": [
+        {
+          "question": "Qual a diferença entre revisão sistemática e narrativa?",
+          "answer": "A revisão sistemática segue um método definido de busca e seleção, muitas vezes com fluxograma PRISMA. A narrativa traz um panorama temático mais amplo. Diga qual você precisa."
+        },
+        {
+          "question": "Vocês escrevem o capítulo de revisão de literatura da minha dissertação?",
+          "answer": "Sim. Escolha esse capítulo no formulário e o redator o adapta ao seu tema, às suas perguntas de pesquisa e ao restante do trabalho."
+        },
+        {
+          "question": "As fontes serão recentes?",
+          "answer": "Principalmente dos últimos 5 a 10 anos, junto com os estudos clássicos essenciais da sua área, salvo se o enunciado definir outras regras."
+        },
+        {
+          "question": "Vocês incluem fluxograma PRISMA?",
+          "answer": "Sim, em revisões sistemáticas quando o enunciado pedir, com os termos de busca e os critérios de inclusão."
+        }
+      ]
+    },
+    "thesis": {
+      "title": "Como funciona nossa ajuda com TCC, monografia e tese?",
+      "summary": "A EduWrites ajuda com TCC, monografia e tese de doutorado, completos ou capítulo por capítulo. Um redator formado na sua área segue as normas da sua universidade, do projeto e da revisão de literatura à metodologia, aos resultados e à conclusão, compartilhando versões parciais para você incorporar os comentários do orientador.",
+      "includes": [
+        "TCC, monografia ou tese completos, ou qualquer capítulo",
+        "Tema, perguntas de pesquisa e sumário definidos com você",
+        "Versões capítulo por capítulo para os comentários do orientador",
+        "Formatação e referências conforme as normas da sua universidade, incluindo ABNT"
+      ],
+      "faqs": [
+        {
+          "question": "Posso pedir só um capítulo do TCC?",
+          "answer": "Sim. Escolha o capítulo no formulário, por exemplo introdução, revisão de literatura, metodologia, resultados, discussão ou conclusão."
+        },
+        {
+          "question": "Quanto tempo leva um TCC ou uma tese?",
+          "answer": "Depende da extensão e do nível. Um capítulo pode levar poucos dias; um trabalho completo costuma levar várias semanas e é entregue em partes, para você revisar cada uma."
+        },
+        {
+          "question": "Os comentários do meu orientador serão considerados?",
+          "answer": "Sim. Envie os comentários sobre qualquer versão e o seu redator a revisa gratuitamente."
+        },
+        {
+          "question": "Vocês trabalham com meus próprios dados?",
+          "answer": "Sim. Envie seus dados de questionários, entrevistas ou experimentos e o redator faz a análise e escreve os resultados e a discussão."
+        }
+      ]
+    },
+    "dissertation": {
+      "title": "Como funciona nossa ajuda com a dissertação de mestrado?",
+      "summary": "A EduWrites ajuda com a dissertação de mestrado, completa ou por capítulos. Seu redator segue as normas do seu programa, constrói uma metodologia sólida, analisa dados qualitativos ou quantitativos e cuida das referências do início ao fim, com versões parciais para você compartilhar com o orientador.",
+      "includes": [
+        "Dissertação completa ou qualquer capítulo",
+        "Pesquisa qualitativa, quantitativa ou de métodos mistos",
+        "Análise de dados no SPSS, R, NVivo ou Excel quando necessário",
+        "Resumo, referências e apêndices formatados conforme as normas"
+      ],
+      "faqs": [
+        {
+          "question": "Quem escreve minha dissertação?",
+          "answer": "Um redator com, no mínimo, mestrado na sua área, e muitas vezes doutorado."
+        },
+        {
+          "question": "Vocês ajudam com o capítulo de metodologia?",
+          "answer": "Sim. O redator descreve e justifica o desenho da pesquisa, a amostra, a coleta e a análise dos dados, ligando tudo às suas perguntas de pesquisa."
+        },
+        {
+          "question": "Vocês analisam meus dados no SPSS, R ou NVivo?",
+          "answer": "Sim. Envie sua base de dados e o redator faz a análise, apresenta os resultados em tabelas e figuras e os interpreta na discussão."
+        },
+        {
+          "question": "Como uma dissertação longa é entregue?",
+          "answer": "Em partes, geralmente capítulo por capítulo, para você revisar cada uma e pedir alterações antes da próxima ser escrita."
+        }
+      ]
+    },
+    "article": {
+      "title": "Como funciona nosso serviço de redação de artigos?",
+      "summary": "A EduWrites escreve artigos acadêmicos e profissionais bem pesquisados: artigos de revisão, de opinião, matérias para revistas e posts de blog. Seu redator pesquisa o tema, constrói um argumento claro e escreve no tom e na extensão que a sua publicação espera.",
+      "includes": [
+        "Artigos de revisão, de opinião, matérias e posts de blog",
+        "Pesquisa em fontes acadêmicas e profissionais confiáveis",
+        "Escrito no estilo e na extensão da sua publicação",
+        "Intertítulos otimizados para SEO em artigos online, se desejar"
+      ],
+      "faqs": [
+        {
+          "question": "Que tipos de artigos vocês escrevem?",
+          "answer": "Artigos acadêmicos de revisão, artigos de opinião e comentário, matérias para revistas, newsletters profissionais e posts de blog sobre temas acadêmicos e especializados."
+        },
+        {
+          "question": "Vocês escrevem no estilo da minha publicação?",
+          "answer": "Sim. Compartilhe o guia de estilo ou artigos de exemplo e o redator segue o tom, a estrutura e a formatação."
+        },
+        {
+          "question": "Os artigos incluem fontes?",
+          "answer": "Sim. Os artigos acadêmicos trazem referências completas; os artigos online podem usar links para as fontes, se preferir."
+        },
+        {
+          "question": "Vocês escrevem artigos em outros idiomas?",
+          "answer": "Sim. Escrevemos em português, inglês, francês, alemão, espanhol, italiano e holandês. Escolha o idioma no formulário de pedido."
+        }
+      ]
+    }
   }
 };
 

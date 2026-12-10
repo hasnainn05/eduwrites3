@@ -32,6 +32,11 @@ export default function Header() {
   const userMenuRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const pathname = usePathname();
+  // Log in from a page (e.g. the order form) and come back to it afterwards.
+  const loginHref =
+    pathname && !["/", "/login", "/signup", "/forgot-password", "/reset-password"].includes(pathname)
+      ? `/login?next=${encodeURIComponent(pathname)}`
+      : "/login";
   const { user, setUser } = useUserContext();
 
   useEffect(() => {
@@ -211,7 +216,7 @@ export default function Header() {
             </div>
           ) : (
             <Link
-              href="/login"
+              href={loginHref}
               className="hidden rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-secondary sm:inline-flex"
             >
               Log in
@@ -325,7 +330,7 @@ export default function Header() {
                 </>
               ) : (
                 <Link
-                  href="/login"
+                  href={loginHref}
                   onClick={() => setMenuOpen(false)}
                   className="rounded-md border border-ink px-4 py-3 text-center text-sm font-semibold text-ink"
                 >

@@ -283,7 +283,7 @@ export default function Profile() {
             setOrders(demoOrders());
             return;
           }
-          router.replace("/login");
+          router.replace("/login?next=/profile");
           return;
         }
         const me = await meRes.json();

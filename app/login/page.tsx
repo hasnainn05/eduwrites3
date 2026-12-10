@@ -38,7 +38,7 @@ export default function Login() {
     const next = safeNext();
     if (next) router.push(next);
     else if (u?.role === "admin" || u?.role === "super_admin") router.push("/admin/dashboard");
-    else router.push("/profile");
+    else router.push("/");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -48,7 +48,7 @@ export default function Login() {
     // TEMPORARY DEMO MODE: open the profile without checking the password.
     if (DEMO_BYPASS_AUTH) {
       setUser(DEMO_USER);
-      router.push(safeNext() ?? "/profile");
+      router.push(safeNext() ?? "/");
       return;
     }
 

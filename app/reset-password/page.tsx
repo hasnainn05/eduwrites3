@@ -43,7 +43,7 @@ export default function ResetPassword() {
         router.push("/admin/dashboard");
       } else {
         setUser(data.user);
-        router.push("/profile");
+        router.push("/");
       }
     } catch {
       setError("Something went wrong. Please try again.");

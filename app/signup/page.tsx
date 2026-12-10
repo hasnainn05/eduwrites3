@@ -96,7 +96,7 @@ export default function Signup() {
               return;
             }
             setUser(u);
-            router.push(safeNext() ?? "/profile");
+            router.push(safeNext() ?? "/");
           }}
         />
       ) : (

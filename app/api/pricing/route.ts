@@ -1,13 +1,15 @@
 import { NextResponse } from "next/server";
 import { getPrices } from "@/lib/pricingStore";
+import { currencyForRequest } from "@/lib/currency";
 
 export const dynamic = "force-dynamic";
 
-/** Public: current per-page prices for the calculator and order form. */
-export async function GET() {
+/** Public: per-page prices, and the currency to show them in for this visitor. */
+export async function GET(req: Request) {
   const { prices, source } = await getPrices();
   return NextResponse.json(
-    { prices, source },
-    { headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=300" } },
+    { prices, source, currency: currencyForRequest(req) },
+    // The currency depends on the visitor's country, so only the browser may cache it.
+    { headers: { "Cache-Control": "private, max-age=60" } },
   );
 }

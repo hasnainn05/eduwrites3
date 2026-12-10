@@ -124,6 +124,8 @@ const MIGRATIONS: string[][] = [
   ],
   // 4 — Writing vs Editing & Proofreading, as its own field
   [`ALTER TABLE orders ADD COLUMN order_type TEXT NOT NULL DEFAULT 'writing'`],
+  // 5 — the currency the student saw (same amount; € in Europe, $ elsewhere)
+  [`ALTER TABLE orders ADD COLUMN currency TEXT NOT NULL DEFAULT 'USD'`],
 ];
 
 let ready: Promise<void> | null = null;

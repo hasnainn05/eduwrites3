@@ -19,6 +19,7 @@ type OrderRow = {
   whatsapp: string | null;
   service: string | null;
   order_type: string | null;
+  currency: string | null;
   package_type: string | null;
   word_count: number | null;
   deadline: string | null;
@@ -70,6 +71,7 @@ function orderOut(o: OrderRow, files: FileRow[]) {
     whatsapp: o.whatsapp ?? undefined,
     service: o.service ?? undefined,
     orderType: o.order_type === "editing" ? "editing" : "writing",
+    currency: o.currency === "EUR" ? "EUR" : "USD",
     packageType: o.package_type ?? undefined,
     wordCount: o.word_count ?? undefined,
     deadline: o.deadline ?? undefined,
@@ -157,6 +159,7 @@ export type NewOrder = {
   whatsapp?: string;
   service?: string;
   orderType: "writing" | "editing";
+  currency: "USD" | "EUR";
   packageType?: string;
   wordCount: number;
   deadline?: string | null;
@@ -179,8 +182,8 @@ export async function createOrder(o: NewOrder) {
     .prepare(
       `INSERT INTO orders (id, user_id, full_name, email, whatsapp, service, package_type, word_count, deadline, budget,
         academic_level, language, subject, paper_type, references_count, citation_style, writer_tier, description,
-        status, created_at, updated_at, client_ref, order_type)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?)`,
+        status, created_at, updated_at, client_ref, order_type, currency)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?)`,
     )
     .bind(
       id,
@@ -205,6 +208,7 @@ export async function createOrder(o: NewOrder) {
       now,
       o.clientRef ?? null,
       o.orderType,
+      o.currency,
     )
     .run();
   return id;

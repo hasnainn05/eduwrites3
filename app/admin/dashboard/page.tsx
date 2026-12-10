@@ -408,7 +408,7 @@ export default function AdminDashboard() {
                         <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
                       </td>
                       <td className="px-5 py-3 text-right font-semibold text-ink tabular-nums">
-                        {formatMoney(o.budget || 0)}
+                        {formatMoney(o.budget || 0, o.currency)}
                       </td>
                     </tr>
                   ))}

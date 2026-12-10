@@ -194,7 +194,7 @@ function OrdersInner() {
                       <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
                     </td>
                     <td className="px-3 py-3.5 text-right font-semibold text-ink tabular-nums">
-                      {formatMoney(o.budget || 0)}
+                      {formatMoney(o.budget || 0, o.currency)}
                     </td>
                     <td className="pr-4 text-muted-foreground">
                       <ChevronRight size={16} />
@@ -216,7 +216,7 @@ function OrdersInner() {
                           {orderNo(o._id)} · {o.fullName}
                         </p>
                       </div>
-                      <span className="shrink-0 font-semibold text-ink tabular-nums">{formatMoney(o.budget || 0)}</span>
+                      <span className="shrink-0 font-semibold text-ink tabular-nums">{formatMoney(o.budget || 0, o.currency)}</span>
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>

@@ -15,7 +15,6 @@ import {
   PAPER_TYPES,
   calculatePrice,
   deadlineFactorForHours,
-  formatMoney,
   groupedPaperTypes,
   wordsFor,
   type OrderType,
@@ -59,7 +58,7 @@ export default function PriceCalculator({
     return deadlineFactorForHours(Math.max(hours, 1));
   }, [dueDate]);
 
-  const { prices, ready } = usePrices();
+  const { prices, ready, money } = usePrices();
   const { full, price } = useMemo(
     () => calculatePrice({ type, level, pages, singleSpaced, deadlineFactor, prices }),
     [type, level, pages, singleSpaced, deadlineFactor, prices],
@@ -293,10 +292,10 @@ export default function PriceCalculator({
             {ready ? (
               <>
                 <p className="font-serif text-3xl font-medium text-ink tabular-nums" aria-live="polite">
-                  {formatMoney(price)}
+                  {money(price)}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground tabular-nums">
-                  {pages} {pages === 1 ? "page" : "pages"} × {formatMoney(price / pages)} per{" "}
+                  {pages} {pages === 1 ? "page" : "pages"} × {money(price / pages)} per{" "}
                   {singleSpaced ? "single" : "double"}-spaced page
                 </p>
               </>
@@ -308,7 +307,7 @@ export default function PriceCalculator({
             )}
           </div>
           {full !== price && (
-            <p className="pb-1.5 text-sm text-muted-foreground line-through tabular-nums">{formatMoney(full)}</p>
+            <p className="pb-1.5 text-sm text-muted-foreground line-through tabular-nums">{money(full)}</p>
           )}
         </div>
 

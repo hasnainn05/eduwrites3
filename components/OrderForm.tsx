@@ -28,7 +28,6 @@ import {
   calculatePrice,
   deadlineFactorForHours,
   findPaperType,
-  formatMoney,
   wordsFor,
   type OrderType,
 } from "@/lib/orderPricing";
@@ -204,7 +203,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   const words = wordsFor(form.pages, form.singleSpaced);
   const pagesLabel = `${form.pages} ${form.pages === 1 ? "page" : "pages"}`;
 
-  const { prices, ready: pricesReady } = usePrices();
+  const { prices, ready: pricesReady, money } = usePrices();
   const { full, price } = useMemo(
     () =>
       calculatePrice({
@@ -431,7 +430,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
           </div>
           <div className="flex justify-between gap-3">
             <dt className="text-muted-foreground">Estimated total</dt>
-            <dd className="font-semibold text-ink">{formatMoney(price)}</dd>
+            <dd className="font-semibold text-ink">{money(price)}</dd>
           </div>
         </dl>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
@@ -939,9 +938,9 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   !pricesReady && "animate-pulse text-transparent [&>*]:hidden rounded bg-secondary",
                 )}
               >
-                {formatMoney(price)}
+                {money(price)}
                 {full !== price && (
-                  <span className="ml-2 text-base text-muted-foreground line-through">{formatMoney(full)}</span>
+                  <span className="ml-2 text-base text-muted-foreground line-through">{money(full)}</span>
                 )}
               </p>
             </div>
@@ -1002,7 +1001,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
             </div>
             <ul className="mt-5 space-y-2.5 border-t border-border pt-5 text-sm">
               {[
-                ["Price", formatMoney(full)],
+                ["Price", money(full)],
                 ["Plagiarism check", "Free"],
                 ["Formatting & references", "Free"],
                 ["Unlimited revisions", "Free"],
@@ -1020,7 +1019,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   <span className="text-muted-foreground">
                     First-order discount ({Math.round(FIRST_ORDER_DISCOUNT * 100)}%)
                   </span>
-                  <span className="font-medium text-ink">−{formatMoney(full - price)}</span>
+                  <span className="font-medium text-ink">−{money(full - price)}</span>
                 </li>
               )}
             </ul>
@@ -1032,7 +1031,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   !pricesReady && "animate-pulse rounded bg-secondary text-transparent",
                 )}
               >
-                {formatMoney(price)}
+                {money(price)}
               </span>
             </div>
             <p className="mt-2 text-xs text-muted-foreground">

@@ -561,7 +561,7 @@ export default function AdminOrderDetail() {
               <span className="text-xs text-muted-foreground">{tierLabel(order.writerTier)} writer</span>
             </div>
             <p className="mt-1 font-serif text-3xl font-medium text-ink tabular-nums">
-              {formatMoney(order.budget || 0)}
+              {formatMoney(order.budget || 0, order.currency)}
             </p>
           </Panel>
 

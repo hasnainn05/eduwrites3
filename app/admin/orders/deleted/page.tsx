@@ -120,7 +120,7 @@ export default function DeletedOrders() {
                     <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
                   </div>
                   <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                    {orderNo(o._id)} · {o.fullName || o.email || "—"} · {formatMoney(o.budget || 0)}
+                    {orderNo(o._id)} · {o.fullName || o.email || "—"} · {formatMoney(o.budget || 0, o.currency)}
                     {topicOf(o) ? ` · ${topicOf(o)}` : ""}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">

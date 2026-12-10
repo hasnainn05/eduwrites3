@@ -4,13 +4,32 @@
 // loaded once from /api/pricing. Admin > Pricing calls reload() after saving.
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { DEFAULT_PRICES, normalizePrices, type PriceTable } from "@/lib/orderPricing";
+import { DEFAULT_PRICES, formatMoney, normalizePrices, type PriceTable } from "@/lib/orderPricing";
+import { asCurrency, type Currency } from "@/lib/currency";
 
-type Ctx = { prices: PriceTable; ready: boolean; reload: () => void };
-const PricingContext = createContext<Ctx>({ prices: DEFAULT_PRICES, ready: false, reload: () => {} });
+type Ctx = {
+  prices: PriceTable;
+  ready: boolean;
+  /** € for visitors in Europe, $ elsewhere. */
+  currency: Currency;
+  /** Format an amount in the visitor's currency. */
+  money: (value: number) => string;
+  reload: () => void;
+};
+const PricingContext = createContext<Ctx>({
+  prices: DEFAULT_PRICES,
+  ready: false,
+  currency: "USD",
+  money: (v) => formatMoney(v),
+  reload: () => {},
+});
 
 export function PricingProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState({ prices: DEFAULT_PRICES, ready: false });
+  const [state, setState] = useState<{ prices: PriceTable; ready: boolean; currency: Currency }>({
+    prices: DEFAULT_PRICES,
+    ready: false,
+    currency: "USD",
+  });
 
   const load = useCallback(async () => {
     const ctrl = new AbortController();
@@ -19,7 +38,7 @@ export function PricingProvider({ children }: { children: ReactNode }) {
       const res = await fetch("/api/pricing", { cache: "no-store", signal: ctrl.signal });
       if (res.ok) {
         const data = await res.json();
-        setState({ prices: normalizePrices(data.prices), ready: true });
+        setState({ prices: normalizePrices(data.prices), ready: true, currency: asCurrency(data.currency) });
         return;
       }
     } catch {
@@ -27,14 +46,15 @@ export function PricingProvider({ children }: { children: ReactNode }) {
     } finally {
       clearTimeout(timer);
     }
-    setState({ prices: DEFAULT_PRICES, ready: true });
+    setState((s) => ({ ...s, prices: DEFAULT_PRICES, ready: true }));
   }, []);
 
   useEffect(() => {
     load();
   }, [load]);
 
-  return <PricingContext.Provider value={{ ...state, reload: load }}>{children}</PricingContext.Provider>;
+  const money = useCallback((v: number) => formatMoney(v, state.currency), [state.currency]);
+  return <PricingContext.Provider value={{ ...state, money, reload: load }}>{children}</PricingContext.Provider>;
 }
 
 export const usePrices = () => useContext(PricingContext);

@@ -256,10 +256,11 @@ export function calculatePrice({
   return { full, price: discounted };
 }
 
-export function formatMoney(value: number) {
-  return value.toLocaleString("en-US", {
+/** "$48.00" or "€48.00" (the same number; only the currency sign changes). */
+export function formatMoney(value: number, currency: "USD" | "EUR" | string = "USD") {
+  return value.toLocaleString(currency === "EUR" ? "en-IE" : "en-US", {
     style: "currency",
-    currency: "USD",
+    currency: currency === "EUR" ? "EUR" : "USD",
   });
 }
 

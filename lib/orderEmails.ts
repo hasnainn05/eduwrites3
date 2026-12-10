@@ -35,7 +35,7 @@ function detailRows(o: OrderOut) {
     ["Level", levelLabel(o.academicLevel)],
     ["Length", o.wordCount ? `${o.wordCount.toLocaleString("en-US")} words` : ""],
     ["Deadline", when(o.deadline)],
-    ["Price", o.budget !== undefined ? formatMoney(o.budget) : ""],
+    ["Price", o.budget !== undefined ? formatMoney(o.budget, o.currency) : ""],
   ];
   const html = rows
     .filter(([, v]) => v)
@@ -106,7 +106,7 @@ ${button(`${SITE()}/profile`, "View your order")}
       if (to.length === 0) return;
       await send(
         to,
-        `New order ${orderNo(o._id)} – ${o.budget !== undefined ? formatMoney(o.budget) : ""}`,
+        `New order ${orderNo(o._id)} – ${o.budget !== undefined ? formatMoney(o.budget, o.currency) : ""}`,
         layout(`<p><strong>A new order was placed.</strong></p>
 <p>Student: ${escape(name)}${studentTo ? ` (${escape(studentTo)})` : ""}${o.whatsapp ? `<br>WhatsApp: ${escape(o.whatsapp)}` : ""}</p>
 ${d.html}

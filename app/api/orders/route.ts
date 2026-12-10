@@ -4,6 +4,7 @@ import { getPrices } from "@/lib/pricingStore";
 import { addOrderFile, checkUpload, createOrder, findOrderByClientRef, getOrder } from "@/lib/orders";
 import { sendNewOrderEmails } from "@/lib/orderEmails";
 import { afterResponse } from "@/lib/db";
+import { currencyForRequest } from "@/lib/currency";
 import { WORDS_PER_PAGE, calculatePrice, deadlineFactorForHours, type OrderType } from "@/lib/orderPricing";
 
 const text = (fd: FormData, key: string, max = 200) => {
@@ -76,6 +77,7 @@ export const POST = handle(async (req: Request) => {
       whatsapp: text(fd, "whatsapp", 40),
       service: text(fd, "serviceType", 60),
       orderType,
+    currency: currencyForRequest(req),
       packageType: text(fd, "packageType", 60),
       wordCount,
       deadline: deadlineDate.toISOString(),

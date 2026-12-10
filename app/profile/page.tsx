@@ -44,6 +44,7 @@ interface Order {
   wordCount?: number;
   status: Status;
   budget: number;
+  currency?: string;
   deadline: string;
   createdAt?: string;
   updatedAt?: string;
@@ -194,7 +195,7 @@ function OrderCard({ order }: { order: Order }) {
         <div className="flex shrink-0 flex-col items-end gap-1.5">
           <StatusPill status={order.status} />
           {order.budget ? (
-            <span className="text-sm font-semibold text-ink tabular-nums">{formatMoney(order.budget)}</span>
+            <span className="text-sm font-semibold text-ink tabular-nums">{formatMoney(order.budget, order.currency)}</span>
           ) : null}
         </div>
       </div>
@@ -340,7 +341,7 @@ export default function Profile() {
     { label: "In progress", value: String(activeOrders.length), icon: Clock },
     { label: "Completed", value: String(completedOrders.length), icon: CheckCircle2 },
     { label: "Cancelled", value: String(cancelledOrders.length), icon: XCircle },
-    { label: "Total spent", value: formatMoney(totalSpent), icon: Wallet },
+    { label: "Total spent", value: formatMoney(totalSpent, orders[0]?.currency), icon: Wallet },
   ];
 
   return (

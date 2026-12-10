@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import LayoutClient from "./LayoutClient";
 import SchemaScript from "@/components/SchemaScript";
 import {
@@ -10,15 +10,20 @@ import "./globals.css";
 import UserContextProvider from "../context/UserContextProvider";
 import { ToastContainer } from "react-toastify";
 
-const inter = Inter({
-  subsets: ["latin"],
+// Fonts are served from this site (app/fonts) rather than downloaded from
+// Google at build time, so builds never fail on a Google Fonts hiccup.
+const inter = localFont({
+  src: [{ path: "./fonts/inter-latin.woff2", weight: "100 900", style: "normal" }],
   variable: "--font-inter",
   display: "swap",
 });
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
+const newsreader = localFont({
+  src: [
+    { path: "./fonts/newsreader-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/newsreader-latin-500-italic.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/newsreader-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/newsreader-latin-600-italic.woff2", weight: "600", style: "italic" },
+  ],
   variable: "--font-serif",
   display: "swap",
 });

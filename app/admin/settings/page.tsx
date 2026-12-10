@@ -2,18 +2,125 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { Eye, EyeOff, KeyRound, Loader2, ShieldCheck, Trash2, UserPlus, UserRound } from "lucide-react";
+import { CreditCard, Eye, EyeOff, KeyRound, Landmark, Loader2, ShieldCheck, Trash2, UserPlus, UserRound } from "lucide-react";
 import { Badge, Panel, adminInput, adminLabel } from "@/components/admin/ui";
 import { cn, getAvatar } from "@/lib/utils";
 
 type Account = { _id: string; name: string; email: string; role: string; hasPassword: boolean };
 type AdminRow = { _id: string; name: string; email: string; role: string; createdAt?: string };
 
-type Tab = "account" | "admins";
+type Tab = "account" | "admins" | "payments";
 const TABS: { id: Tab; label: string }[] = [
   { id: "account", label: "My account" },
   { id: "admins", label: "Admin users" },
+  { id: "payments", label: "Payments" },
 ];
+
+type BankSettings = { enabled: boolean; usd: string; eur: string };
+
+/**
+ * Payments: card payments (Stripe, switched on by its key in Cloudflare) and
+ * bank transfer to the business account. Super admins edit the bank details.
+ */
+function PaymentsTab({ isSuper }: { isSuper: boolean }) {
+  const [bank, setBank] = useState<BankSettings | null>(null);
+  const [saved, setSaved] = useState<BankSettings | null>(null);
+  const [cardEnabled, setCardEnabled] = useState(false);
+  const [saving, setSaving] = useState(false);
+  useEffect(() => {
+    fetch("/api/admin/payments", { credentials: "include", cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d) return;
+        setBank(d.bank);
+        setSaved(d.bank);
+        setCardEnabled(Boolean(d.cardEnabled));
+      })
+      .catch(() => toast.error("Couldn't load payment settings. Please refresh."));
+  }, []);
+  if (!bank) return <div className="flex h-40 items-center justify-center text-muted-foreground"><Loader2 className="animate-spin" /></div>;
+  const dirty = JSON.stringify(bank) !== JSON.stringify(saved);
+  const save = async () => {
+    setSaving(true);
+    try {
+      const d = await call("/api/admin/payments", { method: "PUT", body: JSON.stringify(bank) });
+      setBank(d.bank);
+      setSaved(d.bank);
+      toast.success(d.bank.enabled ? "Bank transfer details saved" : "Saved. Bank transfer is off");
+    } catch (e: any) {
+      toast.error(e?.message || "Couldn't save");
+    }
+    setSaving(false);
+  };
+  const area = (id: "usd" | "eur", label: string, example: string) => (
+    <div>
+      <label htmlFor={`bank-${id}`} className={adminLabel}>
+        {label}
+      </label>
+      <textarea
+        id={`bank-${id}`}
+        value={bank[id]}
+        disabled={!isSuper}
+        onChange={(e) => setBank({ ...bank, [id]: e.target.value })}
+        rows={6}
+        placeholder={example}
+        className={cn(adminInput, "h-auto resize-y py-2.5 font-mono text-[13px] leading-relaxed")}
+      />
+      <p className="mt-1 text-xs text-muted-foreground">
+        {bank[id].trim() ? "Shown to students paying in this currency." : "Empty: bank transfer isn't offered in this currency."}
+      </p>
+    </div>
+  );
+  return (
+    <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+      <Card icon={CreditCard} title="Card payments (Stripe)" description="Cards, Apple Pay, Google Pay and more.">
+        <p className="text-sm">
+          {cardEnabled ? (
+            <Badge tone="completed">On</Badge>
+          ) : (
+            <Badge tone="neutral">Off</Badge>
+          )}{" "}
+          <span className="text-muted-foreground">
+            {cardEnabled
+              ? "Students can pay by card at checkout. Payments are confirmed automatically."
+              : "Add STRIPE_SECRET_KEY in Cloudflare to switch card payments on."}
+          </span>
+        </p>
+      </Card>
+      <Card
+        icon={Landmark}
+        title="Bank transfer"
+        description="Students transfer to your account (e.g. Wise) and upload the receipt; you confirm it."
+      >
+        <label className="flex items-center gap-3 text-sm font-medium text-ink">
+          <input
+            type="checkbox"
+            checked={bank.enabled}
+            disabled={!isSuper}
+            onChange={(e) => setBank({ ...bank, enabled: e.target.checked })}
+            className="h-4 w-4 accent-slate-900"
+          />
+          Offer bank transfer at checkout
+        </label>
+        <div className="mt-4 grid gap-4">
+          {area("usd", "Account details for US dollar ($) orders", "Account holder: …\nAccount number: …\nRouting number (ACH/wire): …\nBank: …")}
+          {area("eur", "Account details for euro (€) orders", "Account holder: …\nIBAN: …\nBIC/SWIFT: …\nBank: …")}
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Copy the details from Wise (Account details for USD and EUR). Students use their order number as the
+          payment reference. These details are stored in your database, not in the website code.
+        </p>
+        {isSuper ? (
+          <button onClick={save} disabled={saving || !dirty} className={cn(btn, "mt-4")}>
+            {saving && <Loader2 size={15} className="animate-spin" />} Save bank transfer settings
+          </button>
+        ) : (
+          <p className="mt-4 text-sm text-muted-foreground">Only a super admin can change these.</p>
+        )}
+      </Card>
+    </div>
+  );
+}
 
 const roleLabel = (r: string) => (r === "super_admin" ? "Super admin" : "Admin");
 
@@ -360,6 +467,8 @@ export default function AdminSettings() {
       )}
 
       {/* Admins */}
+      {tab === "payments" && <PaymentsTab isSuper={isSuper} />}
+
       {tab === "admins" && (
         <Card
           icon={ShieldCheck}

@@ -868,7 +868,22 @@ const en = {
     "paymentReceived": "Payment received. Thank you, your order is placed.",
     "paymentProcessing": "We're confirming your payment. This can take a minute.",
     "paymentCancelled": "Payment not completed. Your order is saved: you can pay any time from here.",
-    "paymentFailed": "Couldn't open the payment page. Please try again."
+    "paymentFailed": "Couldn't open the payment page. Please try again.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "bankTitle": "Pay by bank transfer",
+    "bankIntro": "Transfer {amount} to the account below and use {ref} as the payment reference. Then upload the receipt here.",
+    "bankAmount": "Amount",
+    "bankReference": "Payment reference",
+    "receiptLabel": "Upload your payment receipt",
+    "receiptHint": "A screenshot or PDF of the transfer confirmation from your bank (up to {n} MB each).",
+    "chooseReceipt": "Choose receipt",
+    "sendReceipt": "Send receipt",
+    "receiptSent": "Receipt received. We'll confirm your payment shortly.",
+    "receiptChecking": "We're checking your bank transfer (receipt sent {date}). Work starts as soon as it's confirmed, usually within one working day.",
+    "orPayBank": "Or pay by bank transfer",
+    "orPayCard": "Prefer to pay by card instead?",
+    "receiptRequired": "Choose your receipt file first."
   },
   "order": {
     "loading": "Loading the order form…",
@@ -942,7 +957,13 @@ const en = {
     "addMoreFiles": "Add more files",
     "filesTooLarge": "All files together must be {n} MB or smaller.",
     "redirectingToPay": "Opening secure payment…",
-    "checkoutFailed": "Your order is saved, but the payment page didn't open. You can pay from your profile."
+    "checkoutFailed": "Your order is saved, but the payment page didn't open. You can pay from your profile.",
+    "payMethodTitle": "How would you like to pay?",
+    "payCard": "Card, Apple Pay or Google Pay",
+    "payCardHint": "Secure payment by Stripe. Your order starts right away.",
+    "payBank": "Bank transfer",
+    "payBankHint": "Transfer to our bank account, then upload your receipt. Work starts once we've confirmed it, usually within one working day.",
+    "placeOrderBank": "Place order"
   },
   "legal": {
     "englishOnly": "This page is shown in English, which is the official, legally binding version.",
@@ -981,7 +1002,8 @@ const en = {
     "revisionClosed": "A revision can only be requested for a delivered order.",
     "revisionMessage": "Please describe the changes you need in at least 10 characters.",
     "paymentUnavailable": "Online payment isn't available right now. Please contact us on WhatsApp.",
-    "alreadyPaid": "This order is already paid."
+    "alreadyPaid": "This order is already paid.",
+    "receiptNeeded": "Please upload your payment receipt."
   },
   "email": {
     "footer": "You received this email because of an action on your EduWrites account.",
@@ -1026,7 +1048,13 @@ const en = {
     "teamMessage": "Message from our team:",
     "completedSubject": "Your order {no} is complete",
     "completedIntro": "Your order {no} is now complete. Thank you for choosing EduWrites.",
-    "completedFiles": "Your files stay in your profile, so you can download them again at any time."
+    "completedFiles": "Your files stay in your profile, so you can download them again at any time.",
+    "bankReceivedNote": "You paid by bank transfer: we'll check it and confirm your payment, usually within one working day. Work starts as soon as it's confirmed.",
+    "paymentConfirmedSubject": "Payment confirmed for order {no}",
+    "paymentConfirmedIntro": "We've confirmed your bank transfer for order {no}. Our team is now working on it.",
+    "receiptRejectedSubject": "We couldn't confirm the payment for order {no}",
+    "receiptRejectedIntro": "We couldn't find your bank transfer for order {no} in our account.",
+    "receiptRejectedAction": "Please check the transfer and upload the correct receipt from your profile, or pay by card."
   },
   "servicePage": {
     "eyebrow": "About this service",

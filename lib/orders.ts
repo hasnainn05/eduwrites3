@@ -5,7 +5,9 @@ import { getDB, getFiles, newId, nowIso } from "@/lib/db";
 /**
  * unpaid → pending → in-progress → delivered ⇄ revision → completed (or cancelled).
  * "unpaid": placed, waiting for the Stripe payment (cancelled after UNPAID_DAYS).
- * "pending": paid, not started yet.
+ * "pending": paid, not started yet; or paid by bank transfer with the receipt
+ *   sent, waiting for the team to confirm the payment (paymentChoice
+ *   "bank_transfer" and no payment yet).
  * "delivered": files sent, the student may ask for a revision.
  * "revision": the student asked for changes; the team is working on them.
  * "completed": closed by the team; no more revisions.
@@ -68,6 +70,8 @@ type OrderRow = {
   stripe_session_id?: string | null;
   stripe_payment_intent?: string | null;
   checkout_attempt?: number | null;
+  payment_choice?: string | null;
+  receipt_at?: string | null;
   user_email?: string | null;
   user_name?: string | null;
 };
@@ -75,7 +79,7 @@ type OrderRow = {
 type FileRow = {
   id: string;
   order_id: string;
-  kind: "attachment" | "deliverable" | "revision";
+  kind: "attachment" | "deliverable" | "revision" | "receipt";
   revision_id?: string | null;
   delivery_id?: string | null;
   r2_key: string;
@@ -165,6 +169,11 @@ function orderOut(o: OrderRow, files: FileRow[], revisions: RevisionRow[] = [], 
           stripePaymentIntent: o.stripe_payment_intent ?? undefined,
         }
       : undefined,
+    /** "card" (Stripe) or "bank_transfer"; unset for orders placed without payment. */
+    paymentChoice: o.payment_choice === "bank_transfer" ? "bank_transfer" : o.payment_choice === "card" ? "card" : undefined,
+    /** When the student sent the bank transfer receipt, and the receipt files. */
+    receiptAt: o.receipt_at ?? undefined,
+    receipts: mine.filter((f) => f.kind === "receipt").map(fileOut),
     createdAt: o.created_at,
     updatedAt: o.updated_at,
     deletedAt: o.deleted_at ?? undefined,
@@ -258,8 +267,9 @@ export type NewOrder = {
   citationStyle?: string;
   writerTier?: string;
   description?: string;
-  /** "unpaid" when the student pays by Stripe; "pending" when payments are off. */
+  /** "unpaid" when the student pays online or by bank transfer; "pending" when payments are off. */
   status?: "unpaid" | "pending";
+  paymentChoice?: "card" | "bank_transfer";
 };
 
 export async function createOrder(o: NewOrder) {
@@ -270,8 +280,8 @@ export async function createOrder(o: NewOrder) {
     .prepare(
       `INSERT INTO orders (id, user_id, full_name, email, whatsapp, service, package_type, word_count, deadline, budget,
         academic_level, language, subject, paper_type, references_count, citation_style, writer_tier, description,
-        status, created_at, updated_at, client_ref, order_type, currency, locale)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        status, created_at, updated_at, client_ref, order_type, currency, locale, payment_choice)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
       id,
@@ -299,6 +309,7 @@ export async function createOrder(o: NewOrder) {
       o.orderType,
       o.currency,
       o.locale,
+      o.paymentChoice ?? null,
     )
     .run();
   return id;
@@ -349,7 +360,7 @@ function cleanFilename(name: string) {
 /** Store an uploaded file in R2 and record it against the order. */
 export async function addOrderFile(
   orderId: string,
-  kind: "attachment" | "deliverable" | "revision",
+  kind: "attachment" | "deliverable" | "revision" | "receipt",
   file: File,
   revisionId?: string,
   deliveryId?: string,
@@ -529,15 +540,22 @@ export async function getCheckoutInfo(orderId: string) {
  */
 export async function markOrderPaid(
   orderId: string,
-  p: { amount: number; currency: string; method: "stripe" | "manual"; sessionId?: string; paymentIntent?: string },
+  p: {
+    amount: number;
+    currency: string;
+    method: "stripe" | "manual" | "bank_transfer";
+    sessionId?: string;
+    paymentIntent?: string;
+  },
 ) {
   const db = await getDB();
   const now = nowIso();
   const res = await db
     .prepare(
-      `UPDATE orders SET status = 'pending', paid_at = ?, amount_paid = ?, paid_currency = ?, payment_method = ?,
+      `UPDATE orders SET status = CASE WHEN status = 'unpaid' THEN 'pending' ELSE status END, paid_at = ?, amount_paid = ?, paid_currency = ?, payment_method = ?,
         stripe_session_id = COALESCE(?, stripe_session_id), stripe_payment_intent = COALESCE(?, stripe_payment_intent), updated_at = ?
-       WHERE id = ? AND status = 'unpaid' AND paid_at IS NULL AND deleted_at IS NULL`,
+       WHERE id = ? AND paid_at IS NULL AND deleted_at IS NULL
+         AND (status = 'unpaid' OR (status = 'pending' AND payment_choice = 'bank_transfer'))`,
     )
     .bind(
       now,
@@ -559,10 +577,53 @@ async function cancelStaleUnpaid() {
     const db = await getDB();
     const cutoff = new Date(Date.now() - UNPAID_DAYS * 24 * 60 * 60 * 1000).toISOString();
     await db
-      .prepare(`UPDATE orders SET status = 'cancelled', updated_at = ? WHERE status = 'unpaid' AND created_at <= ?`)
+      // updated_at: a rejected receipt gives the student another UNPAID_DAYS.
+      .prepare(`UPDATE orders SET status = 'cancelled', updated_at = ? WHERE status = 'unpaid' AND updated_at <= ?`)
       .bind(nowIso(), cutoff)
       .run();
   } catch (err) {
     console.error("Cancelling unpaid orders failed:", err instanceof Error ? err.message : err);
   }
+}
+
+/** The student picks how to pay an unpaid order ("card" or "bank_transfer"). */
+export async function setPaymentChoice(orderId: string, choice: "card" | "bank_transfer") {
+  const db = await getDB();
+  await db
+    .prepare(`UPDATE orders SET payment_choice = ?, updated_at = ? WHERE id = ? AND status = 'unpaid'`)
+    .bind(choice, nowIso(), orderId)
+    .run();
+}
+
+/**
+ * The student sent a bank transfer and uploads its receipt: the order moves
+ * from "unpaid" to "pending" (the team then confirms the payment). The status
+ * check and change are one statement, so only one upload goes through.
+ */
+export async function submitReceipt(orderId: string, files: File[]) {
+  const db = await getDB();
+  const now = nowIso();
+  const res = await db
+    .prepare(
+      `UPDATE orders SET status = 'pending', payment_choice = 'bank_transfer', receipt_at = ?, updated_at = ?
+       WHERE id = ? AND status = 'unpaid' AND deleted_at IS NULL`,
+    )
+    .bind(now, now, orderId)
+    .run();
+  if (!res.meta.changes) return null;
+  for (const file of files) await addOrderFile(orderId, "receipt", file);
+  return getOrder(orderId);
+}
+
+/** The team couldn't find the transfer: back to "unpaid" so the student can send it again (or pay by card). */
+export async function rejectReceipt(orderId: string) {
+  const db = await getDB();
+  const res = await db
+    .prepare(
+      `UPDATE orders SET status = 'unpaid', receipt_at = NULL, updated_at = ?
+       WHERE id = ? AND status = 'pending' AND payment_choice = 'bank_transfer' AND paid_at IS NULL AND deleted_at IS NULL`,
+    )
+    .bind(nowIso(), orderId)
+    .run();
+  return res.meta.changes ? getOrder(orderId) : null;
 }

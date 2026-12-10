@@ -4,6 +4,7 @@ import { getPrices } from "@/lib/pricingStore";
 import { MAX_FILE_MB, addOrderFile, checkUpload, createOrder, findOrderByClientRef, getOrder, type OrderOut } from "@/lib/orders";
 import { checkoutUrlFor } from "@/lib/payments";
 import { stripeEnabled } from "@/lib/stripe";
+import { bankDetailsFor, getBankSettings } from "@/lib/bankTransfer";
 import { sendNewOrderEmails } from "@/lib/orderEmails";
 import { afterResponse } from "@/lib/db";
 import { currencyForRequest } from "@/lib/currency";
@@ -23,6 +24,8 @@ const text = (fd: FormData, key: string, max = 200) => {
  */
 async function reply(req: Request, order: OrderOut | null, status: number) {
   if (!order || order.status !== "unpaid") return NextResponse.json(order, { status });
+  // Bank transfer: the profile shows the account details and takes the receipt.
+  if (order.paymentChoice === "bank_transfer") return NextResponse.json({ ...order, bankTransfer: true }, { status });
   try {
     const checkoutUrl = await checkoutUrlFor(order, new URL(req.url).origin);
     return NextResponse.json({ ...((checkoutUrl ? order : await getOrder(order._id)) ?? order), checkoutUrl }, { status });
@@ -92,6 +95,14 @@ export const POST = handle(async (req: Request) => {
     hours: hoursLeft,
   });
 
+  // How to pay: bank transfer if chosen (and offered in this currency), else
+  // card through Stripe; with neither switched on, the order is placed as is.
+  const currency = currencyForRequest(req);
+  const bankOn = Boolean(bankDetailsFor(await getBankSettings(), currency));
+  const cardOn = stripeEnabled();
+  const paymentChoice =
+    bankOn && (fd.get("paymentMethod") === "bank" || !cardOn) ? "bank_transfer" : cardOn ? "card" : undefined;
+
   let id: string;
   try {
     id = await createOrder({
@@ -102,7 +113,7 @@ export const POST = handle(async (req: Request) => {
       whatsapp: text(fd, "whatsapp", 40),
       service: text(fd, "serviceType", 60),
       orderType,
-    currency: currencyForRequest(req),
+    currency,
     locale: requestLang(req),
       packageType: text(fd, "packageType", 60),
       wordCount,
@@ -116,7 +127,8 @@ export const POST = handle(async (req: Request) => {
       citationStyle,
       writerTier,
       description: text(fd, "description", 20_000),
-      status: stripeEnabled() ? "unpaid" : "pending",
+      status: paymentChoice ? "unpaid" : "pending",
+      paymentChoice,
     });
   } catch (err) {
     // Two copies of the same checkout arrived at once: return the first.

@@ -105,6 +105,8 @@ export async function sendNewOrderEmails(o: OrderOut) {
   const no = orderNo(o._id);
   const team = teamRows(o);
   const files = o.attachments?.length ?? 0;
+  // Paid by bank transfer: the team still has to confirm the payment.
+  const bankCheck = o.paymentChoice === "bank_transfer" && !o.payment;
 
   await Promise.all([
     to &&
@@ -115,12 +117,13 @@ export async function sendNewOrderEmails(o: OrderOut) {
           layout(
             `<p>${escape(fill(e.hi, { name }))}</p>
 <p>${escape(e.receivedIntro)}</p>
+${bankCheck ? `<p>${escape(e.bankReceivedNote)}</p>` : ""}
 ${d.html}
 ${emailButton(profile, e.viewOrder)}
 <p style="color:#64748b">${escape(fill(e.questions, { phone: WHATSAPP_DISPLAY }))}</p>`,
             e.footer,
           ),
-          `${fill(e.hi, { name })}\n\n${e.receivedIntro}\n\n${d.text}\n\n${e.viewOrder}: ${profile}`,
+          `${fill(e.hi, { name })}\n\n${e.receivedIntro}${bankCheck ? `\n\n${e.bankReceivedNote}` : ""}\n\n${d.text}\n\n${e.viewOrder}: ${profile}`,
         ),
       ),
     safely("team alert", async () => {
@@ -128,13 +131,18 @@ ${emailButton(profile, e.viewOrder)}
       if (recipients.length === 0) return;
       await send(
         recipients,
-        `New order ${no} – ${o.budget !== undefined ? formatMoney(o.budget, o.currency) : ""}`,
+        `${bankCheck ? "Check bank transfer: new order" : "New order"} ${no} – ${o.budget !== undefined ? formatMoney(o.budget, o.currency) : ""}`,
         layout(`<p><strong>A new order was placed.</strong></p>
+${
+  bankCheck
+    ? `<p style="border-left:4px solid #ff6d1b;padding:8px 14px;background:#fff7f0"><strong>Paid by bank transfer.</strong> The student uploaded a receipt. Check that ${escape(o.budget !== undefined ? formatMoney(o.budget, o.currency) : "the amount")} with reference ${escape(no)} arrived in your bank account, then click <strong>Confirm payment</strong> in the admin panel before starting work.</p>`
+    : ""
+}
 <p>Student: ${escape(name)}${to ? ` (${escape(to)})` : ""}${o.whatsapp ? `<br>WhatsApp: ${escape(o.whatsapp)}` : ""}</p>
 ${team.html}
 <p>Files attached by the student: <strong>${files}</strong></p>
 ${emailButton(`${SITE()}/admin/orders/${o._id}`, "Open in admin")}`),
-        `New order ${no}\nStudent: ${name} ${to ?? ""}\n\n${team.text}\n\nFiles attached: ${files}\n\nOpen in admin: ${SITE()}/admin/orders/${o._id}`,
+        `New order ${no}${bankCheck ? " (bank transfer: check the receipt, then Confirm payment)" : ""}\nStudent: ${name} ${to ?? ""}\n\n${team.text}\n\nFiles attached: ${files}\n\nOpen in admin: ${SITE()}/admin/orders/${o._id}`,
       );
     }),
   ]);
@@ -254,6 +262,60 @@ ${emailButton(profile, e.viewOrders)}
         e.footer,
       ),
       `${fill(e.hi, { name })}\n\n${fill(e.cancelledIntro, { no })}\n\n${d.text}\n\n${e.refundBefore} ${e.refundPolicy} (${terms})${e.refundAfter}\n\n${e.viewOrders}: ${profile}`,
+    ),
+  );
+}
+
+/** The team confirmed a bank transfer: tell the student work is starting. */
+export async function sendPaymentConfirmedEmail(o: OrderOut) {
+  const { to, name } = studentOf(o);
+  if (!to) return;
+  const lang = langOf(o);
+  const e = getDictionary(lang).email;
+  const no = orderNo(o._id);
+  const profile = SITE() + localePath(lang, "/profile") + `#order-${o._id}`;
+  await safely("payment confirmed", () =>
+    send(
+      to,
+      fill(e.paymentConfirmedSubject, { no }),
+      layout(
+        `<p>${escape(fill(e.hi, { name }))}</p>
+<p>${escape(fill(e.paymentConfirmedIntro, { no }))}</p>
+${emailButton(profile, e.viewOrder)}
+<p style="color:#64748b">${escape(fill(e.questions, { phone: WHATSAPP_DISPLAY }))}</p>`,
+        e.footer,
+      ),
+      `${fill(e.hi, { name })}\n\n${fill(e.paymentConfirmedIntro, { no })}\n\n${e.viewOrder}: ${profile}`,
+    ),
+  );
+}
+
+/** The team couldn't find the bank transfer: ask the student to check it and send the receipt again. */
+export async function sendReceiptRejectedEmail(o: OrderOut, reason: string) {
+  const { to, name } = studentOf(o);
+  if (!to) return;
+  const lang = langOf(o);
+  const e = getDictionary(lang).email;
+  const no = orderNo(o._id);
+  const profile = SITE() + localePath(lang, "/profile") + `#order-${o._id}`;
+  const note = reason
+    ? `<p style="margin:16px 0 4px;color:#64748b">${escape(e.teamMessage)}</p>
+<p style="white-space:pre-wrap;border-left:4px solid #c9a14a;padding:8px 14px;background:#faf6ec;margin:0 0 16px">${escape(reason)}</p>`
+    : "";
+  await safely("receipt rejected", () =>
+    send(
+      to,
+      fill(e.receiptRejectedSubject, { no }),
+      layout(
+        `<p>${escape(fill(e.hi, { name }))}</p>
+<p>${escape(fill(e.receiptRejectedIntro, { no }))}</p>
+${note}
+<p>${escape(e.receiptRejectedAction)}</p>
+${emailButton(profile, e.viewOrder)}
+<p style="color:#64748b">${escape(fill(e.questions, { phone: WHATSAPP_DISPLAY }))}</p>`,
+        e.footer,
+      ),
+      `${fill(e.hi, { name })}\n\n${fill(e.receiptRejectedIntro, { no })}${reason ? `\n\n${e.teamMessage}\n${reason}` : ""}\n\n${e.receiptRejectedAction}\n\n${e.viewOrder}: ${profile}`,
     ),
   );
 }

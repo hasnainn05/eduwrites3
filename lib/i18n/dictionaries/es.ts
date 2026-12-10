@@ -869,7 +869,22 @@ const es: Dict = {
     "paymentReceived": "Pago recibido. Gracias, tu pedido está realizado.",
     "paymentProcessing": "Estamos confirmando tu pago. Puede tardar un minuto.",
     "paymentCancelled": "Pago no completado. Tu pedido está guardado: puedes pagar cuando quieras desde aquí.",
-    "paymentFailed": "No se pudo abrir la página de pago. Inténtalo de nuevo."
+    "paymentFailed": "No se pudo abrir la página de pago. Inténtalo de nuevo.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "bankTitle": "Pagar por transferencia bancaria",
+    "bankIntro": "Transfiere {amount} a la cuenta de abajo e indica {ref} como referencia. Después sube aquí el comprobante.",
+    "bankAmount": "Importe",
+    "bankReference": "Referencia del pago",
+    "receiptLabel": "Sube tu comprobante de pago",
+    "receiptHint": "Una captura o un PDF de la confirmación de la transferencia de tu banco (hasta {n} MB cada uno).",
+    "chooseReceipt": "Elegir comprobante",
+    "sendReceipt": "Enviar comprobante",
+    "receiptSent": "Comprobante recibido. Confirmaremos tu pago en breve.",
+    "receiptChecking": "Estamos comprobando tu transferencia (comprobante enviado el {date}). El trabajo empieza en cuanto se confirme, normalmente en un día hábil.",
+    "orPayBank": "O paga por transferencia bancaria",
+    "orPayCard": "¿Prefieres pagar con tarjeta?",
+    "receiptRequired": "Elige primero el archivo del comprobante."
   },
   "order": {
     "loading": "Cargando el formulario de pedido…",
@@ -943,7 +958,13 @@ const es: Dict = {
     "addMoreFiles": "Añadir más archivos",
     "filesTooLarge": "Todos los archivos juntos deben ocupar {n} MB o menos.",
     "redirectingToPay": "Abriendo el pago seguro…",
-    "checkoutFailed": "Tu pedido está guardado, pero la página de pago no se abrió. Puedes pagar desde tu perfil."
+    "checkoutFailed": "Tu pedido está guardado, pero la página de pago no se abrió. Puedes pagar desde tu perfil.",
+    "payMethodTitle": "¿Cómo quieres pagar?",
+    "payCard": "Tarjeta, Apple Pay o Google Pay",
+    "payCardHint": "Pago seguro con Stripe. Tu pedido empieza enseguida.",
+    "payBank": "Transferencia bancaria",
+    "payBankHint": "Transfiere a nuestra cuenta y sube el comprobante. El trabajo empieza cuando lo confirmemos, normalmente en un día hábil.",
+    "placeOrderBank": "Realizar pedido"
   },
   "legal": {
     "englishOnly": "Esta página se muestra en inglés, que es la versión oficial y jurídicamente vinculante.",
@@ -982,7 +1003,8 @@ const es: Dict = {
     "revisionClosed": "Solo se puede pedir una revisión de un pedido entregado.",
     "revisionMessage": "Describe los cambios que necesitas en al menos 10 caracteres.",
     "paymentUnavailable": "El pago en línea no está disponible ahora mismo. Contáctanos por WhatsApp.",
-    "alreadyPaid": "Este pedido ya está pagado."
+    "alreadyPaid": "Este pedido ya está pagado.",
+    "receiptNeeded": "Sube tu comprobante de pago."
   },
   "email": {
     "footer": "Recibes este correo por una acción en tu cuenta de EduWrites.",
@@ -1027,7 +1049,13 @@ const es: Dict = {
     "teamMessage": "Mensaje de nuestro equipo:",
     "completedSubject": "Tu pedido {no} está completado",
     "completedIntro": "Tu pedido {no} ya está completado. Gracias por elegir EduWrites.",
-    "completedFiles": "Tus archivos siguen en tu perfil, así que puedes volver a descargarlos cuando quieras."
+    "completedFiles": "Tus archivos siguen en tu perfil, así que puedes volver a descargarlos cuando quieras.",
+    "bankReceivedNote": "Has pagado por transferencia: la comprobaremos y confirmaremos tu pago, normalmente en un día hábil. El trabajo empieza en cuanto se confirme.",
+    "paymentConfirmedSubject": "Pago confirmado del pedido {no}",
+    "paymentConfirmedIntro": "Hemos confirmado tu transferencia del pedido {no}. Nuestro equipo ya está trabajando en él.",
+    "receiptRejectedSubject": "No pudimos confirmar el pago del pedido {no}",
+    "receiptRejectedIntro": "No encontramos tu transferencia del pedido {no} en nuestra cuenta.",
+    "receiptRejectedAction": "Comprueba la transferencia y sube el comprobante correcto desde tu perfil, o paga con tarjeta."
   },
   "servicePage": {
     "eyebrow": "Sobre este servicio",

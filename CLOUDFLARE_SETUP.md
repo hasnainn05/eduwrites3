@@ -48,6 +48,17 @@ Webhook (Stripe → Developers → Webhooks → Add endpoint), in test and in li
 Test card: `4242 4242 4242 4242`, any future date, any CVC. Test and live
 mode have separate keys and webhook secrets: switch both together.
 
+### Bank transfer
+
+Admin → Settings → Payments: switch on "Offer bank transfer" and paste the
+account details per currency (e.g. from Wise → Account details for USD and
+EUR). They are stored in the database, not in this repository. With both card
+and bank transfer on, the student chooses at checkout. A bank transfer order
+stays "Awaiting payment" until the student uploads the receipt in their
+profile; it then shows in Pending with "Receipt to check". The team confirms
+the payment (or rejects the receipt, which emails the student) before
+starting work.
+
 ## Commands
 
 ```bash

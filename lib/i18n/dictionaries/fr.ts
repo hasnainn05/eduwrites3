@@ -869,7 +869,22 @@ const fr: Dict = {
     "paymentReceived": "Paiement reçu. Merci, votre commande est passée.",
     "paymentProcessing": "Nous confirmons votre paiement. Cela peut prendre une minute.",
     "paymentCancelled": "Paiement non finalisé. Votre commande est enregistrée : vous pouvez payer à tout moment ici.",
-    "paymentFailed": "Impossible d'ouvrir la page de paiement. Veuillez réessayer."
+    "paymentFailed": "Impossible d'ouvrir la page de paiement. Veuillez réessayer.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "bankTitle": "Payer par virement bancaire",
+    "bankIntro": "Virez {amount} sur le compte ci-dessous en indiquant {ref} comme référence. Puis téléversez le reçu ici.",
+    "bankAmount": "Montant",
+    "bankReference": "Référence du paiement",
+    "receiptLabel": "Téléversez votre reçu de paiement",
+    "receiptHint": "Une capture d'écran ou un PDF de la confirmation du virement de votre banque (jusqu'à {n} Mo chacun).",
+    "chooseReceipt": "Choisir le reçu",
+    "sendReceipt": "Envoyer le reçu",
+    "receiptSent": "Reçu bien reçu. Nous confirmerons votre paiement sous peu.",
+    "receiptChecking": "Nous vérifions votre virement (reçu envoyé le {date}). Le travail commence dès qu'il est confirmé, généralement sous un jour ouvré.",
+    "orPayBank": "Ou payer par virement bancaire",
+    "orPayCard": "Vous préférez payer par carte ?",
+    "receiptRequired": "Choisissez d'abord le fichier du reçu."
   },
   "order": {
     "loading": "Chargement du formulaire de commande…",
@@ -943,7 +958,13 @@ const fr: Dict = {
     "addMoreFiles": "Ajouter d'autres fichiers",
     "filesTooLarge": "L'ensemble des fichiers ne doit pas dépasser {n} Mo.",
     "redirectingToPay": "Ouverture du paiement sécurisé…",
-    "checkoutFailed": "Votre commande est enregistrée, mais la page de paiement ne s'est pas ouverte. Vous pouvez payer depuis votre profil."
+    "checkoutFailed": "Votre commande est enregistrée, mais la page de paiement ne s'est pas ouverte. Vous pouvez payer depuis votre profil.",
+    "payMethodTitle": "Comment souhaitez-vous payer ?",
+    "payCard": "Carte, Apple Pay ou Google Pay",
+    "payCardHint": "Paiement sécurisé par Stripe. Votre commande démarre immédiatement.",
+    "payBank": "Virement bancaire",
+    "payBankHint": "Virez le montant sur notre compte, puis téléversez votre reçu. Le travail commence une fois le paiement confirmé, généralement sous un jour ouvré.",
+    "placeOrderBank": "Passer la commande"
   },
   "legal": {
     "englishOnly": "Cette page est affichée en anglais, qui est la version officielle et juridiquement contraignante.",
@@ -982,7 +1003,8 @@ const fr: Dict = {
     "revisionClosed": "Une révision ne peut être demandée que pour une commande livrée.",
     "revisionMessage": "Décrivez les modifications souhaitées en au moins 10 caractères.",
     "paymentUnavailable": "Le paiement en ligne est indisponible pour le moment. Contactez-nous sur WhatsApp.",
-    "alreadyPaid": "Cette commande est déjà payée."
+    "alreadyPaid": "Cette commande est déjà payée.",
+    "receiptNeeded": "Veuillez téléverser votre reçu de paiement."
   },
   "email": {
     "footer": "Vous recevez cet e-mail suite à une action sur votre compte EduWrites.",
@@ -1027,7 +1049,13 @@ const fr: Dict = {
     "teamMessage": "Message de notre équipe :",
     "completedSubject": "Votre commande {no} est terminée",
     "completedIntro": "Votre commande {no} est maintenant terminée. Merci d'avoir choisi EduWrites.",
-    "completedFiles": "Vos fichiers restent dans votre profil : vous pouvez les télécharger à nouveau à tout moment."
+    "completedFiles": "Vos fichiers restent dans votre profil : vous pouvez les télécharger à nouveau à tout moment.",
+    "bankReceivedNote": "Vous avez payé par virement : nous le vérifierons et confirmerons votre paiement, généralement sous un jour ouvré. Le travail commence dès la confirmation.",
+    "paymentConfirmedSubject": "Paiement confirmé pour la commande {no}",
+    "paymentConfirmedIntro": "Nous avons confirmé votre virement pour la commande {no}. Notre équipe y travaille maintenant.",
+    "receiptRejectedSubject": "Nous n'avons pas pu confirmer le paiement de la commande {no}",
+    "receiptRejectedIntro": "Nous n'avons pas trouvé votre virement pour la commande {no} sur notre compte.",
+    "receiptRejectedAction": "Vérifiez le virement et téléversez le bon reçu depuis votre profil, ou payez par carte."
   },
   "servicePage": {
     "eyebrow": "À propos de ce service",

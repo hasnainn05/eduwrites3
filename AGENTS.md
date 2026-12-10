@@ -43,6 +43,10 @@ types/               minimal Cloudflare binding types
   are "unpaid" until Stripe confirms (return page or signed webhook, which
   must match the order's amount and currency); only then do the order emails
   go out. Without `STRIPE_SECRET_KEY` orders are placed straight away, as before.
+  Bank transfer (`lib/bankTransfer.ts`): account details live in the
+  `settings` table (Admin → Settings → Payments); the student uploads a receipt
+  (order_files kind "receipt"), the order goes to "pending", and the team
+  confirms the payment before work starts.
 - Schema changes: add a new entry to `MIGRATIONS` in `lib/db.ts`; never edit
   an old one.
 - Admin-only APIs call `requireAdmin()`; super-admin-only actions also check

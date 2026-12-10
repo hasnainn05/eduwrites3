@@ -14,21 +14,27 @@ type Ctx = {
   currency: Currency;
   /** Format an amount in the visitor's currency. */
   money: (value: number) => string;
+  /** Ways to pay that are switched on: card (Stripe) and bank transfer. */
+  payments: Payments;
   reload: () => void;
 };
+export type Payments = { card: boolean; bank: boolean };
+const NO_PAYMENTS: Payments = { card: false, bank: false };
 const PricingContext = createContext<Ctx>({
   prices: DEFAULT_PRICES,
   ready: false,
   currency: "USD",
   money: (v) => formatMoney(v),
+  payments: NO_PAYMENTS,
   reload: () => {},
 });
 
 export function PricingProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<{ prices: PriceTable; ready: boolean; currency: Currency }>({
+  const [state, setState] = useState<{ prices: PriceTable; ready: boolean; currency: Currency; payments: Payments }>({
     prices: DEFAULT_PRICES,
     ready: false,
     currency: "USD",
+    payments: NO_PAYMENTS,
   });
 
   const load = useCallback(async () => {
@@ -38,7 +44,12 @@ export function PricingProvider({ children }: { children: ReactNode }) {
       const res = await fetch("/api/pricing", { cache: "no-store", signal: ctrl.signal });
       if (res.ok) {
         const data = await res.json();
-        setState({ prices: normalizePrices(data.prices), ready: true, currency: asCurrency(data.currency) });
+        setState({
+          prices: normalizePrices(data.prices),
+          ready: true,
+          currency: asCurrency(data.currency),
+          payments: { card: Boolean(data.payments?.card), bank: Boolean(data.payments?.bank) },
+        });
         return;
       }
     } catch {

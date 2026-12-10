@@ -869,7 +869,22 @@ const de: Dict = {
     "paymentReceived": "Zahlung erhalten. Vielen Dank, Ihre Bestellung ist aufgegeben.",
     "paymentProcessing": "Wir bestätigen Ihre Zahlung. Das kann eine Minute dauern.",
     "paymentCancelled": "Zahlung nicht abgeschlossen. Ihre Bestellung ist gespeichert: Sie können jederzeit hier bezahlen.",
-    "paymentFailed": "Die Zahlungsseite konnte nicht geöffnet werden. Bitte versuchen Sie es erneut."
+    "paymentFailed": "Die Zahlungsseite konnte nicht geöffnet werden. Bitte versuchen Sie es erneut.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "bankTitle": "Per Banküberweisung bezahlen",
+    "bankIntro": "Überweisen Sie {amount} auf das Konto unten und geben Sie {ref} als Verwendungszweck an. Laden Sie danach hier den Beleg hoch.",
+    "bankAmount": "Betrag",
+    "bankReference": "Verwendungszweck",
+    "receiptLabel": "Zahlungsbeleg hochladen",
+    "receiptHint": "Ein Screenshot oder PDF der Überweisungsbestätigung Ihrer Bank (je bis {n} MB).",
+    "chooseReceipt": "Beleg auswählen",
+    "sendReceipt": "Beleg senden",
+    "receiptSent": "Beleg erhalten. Wir bestätigen Ihre Zahlung in Kürze.",
+    "receiptChecking": "Wir prüfen Ihre Überweisung (Beleg gesendet am {date}). Die Arbeit beginnt, sobald sie bestätigt ist, meist innerhalb eines Werktags.",
+    "orPayBank": "Oder per Banküberweisung bezahlen",
+    "orPayCard": "Lieber per Karte bezahlen?",
+    "receiptRequired": "Wählen Sie zuerst die Belegdatei aus."
   },
   "order": {
     "loading": "Bestellformular wird geladen…",
@@ -943,7 +958,13 @@ const de: Dict = {
     "addMoreFiles": "Weitere Dateien hinzufügen",
     "filesTooLarge": "Alle Dateien zusammen dürfen höchstens {n} MB groß sein.",
     "redirectingToPay": "Sichere Zahlung wird geöffnet…",
-    "checkoutFailed": "Ihre Bestellung ist gespeichert, aber die Zahlungsseite hat sich nicht geöffnet. Sie können in Ihrem Profil bezahlen."
+    "checkoutFailed": "Ihre Bestellung ist gespeichert, aber die Zahlungsseite hat sich nicht geöffnet. Sie können in Ihrem Profil bezahlen.",
+    "payMethodTitle": "Wie möchten Sie bezahlen?",
+    "payCard": "Karte, Apple Pay oder Google Pay",
+    "payCardHint": "Sichere Zahlung über Stripe. Ihre Bestellung startet sofort.",
+    "payBank": "Banküberweisung",
+    "payBankHint": "Überweisen Sie auf unser Konto und laden Sie den Beleg hoch. Die Arbeit beginnt nach unserer Bestätigung, meist innerhalb eines Werktags.",
+    "placeOrderBank": "Bestellung aufgeben"
   },
   "legal": {
     "englishOnly": "Diese Seite wird auf Englisch angezeigt; die englische Fassung ist die offizielle, rechtsverbindliche Version.",
@@ -982,7 +1003,8 @@ const de: Dict = {
     "revisionClosed": "Eine Überarbeitung kann nur für eine gelieferte Bestellung angefordert werden.",
     "revisionMessage": "Bitte beschreiben Sie die gewünschten Änderungen in mindestens 10 Zeichen.",
     "paymentUnavailable": "Online-Zahlung ist gerade nicht verfügbar. Bitte kontaktieren Sie uns über WhatsApp.",
-    "alreadyPaid": "Diese Bestellung ist bereits bezahlt."
+    "alreadyPaid": "Diese Bestellung ist bereits bezahlt.",
+    "receiptNeeded": "Bitte laden Sie Ihren Zahlungsbeleg hoch."
   },
   "email": {
     "footer": "Sie erhalten diese E-Mail aufgrund einer Aktion in Ihrem EduWrites-Konto.",
@@ -1027,7 +1049,13 @@ const de: Dict = {
     "teamMessage": "Nachricht von unserem Team:",
     "completedSubject": "Ihre Bestellung {no} ist abgeschlossen",
     "completedIntro": "Ihre Bestellung {no} ist jetzt abgeschlossen. Vielen Dank, dass Sie sich für EduWrites entschieden haben.",
-    "completedFiles": "Ihre Dateien bleiben in Ihrem Profil, sodass Sie sie jederzeit erneut herunterladen können."
+    "completedFiles": "Ihre Dateien bleiben in Ihrem Profil, sodass Sie sie jederzeit erneut herunterladen können.",
+    "bankReceivedNote": "Sie haben per Banküberweisung bezahlt: Wir prüfen sie und bestätigen Ihre Zahlung, meist innerhalb eines Werktags. Die Arbeit beginnt, sobald sie bestätigt ist.",
+    "paymentConfirmedSubject": "Zahlung für Bestellung {no} bestätigt",
+    "paymentConfirmedIntro": "Wir haben Ihre Überweisung für Bestellung {no} bestätigt. Unser Team arbeitet jetzt daran.",
+    "receiptRejectedSubject": "Wir konnten die Zahlung für Bestellung {no} nicht bestätigen",
+    "receiptRejectedIntro": "Wir haben Ihre Überweisung für Bestellung {no} auf unserem Konto nicht gefunden.",
+    "receiptRejectedAction": "Bitte prüfen Sie die Überweisung und laden Sie in Ihrem Profil den richtigen Beleg hoch, oder bezahlen Sie per Karte."
   },
   "servicePage": {
     "eyebrow": "Über diese Leistung",

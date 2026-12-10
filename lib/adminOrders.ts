@@ -44,6 +44,11 @@ export interface AdminOrder {
   status: OrderStatus;
   /** Set once paid (by Stripe, or marked paid by the team). */
   payment?: { paidAt: string; amount: number; currency: string; method: string; stripePaymentIntent?: string };
+  /** "card" or "bank_transfer" (the student's choice). */
+  paymentChoice?: string;
+  /** When the bank transfer receipt was sent, and the receipt files. */
+  receiptAt?: string;
+  receipts?: FileRef[];
   createdAt?: string;
   updatedAt?: string;
   /** Set while the order is in "Deleted orders". */
@@ -72,6 +77,9 @@ export const isPaid = (o: AdminOrder) =>
   Boolean(o.payment) || !["unpaid", "pending", "cancelled"].includes(o.status);
 /** What the order brought in: the amount paid, else its price. */
 export const paidAmount = (o: AdminOrder) => o.payment?.amount ?? o.budget ?? 0;
+/** Paid by bank transfer, receipt sent, payment not confirmed yet. */
+export const receiptToCheck = (o: AdminOrder) =>
+  o.status === "pending" && o.paymentChoice === "bank_transfer" && !o.payment;
 /** Active = paid and being worked on. */
 export const isActive = (o: AdminOrder) => o.status === "in-progress";
 /** Open = still to be delivered (pending, in progress, or a requested revision). */

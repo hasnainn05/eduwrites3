@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   Copy,
   CreditCard,
+  Landmark,
   Download,
   FileText,
   Hourglass,
@@ -41,6 +42,7 @@ import {
   instructionsOf,
   isOpen,
   levelLabel,
+  receiptToCheck,
   loadAdminOrder,
   orderNo,
   tierLabel,
@@ -512,7 +514,8 @@ export default function AdminOrderDetail() {
     done: string;
     disabled?: string;
   }[] = [];
-  if (status === "pending")
+  // Bank transfer: confirm the payment first (in the Price panel).
+  if (status === "pending" && !receiptToCheck(order))
     actions.push({
       to: "in-progress",
       label: "Start order",
@@ -550,10 +553,23 @@ export default function AdminOrderDetail() {
 
   const markPaid = () => {
     if (!order) return;
+    const bank = receiptToCheck(order);
     const ok = window.confirm(
-      `Mark order ${orderNo(order._id)} as paid (${formatMoney(order.budget || 0, order.currency)})?\n\nOnly do this if you received the payment another way, e.g. bank transfer. The student gets the order confirmation email.`,
+      bank
+        ? `Confirm the bank transfer for order ${orderNo(order._id)} (${formatMoney(order.budget || 0, order.currency)})?\n\nOnly if the money is in your account. The student is emailed that the payment is confirmed, and you can start the order.`
+        : `Mark order ${orderNo(order._id)} as paid (${formatMoney(order.budget || 0, order.currency)})?\n\nOnly do this if you received the payment another way, e.g. bank transfer. The student gets the order confirmation email.`,
     );
-    if (ok) request("paid", `/api/orders/${order._id}/payment`, json("POST", { action: "mark-paid" }), "Marked as paid");
+    if (ok) request("paid", `/api/orders/${order._id}/payment`, json("POST", { action: "mark-paid" }), bank ? "Payment confirmed. You can start the order." : "Marked as paid");
+  };
+
+  const rejectReceipt = () => {
+    if (!order) return;
+    const reason = window.prompt(
+      `Reject the bank transfer receipt for order ${orderNo(order._id)}?\n\nThe order goes back to Awaiting payment and the student is emailed to check the transfer and send the receipt again (or pay by card).\n\nOptional note to the student:`,
+      "",
+    );
+    if (reason === null) return;
+    request("reject", `/api/orders/${order._id}/payment`, json("POST", { action: "reject-receipt", reason }), "Receipt rejected. The student has been emailed.");
   };
 
   const instructions = instructionsOf(order);
@@ -822,7 +838,11 @@ export default function AdminOrderDetail() {
                 </p>
                 <p className="mt-0.5 text-xs">
                   {formatDue(order.payment.paidAt)} ·{" "}
-                  {order.payment.method === "manual" ? "marked paid by the team" : "card payment (Stripe)"}
+                  {order.payment.method === "manual"
+                    ? "marked paid by the team"
+                    : order.payment.method === "bank_transfer"
+                      ? "bank transfer, confirmed by the team"
+                      : "card payment (Stripe)"}
                 </p>
                 {order.payment.stripePaymentIntent && (
                   <a
@@ -835,12 +855,56 @@ export default function AdminOrderDetail() {
                   </a>
                 )}
               </div>
+            ) : receiptToCheck(order) ? (
+              <div className="mt-3 rounded-lg bg-amber-50 px-3 py-3 text-sm text-amber-900 ring-1 ring-inset ring-amber-200">
+                <p className="flex items-center gap-1.5 font-semibold">
+                  <Landmark size={15} /> Bank transfer: check the receipt
+                </p>
+                <p className="mt-1 text-xs leading-relaxed">
+                  Sent {order.receiptAt ? formatDue(order.receiptAt) : ""}. Check that{" "}
+                  <strong>{formatMoney(order.budget || 0, order.currency)}</strong> with reference{" "}
+                  <strong>{orderNo(order._id)}</strong> arrived in your bank account, then confirm.
+                </p>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <button
+                    disabled={saving !== null}
+                    onClick={markPaid}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-md bg-emerald-600 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                  >
+                    {saving === "paid" ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
+                    Confirm payment
+                  </button>
+                  <button
+                    disabled={saving !== null}
+                    onClick={rejectReceipt}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-md border border-amber-300 bg-white px-3 py-2 text-sm font-semibold text-amber-900 hover:bg-amber-100 disabled:opacity-60"
+                  >
+                    {saving === "reject" ? <Loader2 size={14} className="animate-spin" /> : <XCircle size={14} />}
+                    Reject receipt
+                  </button>
+                </div>
+              </div>
             ) : status === "unpaid" ? (
               <p className="mt-3 rounded-lg bg-slate-50 px-3 py-2.5 text-sm text-slate-700 ring-1 ring-inset ring-slate-200">
-                <strong>Not paid yet.</strong> The student can pay from their profile. Unpaid orders are cancelled
-                after 7 days.
+                <strong>Not paid yet.</strong>{" "}
+                {order.paymentChoice === "bank_transfer"
+                  ? "The student chose bank transfer; waiting for their receipt."
+                  : "The student can pay from their profile."}{" "}
+                Unpaid orders are cancelled after 7 days.
               </p>
             ) : null}
+            {(order.receipts?.length ?? 0) > 0 && (
+              <div className="mt-3">
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  Payment receipt{order.receipts!.length > 1 ? "s" : ""}
+                </p>
+                <ul className="mt-2 space-y-2">
+                  {order.receipts!.map((f, i) => (
+                    <FileRow key={f._id ?? i} f={f} />
+                  ))}
+                </ul>
+              </div>
+            )}
           </Panel>
 
           <Panel className="p-5">

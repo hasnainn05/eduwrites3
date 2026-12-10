@@ -50,6 +50,10 @@ export const PATCH = handle(async (req: NextRequest, { params }: Ctx) => {
   if (before.status === "cancelled" && !before.payment && patch.status && patch.status !== "cancelled") {
     return NextResponse.json({ message: "This order was never paid, so it can't be reopened." }, { status: 400 });
   }
+  // Paid by bank transfer: confirm the payment before starting work.
+  if (before.paymentChoice === "bank_transfer" && !before.payment && patch.status && patch.status !== "cancelled" && patch.status !== before.status) {
+    return NextResponse.json({ message: "Confirm the bank transfer payment before starting this order." }, { status: 400 });
+  }
   // Delivering goes through POST /api/orders/<id>/deliveries (files + message).
   if (patch.status === "delivered" && before.status !== "delivered") {
     return NextResponse.json({ message: "Use “Deliver order now” with the finished files." }, { status: 400 });

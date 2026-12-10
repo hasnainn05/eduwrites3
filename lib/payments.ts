@@ -3,7 +3,7 @@
 // marking it paid), and what happens once an order is paid.
 import { afterResponse } from "@/lib/db";
 import { localePath, isLocale } from "@/lib/i18n/config";
-import { sendNewOrderEmails } from "@/lib/orderEmails";
+import { sendNewOrderEmails, sendPaymentConfirmedEmail } from "@/lib/orderEmails";
 import { getCheckoutInfo, getOrder, markOrderPaid, setCheckoutSession, type OrderOut } from "@/lib/orders";
 import { createCheckoutSession, getCheckoutSession, toCents, type CheckoutSession } from "@/lib/stripe";
 
@@ -41,7 +41,13 @@ export async function checkoutUrlFor(order: OrderOut, origin: string) {
 }
 
 /** Things that happen once, when an order becomes paid. */
-async function onPaid(order: OrderOut) {
+async function onPaid(order: OrderOut, before?: OrderOut) {
+  // A bank transfer already placed the order (emails went out with the
+  // receipt): just tell the student the payment is confirmed.
+  if (before?.status === "pending" && before.paymentChoice === "bank_transfer") {
+    await afterResponse(sendPaymentConfirmedEmail(order));
+    return;
+  }
   // Confirmation to the student and an alert to the team, after the reply.
   await afterResponse(sendNewOrderEmails(order));
 }
@@ -74,14 +80,17 @@ export async function confirmSession(session: CheckoutSession): Promise<OrderOut
   return paid ?? (await getOrder(orderId));
 }
 
-/** The team records a payment taken another way (bank transfer, etc.). */
+/**
+ * The team records a payment: a bank transfer they found in their account
+ * (after the student's receipt), or a payment taken another way.
+ */
 export async function markPaidManually(order: OrderOut) {
   const paid = await markOrderPaid(order._id, {
     amount: order.budget ?? 0,
     currency: order.currency,
-    method: "manual",
+    method: order.paymentChoice === "bank_transfer" ? "bank_transfer" : "manual",
   });
-  if (paid) await onPaid(paid);
+  if (paid) await onPaid(paid, order);
   return paid;
 }
 

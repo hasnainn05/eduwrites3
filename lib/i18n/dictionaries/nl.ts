@@ -869,7 +869,22 @@ const nl: Dict = {
     "paymentReceived": "Betaling ontvangen. Bedankt, je bestelling is geplaatst.",
     "paymentProcessing": "We bevestigen je betaling. Dit kan een minuut duren.",
     "paymentCancelled": "Betaling niet afgerond. Je bestelling is bewaard: je kunt hier altijd betalen.",
-    "paymentFailed": "De betaalpagina kon niet worden geopend. Probeer het opnieuw."
+    "paymentFailed": "De betaalpagina kon niet worden geopend. Probeer het opnieuw.",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "bankTitle": "Betalen per bankoverschrijving",
+    "bankIntro": "Maak {amount} over naar de rekening hieronder en gebruik {ref} als omschrijving. Upload daarna hier het bewijs.",
+    "bankAmount": "Bedrag",
+    "bankReference": "Betalingsomschrijving",
+    "receiptLabel": "Upload je betaalbewijs",
+    "receiptHint": "Een screenshot of pdf van de bevestiging van je bank (elk tot {n} MB).",
+    "chooseReceipt": "Bewijs kiezen",
+    "sendReceipt": "Bewijs versturen",
+    "receiptSent": "Bewijs ontvangen. We bevestigen je betaling binnenkort.",
+    "receiptChecking": "We controleren je overschrijving (bewijs verstuurd op {date}). Het werk start zodra die bevestigd is, meestal binnen één werkdag.",
+    "orPayBank": "Of betaal per bankoverschrijving",
+    "orPayCard": "Liever met je kaart betalen?",
+    "receiptRequired": "Kies eerst het bestand met je betaalbewijs."
   },
   "order": {
     "loading": "Bestelformulier laden…",
@@ -943,7 +958,13 @@ const nl: Dict = {
     "addMoreFiles": "Meer bestanden toevoegen",
     "filesTooLarge": "Alle bestanden samen mogen maximaal {n} MB zijn.",
     "redirectingToPay": "Veilige betaling openen…",
-    "checkoutFailed": "Je bestelling is bewaard, maar de betaalpagina opende niet. Je kunt betalen vanuit je profiel."
+    "checkoutFailed": "Je bestelling is bewaard, maar de betaalpagina opende niet. Je kunt betalen vanuit je profiel.",
+    "payMethodTitle": "Hoe wil je betalen?",
+    "payCard": "Kaart, Apple Pay of Google Pay",
+    "payCardHint": "Veilig betalen via Stripe. Je bestelling start meteen.",
+    "payBank": "Bankoverschrijving",
+    "payBankHint": "Maak het bedrag over naar onze rekening en upload je bewijs. Het werk start na onze bevestiging, meestal binnen één werkdag.",
+    "placeOrderBank": "Bestelling plaatsen"
   },
   "legal": {
     "englishOnly": "Deze pagina wordt in het Engels getoond; de Engelse versie is de officiële, juridisch bindende versie.",
@@ -982,7 +1003,8 @@ const nl: Dict = {
     "revisionClosed": "Een revisie kan alleen worden aangevraagd voor een geleverde bestelling.",
     "revisionMessage": "Beschrijf de gewenste aanpassingen in minstens 10 tekens.",
     "paymentUnavailable": "Online betalen is nu niet beschikbaar. Neem contact op via WhatsApp.",
-    "alreadyPaid": "Deze bestelling is al betaald."
+    "alreadyPaid": "Deze bestelling is al betaald.",
+    "receiptNeeded": "Upload je betaalbewijs."
   },
   "email": {
     "footer": "Je ontvangt deze e-mail vanwege een actie in je EduWrites-account.",
@@ -1027,7 +1049,13 @@ const nl: Dict = {
     "teamMessage": "Bericht van ons team:",
     "completedSubject": "Je bestelling {no} is afgerond",
     "completedIntro": "Je bestelling {no} is nu afgerond. Bedankt dat je voor EduWrites hebt gekozen.",
-    "completedFiles": "Je bestanden blijven in je profiel staan, zodat je ze altijd opnieuw kunt downloaden."
+    "completedFiles": "Je bestanden blijven in je profiel staan, zodat je ze altijd opnieuw kunt downloaden.",
+    "bankReceivedNote": "Je hebt per bankoverschrijving betaald: we controleren die en bevestigen je betaling, meestal binnen één werkdag. Het werk start zodra die bevestigd is.",
+    "paymentConfirmedSubject": "Betaling bevestigd voor bestelling {no}",
+    "paymentConfirmedIntro": "We hebben je overschrijving voor bestelling {no} bevestigd. Ons team gaat er nu mee aan de slag.",
+    "receiptRejectedSubject": "We konden de betaling voor bestelling {no} niet bevestigen",
+    "receiptRejectedIntro": "We hebben je overschrijving voor bestelling {no} niet op onze rekening gevonden.",
+    "receiptRejectedAction": "Controleer de overschrijving en upload het juiste bewijs vanuit je profiel, of betaal met je kaart."
   },
   "servicePage": {
     "eyebrow": "Over deze dienst",

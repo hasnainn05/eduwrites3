@@ -17,6 +17,7 @@ import {
   isOpen,
   loadAdminOrders,
   orderNo,
+  receiptToCheck,
   tierLabel,
   topicOf,
   type AdminOrder,
@@ -299,7 +300,11 @@ function OrdersInner() {
                       )}
                     </td>
                     <td className="px-3 py-3.5">
-                      <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
+                        {receiptToCheck(o) && <Badge tone="revision">Receipt to check</Badge>}
+                        {o.status === "unpaid" && o.paymentChoice === "bank_transfer" && <Badge tone="neutral">Bank transfer</Badge>}
+                      </div>
                     </td>
                     <td className="px-3 py-3.5 text-right font-semibold text-ink tabular-nums">
                       {formatMoney(o.budget || 0, o.currency)}
@@ -337,6 +342,7 @@ function OrdersInner() {
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
+                      {receiptToCheck(o) && <Badge tone="revision">Receipt to check</Badge>}
                       {beforeDelivery(o) && <DueChip deadline={o.deadline} now={now} />}
                     </div>
                   </Link>

@@ -179,6 +179,9 @@ const MIGRATIONS: string[][] = [
     `ALTER TABLE orders ADD COLUMN checkout_attempt INTEGER NOT NULL DEFAULT 0`,
     `CREATE INDEX IF NOT EXISTS orders_stripe_session ON orders(stripe_session_id)`,
   ],
+  // 11 — bank transfers: the student's chosen way to pay, and when they sent
+  // the transfer receipt (receipts are order_files of kind "receipt")
+  [`ALTER TABLE orders ADD COLUMN payment_choice TEXT`, `ALTER TABLE orders ADD COLUMN receipt_at TEXT`],
 ];
 
 let ready: Promise<void> | null = null;

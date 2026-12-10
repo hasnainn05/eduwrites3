@@ -231,7 +231,11 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   const words = wordsFor(form.pages, form.singleSpaced);
   const pagesLabel = `${form.pages} ${form.pages === 1 ? "page" : "pages"}`;
 
-  const { prices, ready: pricesReady, money } = usePrices();
+  const { prices, ready: pricesReady, money, payments } = usePrices();
+  // Both ways to pay on: the student chooses. Otherwise whichever is on.
+  const [payMethod, setPayMethod] = useState<"card" | "bank">("card");
+  const method: "card" | "bank" | null =
+    payments.card && payments.bank ? payMethod : payments.card ? "card" : payments.bank ? "bank" : null;
   const { full, price } = useMemo(
     () =>
       calculatePrice({
@@ -363,6 +367,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     fd.append("orderType", form.type);
     fd.append("description", description);
     for (const f of files) fd.append("attachment", f);
+    if (method) fd.append("paymentMethod", method);
     // Same id for every try of this checkout, so a retry never makes a duplicate.
     checkoutRef.current ??= crypto.randomUUID();
     fd.append("clientRef", checkoutRef.current);
@@ -398,7 +403,13 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
       } catch {
         /* ignore */
       }
-      // Payments on: the order is saved as unpaid; pay on Stripe's page.
+      // Bank transfer: the profile shows the account details and takes the receipt.
+      if (order?.bankTransfer) {
+        setRedirecting(true);
+        window.location.assign(`${href("/profile")}?payment=bank&order=${order._id}#order-${order._id}`);
+        return;
+      }
+      // Card: the order is saved as unpaid; pay on Stripe's page.
       if (order?.checkoutUrl) {
         setRedirecting(true);
         window.location.assign(order.checkoutUrl);
@@ -985,6 +996,54 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                 })}
               </div>
 
+              {payments.card && payments.bank && (
+                <div role="radiogroup" aria-label={o.payMethodTitle}>
+                  <p className={labelClass}>{o.payMethodTitle}</p>
+                  <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                    {(
+                      [
+                        ["card", o.payCard, o.payCardHint],
+                        ["bank", o.payBank, o.payBankHint],
+                      ] as const
+                    ).map(([value, title, hint]) => {
+                      const selected = payMethod === value;
+                      return (
+                        <button
+                          key={value}
+                          type="button"
+                          role="radio"
+                          aria-checked={selected}
+                          onClick={() => setPayMethod(value)}
+                          className={cn(
+                            "flex items-start gap-3 rounded-lg border p-4 text-left transition-colors",
+                            selected ? "border-ink bg-secondary ring-1 ring-ink" : "border-border hover:border-ink/40",
+                          )}
+                        >
+                          <span
+                            className={cn(
+                              "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
+                              selected ? "border-ink" : "border-muted-foreground/50",
+                            )}
+                            aria-hidden
+                          >
+                            {selected && <span className="h-2 w-2 rounded-full bg-ink" />}
+                          </span>
+                          <span>
+                            <span className="block text-sm font-semibold text-ink">{title}</span>
+                            <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{hint}</span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+              {!payments.card && payments.bank && (
+                <p className="rounded-lg bg-secondary px-4 py-3 text-sm text-muted-foreground">
+                  <span className="font-semibold text-ink">{o.payBank}.</span> {o.payBankHint}
+                </p>
+              )}
+
               <div>
                 <label className="flex items-start gap-3 text-sm text-muted-foreground">
                   <input
@@ -1057,7 +1116,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                       aria-hidden
                     />
                   )}
-                  {redirecting ? o.redirectingToPay : submitting ? o.processing : o.proceedToPay}
+                  {redirecting ? o.redirectingToPay : submitting ? o.processing : method === "bank" ? o.placeOrderBank : o.proceedToPay}
                 </button>
               )}
             </div>

@@ -869,7 +869,22 @@ const it: Dict = {
     "paymentReceived": "Pagamento ricevuto. Grazie, il tuo ordine è confermato.",
     "paymentProcessing": "Stiamo confermando il pagamento. Può richiedere un minuto.",
     "paymentCancelled": "Pagamento non completato. Il tuo ordine è salvato: puoi pagare quando vuoi da qui.",
-    "paymentFailed": "Impossibile aprire la pagina di pagamento. Riprova."
+    "paymentFailed": "Impossibile aprire la pagina di pagamento. Riprova.",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "bankTitle": "Paga con bonifico bancario",
+    "bankIntro": "Trasferisci {amount} sul conto qui sotto indicando {ref} come causale. Poi carica qui la ricevuta.",
+    "bankAmount": "Importo",
+    "bankReference": "Causale del pagamento",
+    "receiptLabel": "Carica la ricevuta del pagamento",
+    "receiptHint": "Uno screenshot o un PDF della conferma del bonifico della tua banca (fino a {n} MB ciascuno).",
+    "chooseReceipt": "Scegli la ricevuta",
+    "sendReceipt": "Invia la ricevuta",
+    "receiptSent": "Ricevuta arrivata. Confermeremo il pagamento a breve.",
+    "receiptChecking": "Stiamo verificando il tuo bonifico (ricevuta inviata il {date}). Il lavoro parte appena confermato, di solito entro un giorno lavorativo.",
+    "orPayBank": "Oppure paga con bonifico bancario",
+    "orPayCard": "Preferisci pagare con carta?",
+    "receiptRequired": "Scegli prima il file della ricevuta."
   },
   "order": {
     "loading": "Caricamento del modulo d'ordine…",
@@ -943,7 +958,13 @@ const it: Dict = {
     "addMoreFiles": "Aggiungi altri file",
     "filesTooLarge": "Tutti i file insieme devono pesare al massimo {n} MB.",
     "redirectingToPay": "Apertura del pagamento sicuro…",
-    "checkoutFailed": "Il tuo ordine è salvato, ma la pagina di pagamento non si è aperta. Puoi pagare dal tuo profilo."
+    "checkoutFailed": "Il tuo ordine è salvato, ma la pagina di pagamento non si è aperta. Puoi pagare dal tuo profilo.",
+    "payMethodTitle": "Come vuoi pagare?",
+    "payCard": "Carta, Apple Pay o Google Pay",
+    "payCardHint": "Pagamento sicuro con Stripe. Il tuo ordine parte subito.",
+    "payBank": "Bonifico bancario",
+    "payBankHint": "Fai un bonifico sul nostro conto e carica la ricevuta. Il lavoro parte dopo la nostra conferma, di solito entro un giorno lavorativo.",
+    "placeOrderBank": "Invia l'ordine"
   },
   "legal": {
     "englishOnly": "Questa pagina è mostrata in inglese, che è la versione ufficiale e legalmente vincolante.",
@@ -982,7 +1003,8 @@ const it: Dict = {
     "revisionClosed": "Una revisione si può richiedere solo per un ordine consegnato.",
     "revisionMessage": "Descrivi le modifiche necessarie in almeno 10 caratteri.",
     "paymentUnavailable": "Il pagamento online non è disponibile al momento. Contattaci su WhatsApp.",
-    "alreadyPaid": "Questo ordine è già pagato."
+    "alreadyPaid": "Questo ordine è già pagato.",
+    "receiptNeeded": "Carica la ricevuta del pagamento."
   },
   "email": {
     "footer": "Ricevi questa e-mail a seguito di un'azione sul tuo account EduWrites.",
@@ -1027,7 +1049,13 @@ const it: Dict = {
     "teamMessage": "Messaggio dal nostro team:",
     "completedSubject": "Il tuo ordine {no} è completato",
     "completedIntro": "Il tuo ordine {no} è ora completato. Grazie per aver scelto EduWrites.",
-    "completedFiles": "I tuoi file restano nel tuo profilo, così puoi scaricarli di nuovo in qualsiasi momento."
+    "completedFiles": "I tuoi file restano nel tuo profilo, così puoi scaricarli di nuovo in qualsiasi momento.",
+    "bankReceivedNote": "Hai pagato con bonifico: lo verificheremo e confermeremo il pagamento, di solito entro un giorno lavorativo. Il lavoro parte appena confermato.",
+    "paymentConfirmedSubject": "Pagamento confermato per l'ordine {no}",
+    "paymentConfirmedIntro": "Abbiamo confermato il tuo bonifico per l'ordine {no}. Il nostro team ci sta lavorando.",
+    "receiptRejectedSubject": "Non abbiamo potuto confermare il pagamento dell'ordine {no}",
+    "receiptRejectedIntro": "Non abbiamo trovato il tuo bonifico per l'ordine {no} sul nostro conto.",
+    "receiptRejectedAction": "Controlla il bonifico e carica la ricevuta corretta dal tuo profilo, oppure paga con carta."
   },
   "servicePage": {
     "eyebrow": "Informazioni sul servizio",

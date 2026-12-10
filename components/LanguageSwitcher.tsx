@@ -20,6 +20,10 @@ function useTargets() {
   const pathname = usePathname() || "/";
   const { path } = splitLocale(pathname);
   const [alternates, setAlternates] = useState<Partial<Record<Locale, string>>>({});
+  // The address's query (?type=editing…) is kept when switching language. It
+  // is read after the page loads: the server renders without it, and reading
+  // it during the first render made the links differ (a hydration error).
+  const [query, setQuery] = useState("");
   useEffect(() => {
     const found: Partial<Record<Locale, string>> = {};
     document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach((link) => {
@@ -27,8 +31,8 @@ function useTargets() {
       if ((LOCALES as readonly string[]).includes(l)) found[l] = new URL(link.href).pathname;
     });
     setAlternates(found);
+    setQuery(window.location.search);
   }, [pathname]);
-  const query = typeof window !== "undefined" ? window.location.search : "";
   return (l: Locale) => (alternates[l] ?? localePath(l, path)) + query;
 }
 

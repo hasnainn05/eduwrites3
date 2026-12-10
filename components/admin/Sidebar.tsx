@@ -39,7 +39,7 @@ function SidebarNav() {
   const counts = useOrderCounts();
 
   return (
-    <nav className="min-h-0 flex-1 space-y-6 overflow-y-auto px-3 py-2">
+    <nav className="min-h-0 flex-1 space-y-6 overflow-y-auto px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {ADMIN_NAV_SECTIONS.map((section, i) => (
         <div key={section.title ?? i}>
           {section.title && (

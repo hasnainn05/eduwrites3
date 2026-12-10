@@ -44,7 +44,9 @@ export async function issueToken(userId: string, purpose: TokenPurpose) {
   await db.batch([
     db.prepare(`DELETE FROM auth_tokens WHERE user_id = ? AND purpose = ?`).bind(userId, purpose),
     db
-      .prepare(`INSERT INTO auth_tokens (id, user_id, purpose, attempts, expires_at, created_at) VALUES (?, ?, ?, 0, ?, ?)`)
+      .prepare(
+        `INSERT INTO auth_tokens (id, user_id, purpose, attempts, expires_at, created_at) VALUES (?, ?, ?, 0, ?, ?)`,
+      )
       .bind(id, userId, purpose, now + minutes * 60_000, now),
   ]);
   return { secret, minutes };

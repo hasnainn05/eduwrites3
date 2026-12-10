@@ -10,51 +10,42 @@ export const stats = [
 export const steps = [
   {
     title: "Send your brief",
-    description:
-      "Tell us the topic, length and deadline, and upload your rubric, readings or tutor notes.",
+    description: "Tell us the topic, length and deadline, and upload your rubric, readings or tutor notes.",
   },
   {
     title: "Meet your writer",
-    description:
-      "We match a specialist in your field. You can message them directly while they work.",
+    description: "We match a specialist in your field. You can message them directly while they work.",
   },
   {
     title: "Review and approve",
-    description:
-      "Get your paper before the deadline and request revisions free of charge until it's right.",
+    description: "Get your paper before the deadline and request revisions free of charge until it's right.",
   },
 ];
 
 export const guarantees = [
   {
     title: "Qualified writers",
-    description:
-      "Every writer holds a master's or PhD and writes only in their own field.",
+    description: "Every writer holds a master's or PhD and writes only in their own field.",
   },
   {
     title: "Original work",
-    description:
-      "Written from scratch and checked with plagiarism software before delivery.",
+    description: "Written from scratch and checked with plagiarism software before delivery.",
   },
   {
     title: "On-time delivery",
-    description:
-      "Deadlines from 24 hours to several weeks, and we deliver before yours.",
+    description: "Deadlines from 24 hours to several weeks, and we deliver before yours.",
   },
   {
     title: "Unlimited revisions",
-    description:
-      "Ask for changes until the paper matches your brief, at no extra cost.",
+    description: "Ask for changes until the paper matches your brief, at no extra cost.",
   },
   {
     title: "Strict confidentiality",
-    description:
-      "Your details and your paper are never shared with anyone, including your writer.",
+    description: "Your details and your paper are never shared with anyone, including your writer.",
   },
   {
     title: "Support around the clock",
-    description:
-      "Chat with us live on WhatsApp, or email us, at any hour, any day.",
+    description: "Chat with us live on WhatsApp, or email us, at any hour, any day.",
   },
 ];
 
@@ -165,14 +156,7 @@ export const fields = [
 
 export const citationStyles = ["APA", "MLA", "Harvard", "Chicago", "IEEE", "OSCOLA"];
 
-export const languages = [
-  "English (US)",
-  "English (UK)",
-  "French",
-  "German",
-  "Italian",
-  "Dutch",
-];
+export const languages = ["English (US)", "English (UK)", "French", "German", "Italian", "Dutch"];
 
 // Customer reviews shown on the home page and every service page.
 // Add real reviews here (name, what they ordered, rating, their words).
@@ -338,8 +322,7 @@ export const faqs = [
   },
   {
     question: "Can I request revisions?",
-    answer:
-      "Yes. Revisions are unlimited and free until the paper matches your original instructions.",
+    answer: "Yes. Revisions are unlimited and free until the paper matches your original instructions.",
   },
   {
     question: "How do you keep my order confidential?",
@@ -353,7 +336,6 @@ export const faqs = [
   },
   {
     question: "Can you write in different citation styles?",
-    answer:
-      "Yes. Our writers work in APA, MLA, Chicago, Harvard and other styles. Tell us which one when you order.",
+    answer: "Yes. Our writers work in APA, MLA, Chicago, Harvard and other styles. Tell us which one when you order.",
   },
 ];

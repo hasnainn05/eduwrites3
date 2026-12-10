@@ -75,7 +75,11 @@ export default function Signup() {
     <AuthShell
       eyebrow={verifyFor ? "One more step" : "Create your account"}
       title={verifyFor ? "Verify your email" : "Join EduWrites"}
-      subtitle={verifyFor ? "Confirm it's your email address to finish creating your account." : "One account for all your orders, deadlines and finished files."}
+      subtitle={
+        verifyFor
+          ? "Confirm it's your email address to finish creating your account."
+          : "One account for all your orders, deadlines and finished files."
+      }
       footer={
         <>
           Already have an account?{" "}
@@ -100,114 +104,127 @@ export default function Signup() {
           }}
         />
       ) : (
-      <>
-      <GoogleButton onClick={() => (window.location.href = googleHref(safeNext()))} disabled={isLoading} />
-      <OrDivider />
+        <>
+          <GoogleButton onClick={() => (window.location.href = googleHref(safeNext()))} disabled={isLoading} />
+          <OrDivider />
 
-      <form onSubmit={handleSubmit} className="space-y-5">
-        {error && (
-          <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {error}
-          </p>
-        )}
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {error && (
+              <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                {error}
+              </p>
+            )}
 
-        <div>
-          <label htmlFor="su-name" className={labelClass}>Full name</label>
-          <input
-            id="su-name"
-            name="fullName"
-            autoComplete="name"
-            value={form.fullName}
-            onChange={onChange}
-            required
-            minLength={2}
-            className={inputClass}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="su-email" className={labelClass}>Email</label>
-          <input
-            id="su-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            value={form.email}
-            onChange={onChange}
-            placeholder="you@university.edu"
-            required
-            className={inputClass}
-          />
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label htmlFor="su-password" className={labelClass}>Password</label>
-            <div className="relative">
+            <div>
+              <label htmlFor="su-name" className={labelClass}>
+                Full name
+              </label>
               <input
-                id="su-password"
-                name="password"
-                type={showPassword ? "text" : "password"}
-                autoComplete="new-password"
-                value={form.password}
+                id="su-name"
+                name="fullName"
+                autoComplete="name"
+                value={form.fullName}
                 onChange={onChange}
                 required
-                minLength={6}
-                className={`${inputClass} pr-11`}
+                minLength={2}
+                className={inputClass}
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword((s) => !s)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
             </div>
-          </div>
-          <div>
-            <label htmlFor="su-confirm" className={labelClass}>Confirm password</label>
-            <div className="relative">
+
+            <div>
+              <label htmlFor="su-email" className={labelClass}>
+                Email
+              </label>
               <input
-                id="su-confirm"
-                name="confirmPassword"
-                type={showConfirm ? "text" : "password"}
-                autoComplete="new-password"
-                value={form.confirmPassword}
+                id="su-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                value={form.email}
                 onChange={onChange}
+                placeholder="you@university.edu"
                 required
-                className={`${inputClass} pr-11`}
+                className={inputClass}
               />
-              <button
-                type="button"
-                onClick={() => setShowConfirm((s) => !s)}
-                aria-label={showConfirm ? "Hide password" : "Show password"}
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
-              >
-                {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
             </div>
-          </div>
-        </div>
-        <p className="-mt-3 text-xs text-muted-foreground">At least 6 characters.</p>
 
-        <p className="text-sm text-muted-foreground">
-          By creating an account, you agree to our{" "}
-          <Link href="/terms" className="font-medium text-ink underline underline-offset-4">terms of service</Link>{" "}
-          and{" "}
-          <Link href="/privacy" className="font-medium text-ink underline underline-offset-4">privacy policy</Link>.
-        </p>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="su-password" className={labelClass}>
+                  Password
+                </label>
+                <div className="relative">
+                  <input
+                    id="su-password"
+                    name="password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="new-password"
+                    value={form.password}
+                    onChange={onChange}
+                    required
+                    minLength={6}
+                    className={`${inputClass} pr-11`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((s) => !s)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label htmlFor="su-confirm" className={labelClass}>
+                  Confirm password
+                </label>
+                <div className="relative">
+                  <input
+                    id="su-confirm"
+                    name="confirmPassword"
+                    type={showConfirm ? "text" : "password"}
+                    autoComplete="new-password"
+                    value={form.confirmPassword}
+                    onChange={onChange}
+                    required
+                    className={`${inputClass} pr-11`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirm((s) => !s)}
+                    aria-label={showConfirm ? "Hide password" : "Show password"}
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
+                  >
+                    {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p className="-mt-3 text-xs text-muted-foreground">At least 6 characters.</p>
 
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-soft disabled:opacity-60"
-        >
-          {isLoading ? "Creating account…" : "Create account"}
-          {!isLoading && <ArrowRight size={16} aria-hidden />}
-        </button>
-      </form>
-      </>
+            <p className="text-sm text-muted-foreground">
+              By creating an account, you agree to our{" "}
+              <Link href="/terms" className="font-medium text-ink underline underline-offset-4">
+                terms of service
+              </Link>{" "}
+              and{" "}
+              <Link href="/privacy" className="font-medium text-ink underline underline-offset-4">
+                privacy policy
+              </Link>
+              .
+            </p>
+
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-soft disabled:opacity-60"
+            >
+              {isLoading ? "Creating account…" : "Create account"}
+              {!isLoading && <ArrowRight size={16} aria-hidden />}
+            </button>
+          </form>
+        </>
       )}
     </AuthShell>
   );

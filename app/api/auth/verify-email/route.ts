@@ -4,7 +4,12 @@ import { getUserFromToken, handle, sessionResponse, unauthorized } from "@/lib/a
 import { checkVerifyCode } from "@/lib/authTokens";
 import { applySuperAdmin, updateUser } from "@/lib/users";
 
-const schema = z.object({ code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit code from the email.") });
+const schema = z.object({
+  code: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, "Enter the 6-digit code from the email."),
+});
 
 /** Confirm the signed-in user's email with the 6-digit code we sent. */
 export const POST = handle(async (req: Request) => {
@@ -21,7 +26,10 @@ export const POST = handle(async (req: Request) => {
     return NextResponse.json({ message: "That code isn't right. Check the email and try again." }, { status: 400 });
   }
   if (result === "expired") {
-    return NextResponse.json({ message: "This code has expired. Send a new code and try again.", expired: true }, { status: 400 });
+    return NextResponse.json(
+      { message: "This code has expired. Send a new code and try again.", expired: true },
+      { status: 400 },
+    );
   }
   const verified = await applySuperAdmin(await updateUser(user.id, { email_verified: 1 }));
   return sessionResponse(verified);

@@ -44,10 +44,7 @@ export function ProfileSkeleton() {
         {/* Stats Grid Skeleton */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 mb-8 sm:mb-12">
           {[1, 2, 3, 4].map((i) => (
-            <div
-              key={i}
-              className="rounded-xl sm:rounded-2xl border border-gray-200 p-3 sm:p-6 bg-white"
-            >
+            <div key={i} className="rounded-xl sm:rounded-2xl border border-gray-200 p-3 sm:p-6 bg-white">
               <div className="flex items-center justify-between mb-2 sm:mb-4">
                 <div className="w-6 h-6 sm:w-8 sm:h-8 rounded bg-slate-200 animate-pulse"></div>
                 <div className="w-3 h-3 rounded bg-slate-200 animate-pulse hidden sm:block"></div>
@@ -72,10 +69,7 @@ export function ProfileSkeleton() {
           {/* Orders List Skeleton */}
           <div className="space-y-3 sm:space-y-4 mb-8 sm:mb-12">
             {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="rounded-lg sm:rounded-xl border border-gray-200 bg-white p-3 sm:p-6"
-              >
+              <div key={i} className="rounded-lg sm:rounded-xl border border-gray-200 bg-white p-3 sm:p-6">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
                   <div className="flex items-center gap-3 sm:gap-4 flex-1">
                     <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg sm:rounded-xl bg-slate-300 animate-pulse flex-shrink-0"></div>

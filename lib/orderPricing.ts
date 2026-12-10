@@ -9,7 +9,7 @@ export const WORDS_PER_PAGE = 275; // double-spaced
 
 // Price for one double-spaced page (275 words) at Undergraduate level,
 // 14-day deadline. Single-spaced pages count as two pages.
-export const BASE_PRICE_PER_PAGE: Record<OrderType, number> = {
+const BASE_PRICE_PER_PAGE: Record<OrderType, number> = {
   writing: 13.75,
   editing: 6.88,
 };
@@ -125,12 +125,7 @@ export const SUBJECTS = [
   "Other",
 ];
 
-export const POPULAR_SUBJECTS = [
-  "Business & Management",
-  "Nursing & Healthcare",
-  "Law",
-  "Education",
-];
+export const POPULAR_SUBJECTS = ["Business & Management", "Nursing & Healthcare", "Law", "Education"];
 
 // Languages the paper can be written in. English is the default.
 export const LANGUAGES = [
@@ -190,7 +185,7 @@ export const WRITER_TIERS = [
 
 export const DEFAULT_WRITER_TIER = "standard";
 
-export function writerFactor(tier: string | null | undefined) {
+function writerFactor(tier: string | null | undefined) {
   return WRITER_TIERS.find((t) => t.value === tier)?.factor ?? 1;
 }
 
@@ -257,10 +252,7 @@ export function calculatePrice({
   const effectivePages = pages * (singleSpaced ? 2 : 1);
   const wFactor = writerFactor(writerTier ?? DEFAULT_WRITER_TIER);
   const full = Math.round(perPage * effectivePages * deadlineFactor * wFactor * 100) / 100;
-  const discounted =
-    FIRST_ORDER_DISCOUNT > 0
-      ? Math.round(full * (1 - FIRST_ORDER_DISCOUNT) * 100) / 100
-      : full;
+  const discounted = FIRST_ORDER_DISCOUNT > 0 ? Math.round(full * (1 - FIRST_ORDER_DISCOUNT) * 100) / 100 : full;
   return { full, price: discounted };
 }
 

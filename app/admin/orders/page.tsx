@@ -24,14 +24,21 @@ type Sort = "deadline" | "newest" | "price";
 
 const VIEWS: Record<Filter, { title: string; subtitle: string; empty: string }> = {
   all: { title: "All orders", subtitle: "Every order, with full details one click away.", empty: "No orders yet." },
-  active: { title: "Active orders", subtitle: "Paid orders a writer is working on, nearest deadline first.", empty: "No active orders right now." },
+  active: {
+    title: "Active orders",
+    subtitle: "Paid orders a writer is working on, nearest deadline first.",
+    empty: "No active orders right now.",
+  },
   pending: { title: "Pending orders", subtitle: "Orders placed but not started yet.", empty: "No pending orders." },
-  completed: { title: "Completed orders", subtitle: "Delivered orders and their files.", empty: "No completed orders yet." },
+  completed: {
+    title: "Completed orders",
+    subtitle: "Delivered orders and their files.",
+    empty: "No completed orders yet.",
+  },
   cancelled: { title: "Cancelled orders", subtitle: "Orders that were cancelled.", empty: "No cancelled orders." },
 };
 
-const matches = (o: AdminOrder, f: Filter) =>
-  f === "all" ? true : f === "active" ? isActive(o) : o.status === f;
+const matches = (o: AdminOrder, f: Filter) => (f === "all" ? true : f === "active" ? isActive(o) : o.status === f);
 
 function OrdersInner() {
   const params = useSearchParams();
@@ -47,14 +54,19 @@ function OrdersInner() {
     setFilter(fromUrl());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params]);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(params.get("q") ?? "");
+  // The top-bar search opens this page with ?q=.
+  useEffect(() => {
+    const q = params.get("q");
+    if (q !== null) setQuery(q);
+  }, [params]);
   const [sort, setSort] = useState<Sort>("deadline");
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const now = useNow();
 
   useEffect(() => {
-    loadAdminOrders().then(({ data }) => {
+    loadAdminOrders().then((data) => {
       setOrders(data);
       setLoading(false);
     });
@@ -120,7 +132,11 @@ function OrdersInner() {
             <Loader2 className="animate-spin" />
           </div>
         ) : visible.length === 0 ? (
-          <EmptyState icon={Inbox} title={query.trim() ? "No orders found" : VIEWS[filter].empty} description={query.trim() ? "Try another search term." : undefined} />
+          <EmptyState
+            icon={Inbox}
+            title={query.trim() ? "No orders found" : VIEWS[filter].empty}
+            description={query.trim() ? "Try another search term." : undefined}
+          />
         ) : (
           <>
             {/* Desktop table */}
@@ -149,7 +165,7 @@ function OrdersInner() {
                         onClick={(e) => e.stopPropagation()}
                         className="block truncate font-semibold text-ink hover:text-[#3d5afe]"
                       >
-                        {o.paperType || o.service}
+                        {o.paperType || o.service || "Order"}
                       </Link>
                       <p className="truncate text-xs text-muted-foreground">
                         {orderNo(o._id)} · {topicOf(o) || o.subject}
@@ -195,14 +211,12 @@ function OrdersInner() {
                   <Link href={`/admin/orders/${o._id}`} className="block px-4 py-3.5 hover:bg-secondary/60">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="truncate font-semibold text-ink">{o.paperType || o.service}</p>
+                        <p className="truncate font-semibold text-ink">{o.paperType || o.service || "Order"}</p>
                         <p className="truncate text-xs text-muted-foreground">
                           {orderNo(o._id)} · {o.fullName}
                         </p>
                       </div>
-                      <span className="shrink-0 font-semibold text-ink tabular-nums">
-                        {formatMoney(o.budget || 0)}
-                      </span>
+                      <span className="shrink-0 font-semibold text-ink tabular-nums">{formatMoney(o.budget || 0)}</span>
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>

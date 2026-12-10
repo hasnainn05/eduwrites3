@@ -5,7 +5,6 @@ import { toast } from "react-toastify";
 import { Info, Loader2, RotateCcw, Save } from "lucide-react";
 import { Panel } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
-import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
 import {
   DEADLINES,
   DEFAULT_PRICES,
@@ -16,7 +15,7 @@ import {
   type OrderType,
   type PriceTable,
 } from "@/lib/orderPricing";
-import { readDemoPrices, usePrices, writeDemoPrices } from "@/lib/pricingClient";
+import { usePrices } from "@/lib/pricingClient";
 
 const TYPES: { id: OrderType; label: string; hint: string }[] = [
   { id: "writing", label: "Writing", hint: "Written from scratch" },
@@ -33,7 +32,6 @@ export default function AdminPricing() {
   const { reload } = usePrices();
   const [saved, setSaved] = useState<PriceTable | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
-  const [demo, setDemo] = useState(false);
   const [saving, setSaving] = useState(false);
   const [updatedAt, setUpdatedAt] = useState<string | undefined>();
 
@@ -52,10 +50,9 @@ export default function AdminPricing() {
       } catch {
         /* fall through */
       }
-      const p = (DEMO_BYPASS_AUTH && readDemoPrices()) || DEFAULT_PRICES;
-      setDemo(DEMO_BYPASS_AUTH);
-      setSaved(p);
-      setDraft(toDraft(p));
+      // Couldn't load the saved prices: start from the defaults.
+      setSaved(DEFAULT_PRICES);
+      setDraft(toDraft(DEFAULT_PRICES));
     })();
   }, []);
 
@@ -98,23 +95,19 @@ export default function AdminPricing() {
     });
     setSaving(true);
     try {
-      if (!demo) {
-        const res = await fetch("/api/admin/pricing", {
-          method: "PUT",
-          credentials: "include",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prices }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data?.message || "Couldn't save prices");
-        setUpdatedAt(data.updatedAt);
-      } else {
-        writeDemoPrices(prices);
-      }
+      const res = await fetch("/api/admin/pricing", {
+        method: "PUT",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prices }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.message || "Couldn't save prices");
+      setUpdatedAt(data.updatedAt);
       setSaved(prices);
       setDraft(toDraft(prices));
       reload(); // update the calculator and order form straight away
-      toast.success(demo ? "Prices saved (demo — in this browser only)" : "Prices saved. The website now uses them.");
+      toast.success("Prices saved. The website now uses them.");
     } catch (e: any) {
       toast.error(e.message);
     } finally {
@@ -131,8 +124,8 @@ export default function AdminPricing() {
         <div>
           <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Pricing</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Price per page for each academic level. Changes apply to the website calculator and order form
-            as soon as you save.
+            Price per page for each academic level. Changes apply to the website calculator and order form as soon as
+            you save.
           </p>
         </div>
         <div className="flex gap-2">
@@ -214,9 +207,15 @@ export default function AdminPricing() {
             {dirty ? (
               <span className="font-semibold text-amber-700">You have unsaved changes</span>
             ) : updatedAt ? (
-              <>Last saved {new Date(updatedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</>
-            ) : demo ? (
-              "Demo mode — prices are saved in this browser only"
+              <>
+                Last saved{" "}
+                {new Date(updatedAt).toLocaleString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  hour: "numeric",
+                  minute: "2-digit",
+                })}
+              </>
             ) : (
               "Using the default prices"
             )}
@@ -234,8 +233,8 @@ export default function AdminPricing() {
           <div className="min-w-0 flex-1">
             <h2 className="font-semibold text-ink">How the student&apos;s price is worked out</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Price per page (above) × number of pages, for a double-spaced page of 275 words with a 14-day
-              deadline. Single spacing counts as two pages. Shorter deadlines and writer preferences then add:
+              Price per page (above) × number of pages, for a double-spaced page of 275 words with a 14-day deadline.
+              Single spacing counts as two pages. Shorter deadlines and writer preferences then add:
             </p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>

@@ -18,12 +18,11 @@ import {
   Wallet,
   XCircle,
 } from "lucide-react";
-import { cn, formatDate, getAvatar, getServiceType } from "@/lib/utils";
+import { cn, formatDate, getAvatar } from "@/lib/utils";
 import { ProfileSkeleton } from "@/components/ProfileSkeleton";
 import { useUserContext } from "@/context/useUserContext";
-import { DEMO_BYPASS_AUTH, DEMO_USER, demoOrders } from "@/lib/demoAuth";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/whatsapp";
 import { LEVELS, formatMoney } from "@/lib/orderPricing";
 import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 import ChangePasswordForm from "@/components/auth/ChangePasswordForm";
@@ -85,7 +84,12 @@ const STATUS_STYLE: Record<Status, { label: string; className: string }> = {
 function StatusPill({ status }: { status: Status }) {
   const s = STATUS_STYLE[status] ?? STATUS_STYLE.pending;
   return (
-    <span className={cn("whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset", s.className)}>
+    <span
+      className={cn(
+        "whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset",
+        s.className,
+      )}
+    >
       {s.label}
     </span>
   );
@@ -120,8 +124,7 @@ function Countdown({ deadline, createdAt }: { deadline: string; createdAt?: stri
     ];
   }, [left]);
 
-  const progress =
-    now === null ? 0 : Math.min(100, Math.max(0, ((now - start) / Math.max(end - start, 1)) * 100));
+  const progress = now === null ? 0 : Math.min(100, Math.max(0, ((now - start) / Math.max(end - start, 1)) * 100));
   const urgent = left !== null && left < 24 * 3_600_000;
 
   return (
@@ -148,9 +151,7 @@ function Countdown({ deadline, createdAt }: { deadline: string; createdAt?: stri
               >
                 {left === null ? "--" : String(p.value).padStart(2, "0")}
               </p>
-              <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-                {p.label}
-              </p>
+              <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{p.label}</p>
             </div>
           ))}
         </div>
@@ -166,7 +167,7 @@ function Countdown({ deadline, createdAt }: { deadline: string; createdAt?: stri
 }
 
 function OrderCard({ order }: { order: Order }) {
-  const title = order.paperType || getServiceType(order.service) || order.service;
+  const title = order.paperType || order.service || "Order";
   const meta = [
     order.subject,
     levelLabel(order.academicLevel),
@@ -206,9 +207,7 @@ function OrderCard({ order }: { order: Order }) {
 
       {order.status === "completed" && (
         <div className="mt-4 border-t border-dashed border-border pt-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Your files
-          </p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Your files</p>
           {files.length > 0 ? (
             <ul className="mt-2 space-y-2">
               {files.map((f, i) => (
@@ -280,14 +279,9 @@ export default function Profile() {
           fetch("/api/orders/my", { credentials: "include", cache: "no-store" }),
         ]);
         if (!alive) return;
-        // Not signed in, or no database here (demo previews).
+        // Not signed in: log in and come back here.
         if (!meRes.ok || !ordersRes.ok) {
           if (quiet) return;
-          if (DEMO_BYPASS_AUTH) {
-            setUserDetail(DEMO_USER);
-            setOrders(demoOrders());
-            return;
-          }
           router.replace("/login?next=/profile");
           return;
         }
@@ -298,10 +292,6 @@ export default function Profile() {
         setOrders(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("Failed to load profile", error);
-        if (!quiet && DEMO_BYPASS_AUTH) {
-          setUserDetail(DEMO_USER);
-          setOrders(demoOrders());
-        }
       } finally {
         if (!quiet && alive) setLoading(0);
       }
@@ -338,7 +328,13 @@ export default function Profile() {
     { id: "all", label: "All", count: orders.length },
   ];
   const visible =
-    tab === "active" ? activeOrders : tab === "completed" ? completedOrders : tab === "cancelled" ? cancelledOrders : orders;
+    tab === "active"
+      ? activeOrders
+      : tab === "completed"
+        ? completedOrders
+        : tab === "cancelled"
+          ? cancelledOrders
+          : orders;
 
   const stats = [
     { label: "In progress", value: String(activeOrders.length), icon: Clock },
@@ -434,7 +430,9 @@ export default function Profile() {
               <p className="flex items-center gap-1.5 whitespace-nowrap text-xs font-medium text-muted-foreground">
                 <Icon size={14} className="hidden shrink-0 sm:block" aria-hidden /> {s.label}
               </p>
-              <p className="mt-1.5 truncate font-serif text-lg font-medium text-ink tabular-nums sm:text-2xl">{s.value}</p>
+              <p className="mt-1.5 truncate font-serif text-lg font-medium text-ink tabular-nums sm:text-2xl">
+                {s.value}
+              </p>
             </div>
           );
         })}
@@ -480,8 +478,8 @@ export default function Profile() {
                     : tab === "cancelled"
                       ? "No cancelled orders."
                       : tab === "active"
-                      ? "No orders in progress."
-                      : "You have no orders yet."}
+                        ? "No orders in progress."
+                        : "You have no orders yet."}
                 </p>
                 <Link
                   href="/order"
@@ -502,8 +500,8 @@ export default function Profile() {
             </span>
             <h2 className="mt-3 font-serif text-lg font-medium text-ink">Contact for live chat</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Questions about an order, a revision or your files? Chat with our team on WhatsApp —
-              we usually reply within minutes.
+              Questions about an order, a revision or your files? Chat with our team on WhatsApp — we usually reply
+              within minutes.
             </p>
             <a
               href={whatsappUrl("Hi EduWrites, I have a question about my order.")}
@@ -513,43 +511,41 @@ export default function Profile() {
             >
               <WhatsAppIcon size={18} className="!text-white" /> Chat on WhatsApp
             </a>
-            <p className="mt-2 text-center text-xs text-muted-foreground">+44 7490 324140</p>
+            <p className="mt-2 text-center text-xs text-muted-foreground">{WHATSAPP_DISPLAY}</p>
           </div>
 
-          {!DEMO_BYPASS_AUTH && (
-            <div className="mt-4 rounded-2xl border border-border bg-white p-5">
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="flex items-center gap-2 font-semibold text-ink">
-                  <KeyRound size={16} aria-hidden /> Password
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((s) => !s)}
-                  aria-expanded={showPassword}
-                  className="text-sm font-semibold text-ink underline underline-offset-4"
-                >
-                  {showPassword ? "Cancel" : user?.hasPassword === false ? "Set password" : "Change"}
-                </button>
-              </div>
-              {showPassword ? (
-                <div className="mt-4">
-                  <ChangePasswordForm
-                    hasPassword={user?.hasPassword !== false}
-                    onDone={() => {
-                      setShowPassword(false);
-                      setUserDetail((prev) => (prev ? { ...prev, hasPassword: true } : prev));
-                    }}
-                  />
-                </div>
-              ) : (
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {user?.hasPassword === false
-                    ? "You sign in with Google. You can also set a password."
-                    : "Changing it signs you out on your other devices."}
-                </p>
-              )}
+          <div className="mt-4 rounded-2xl border border-border bg-white p-5">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="flex items-center gap-2 font-semibold text-ink">
+                <KeyRound size={16} aria-hidden /> Password
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowPassword((s) => !s)}
+                aria-expanded={showPassword}
+                className="text-sm font-semibold text-ink underline underline-offset-4"
+              >
+                {showPassword ? "Cancel" : user?.hasPassword === false ? "Set password" : "Change"}
+              </button>
             </div>
-          )}
+            {showPassword ? (
+              <div className="mt-4">
+                <ChangePasswordForm
+                  hasPassword={user?.hasPassword !== false}
+                  onDone={() => {
+                    setShowPassword(false);
+                    setUserDetail((prev) => (prev ? { ...prev, hasPassword: true } : prev));
+                  }}
+                />
+              </div>
+            ) : (
+              <p className="mt-1 text-sm text-muted-foreground">
+                {user?.hasPassword === false
+                  ? "You sign in with Google. You can also set a password."
+                  : "Changing it signs you out on your other devices."}
+              </p>
+            )}
+          </div>
         </aside>
       </div>
     </div>

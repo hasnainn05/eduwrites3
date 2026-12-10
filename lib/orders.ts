@@ -5,7 +5,7 @@ import { getDB, getFiles, newId, nowIso } from "@/lib/db";
 export const ORDER_STATUSES = ["pending", "in-progress", "completed", "cancelled"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
-export const MAX_FILE_MB = 25;
+const MAX_FILE_MB = 25;
 
 /** Deleted orders stay in "Deleted orders" this long, then are removed for good. */
 export const DELETE_AFTER_DAYS = 3;
@@ -18,6 +18,7 @@ type OrderRow = {
   email: string | null;
   whatsapp: string | null;
   service: string | null;
+  order_type: string | null;
   package_type: string | null;
   word_count: number | null;
   deadline: string | null;
@@ -68,6 +69,7 @@ function orderOut(o: OrderRow, files: FileRow[]) {
     email: o.email ?? undefined,
     whatsapp: o.whatsapp ?? undefined,
     service: o.service ?? undefined,
+    orderType: o.order_type === "editing" ? "editing" : "writing",
     packageType: o.package_type ?? undefined,
     wordCount: o.word_count ?? undefined,
     deadline: o.deadline ?? undefined,
@@ -154,6 +156,7 @@ export type NewOrder = {
   email?: string;
   whatsapp?: string;
   service?: string;
+  orderType: "writing" | "editing";
   packageType?: string;
   wordCount: number;
   deadline?: string | null;
@@ -176,8 +179,8 @@ export async function createOrder(o: NewOrder) {
     .prepare(
       `INSERT INTO orders (id, user_id, full_name, email, whatsapp, service, package_type, word_count, deadline, budget,
         academic_level, language, subject, paper_type, references_count, citation_style, writer_tier, description,
-        status, created_at, updated_at, client_ref)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)`,
+        status, created_at, updated_at, client_ref, order_type)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?)`,
     )
     .bind(
       id,
@@ -201,6 +204,7 @@ export async function createOrder(o: NewOrder) {
       now,
       now,
       o.clientRef ?? null,
+      o.orderType,
     )
     .run();
   return id;
@@ -231,12 +235,15 @@ export async function updateOrder(id: string, patch: { status?: OrderStatus; ass
   if (sets.length === 0) return getOrder(id);
   sets.push("updated_at = ?");
   values.push(nowIso());
-  const res = await db.prepare(`UPDATE orders SET ${sets.join(", ")} WHERE id = ?`).bind(...values, id).run();
+  const res = await db
+    .prepare(`UPDATE orders SET ${sets.join(", ")} WHERE id = ?`)
+    .bind(...values, id)
+    .run();
   return res.meta.changes ? getOrder(id) : null;
 }
 
 /** Keep the original name but drop anything that could break a header or path. */
-export function cleanFilename(name: string) {
+function cleanFilename(name: string) {
   const cleaned = name
     .replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "_")
     .replace(/\s+/g, " ")
@@ -326,7 +333,7 @@ export async function hardDeleteOrder(orderId: string) {
 }
 
 /** Remove orders that have been in "Deleted orders" for DELETE_AFTER_DAYS. */
-export async function purgeExpiredOrders() {
+async function purgeExpiredOrders() {
   try {
     const db = await getDB();
     const cutoff = new Date(Date.now() - DELETE_AFTER_MS).toISOString();

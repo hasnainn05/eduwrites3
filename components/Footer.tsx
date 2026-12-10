@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Mail } from "lucide-react";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { SERVICES } from "@/lib/services";
+import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/whatsapp";
 
 const company = [
   { label: "About us", href: "/about" },
@@ -27,8 +28,7 @@ export default function Footer() {
   }
 
   const linkClass = "text-sm text-white/70 transition-colors hover:text-white";
-  const headingClass =
-    "mb-4 text-xs font-bold uppercase tracking-[0.14em] text-gold";
+  const headingClass = "mb-4 text-xs font-bold uppercase tracking-[0.14em] text-gold";
 
   return (
     <footer className="bg-ink text-white">
@@ -42,8 +42,7 @@ export default function Footer() {
               <span className="font-serif text-2xl font-semibold">EduWrites</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-              Academic writing and editing by subject specialists, trusted by
-              more than 50,000 students.
+              Academic writing and editing by subject specialists, trusted by more than 50,000 students.
             </p>
             <ul className="mt-6 space-y-2 text-sm text-white/80">
               <li className="flex items-center gap-2">
@@ -55,12 +54,12 @@ export default function Footer() {
               <li className="flex items-center gap-2">
                 <WhatsAppIcon size={15} />
                 <a
-                  href="https://wa.me/447490324140"
+                  href={whatsappUrl("Hi EduWrites, I have a question.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white"
                 >
-                  +44 7490 324140
+                  {WHATSAPP_DISPLAY}
                 </a>
               </li>
             </ul>

@@ -15,13 +15,11 @@ const values = [
   },
   {
     title: "Original, every time",
-    description:
-      "Every paper is written from scratch for your brief and checked for plagiarism before it reaches you.",
+    description: "Every paper is written from scratch for your brief and checked for plagiarism before it reaches you.",
   },
   {
     title: "Your privacy",
-    description:
-      "We never share your name, university or paper. Writers see the brief, not who you are.",
+    description: "We never share your name, university or paper. Writers see the brief, not who you are.",
   },
 ];
 
@@ -61,10 +59,9 @@ export default function About() {
             </h1>
           </div>
           <p className="text-lg leading-relaxed text-muted-foreground">
-            EduWrites connects students with writers and editors who hold
-            advanced degrees in the subjects they write about. Every
-            order is matched to a specialist, checked before delivery and
-            revised free until it fits your brief.
+            EduWrites connects students with writers and editors who hold advanced degrees in the subjects they write
+            about. Every order is matched to a specialist, checked before delivery and revised free until it fits your
+            brief.
           </p>
         </div>
       </section>
@@ -88,15 +85,13 @@ export default function About() {
           <div>
             <h2 className="font-serif text-3xl font-medium text-ink sm:text-4xl">What we're here to do</h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
-              Our mission is simple: give every student access to the kind of
-              careful, expert feedback and writing support that usually only
-              comes from a good supervisor. That means papers built on real
-              sources, written to your rubric, and delivered when you need them.
+              Our mission is simple: give every student access to the kind of careful, expert feedback and writing
+              support that usually only comes from a good supervisor. That means papers built on real sources, written
+              to your rubric, and delivered when you need them.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              We work with high school, undergraduate, master's and PhD
-              students across business, healthcare, law, engineering, the
-              sciences and the humanities.
+              We work with high school, undergraduate, master's and PhD students across business, healthcare, law,
+              engineering, the sciences and the humanities.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -158,7 +153,9 @@ export default function About() {
         <div className="flex flex-col items-start justify-between gap-6 rounded-lg bg-gold-soft px-8 py-10 md:flex-row md:items-center md:px-12">
           <div>
             <h2 className="font-serif text-3xl font-medium text-ink">Ready when your deadline is.</h2>
-            <p className="mt-2 text-muted-foreground">Get a price in seconds. No payment until we've reviewed your brief.</p>
+            <p className="mt-2 text-muted-foreground">
+              Get a price in seconds. No payment until we've reviewed your brief.
+            </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link

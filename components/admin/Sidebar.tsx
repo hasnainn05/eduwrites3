@@ -4,8 +4,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useSearchParams } from "next/navigation";
-import { ADMIN_NAV_FOOTER, ADMIN_NAV_SECTIONS, isNavActive, type AdminNavItem } from "@/client/components/admin/nav";
-import { countFor, useOrderCounts } from "@/client/components/admin/useOrderCounts";
+import { ADMIN_NAV_FOOTER, ADMIN_NAV_SECTIONS, isNavActive, type AdminNavItem } from "@/components/admin/nav";
+import { countFor, useOrderCounts } from "@/components/admin/useOrderCounts";
 
 function NavLink({ item, active, count }: { item: AdminNavItem; active: boolean; count?: number }) {
   const Icon = item.icon;

@@ -2,16 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
-import { demoAdminOrders } from "@/lib/adminOrders";
 
-export type OrderCounts = { active: number; pending: number; completed: number; cancelled: number; all: number };
-
-function demoCounts(): OrderCounts {
-  const list = demoAdminOrders();
-  const n = (s: string) => list.filter((o) => o.status === s).length;
-  return { active: n("in-progress"), pending: n("pending"), completed: n("completed"), cancelled: n("cancelled"), all: list.length };
-}
+type OrderCounts = { active: number; pending: number; completed: number; cancelled: number; all: number };
 
 /**
  * Order counts for the sidebar badges. Refreshed when the admin moves
@@ -27,12 +19,8 @@ export function useOrderCounts(): OrderCounts | null {
     const load = () =>
       fetch("/api/orders/counts", { credentials: "include", cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
-        .then((c) => {
-          if (!alive) return;
-          if (c) setCounts(c);
-          else if (DEMO_BYPASS_AUTH) setCounts(demoCounts());
-        })
-        .catch(() => alive && DEMO_BYPASS_AUTH && setCounts(demoCounts()));
+        .then((c) => alive && c && setCounts(c))
+        .catch(() => {});
     load();
     const t = setInterval(load, 60_000);
     return () => {

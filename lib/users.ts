@@ -33,7 +33,7 @@ export function publicUser(u: UserRow) {
   };
 }
 
-export const normalizeEmail = (email: string) => email.trim().toLowerCase();
+const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
 export async function findUserById(id: string) {
   const db = await getDB();
@@ -95,7 +95,10 @@ export async function updateUser(id: string, patch: Patch) {
   if (patch.bumpTokenVersion) sets.push(`token_version = token_version + 1`);
   sets.push(`updated_at = ?`);
   values.push(nowIso());
-  await db.prepare(`UPDATE users SET ${sets.join(", ")} WHERE id = ?`).bind(...values, id).run();
+  await db
+    .prepare(`UPDATE users SET ${sets.join(", ")} WHERE id = ?`)
+    .bind(...values, id)
+    .run();
   return (await findUserById(id))!;
 }
 

@@ -68,7 +68,13 @@ export default function BarChart({
         {ticks.map((t) => (
           <g key={t}>
             <line x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} stroke="#e8ebf2" strokeWidth={1} />
-            <text x={PAD.left - 8} y={y(t)} textAnchor="end" dominantBaseline="middle" className="fill-slate-400 text-[11px] tabular-nums">
+            <text
+              x={PAD.left - 8}
+              y={y(t)}
+              textAnchor="end"
+              dominantBaseline="middle"
+              className="fill-slate-400 text-[11px] tabular-nums"
+            >
               {tickFmt(t)}
             </text>
           </g>
@@ -113,7 +119,14 @@ export default function BarChart({
         })}
 
         {/* Baseline */}
-        <line x1={PAD.left} x2={width - PAD.right} y1={PAD.top + plotH} y2={PAD.top + plotH} stroke="#cfd5e2" strokeWidth={1} />
+        <line
+          x1={PAD.left}
+          x2={width - PAD.right}
+          y1={PAD.top + plotH}
+          y2={PAD.top + plotH}
+          stroke="#cfd5e2"
+          strokeWidth={1}
+        />
       </svg>
 
       {h && (

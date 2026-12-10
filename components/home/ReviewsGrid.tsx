@@ -23,10 +23,7 @@ export default function ReviewsGrid({ reviews }: { reviews: Review[] }) {
     <>
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {visible.map((t) => (
-          <figure
-            key={t.name}
-            className="flex flex-col rounded-lg border border-border bg-white p-6"
-          >
+          <figure key={t.name} className="flex flex-col rounded-lg border border-border bg-white p-6">
             <div className="flex items-center justify-between gap-3">
               <div className="flex gap-0.5" aria-label={`${t.rating} out of 5 stars`}>
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -38,9 +35,7 @@ export default function ReviewsGrid({ reviews }: { reviews: Review[] }) {
                   />
                 ))}
               </div>
-              <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-ink">
-                {t.paper}
-              </span>
+              <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-ink">{t.paper}</span>
             </div>
             <blockquote className="mt-4 flex-1 font-serif text-lg italic leading-snug text-ink">
               &ldquo;{t.content}&rdquo;
@@ -50,7 +45,11 @@ export default function ReviewsGrid({ reviews }: { reviews: Review[] }) {
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white"
                 aria-hidden
               >
-                {t.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}
+                {t.name
+                  .split(" ")
+                  .map((p) => p[0])
+                  .join("")
+                  .slice(0, 2)}
               </span>
               <span>
                 <span className="block font-semibold text-ink">{t.name}</span>

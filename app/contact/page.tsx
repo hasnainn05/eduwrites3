@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { ArrowRight, Clock, Mail } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/whatsapp";
 import { faqSchema } from "@/lib/schema";
 
 const methods = [
   {
     icon: <WhatsAppIcon size={20} />,
     title: "WhatsApp",
-    detail: "+44 7490 324140",
+    detail: WHATSAPP_DISPLAY,
     note: "Live chat — fastest for any question",
-    href: "https://wa.me/447490324140",
+    href: whatsappUrl("Hi EduWrites, I have a question."),
   },
   {
     icon: <Mail size={20} aria-hidden />,
@@ -29,8 +29,7 @@ const faqs = [
   },
   {
     question: "Can I talk to my writer directly?",
-    answer:
-      "Send your notes, files or change requests to us on WhatsApp and we pass them straight to your writer.",
+    answer: "Send your notes, files or change requests to us on WhatsApp and we pass them straight to your writer.",
   },
   {
     question: "Can I get a quote before ordering?",
@@ -39,18 +38,14 @@ const faqs = [
   },
   {
     question: "What if I'm not happy with my paper?",
-    answer:
-      "Revisions are free until the paper matches your original instructions. Just tell us what needs to change.",
+    answer: "Revisions are free until the paper matches your original instructions. Just tell us what needs to change.",
   },
 ];
 
 export default function Contact() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
 
       <section className="border-b border-border bg-secondary/60">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-16 pt-9 sm:px-6 md:pb-20 md:pt-12 lg:grid-cols-[1fr_1.25fr] lg:px-8">
@@ -61,8 +56,7 @@ export default function Contact() {
               Questions? We're here, day and night.
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Ask about a deadline, a price or an order in progress. A real
-              person from our support team will answer.
+              Ask about a deadline, a price or an order in progress. A real person from our support team will answer.
             </p>
 
             <ul className="mt-10 space-y-3">
@@ -109,12 +103,10 @@ export default function Contact() {
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366]">
               <WhatsAppIcon size={30} className="!text-white" />
             </span>
-            <h2 className="mt-5 font-serif text-2xl font-medium text-ink sm:text-3xl">
-              Contact for live chat
-            </h2>
+            <h2 className="mt-5 font-serif text-2xl font-medium text-ink sm:text-3xl">Contact for live chat</h2>
             <p className="mt-2 text-muted-foreground">
-              Chat with a real person from our support team on WhatsApp. Send your
-              question, deadline or brief — files too — and we usually reply within minutes.
+              Chat with a real person from our support team on WhatsApp. Send your question, deadline or brief — files
+              too — and we usually reply within minutes.
             </p>
             <a
               href={whatsappUrl("Hi EduWrites, I have a question.")}
@@ -124,7 +116,7 @@ export default function Contact() {
             >
               <WhatsAppIcon size={20} className="!text-white" /> Chat on WhatsApp
             </a>
-            <p className="mt-3 text-center text-sm text-muted-foreground">+44 7490 324140</p>
+            <p className="mt-3 text-center text-sm text-muted-foreground">{WHATSAPP_DISPLAY}</p>
           </div>
         </div>
       </section>
@@ -137,7 +129,9 @@ export default function Contact() {
             <details key={f.question} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
                 {f.question}
-                <span className="text-xl leading-none text-gold transition-transform group-open:rotate-45" aria-hidden>+</span>
+                <span className="text-xl leading-none text-gold transition-transform group-open:rotate-45" aria-hidden>
+                  +
+                </span>
               </summary>
               <p className="mt-3 leading-relaxed text-muted-foreground">{f.answer}</p>
             </details>

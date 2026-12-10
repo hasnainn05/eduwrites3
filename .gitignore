@@ -41,3 +41,4 @@ coverage
 .dev.vars
 cloudflare-env.d.ts
 worker-configuration.d.ts
+tsconfig.tsbuildinfo

@@ -36,7 +36,9 @@ const out = (w: WriterRow) => ({
 
 export async function listWriters() {
   const db = await getDB();
-  const { results } = await db.prepare(`SELECT * FROM writers ORDER BY active DESC, name COLLATE NOCASE`).all<WriterRow>();
+  const { results } = await db
+    .prepare(`SELECT * FROM writers ORDER BY active DESC, name COLLATE NOCASE`)
+    .all<WriterRow>();
   return results.map(out);
 }
 
@@ -71,7 +73,10 @@ export async function updateWriter(id: string, patch: Partial<WriterInput>) {
   if (sets.length) {
     sets.push("updated_at = ?");
     values.push(nowIso());
-    await db.prepare(`UPDATE writers SET ${sets.join(", ")} WHERE id = ?`).bind(...values, id).run();
+    await db
+      .prepare(`UPDATE writers SET ${sets.join(", ")} WHERE id = ?`)
+      .bind(...values, id)
+      .run();
   }
   return getWriter(id);
 }

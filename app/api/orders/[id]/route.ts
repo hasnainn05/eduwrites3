@@ -43,9 +43,11 @@ export const PATCH = handle(async (req: NextRequest, { params }: Ctx) => {
   const order = await updateOrder(id, patch);
   if (!order) return NextResponse.json({ message: "Order not found" }, { status: 404 });
   // Email the student once, when the order first becomes completed.
-  if (order.status === "completed" && before.status !== "completed") await afterResponse(sendOrderCompletedEmail(order));
+  if (order.status === "completed" && before.status !== "completed")
+    await afterResponse(sendOrderCompletedEmail(order));
   // Email the student once, when the order first becomes cancelled.
-  if (order.status === "cancelled" && before.status !== "cancelled") await afterResponse(sendOrderCancelledEmail(order));
+  if (order.status === "cancelled" && before.status !== "cancelled")
+    await afterResponse(sendOrderCancelledEmail(order));
   return NextResponse.json(order);
 });
 
@@ -85,6 +87,7 @@ export const POST = handle(async (req: NextRequest, { params }: Ctx) => {
   const body = (await req.json().catch(() => ({}))) as { action?: string };
   if (body.action !== "restore") return NextResponse.json({ message: "Unknown action" }, { status: 400 });
   const id = (await params).id;
-  if (!(await restoreOrder(id))) return NextResponse.json({ message: "Order not found in Deleted orders" }, { status: 404 });
+  if (!(await restoreOrder(id)))
+    return NextResponse.json({ message: "Order not found in Deleted orders" }, { status: 404 });
   return NextResponse.json(await getOrder(id));
 });

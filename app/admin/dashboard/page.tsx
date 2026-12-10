@@ -2,16 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  CheckCircle2,
-  Clock,
-  Loader2,
-  ShoppingBag,
-  Wallet,
-  XCircle,
-} from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, CheckCircle2, Clock, Loader2, ShoppingBag, Wallet, XCircle } from "lucide-react";
 import { Badge, Panel } from "@/components/admin/ui";
 import { DueChip, useNow } from "@/components/admin/orderBits";
 import BarChart, { type BarDatum } from "@/components/admin/BarChart";
@@ -56,18 +47,42 @@ function periodWindow(p: Period, now: number, orders: AdminOrder[]) {
     const buckets = Array.from({ length: days }, (_, i) => {
       const s = start + i * DAY;
       const day = new Date(s);
-      return { start: s, end: s + DAY, label: String(day.getDate()), title: day.toLocaleDateString("en-US", { month: "short", day: "numeric" }) };
+      return {
+        start: s,
+        end: s + DAY,
+        label: String(day.getDate()),
+        title: day.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+      };
     });
-    return { start, end: now + 1, prevStart, prevEnd: prevStart + (now - start), buckets, compare: "vs. same days last month" };
+    return {
+      start,
+      end: now + 1,
+      prevStart,
+      prevEnd: prevStart + (now - start),
+      buckets,
+      compare: "vs. same days last month",
+    };
   }
   if (p === "30d") {
     const start = startOfDay(now) - 29 * DAY;
     const buckets = Array.from({ length: 30 }, (_, i) => {
       const s = start + i * DAY;
       const day = new Date(s);
-      return { start: s, end: s + DAY, label: String(day.getDate()), title: day.toLocaleDateString("en-US", { month: "short", day: "numeric" }) };
+      return {
+        start: s,
+        end: s + DAY,
+        label: String(day.getDate()),
+        title: day.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+      };
     });
-    return { start, end: now + 1, prevStart: start - 30 * DAY, prevEnd: start, buckets, compare: "vs. previous 30 days" };
+    return {
+      start,
+      end: now + 1,
+      prevStart: start - 30 * DAY,
+      prevEnd: start,
+      buckets,
+      compare: "vs. previous 30 days",
+    };
   }
   const monthBuckets = (fromYear: number, fromMonth: number, count: number) =>
     Array.from({ length: count }, (_, i) => {
@@ -84,7 +99,14 @@ function periodWindow(p: Period, now: number, orders: AdminOrder[]) {
     const start = new Date(d.getFullYear(), 0, 1).getTime();
     const prevStart = new Date(d.getFullYear() - 1, 0, 1).getTime();
     const prevEnd = new Date(d.getFullYear() - 1, d.getMonth(), d.getDate() + 1).getTime();
-    return { start, end: now + 1, prevStart, prevEnd, buckets: monthBuckets(d.getFullYear(), 0, d.getMonth() + 1), compare: "vs. same period last year" };
+    return {
+      start,
+      end: now + 1,
+      prevStart,
+      prevEnd,
+      buckets: monthBuckets(d.getFullYear(), 0, d.getMonth() + 1),
+      compare: "vs. same period last year",
+    };
   }
   // All time: monthly, from the first order (max 24 months).
   const first = orders.length ? Math.min(...orders.map(created)) : now;
@@ -92,7 +114,14 @@ function periodWindow(p: Period, now: number, orders: AdminOrder[]) {
   let months = (d.getFullYear() - f.getFullYear()) * 12 + (d.getMonth() - f.getMonth()) + 1;
   months = Math.min(Math.max(months, 1), 24);
   const from = new Date(d.getFullYear(), d.getMonth() - months + 1, 1);
-  return { start: 0, end: now + 1, prevStart: 0, prevEnd: 0, buckets: monthBuckets(from.getFullYear(), from.getMonth(), months), compare: "" };
+  return {
+    start: 0,
+    end: now + 1,
+    prevStart: 0,
+    prevEnd: 0,
+    buckets: monthBuckets(from.getFullYear(), from.getMonth(), months),
+    compare: "",
+  };
 }
 
 function Delta({ now, prev, label }: { now: number; prev: number | null; label: string }) {
@@ -131,7 +160,9 @@ function Kpi({
           <Icon size={16} aria-hidden />
         </span>
       </div>
-      <p className="mt-3 break-words font-serif text-2xl font-medium leading-none text-ink tabular-nums sm:text-[2rem]">{value}</p>
+      <p className="mt-3 break-words font-serif text-2xl font-medium leading-none text-ink tabular-nums sm:text-[2rem]">
+        {value}
+      </p>
       {children}
     </Panel>
   );
@@ -152,7 +183,7 @@ export default function AdminDashboard() {
   const now = useNow();
 
   useEffect(() => {
-    loadAdminOrders().then(({ data }) => {
+    loadAdminOrders().then((data) => {
       setOrders(data);
       setLoading(false);
     });
@@ -187,7 +218,10 @@ export default function AdminDashboard() {
         return ms < 24 * 3_600_000;
       }).length,
       chart,
-      byStatus: (Object.keys(STATUS_META) as OrderStatus[]).map((s) => ({ status: s, count: cur.filter((o) => o.status === s).length })),
+      byStatus: (Object.keys(STATUS_META) as OrderStatus[]).map((s) => ({
+        status: s,
+        count: cur.filter((o) => o.status === s).length,
+      })),
       recent: [...cur].sort((a, b) => created(b) - created(a)).slice(0, 7),
       queue: [...open].sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime()).slice(0, 5),
     };
@@ -211,7 +245,11 @@ export default function AdminDashboard() {
         <p className="text-sm text-muted-foreground">
           Showing <span className="font-semibold text-ink">{periodLabel}</span>
         </p>
-        <div role="tablist" aria-label="Period" className="grid w-full grid-cols-4 rounded-lg border border-border bg-white p-1 sm:flex sm:w-auto">
+        <div
+          role="tablist"
+          aria-label="Period"
+          className="grid w-full grid-cols-4 rounded-lg border border-border bg-white p-1 sm:flex sm:w-auto"
+        >
           {PERIODS.map((p) => (
             <button
               key={p.id}
@@ -246,9 +284,7 @@ export default function AdminDashboard() {
         <Kpi label="Active orders" value={m.active} icon={Clock}>
           <p className="mt-2 text-xs text-muted-foreground">
             Right now ·{" "}
-            <span className={cn(m.dueToday ? "font-semibold text-amber-600" : "")}>
-              {m.dueToday} due within 24h
-            </span>
+            <span className={cn(m.dueToday ? "font-semibold text-amber-600" : "")}>{m.dueToday} due within 24h</span>
           </p>
         </Kpi>
         <Kpi label="Cancelled orders" value={m.cancelled} icon={XCircle}>
@@ -300,7 +336,11 @@ export default function AdminDashboard() {
             {m.byStatus
               .filter((s) => s.count > 0)
               .map((s) => (
-                <span key={s.status} className={STATUS_COLOR[s.status]} style={{ width: `${(s.count / statusTotal) * 100}%` }} />
+                <span
+                  key={s.status}
+                  className={STATUS_COLOR[s.status]}
+                  style={{ width: `${(s.count / statusTotal) * 100}%` }}
+                />
               ))}
           </div>
           <ul className="mt-5 divide-y divide-border">
@@ -315,9 +355,7 @@ export default function AdminDashboard() {
                     {STATUS_META[s.status].label}
                   </span>
                   <span className="flex items-center gap-3 tabular-nums">
-                    <span className="text-xs text-muted-foreground">
-                      {Math.round((s.count / statusTotal) * 100)}%
-                    </span>
+                    <span className="text-xs text-muted-foreground">{Math.round((s.count / statusTotal) * 100)}%</span>
                     <span className="w-8 text-right font-semibold text-ink">{s.count}</span>
                   </span>
                 </Link>
@@ -358,7 +396,7 @@ export default function AdminDashboard() {
                     <tr key={o._id} className="hover:bg-secondary/60">
                       <td className="px-5 py-3">
                         <Link href={`/admin/orders/${o._id}`} className="font-semibold text-ink hover:text-[#3d5afe]">
-                          {o.paperType || o.service}
+                          {o.paperType || o.service || "Order"}
                         </Link>
                         <p className="text-xs text-muted-foreground">{orderNo(o._id)}</p>
                       </td>
@@ -399,7 +437,7 @@ export default function AdminDashboard() {
                 <li key={o._id}>
                   <Link href={`/admin/orders/${o._id}`} className="block px-5 py-3 hover:bg-secondary/60">
                     <div className="flex items-center justify-between gap-3">
-                      <p className="min-w-0 truncate text-sm font-semibold text-ink">{o.paperType || o.service}</p>
+                      <p className="min-w-0 truncate text-sm font-semibold text-ink">{o.paperType || o.service || "Order"}</p>
                       <DueChip deadline={o.deadline} now={now} />
                     </div>
                     <p className="mt-0.5 truncate text-xs text-muted-foreground">

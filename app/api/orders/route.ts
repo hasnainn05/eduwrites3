@@ -31,7 +31,10 @@ export const POST = handle(async (req: Request) => {
     const existing = await findOrderByClientRef(user.id, clientRef);
     if (existing) return NextResponse.json(await getOrder(existing), { status: 200 });
   }
-  const uploads = fd.getAll("attachment").map(checkUpload).filter((f) => f !== null);
+  const uploads = fd
+    .getAll("attachment")
+    .map(checkUpload)
+    .filter((f) => f !== null);
   const tooBig = uploads.find((f) => typeof f === "string");
   if (tooBig) return NextResponse.json({ message: tooBig }, { status: 400 });
   if (uploads.length > 10) return NextResponse.json({ message: "Attach up to 10 files." }, { status: 400 });
@@ -66,25 +69,26 @@ export const POST = handle(async (req: Request) => {
   let id: string;
   try {
     id = await createOrder({
-    userId: user.id,
-    clientRef,
-    fullName: user.row.name,
-    email: user.row.email,
-    whatsapp: text(fd, "whatsapp", 40),
-    service: text(fd, "serviceType", 60),
-    packageType: text(fd, "packageType", 60),
-    wordCount,
-    deadline: deadlineDate.toISOString(),
-    budget: price,
-    academicLevel,
-    language: text(fd, "language", 60),
-    subject: text(fd, "subject", 120),
-    paperType: text(fd, "paperType", 120),
-    references,
-    citationStyle,
-    writerTier,
-    description: text(fd, "description", 20_000),
-  });
+      userId: user.id,
+      clientRef,
+      fullName: user.row.name,
+      email: user.row.email,
+      whatsapp: text(fd, "whatsapp", 40),
+      service: text(fd, "serviceType", 60),
+      orderType,
+      packageType: text(fd, "packageType", 60),
+      wordCount,
+      deadline: deadlineDate.toISOString(),
+      budget: price,
+      academicLevel,
+      language: text(fd, "language", 60),
+      subject: text(fd, "subject", 120),
+      paperType: text(fd, "paperType", 120),
+      references,
+      citationStyle,
+      writerTier,
+      description: text(fd, "description", 20_000),
+    });
   } catch (err) {
     // Two copies of the same checkout arrived at once: return the first.
     const existing = clientRef ? await findOrderByClientRef(user.id, clientRef) : null;

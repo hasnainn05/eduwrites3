@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
-import { DEMO_ADMIN, DEMO_BYPASS_AUTH, DEMO_USER } from "@/lib/demoAuth";
 import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 import type { TUser } from "@/context/UserContext";
 import AuthShell, {
@@ -31,7 +30,8 @@ export default function Login() {
   useEffect(() => {
     const code = new URLSearchParams(window.location.search).get("error");
     if (code === "google") setError("Google sign-in didn't complete. Please try again.");
-    if (code === "google_unavailable") setError("Google sign-in isn't available yet. Please use your email and password.");
+    if (code === "google_unavailable")
+      setError("Google sign-in isn't available yet. Please use your email and password.");
   }, []);
 
   const goOn = (u: TUser) => {
@@ -44,13 +44,6 @@ export default function Login() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-
-    // TEMPORARY DEMO MODE: open the profile without checking the password.
-    if (DEMO_BYPASS_AUTH) {
-      setUser(DEMO_USER);
-      router.push(safeNext() ?? "/");
-      return;
-    }
 
     setIsLoading(true);
     try {
@@ -118,84 +111,74 @@ export default function Login() {
           }}
         />
       ) : (
-      <>
-      {DEMO_BYPASS_AUTH && (
-        <button
-          type="button"
-          onClick={() => {
-            setUser(DEMO_ADMIN);
-            router.push("/admin/dashboard");
-          }}
-          className="mb-4 flex w-full items-center justify-center gap-2 rounded-md border border-dashed border-gold bg-gold-soft px-4 py-3 text-sm font-semibold text-ink hover:bg-gold-soft/70"
-        >
-          Open admin panel (demo, no password)
-          <ArrowRight size={15} aria-hidden />
-        </button>
-      )}
+        <>
+          <GoogleButton onClick={() => (window.location.href = googleHref(safeNext()))} disabled={isLoading} />
+          <OrDivider />
 
-      <GoogleButton onClick={() => (window.location.href = googleHref(safeNext()))} disabled={isLoading} />
-      <OrDivider />
+          <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
+            {error && (
+              <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                {error}
+              </p>
+            )}
 
-      <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
-        {error && (
-          <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {error}
-          </p>
-        )}
+            <div>
+              <label htmlFor="login-email" className={labelClass}>
+                Email
+              </label>
+              <input
+                id="login-email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@university.edu"
+                required
+                className={inputClass}
+              />
+            </div>
 
-        <div>
-          <label htmlFor="login-email" className={labelClass}>Email</label>
-          <input
-            id="login-email"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@university.edu"
-            required
-            className={inputClass}
-          />
-        </div>
+            <div>
+              <label htmlFor="login-password" className={labelClass}>
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  id="login-password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  className={`${inputClass} pr-11`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((s) => !s)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+            </div>
 
-        <div>
-          <label htmlFor="login-password" className={labelClass}>Password</label>
-          <div className="relative">
-            <input
-              id="login-password"
-              type={showPassword ? "text" : "password"}
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className={`${inputClass} pr-11`}
-            />
             <button
-              type="button"
-              onClick={() => setShowPassword((s) => !s)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
+              type="submit"
+              disabled={isLoading}
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-soft disabled:opacity-60"
             >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              {isLoading ? "Logging in…" : "Log in"}
+              {!isLoading && <ArrowRight size={16} aria-hidden />}
             </button>
-          </div>
-        </div>
 
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-soft disabled:opacity-60"
-        >
-          {isLoading ? "Logging in…" : "Log in"}
-          {!isLoading && <ArrowRight size={16} aria-hidden />}
-        </button>
-
-        <p className="text-center text-sm text-muted-foreground">
-          <Link href="/forgot-password" className="font-medium text-ink underline-offset-4 hover:underline">
-            Forgot your password?
-          </Link>
-        </p>
-      </form>
-      </>
+            <p className="text-center text-sm text-muted-foreground">
+              <Link href="/forgot-password" className="font-medium text-ink underline-offset-4 hover:underline">
+                Forgot your password?
+              </Link>
+            </p>
+          </form>
+        </>
       )}
     </AuthShell>
   );

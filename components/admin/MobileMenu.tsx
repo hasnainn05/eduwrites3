@@ -4,8 +4,8 @@ import { useState, useRef, useEffect } from "react";
 import { MoreVertical, Home, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ADMIN_NAV, isNavActive } from "@/client/components/admin/nav";
-import { countFor, useOrderCounts } from "@/client/components/admin/useOrderCounts";
+import { ADMIN_NAV, isNavActive } from "@/components/admin/nav";
+import { countFor, useOrderCounts } from "@/components/admin/useOrderCounts";
 
 export function AdminMobileMenu() {
   const [isOpen, setIsOpen] = useState(false);

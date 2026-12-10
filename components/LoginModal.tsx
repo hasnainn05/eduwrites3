@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Eye, EyeOff, X } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
-import { DEMO_BYPASS_AUTH, DEMO_USER } from "@/lib/demoAuth";
 import { GoogleButton, OrDivider, googleHref, inputClass, labelClass } from "@/components/auth/AuthShell";
 import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 
@@ -51,13 +50,6 @@ export default function LoginModal({
     e.preventDefault();
     setError("");
 
-    // TEMPORARY DEMO MODE: sign in without checking the password.
-    if (DEMO_BYPASS_AUTH) {
-      setUser(DEMO_USER);
-      onSuccess();
-      return;
-    }
-
     setIsLoading(true);
     try {
       const res = await fetch("/api/auth/login", {
@@ -92,11 +84,7 @@ export default function LoginModal({
       aria-modal="true"
       aria-labelledby="login-modal-title"
     >
-      <div
-        className="ew-backdrop absolute inset-0 bg-ink/50 backdrop-blur-sm"
-        onClick={onClose}
-        aria-hidden
-      />
+      <div className="ew-backdrop absolute inset-0 bg-ink/50 backdrop-blur-sm" onClick={onClose} aria-hidden />
       <div className="ew-modal relative z-10 w-full max-w-md rounded-xl border border-border bg-white p-6 shadow-2xl sm:p-8">
         <button
           type="button"
@@ -130,92 +118,86 @@ export default function LoginModal({
             />
           </div>
         ) : (
-        <div className="mt-6">
-          <GoogleButton
-            onClick={() => (window.location.href = googleHref("/order"))}
-            disabled={isLoading}
-          />
-          <OrDivider />
+          <div className="mt-6">
+            <GoogleButton onClick={() => (window.location.href = googleHref("/order"))} disabled={isLoading} />
+            <OrDivider />
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {error && (
-              <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                {error}
-              </p>
-            )}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {error && (
+                <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                  {error}
+                </p>
+              )}
 
-            <div>
-              <label htmlFor="login-modal-email" className={labelClass}>
-                Email
-              </label>
-              <input
-                id="login-modal-email"
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@university.edu"
-                required
-                className={inputClass}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="login-modal-password" className={labelClass}>
-                Password
-              </label>
-              <div className="relative">
+              <div>
+                <label htmlFor="login-modal-email" className={labelClass}>
+                  Email
+                </label>
                 <input
-                  id="login-modal-password"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  id="login-modal-email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@university.edu"
                   required
-                  className={`${inputClass} pr-11`}
+                  className={inputClass}
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((s) => !s)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
-                >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
               </div>
-            </div>
 
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-soft disabled:opacity-60"
-            >
-              {isLoading ? "Logging in…" : "Log in & continue"}
-              {!isLoading && <ArrowRight size={16} aria-hidden />}
-            </button>
+              <div>
+                <label htmlFor="login-modal-password" className={labelClass}>
+                  Password
+                </label>
+                <div className="relative">
+                  <input
+                    id="login-modal-password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    className={`${inputClass} pr-11`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((s) => !s)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
+              </div>
 
-            <p className="text-center text-sm">
-              <a
-                href="/forgot-password"
-                target="_blank"
-                rel="noopener"
-                className="font-medium text-muted-foreground underline-offset-4 hover:text-ink hover:underline"
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-soft disabled:opacity-60"
               >
-                Forgot your password?
-              </a>
-            </p>
-          </form>
+                {isLoading ? "Logging in…" : "Log in & continue"}
+                {!isLoading && <ArrowRight size={16} aria-hidden />}
+              </button>
 
-          <p className="mt-5 text-center text-sm text-muted-foreground">
-            New to EduWrites?{" "}
-            <Link
-              href="/signup?next=/order"
-              className="font-semibold text-ink underline underline-offset-4"
-            >
-              Create an account
-            </Link>
-          </p>
-        </div>
+              <p className="text-center text-sm">
+                <a
+                  href="/forgot-password"
+                  target="_blank"
+                  rel="noopener"
+                  className="font-medium text-muted-foreground underline-offset-4 hover:text-ink hover:underline"
+                >
+                  Forgot your password?
+                </a>
+              </p>
+            </form>
+
+            <p className="mt-5 text-center text-sm text-muted-foreground">
+              New to EduWrites?{" "}
+              <Link href="/signup?next=/order" className="font-semibold text-ink underline underline-offset-4">
+                Create an account
+              </Link>
+            </p>
+          </div>
         )}
       </div>
     </div>

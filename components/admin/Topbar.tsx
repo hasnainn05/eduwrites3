@@ -5,12 +5,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search, Bell, ChevronDown, ExternalLink, LogOut } from "lucide-react";
 import { getAvatar } from "@/lib/utils";
-import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
-import { AdminMobileMenu } from "@/client/components/AdminMobileMenu";
+import { AdminMobileMenu } from "@/components/admin/MobileMenu";
+import { useAdminAccount } from "@/components/admin/AdminAccount";
+import { useOrderCounts } from "@/components/admin/useOrderCounts";
 
 export function AdminTopbar() {
   const router = useRouter();
-  const [name, setName] = useState<string>("");
+  const name = useAdminAccount().account?.name ?? "";
+  const pending = useOrderCounts()?.pending ?? 0;
+  const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -35,44 +38,41 @@ export function AdminTopbar() {
     }
   };
 
-  useEffect(() => {
-    if (DEMO_BYPASS_AUTH) {
-      setName("Demo Admin");
-      return;
-    }
-    (async () => {
-      try {
-        const res = await fetch("/api/admin/account", { credentials: "include" });
-        if (res.ok) {
-          const data = await res.json();
-          setName(data?.name ?? "");
-        }
-      } catch {
-        /* ignore */
-      }
-    })();
-  }, []);
+  // Search orders: opens All orders filtered by the text.
+  const search = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    router.push(q ? `/admin/orders?q=${encodeURIComponent(q)}` : "/admin/orders");
+  };
 
   return (
     <header className="flex items-center justify-between gap-3 border-b border-slate-100 bg-white px-4 py-3.5 sm:px-6">
-      {/* Search (decorative for now) */}
-      <div className="relative hidden min-w-0 flex-1 md:block">
+      <form role="search" onSubmit={search} className="relative hidden min-w-0 flex-1 md:block">
         <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
         <input
           type="search"
-          placeholder="Search everything"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search orders: number, student, topic…"
+          aria-label="Search orders"
           className="w-full max-w-sm rounded-full border border-slate-200 bg-slate-50 py-2 pl-9 pr-4 text-sm text-slate-700 placeholder:text-slate-400 focus:border-[#3d5afe] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3d5afe]/15"
         />
-      </div>
+      </form>
       <span className="md:hidden" />
 
       <div className="flex items-center gap-2 sm:gap-3">
         <Link
-          href="/admin/orders"
-          className="hidden h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-50 hover:text-[#3d5afe] sm:flex"
-          aria-label="Notifications"
+          href="/admin/orders?status=pending"
+          className="relative hidden h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-50 hover:text-[#3d5afe] sm:flex"
+          aria-label={pending ? `${pending} pending order${pending === 1 ? "" : "s"}` : "Pending orders"}
+          title={pending ? `${pending} pending order${pending === 1 ? "" : "s"}` : "No pending orders"}
         >
           <Bell size={17} />
+          {pending > 0 && (
+            <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#ff6d1b] px-1 text-[10px] font-bold text-white">
+              {pending > 99 ? "99+" : pending}
+            </span>
+          )}
         </Link>
 
         <div ref={menuRef} className="relative">

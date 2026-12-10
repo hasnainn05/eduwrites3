@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
+import { useAdminAccount } from "@/components/admin/AdminAccount";
 import { toast } from "react-toastify";
 import {
   ArrowLeft,
@@ -71,7 +72,11 @@ function Countdown({ deadline }: { deadline: string }) {
             key={label}
             className={cn(
               "rounded-lg py-2 text-center ring-1",
-              overdue ? "bg-red-50 ring-red-200" : urgent ? "bg-amber-50 ring-amber-200" : "bg-secondary/70 ring-border",
+              overdue
+                ? "bg-red-50 ring-red-200"
+                : urgent
+                  ? "bg-amber-50 ring-amber-200"
+                  : "bg-secondary/70 ring-border",
             )}
           >
             <p
@@ -97,9 +102,7 @@ function FileRow({ f, onRemove }: { f: FileRef; onRemove?: () => void }) {
       <FileText size={16} className="shrink-0 text-[#3d5afe]" />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium text-ink">{f.filename}</p>
-        {f.uploadedAt && (
-          <p className="text-xs text-muted-foreground">Uploaded {formatDue(f.uploadedAt)}</p>
-        )}
+        {f.uploadedAt && <p className="text-xs text-muted-foreground">Uploaded {formatDue(f.uploadedAt)}</p>}
       </div>
       <a
         href={f.url}
@@ -170,23 +173,72 @@ function Section({ title, children, action }: { title: string; children: React.R
 
 export default function AdminOrderDetail() {
   const { id } = useParams<{ id: string }>();
+  const router = useRouter();
+  const canDelete = useAdminAccount().account?.role === "super_admin";
   const [order, setOrder] = useState<AdminOrder | null>(null);
-  const [demo, setDemo] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);
   const [writer, setWriter] = useState("");
   const [writerList, setWriterList] = useState<Writer[]>([]);
-  const [canDelete, setCanDelete] = useState(false);
-  const router = useRouter();
 
   useEffect(() => {
-    loadWriters().then(({ data }) => setWriterList(data));
-    // Only a super admin may delete orders.
-    fetch("/api/admin/account", { credentials: "include" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((a) => setCanDelete(a?.role === "super_admin"))
-      .catch(() => {});
+    loadWriters().then(setWriterList);
   }, []);
+
+  useEffect(() => {
+    loadAdminOrder(id).then((data) => {
+      setOrder(data);
+      setWriter(data?.assignedWriter ?? "");
+      setLoading(false);
+    });
+  }, [id]);
+
+  /**
+   * Call an order API. On success the returned order replaces the one shown
+   * (when the response is an order) and `done` is shown as a toast.
+   */
+  const request = async (key: string, url: string, init: RequestInit, done: string) => {
+    setSaving(key);
+    try {
+      const res = await fetch(url, { credentials: "include", ...init });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.message || "Something went wrong");
+      if (data?._id) setOrder(data);
+      toast.success(done);
+      return true;
+    } catch (e: any) {
+      toast.error(e?.message || "Something went wrong");
+      return false;
+    } finally {
+      setSaving(null);
+    }
+  };
+
+  const json = (method: string, body: unknown): RequestInit => ({
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+
+  const save = (patch: Partial<AdminOrder>, key: string, message: string) =>
+    order && request(key, `/api/orders/${order._id}`, json("PATCH", patch), message);
+
+  const upload = (file: File | null) => {
+    if (!file || !order) return;
+    const fd = new FormData();
+    fd.append("file", file);
+    request(
+      "upload",
+      `/api/orders/${order._id}/deliverables`,
+      { method: "POST", body: fd },
+      "File delivered to the student",
+    );
+  };
+
+  const removeFile = (f: FileRef) => {
+    if (!order || !f._id || !window.confirm(`Remove “${f.filename}”? The student will no longer see it.`)) return;
+    request("upload", `/api/orders/${order._id}/deliverables?file=${f._id}`, { method: "DELETE" }, "File removed");
+  };
 
   const removeOrder = async () => {
     if (!order) return;
@@ -194,55 +246,32 @@ export default function AdminOrderDetail() {
       `Delete order ${orderNo(order._id)}?\n\nIt moves to "Deleted orders" and is removed for good, with all its files, after 3 days. You can restore it until then.`,
     );
     if (!ok) return;
-    setSaving("delete");
-    try {
-      const res = await fetch(`/api/orders/${order._id}`, { method: "DELETE", credentials: "include" });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data?.message || "Couldn't delete the order");
-      toast.success(`Order ${orderNo(order._id)} moved to Deleted orders`);
+    if (
+      await request(
+        "delete",
+        `/api/orders/${order._id}`,
+        { method: "DELETE" },
+        `Order ${orderNo(order._id)} moved to Deleted orders`,
+      )
+    ) {
       router.push("/admin/orders/deleted");
-    } catch (e: any) {
-      toast.error(e?.message || "Couldn't delete the order");
-      setSaving(null);
     }
   };
 
-  const restore = async () => {
-    if (!order) return;
-    setSaving("restore");
-    try {
-      const res = await fetch(`/api/orders/${order._id}`, {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "restore" }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data?.message || "Couldn't restore the order");
-      setOrder(data);
-      toast.success(`Order ${orderNo(order._id)} restored`);
-    } catch (e: any) {
-      toast.error(e?.message || "Couldn't restore the order");
-    } finally {
-      setSaving(null);
-    }
-  };
-
-
-  useEffect(() => {
-    loadAdminOrder(id).then(({ data, demo }) => {
-      setOrder(data);
-      setDemo(demo);
-      setWriter(data?.assignedWriter ?? "");
-      setLoading(false);
-    });
-  }, [id]);
+  const restore = () =>
+    order &&
+    request(
+      "restore",
+      `/api/orders/${order._id}`,
+      json("POST", { action: "restore" }),
+      `Order ${orderNo(order._id)} restored`,
+    );
 
   const details = useMemo(() => {
     if (!order) return [];
     const pages = order.wordCount ? Math.max(1, Math.round(order.wordCount / wordsFor(1))) : 0;
     return [
-      ["Service", order.service === "proofreading" ? "Editing & Proofreading" : "Writing"],
+      ["Service", order.orderType === "editing" ? "Editing & Proofreading" : "Writing"],
       ["Type of paper", order.paperType || "—"],
       ["Subject", order.subject || "—"],
       ["Academic level", levelLabel(order.academicLevel)],
@@ -254,87 +283,6 @@ export default function AdminOrderDetail() {
       ["Ordered", order.createdAt ? formatDue(order.createdAt) : "—"],
     ];
   }, [order]);
-
-  /** Save a change on the server (or locally in demo mode). */
-  const save = async (patch: Partial<AdminOrder>, key: string, message: string) => {
-    if (!order) return;
-    setSaving(key);
-    try {
-      if (!demo) {
-        const res = await fetch(`/api/orders/${order._id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          credentials: "include",
-          body: JSON.stringify(patch),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data?.message || "Couldn't save the change");
-        setOrder(data);
-      } else {
-        setOrder({ ...order, ...patch });
-      }
-      toast.success(demo ? `${message} (demo — not saved)` : message);
-    } catch (e: any) {
-      toast.error(e?.message || "Something went wrong");
-    } finally {
-      setSaving(null);
-    }
-  };
-
-  const upload = async (file: File | null) => {
-    if (!file || !order) return;
-    setSaving("upload");
-    try {
-      if (!demo) {
-        const fd = new FormData();
-        fd.append("file", file);
-        const res = await fetch(`/api/orders/${order._id}/deliverables`, {
-          method: "POST",
-          body: fd,
-          credentials: "include",
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data?.message || "Upload failed");
-        setOrder(data);
-      } else {
-        setOrder({
-          ...order,
-          deliverables: [
-            ...(order.deliverables ?? []),
-            { url: "#", filename: file.name, uploadedAt: new Date().toISOString() },
-          ],
-        });
-      }
-      toast.success(demo ? "File added (demo — not uploaded)" : "File delivered to the student");
-    } catch (e: any) {
-      toast.error(e?.message || "Upload failed");
-    } finally {
-      setSaving(null);
-    }
-  };
-
-  const removeFile = async (f: FileRef) => {
-    if (!order || !window.confirm(`Remove “${f.filename}”? The student will no longer see it.`)) return;
-    setSaving("upload");
-    try {
-      if (!demo && f._id) {
-        const res = await fetch(`/api/orders/${order._id}/deliverables?file=${f._id}`, {
-          method: "DELETE",
-          credentials: "include",
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data?.message || "Couldn't remove the file");
-        setOrder(data);
-      } else {
-        setOrder({ ...order, deliverables: (order.deliverables ?? []).filter((d) => d !== f) });
-      }
-      toast.success("File removed");
-    } catch (e: any) {
-      toast.error(e?.message || "Couldn't remove the file");
-    } finally {
-      setSaving(null);
-    }
-  };
 
   if (loading) {
     return (
@@ -366,13 +314,33 @@ export default function AdminOrderDetail() {
   const status = order.status;
   const actions: { to: OrderStatus; label: string; icon: typeof Play; style: string }[] = [];
   if (status === "pending")
-    actions.push({ to: "in-progress", label: "Start order", icon: Play, style: "bg-[#3d5afe] text-white hover:bg-[#3246e8]" });
+    actions.push({
+      to: "in-progress",
+      label: "Start order",
+      icon: Play,
+      style: "bg-[#3d5afe] text-white hover:bg-[#3246e8]",
+    });
   if (status === "in-progress")
-    actions.push({ to: "completed", label: "Mark completed", icon: CheckCircle2, style: "bg-emerald-600 text-white hover:bg-emerald-700" });
+    actions.push({
+      to: "completed",
+      label: "Mark completed",
+      icon: CheckCircle2,
+      style: "bg-emerald-600 text-white hover:bg-emerald-700",
+    });
   if (status === "completed" || status === "cancelled")
-    actions.push({ to: "in-progress", label: "Reopen", icon: RotateCcw, style: "border border-border bg-white text-ink hover:bg-secondary" });
+    actions.push({
+      to: "in-progress",
+      label: "Reopen",
+      icon: RotateCcw,
+      style: "border border-border bg-white text-ink hover:bg-secondary",
+    });
   if (isOpen(order))
-    actions.push({ to: "cancelled", label: "Cancel", icon: XCircle, style: "border border-red-200 bg-white text-red-600 hover:bg-red-50" });
+    actions.push({
+      to: "cancelled",
+      label: "Cancel",
+      icon: XCircle,
+      style: "border border-red-200 bg-white text-red-600 hover:bg-red-50",
+    });
 
   const instructions = instructionsOf(order);
 
@@ -392,7 +360,10 @@ export default function AdminOrderDetail() {
 
   return (
     <div className="space-y-5 p-4 sm:p-6">
-      <Link href="/admin/orders" className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-ink">
+      <Link
+        href="/admin/orders"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-ink"
+      >
         <ArrowLeft size={15} /> All orders
       </Link>
 
@@ -419,9 +390,7 @@ export default function AdminOrderDetail() {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">
-              {order.paperType || order.service}
-            </h1>
+            <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">{order.paperType || order.service || "Order"}</h1>
             <Badge tone={STATUS_META[status].tone}>{STATUS_META[status].label}</Badge>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -429,11 +398,7 @@ export default function AdminOrderDetail() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <CopyButton
-            text={copyText}
-            label="Copy order details"
-            className="px-4 py-2.5 text-sm"
-          />
+          <CopyButton text={copyText} label="Copy order details" className="px-4 py-2.5 text-sm" />
           {actions.map((a) => (
             <button
               key={a.to + a.label}
@@ -448,7 +413,7 @@ export default function AdminOrderDetail() {
               {a.label}
             </button>
           ))}
-          {canDelete && !demo && !order.deletedAt && (
+          {canDelete && !order.deletedAt && (
             <button
               disabled={saving !== null}
               onClick={removeOrder}
@@ -602,7 +567,10 @@ export default function AdminOrderDetail() {
 
           <Panel className="p-5">
             <div className="flex items-center justify-between">
-              <label htmlFor="assign-writer" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <label
+                htmlFor="assign-writer"
+                className="text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+              >
                 Assigned writer
               </label>
               <Link href="/admin/writers" className="text-xs font-semibold text-[#3d5afe] hover:underline">
@@ -631,7 +599,9 @@ export default function AdminOrderDetail() {
             </select>
             <button
               disabled={saving !== null || writer === (order.assignedWriter ?? "")}
-              onClick={() => save({ assignedWriter: writer }, "writer", writer ? `Assigned to ${writer}` : "Writer removed")}
+              onClick={() =>
+                save({ assignedWriter: writer }, "writer", writer ? `Assigned to ${writer}` : "Writer removed")
+              }
               className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#3d5afe] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#3246e8] disabled:opacity-50"
             >
               {saving === "writer" && <Loader2 size={15} className="animate-spin" />}

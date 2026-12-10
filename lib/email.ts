@@ -26,7 +26,14 @@ export async function send(to: string | string[], subject: string, html: string,
       html,
       text,
       attachments: html.includes(LOGO_URL)
-        ? [{ filename: "eduwrites-logo.png", content: EMAIL_LOGO_PNG_BASE64, content_id: LOGO_CID, content_type: "image/png" }]
+        ? [
+            {
+              filename: "eduwrites-logo.png",
+              content: EMAIL_LOGO_PNG_BASE64,
+              content_id: LOGO_CID,
+              content_type: "image/png",
+            },
+          ]
         : undefined,
     }),
   });

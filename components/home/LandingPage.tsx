@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, BadgeCheck, Check, ChevronRight, PenLine, Plus, ShieldCheck, Star } from "lucide-react";
-import { WhatsAppButton } from "@/components/WhatsAppIcon";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { whatsappUrl } from "@/lib/whatsapp";
 import PriceCalculator from "@/components/home/PriceCalculator";
 import ReviewsGrid from "@/components/home/ReviewsGrid";
 import type { OrderType } from "@/lib/orderPricing";
@@ -35,17 +36,9 @@ function SectionHeading({
 }) {
   return (
     <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-gold">
-        {eyebrow}
-      </p>
-      <h2 className="font-serif text-3xl font-medium leading-tight text-ink sm:text-4xl">
-        {title}
-      </h2>
-      {intro && (
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-          {intro}
-        </p>
-      )}
+      <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-gold">{eyebrow}</p>
+      <h2 className="font-serif text-3xl font-medium leading-tight text-ink sm:text-4xl">{title}</h2>
+      {intro && <p className="mt-4 text-base leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
   );
 }
@@ -90,9 +83,7 @@ export default function LandingPage({
 }) {
   // Reviews about this service first.
   const reviews = service
-    ? [...testimonials].sort(
-        (a, b) => Number(b.service === service.slug) - Number(a.service === service.slug),
-      )
+    ? [...testimonials].sort((a, b) => Number(b.service === service.slug) - Number(a.service === service.slug))
     : testimonials;
 
   return (
@@ -107,31 +98,31 @@ export default function LandingPage({
               <nav aria-label="Breadcrumb" className="mb-5">
                 <ol className="flex flex-wrap items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em]">
                   <li>
-                    <Link href="/" className="text-muted-foreground hover:text-ink">Home</Link>
+                    <Link href="/" className="text-muted-foreground hover:text-ink">
+                      Home
+                    </Link>
                   </li>
-                  <li aria-hidden><ChevronRight size={12} className="text-muted-foreground" /></li>
-                  <li className="text-gold" aria-current="page">{service.name}</li>
+                  <li aria-hidden>
+                    <ChevronRight size={12} className="text-muted-foreground" />
+                  </li>
+                  <li className="text-gold" aria-current="page">
+                    {service.name}
+                  </li>
                 </ol>
               </nav>
             ) : (
-              <p className="mb-5 text-xs font-bold uppercase tracking-[0.14em] text-gold">
-                {eyebrow}
-              </p>
+              <p className="mb-5 text-xs font-bold uppercase tracking-[0.14em] text-gold">{eyebrow}</p>
             )}
             <h1 className="font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
               {title}
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              {intro}
-            </p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
             <p className="mt-6 inline-flex max-w-xl items-center gap-3 rounded-xl border border-[#ff6d1b]/30 bg-[#ff6d1b]/[0.08] py-2.5 pl-2.5 pr-4">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#ff6d1b] text-white">
                 <ShieldCheck size={20} aria-hidden />
               </span>
               <span className="leading-tight">
-                <strong className="block text-base font-bold text-ink">
-                  100% Human-Written. Guaranteed.
-                </strong>
+                <strong className="block text-base font-bold text-ink">100% Human-Written. Guaranteed.</strong>
                 <span className="text-sm text-muted-foreground">
                   No AI-generated content — every paper is written by a real expert.
                 </span>
@@ -139,29 +130,25 @@ export default function LandingPage({
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
-                href={
-                  calculator
-                    ? `/order?type=${calculator.type}&paper=${calculator.paper}`
-                    : "/order"
-                }
+                href={calculator ? `/order?type=${calculator.type}&paper=${calculator.paper}` : "/order"}
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-ink px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-soft"
               >
                 Start your order <ArrowRight size={16} aria-hidden />
               </Link>
-              <WhatsAppButton
+              <a
+                href={whatsappUrl("Hi, I'm interested in EduWrites services")}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-md border border-ink px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
-                iconSize={16}
               >
-                Message us on WhatsApp
-              </WhatsAppButton>
+                <WhatsAppIcon size={16} /> Message us on WhatsApp
+              </a>
             </div>
             <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
               {stats.map((s) => (
                 <div key={s.label}>
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-serif text-2xl font-medium text-ink tabular-nums">
-                    {s.value}
-                  </dd>
+                  <dd className="font-serif text-2xl font-medium text-ink tabular-nums">{s.value}</dd>
                   <dd className="text-sm text-muted-foreground">{s.label}</dd>
                 </div>
               ))}
@@ -213,7 +200,11 @@ export default function LandingPage({
               <span className="inline-flex items-center gap-2 font-medium">
                 <PenLine size={16} className="text-gold" aria-hidden /> Editing &amp; proofreading
               </span>
-              <ArrowRight size={16} aria-hidden className="shrink-0 text-gold transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight
+                size={16}
+                aria-hidden
+                className="shrink-0 text-gold transition-transform group-hover:translate-x-0.5"
+              />
             </Link>
           </div>
         </div>
@@ -222,20 +213,13 @@ export default function LandingPage({
       {/* How it works */}
       <section id="how-it-works" className="py-16 sm:py-24">
         <div className={container}>
-          <SectionHeading
-            eyebrow="How it works"
-            title="From brief to finished paper in three steps"
-          />
+          <SectionHeading eyebrow="How it works" title="From brief to finished paper in three steps" />
           <ol className="mt-12 grid gap-8 md:grid-cols-3">
             {steps.map((step, i) => (
               <li key={step.title} className="border-t-2 border-ink pt-5">
-                <span className="font-serif text-4xl font-medium leading-none text-gold">
-                  {i + 1}
-                </span>
+                <span className="font-serif text-4xl font-medium leading-none text-gold">{i + 1}</span>
                 <h3 className="mt-3 text-lg font-semibold text-ink">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {step.description}
-                </p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
               </li>
             ))}
           </ol>
@@ -258,9 +242,7 @@ export default function LandingPage({
                 </span>
                 <div>
                   <h3 className="font-semibold text-ink">{g.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    {g.description}
-                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{g.description}</p>
                 </div>
               </div>
             ))}
@@ -299,7 +281,10 @@ export default function LandingPage({
               <h3 className="text-sm font-bold uppercase tracking-wide text-ink">Fields of study</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {fields.map((f) => (
-                  <li key={f} className="rounded-full border border-border bg-white px-3.5 py-1.5 text-sm text-foreground">
+                  <li
+                    key={f}
+                    className="rounded-full border border-border bg-white px-3.5 py-1.5 text-sm text-foreground"
+                  >
                     {f}
                   </li>
                 ))}
@@ -316,7 +301,10 @@ export default function LandingPage({
               <h3 className="text-sm font-bold uppercase tracking-wide text-ink">Languages</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {languages.map((l) => (
-                  <li key={l} className="rounded-full border border-border bg-white px-3.5 py-1.5 text-sm text-foreground">
+                  <li
+                    key={l}
+                    className="rounded-full border border-border bg-white px-3.5 py-1.5 text-sm text-foreground"
+                  >
                     {l}
                   </li>
                 ))}
@@ -328,20 +316,23 @@ export default function LandingPage({
 
       {/* Writers */}
       <section id="writers" className="relative overflow-hidden bg-ink py-16 text-white sm:py-24">
-        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-gold/10 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-48 -left-32 h-[26rem] w-[26rem] rounded-full bg-[#ff6d1b]/10 blur-3xl" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-gold/10 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-48 -left-32 h-[26rem] w-[26rem] rounded-full bg-[#ff6d1b]/10 blur-3xl"
+        />
 
         <div className={`${container} relative`}>
           <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-gold">Our top 10 writers</p>
-              <h2 className="font-serif text-3xl font-medium leading-tight sm:text-4xl">
-                Meet our top 10 writers
-              </h2>
+              <h2 className="font-serif text-3xl font-medium leading-tight sm:text-4xl">Meet our top 10 writers</h2>
               <p className="mt-4 text-lg leading-relaxed text-white/70">
-                Every one holds a PhD and works as an active researcher. Together they cover every
-                major field we write in — from computer science, engineering and business to
-                medicine, nursing, law and psychology.
+                Every one holds a PhD and works as an active researcher. Together they cover every major field we write
+                in — from computer science, engineering and business to medicine, nursing, law and psychology.
               </p>
             </div>
             <dl className="grid grid-cols-3 gap-5 sm:flex sm:gap-10">
@@ -388,9 +379,7 @@ export default function LandingPage({
                     </div>
                     <p className="mt-0.5 text-sm font-medium text-gold">{w.degree}</p>
                     <p className="mt-2.5 text-[15px] leading-relaxed text-white/75">{w.bio}</p>
-                    <p className="mt-3 text-xs uppercase tracking-wide text-white/40">
-                      {w.subjects.join("  ·  ")}
-                    </p>
+                    <p className="mt-3 text-xs uppercase tracking-wide text-white/40">{w.subjects.join("  ·  ")}</p>
                   </div>
                 </li>
               );
@@ -437,7 +426,11 @@ export default function LandingPage({
               <details key={faq.question} className="group px-6 py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
                   {faq.question}
-                  <Plus size={18} aria-hidden className="shrink-0 text-gold transition-transform group-open:rotate-45" />
+                  <Plus
+                    size={18}
+                    aria-hidden
+                    className="shrink-0 text-gold transition-transform group-open:rotate-45"
+                  />
                 </summary>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
               </details>
@@ -452,9 +445,7 @@ export default function LandingPage({
           className={`${container} flex flex-col items-start justify-between gap-8 py-14 sm:py-16 md:flex-row md:items-center`}
         >
           <div className="max-w-xl">
-            <h2 className="font-serif text-3xl font-medium leading-tight sm:text-4xl">
-              Ready when your deadline is.
-            </h2>
+            <h2 className="font-serif text-3xl font-medium leading-tight sm:text-4xl">Ready when your deadline is.</h2>
             <p className="mt-3 text-white/75">
               Tell us what you need and get matched with a writer in your field today.
             </p>

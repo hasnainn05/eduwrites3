@@ -4,19 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import axios from "axios";
 import { toast } from "react-toastify";
-import {
-  ChevronDown,
-  LayoutDashboard,
-  LogOut,
-  ChevronRight,
-  Menu,
-  User,
-  X,
-} from "lucide-react";
+import { ChevronDown, LogOut, ChevronRight, Menu, User, X } from "lucide-react";
 import { SERVICES } from "@/lib/services";
 import { useUserContext } from "@/context/useUserContext";
+import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
 const navLinks = [
   { label: "How it works", href: "/#how-it-works" },
@@ -38,19 +30,6 @@ export default function Header() {
       ? `/login?next=${encodeURIComponent(pathname)}`
       : "/login";
   const { user, setUser } = useUserContext();
-
-  useEffect(() => {
-    const fetchMe = async () => {
-      try {
-        const res = await axios("/api/auth/me");
-        setUser(res.data?.user);
-      } catch {
-        setUser(null);
-      }
-    };
-    fetchMe();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   // Close menus on navigation
   useEffect(() => {
@@ -85,7 +64,7 @@ export default function Header() {
       setUser(null);
       router.replace("/login");
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || err?.message);
+      toast.error(err?.message || "Couldn't log out. Please try again.");
     } finally {
       setLoading(false);
       setUserMenuOpen(false);
@@ -94,24 +73,14 @@ export default function Header() {
   };
 
   const isLoggedIn = Boolean(user?._id);
-  const isAdmin = user?.role === "admin" || user?.role === "super_admin";
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-white">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="EduWrites home">
-          <Image
-            src="/logo.webp"
-            alt=""
-            width={34}
-            height={34}
-            priority
-            className="h-[34px] w-[34px]"
-          />
-          <span className="font-serif text-xl font-semibold tracking-tight text-ink">
-            EduWrites
-          </span>
+          <Image src="/logo.webp" alt="" width={34} height={34} priority className="h-[34px] w-[34px]" />
+          <span className="font-serif text-xl font-semibold tracking-tight text-ink">EduWrites</span>
         </Link>
 
         {/* Desktop navigation */}
@@ -123,7 +92,11 @@ export default function Header() {
               aria-haspopup="true"
             >
               Services
-              <ChevronDown size={14} aria-hidden className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+              <ChevronDown
+                size={14}
+                aria-hidden
+                className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
+              />
             </button>
             <div className="invisible absolute left-0 top-full z-50 translate-y-1 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
               <div className="w-[480px] rounded-lg border border-border bg-white p-4 shadow-[0_18px_40px_-12px_rgba(19,37,74,0.25)]">
@@ -176,9 +149,7 @@ export default function Header() {
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white">
                   {(user?.name || "U").charAt(0).toUpperCase()}
                 </span>
-                <span className="hidden max-w-[120px] truncate xl:inline">
-                  {user?.name}
-                </span>
+                <span className="hidden max-w-[120px] truncate xl:inline">{user?.name}</span>
                 <ChevronDown size={14} aria-hidden />
               </button>
               {userMenuOpen && (
@@ -193,15 +164,6 @@ export default function Header() {
                   >
                     <User size={15} aria-hidden /> My profile
                   </Link>
-                  {isAdmin && (
-                    <Link
-                      href="/admin/dashboard"
-                      role="menuitem"
-                      className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground hover:bg-secondary"
-                    >
-                      <LayoutDashboard size={15} aria-hidden /> Admin dashboard
-                    </Link>
-                  )}
                   <button
                     type="button"
                     role="menuitem"
@@ -311,15 +273,6 @@ export default function Header() {
                   >
                     My profile
                   </Link>
-                  {isAdmin && (
-                    <Link
-                      href="/admin/dashboard"
-                      onClick={() => setMenuOpen(false)}
-                      className="rounded-md border border-border px-4 py-3 text-center text-sm font-semibold text-ink"
-                    >
-                      Admin dashboard
-                    </Link>
-                  )}
                   <button
                     type="button"
                     onClick={handleLogout}
@@ -340,7 +293,7 @@ export default function Header() {
             </div>
 
             <p className="mt-6 text-center text-sm text-muted-foreground">
-              info@eduwrites.com · WhatsApp +44 7490 324140
+              info@eduwrites.com · WhatsApp {WHATSAPP_DISPLAY}
             </p>
           </nav>
         </div>

@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   // The blog was removed; send old links and search results to the home page.
   async redirects() {
     return [
+      // Orders now live on the profile page.
+      { source: "/orders", destination: "/profile", permanent: true },
       { source: "/blog", destination: "/", permanent: true },
       { source: "/blog/:path*", destination: "/", permanent: true },
       // Proofreading pages were folded into the Editing tab of each service.

@@ -41,38 +41,81 @@ function WriterForm({
       degree: w.degree.trim(),
       email: w.email.trim(),
       whatsapp: w.whatsapp.trim(),
-      subjects: subjects.split(",").map((s) => s.trim()).filter(Boolean),
+      subjects: subjects
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean),
     });
   };
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <div>
         <label className={adminLabel}>Name</label>
-        <input value={w.name} onChange={(e) => setW({ ...w, name: e.target.value })} placeholder="e.g. Dr. Sarah K." className={adminInput} />
+        <input
+          value={w.name}
+          onChange={(e) => setW({ ...w, name: e.target.value })}
+          placeholder="e.g. Dr. Sarah K."
+          className={adminInput}
+        />
       </div>
       <div>
         <label className={adminLabel}>Qualification</label>
-        <input value={w.degree} onChange={(e) => setW({ ...w, degree: e.target.value })} placeholder="e.g. PhD, Psychology" className={adminInput} />
+        <input
+          value={w.degree}
+          onChange={(e) => setW({ ...w, degree: e.target.value })}
+          placeholder="e.g. PhD, Psychology"
+          className={adminInput}
+        />
       </div>
       <div className="sm:col-span-2">
-        <label className={adminLabel}>Subjects <span className="font-normal text-muted-foreground">(separate with commas)</span></label>
-        <input value={subjects} onChange={(e) => setSubjects(e.target.value)} placeholder="Psychology, Sociology, Social work" className={adminInput} />
+        <label className={adminLabel}>
+          Subjects <span className="font-normal text-muted-foreground">(separate with commas)</span>
+        </label>
+        <input
+          value={subjects}
+          onChange={(e) => setSubjects(e.target.value)}
+          placeholder="Psychology, Sociology, Social work"
+          className={adminInput}
+        />
       </div>
       <div>
-        <label className={adminLabel}>Email <span className="font-normal text-muted-foreground">(optional)</span></label>
-        <input type="email" value={w.email} onChange={(e) => setW({ ...w, email: e.target.value })} className={adminInput} />
+        <label className={adminLabel}>
+          Email <span className="font-normal text-muted-foreground">(optional)</span>
+        </label>
+        <input
+          type="email"
+          value={w.email}
+          onChange={(e) => setW({ ...w, email: e.target.value })}
+          className={adminInput}
+        />
       </div>
       <div>
-        <label className={adminLabel}>WhatsApp <span className="font-normal text-muted-foreground">(optional)</span></label>
-        <input value={w.whatsapp} onChange={(e) => setW({ ...w, whatsapp: e.target.value })} placeholder="+44 7700 900123" className={adminInput} />
+        <label className={adminLabel}>
+          WhatsApp <span className="font-normal text-muted-foreground">(optional)</span>
+        </label>
+        <input
+          value={w.whatsapp}
+          onChange={(e) => setW({ ...w, whatsapp: e.target.value })}
+          placeholder="+44 7700 900123"
+          className={adminInput}
+        />
       </div>
       <label className="flex items-center gap-2 text-sm text-ink sm:col-span-2">
-        <input type="checkbox" checked={w.active} onChange={(e) => setW({ ...w, active: e.target.checked })} className="h-4 w-4 accent-slate-900" />
+        <input
+          type="checkbox"
+          checked={w.active}
+          onChange={(e) => setW({ ...w, active: e.target.checked })}
+          className="h-4 w-4 accent-slate-900"
+        />
         Available for new orders
       </label>
       <div className="flex justify-end gap-2 sm:col-span-2">
         {onCancel && (
-          <button type="button" onClick={onCancel} className="rounded-md border border-border px-4 py-2.5 text-sm font-semibold text-ink hover:bg-secondary">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="rounded-md border border-border px-4 py-2.5 text-sm font-semibold text-ink hover:bg-secondary"
+          >
             Cancel
           </button>
         )}
@@ -87,7 +130,6 @@ function WriterForm({
 export default function WritersManager() {
   const [writers, setWriters] = useState<Writer[]>([]);
   const [orders, setOrders] = useState<AdminOrder[]>([]);
-  const [demo, setDemo] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
@@ -95,9 +137,8 @@ export default function WritersManager() {
 
   useEffect(() => {
     Promise.all([loadWriters(), loadAdminOrders()]).then(([w, o]) => {
-      setWriters(w.data);
-      setDemo(w.demo);
-      setOrders(o.data);
+      setWriters(w);
+      setOrders(o);
       setLoading(false);
     });
   }, []);
@@ -105,16 +146,17 @@ export default function WritersManager() {
   /** Open orders (pending + active) per writer name. */
   const workload = useMemo(() => {
     const map = new Map<string, number>();
-    for (const o of orders) if (o.assignedWriter && isOpen(o)) map.set(o.assignedWriter, (map.get(o.assignedWriter) ?? 0) + 1);
+    for (const o of orders)
+      if (o.assignedWriter && isOpen(o)) map.set(o.assignedWriter, (map.get(o.assignedWriter) ?? 0) + 1);
     return map;
   }, [orders]);
 
-  const note = (msg: string) => toast.success(demo ? `${msg} (demo — saved in this browser only)` : msg);
+  const note = (msg: string) => toast.success(msg);
 
   const add = async (input: WriterInput) => {
     setBusy("add");
     try {
-      const w = await createWriter(input, demo);
+      const w = await createWriter(input);
       setWriters((list) => [...list, w]);
       setAdding(false);
       note(`${w.name} added`);
@@ -128,7 +170,7 @@ export default function WritersManager() {
   const save = async (id: string, input: WriterInput) => {
     setBusy(id);
     try {
-      const w = await updateWriter(id, input, demo);
+      const w = await updateWriter(id, input);
       setWriters((list) => list.map((x) => (x._id === id ? w : x)));
       setEditing(null);
       note(`${w.name} updated`);
@@ -143,7 +185,7 @@ export default function WritersManager() {
     if (!confirm(`Remove ${w.name}? Orders already assigned keep their name.`)) return;
     setBusy(w._id);
     try {
-      await deleteWriter(w._id, demo);
+      await deleteWriter(w._id);
       setWriters((list) => list.filter((x) => x._id !== w._id));
       note(`${w.name} removed`);
     } catch (e: any) {
@@ -169,7 +211,13 @@ export default function WritersManager() {
           {writers.length} total
         </p>
         {!adding && (
-          <button onClick={() => { setAdding(true); setEditing(null); }} className={btn}>
+          <button
+            onClick={() => {
+              setAdding(true);
+              setEditing(null);
+            }}
+            className={btn}
+          >
             <Plus size={15} /> Add writer
           </button>
         )}
@@ -179,7 +227,11 @@ export default function WritersManager() {
         <div className="mt-4 rounded-lg border border-border bg-slate-50 p-4">
           <div className="mb-3 flex items-center justify-between">
             <p className="font-semibold text-ink">New writer</p>
-            <button onClick={() => setAdding(false)} aria-label="Close" className="rounded p-1 text-muted-foreground hover:bg-white hover:text-ink">
+            <button
+              onClick={() => setAdding(false)}
+              aria-label="Close"
+              className="rounded p-1 text-muted-foreground hover:bg-white hover:text-ink"
+            >
               <X size={16} />
             </button>
           </div>
@@ -190,7 +242,9 @@ export default function WritersManager() {
       {writers.length === 0 ? (
         <div className="mt-4 rounded-lg border border-dashed border-border p-10 text-center">
           <UserRound size={28} className="mx-auto text-muted-foreground/50" />
-          <p className="mt-2 text-sm text-muted-foreground">No writers yet. Add your first writer to start assigning orders.</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            No writers yet. Add your first writer to start assigning orders.
+          </p>
         </div>
       ) : (
         <ul className="mt-4 divide-y divide-border rounded-lg border border-border">
@@ -198,14 +252,26 @@ export default function WritersManager() {
             <li key={w._id} className="px-4 py-3.5">
               {editing === w._id ? (
                 <WriterForm
-                  initial={{ name: w.name, degree: w.degree, subjects: w.subjects, email: w.email, whatsapp: w.whatsapp, active: w.active }}
+                  initial={{
+                    name: w.name,
+                    degree: w.degree,
+                    subjects: w.subjects,
+                    email: w.email,
+                    whatsapp: w.whatsapp,
+                    active: w.active,
+                  }}
                   busy={busy === w._id}
                   onCancel={() => setEditing(null)}
                   onSave={(input) => save(w._id, input)}
                 />
               ) : (
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-semibold", w.active ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500")}>
+                  <span
+                    className={cn(
+                      "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
+                      w.active ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500",
+                    )}
+                  >
                     {getAvatar(w.name.replace(/^Dr\.\s*/, ""))}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -223,7 +289,10 @@ export default function WritersManager() {
                   </span>
                   <div className="flex gap-1.5">
                     <button
-                      onClick={() => { setEditing(w._id); setAdding(false); }}
+                      onClick={() => {
+                        setEditing(w._id);
+                        setAdding(false);
+                      }}
                       disabled={busy !== null}
                       className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-secondary disabled:opacity-50"
                     >

@@ -46,9 +46,7 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
 ];
 
 /** Pinned to the bottom of the sidebar. */
-export const ADMIN_NAV_FOOTER: AdminNavItem[] = [
-  { label: "Settings", href: "/admin/settings", icon: Settings },
-];
+export const ADMIN_NAV_FOOTER: AdminNavItem[] = [{ label: "Settings", href: "/admin/settings", icon: Settings }];
 
 export const ADMIN_NAV: AdminNavItem[] = [...ADMIN_NAV_SECTIONS.flatMap((s) => s.items), ...ADMIN_NAV_FOOTER];
 
@@ -57,7 +55,9 @@ export function isNavActive(item: AdminNavItem, pathname: string, status: string
   if (item.status !== undefined) {
     if (pathname !== "/admin/orders") {
       // On an order's detail page, highlight "All orders".
-      return item.status === "" && pathname.startsWith("/admin/orders/") && !pathname.startsWith("/admin/orders/deleted");
+      return (
+        item.status === "" && pathname.startsWith("/admin/orders/") && !pathname.startsWith("/admin/orders/deleted")
+      );
     }
     const s = status === "in-progress" ? "active" : status;
     const current = s && ["active", "pending", "completed", "cancelled"].includes(s) ? s : "";

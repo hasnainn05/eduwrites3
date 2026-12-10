@@ -12,7 +12,8 @@ export const DELETE = handle(async (_req: NextRequest, { params }: { params: Pro
   const { id } = await params;
   const admin = await requireAdmin();
   if (!admin) return forbidden();
-  if (id === admin.id) return NextResponse.json({ message: "You can't remove your own admin access." }, { status: 400 });
+  if (id === admin.id)
+    return NextResponse.json({ message: "You can't remove your own admin access." }, { status: 400 });
 
   const target = await findUserById(id);
   if (!target || (target.role !== "admin" && target.role !== "super_admin")) {

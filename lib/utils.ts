@@ -1,43 +1,24 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
+/** Join class names, letting later Tailwind classes override earlier ones. */
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/** "Dec 09, 2026" */
 export function formatDate(date: string) {
-  const formatedDate = new Date(date)?.toLocaleString('en-US', {
-    month: 'short',
-    day: '2-digit',
-    year: 'numeric',
-  })
-  return formatedDate;
+  return new Date(date).toLocaleString("en-US", { month: "short", day: "2-digit", year: "numeric" });
 }
 
+/** Initials for an avatar: "Sarah Khan" → "SK" (at most two letters). */
 export function getAvatar(name: string) {
-  const nameArray = name.split(" ");
-  let avatar = "";
-  nameArray.map(item => {
-    avatar = avatar + item[0];
-  })
-  return avatar.toUpperCase();
-}
-
-export const serviceTypes = [
-  { value: "essay", label: "Essay Writing" },
-  { value: "assignment", label: "Assignment Writing" },
-  { value: "research", label: "Research Paper Writing" },
-  { value: "thesis", label: "Thesis Writing" },
-  { value: "dissertation", label: "Dissertation Writing" },
-  { value: "proofreading", label: "Proofreading and Editing of Document" },
-];
-
-export function getServiceType(name: string){
-  if(name === "essay") return "Essay Writing";
-  if(name === "assignment") return "Assignment Writing";
-  if(name === "research") return "Research Paper Writing";
-  if(name === "thesis") return "Thesis Writing";
-  if(name === "dissertation") return "Dissertation Writing";
-  if(name === "proofreading") return "Proofreading and Editing of Document";
-
+  return name
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
 }

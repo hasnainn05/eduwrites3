@@ -85,8 +85,8 @@ export default function VerifyEmailForm({
       <div className="flex items-start gap-3 rounded-md border border-border bg-secondary/60 px-4 py-3 text-sm text-ink">
         <MailCheck size={18} className="mt-0.5 shrink-0 text-gold" aria-hidden />
         <p>
-          We sent a 6-digit code to <span className="font-semibold break-all">{email}</span>. Enter it below to
-          verify your email. Check your spam folder if you can&apos;t see it.
+          We sent a 6-digit code to <span className="font-semibold break-all">{email}</span>. Enter it below to verify
+          your email. Check your spam folder if you can&apos;t see it.
         </p>
       </div>
 
@@ -96,7 +96,10 @@ export default function VerifyEmailForm({
         </p>
       )}
       {notice && !error && (
-        <p role="status" className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <p
+          role="status"
+          className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+        >
           {notice}
         </p>
       )}

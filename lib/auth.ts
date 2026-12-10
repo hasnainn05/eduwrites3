@@ -5,9 +5,9 @@ import { findUserById, publicUser, type UserRow } from "@/lib/users";
 import { NoDatabaseError } from "@/lib/db";
 
 /** Student session. */
-export const SESSION_COOKIE = "token";
+const SESSION_COOKIE = "token";
 /** Admin session, kept separate so an admin login doesn't sign in the student site. */
-export const ADMIN_COOKIE = "admin_token";
+const ADMIN_COOKIE = "admin_token";
 
 export type Scope = "user" | "admin";
 const cookieFor = (scope: Scope) => (scope === "admin" ? ADMIN_COOKIE : SESSION_COOKIE);
@@ -61,7 +61,7 @@ export async function getUserFromToken(scope: Scope = "user"): Promise<AuthUser 
   };
 }
 
-export function isAdminRole(role?: string): boolean {
+function isAdminRole(role?: string): boolean {
   return role === "admin" || role === "super_admin";
 }
 

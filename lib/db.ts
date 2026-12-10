@@ -122,6 +122,8 @@ const MIGRATIONS: string[][] = [
     `ALTER TABLE orders ADD COLUMN client_ref TEXT`,
     `CREATE UNIQUE INDEX IF NOT EXISTS orders_client_ref ON orders(user_id, client_ref) WHERE client_ref IS NOT NULL`,
   ],
+  // 4 — Writing vs Editing & Proofreading, as its own field
+  [`ALTER TABLE orders ADD COLUMN order_type TEXT NOT NULL DEFAULT 'writing'`],
 ];
 
 let ready: Promise<void> | null = null;
@@ -134,7 +136,9 @@ async function migrate(db: D1Database) {
     await db.batch([
       ...MIGRATIONS[v].map((sql) => db.prepare(sql)),
       db
-        .prepare(`INSERT INTO meta (key, value) VALUES ('schema_version', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`)
+        .prepare(
+          `INSERT INTO meta (key, value) VALUES ('schema_version', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+        )
         .bind(String(v + 1)),
     ]);
   }

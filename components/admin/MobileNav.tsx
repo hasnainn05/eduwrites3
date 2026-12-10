@@ -3,11 +3,20 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { ADMIN_NAV, isNavActive } from "@/client/components/admin/nav";
+import { ADMIN_NAV, isNavActive } from "@/components/admin/nav";
 
 // Bottom bar on phones: Dashboard + the main order views. Cancelled orders
 // and Settings are in the ⋮ menu.
-const items = ADMIN_NAV.filter((i) => !["/admin/settings", "/admin/orders?status=cancelled", "/admin/pricing", "/admin/writers", "/admin/orders/deleted"].includes(i.href));
+const items = ADMIN_NAV.filter(
+  (i) =>
+    ![
+      "/admin/settings",
+      "/admin/orders?status=cancelled",
+      "/admin/pricing",
+      "/admin/writers",
+      "/admin/orders/deleted",
+    ].includes(i.href),
+);
 const SHORT: Record<string, string> = {
   "Active orders": "Active",
   "Pending orders": "Pending",

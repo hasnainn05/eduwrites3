@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -38,15 +37,6 @@
     --ring: 220 59% 18%;
 
     --radius: 0.5rem;
-
-    --sidebar-background: 220 59% 12%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 220 59% 18%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 40 65% 48%;
-    --sidebar-accent-foreground: 220 59% 18%;
-    --sidebar-border: 220 30% 24%;
-    --sidebar-ring: 220 59% 18%;
   }
 
   html {
@@ -57,7 +47,9 @@
     @apply bg-background text-foreground antialiased;
   }
 
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     text-wrap: balance;
   }
 
@@ -72,10 +64,6 @@
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground;
-  }
-
   :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -86,357 +74,6 @@
     overflow-x: auto;
     white-space: pre;
   }
-}
-
-/* Glass-Morphism Effect */
-@layer components {
-  .glass {
-    @apply bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl;
-  }
-
-  .glass-dark {
-    @apply bg-black/40 backdrop-blur-md border border-white/20 rounded-2xl;
-  }
-
-  .gradient-primary {
-    @apply bg-gradient-to-r from-purple-500 via-violet-500 to-cyan-500;
-  }
-
-  .gradient-secondary {
-    @apply bg-gradient-to-br from-cyan-400 to-purple-500;
-  }
-
-  .shadow-3d {
-    @apply shadow-2xl;
-    box-shadow:
-      0 20px 40px rgba(260, 100, 60, 0.2),
-      0 0 40px rgba(180, 100, 50, 0.1);
-  }
-
-  .shadow-glow {
-    @apply shadow-lg;
-    box-shadow: 0 0 30px rgba(260, 100, 60, 0.15);
-  }
-
-  /* Professional Card Styling for Light Theme */
-  .card-premium {
-    @apply rounded-2xl border border-border shadow-sm hover:shadow-md transition-all duration-300;
-    background-color: hsl(var(--card));
-  }
-
-  .card-elevated {
-    @apply rounded-2xl border border-border shadow-md hover:shadow-lg transition-all duration-300;
-    background-color: hsl(var(--card));
-  }
-
-  .group-hover-lift:hover {
-    @apply translate-y-[-8px] transition-all duration-300;
-  }
-
-  /* Card Background Utility */
-  .card-bg {
-    background-color: hsl(var(--card));
-  }
-
-  .blur-gradient {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(60px);
-    opacity: 0.3;
-  }
-
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Animations */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-@keyframes glow {
-  0%,
-  100% {
-    box-shadow: 0 0 20px rgba(260, 100, 60, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(260, 100, 60, 0.5);
-  }
-}
-
-@keyframes blob {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
-  }
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
-  }
-}
-
-@keyframes cardFloat {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-@keyframes pulse-bounce {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-}
-
-@keyframes bounce-animation {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px) rotateX(15deg) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) rotateX(0) scale(1);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideInFromLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInFromRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes popUp {
-  from {
-    transform: scale(1) translateY(0);
-  }
-  to {
-    transform: scale(1.05) translateY(-8px);
-  }
-}
-
-@layer utilities {
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  .animate-glow {
-    animation: glow 2s ease-in-out infinite;
-  }
-
-  .animate-blob {
-    animation: blob 7s infinite;
-  }
-
-  .animate-pulse-bounce {
-    animation: pulse-bounce 2s ease-in-out infinite;
-  }
-
-  .animate-bounce-animation {
-    animation: bounce-animation 2.5s ease-in-out infinite;
-  }
-
-  .animation-delay-2000 {
-    animation-delay: 2s;
-  }
-
-  .animation-delay-4000 {
-    animation-delay: 4s;
-  }
-
-  /* Removed global button animations from content boxes */
-  /* Use .animate-button-pulse class if needed on specific buttons */
-  .animate-button-pulse {
-    animation: pulse-bounce 2s ease-in-out infinite;
-  }
-
-  .animate-button-pulse:hover {
-    animation: bounce-animation 2.5s ease-in-out infinite;
-  }
-
-  /* Scroll Animation Utilities */
-  .scroll-animate {
-    opacity: 0;
-  }
-
-  .scroll-animate.animate-in {
-    animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  }
-
-  .scroll-animate-left {
-    opacity: 0;
-  }
-
-  .scroll-animate-left.animate-in {
-    animation: slideInFromLeft 0.6s ease-out forwards;
-  }
-
-  .scroll-animate-right {
-    opacity: 0;
-  }
-
-  .scroll-animate-right.animate-in {
-    animation: slideInFromRight 0.6s ease-out forwards;
-  }
-
-  .scroll-animate-fade {
-    opacity: 0;
-  }
-
-  .scroll-animate-fade.animate-in {
-    animation: fadeIn 0.6s ease-out forwards;
-  }
-
-  .scroll-delay-100 {
-    animation-delay: 0.1s;
-  }
-
-  .scroll-delay-200 {
-    animation-delay: 0.2s;
-  }
-
-  .scroll-delay-300 {
-    animation-delay: 0.3s;
-  }
-
-  .scroll-delay-400 {
-    animation-delay: 0.4s;
-  }
-
-  .scroll-delay-500 {
-    animation-delay: 0.5s;
-  }
-
-  /* 3D Hover Animation for Cards */
-  .hover-pop {
-    transition: all 0.45s cubic-bezier(0.23, 1, 0.32, 1);
-    transform-style: preserve-3d;
-  }
-
-  .hover-pop:hover {
-    transform: translateY(-16px) rotateX(10deg) rotateY(-6deg) rotateZ(2deg)
-      scale(1.05);
-    box-shadow:
-      0 40px 80px rgba(0, 0, 0, 0.3),
-      0 0 50px rgba(168, 85, 247, 0.2),
-      0 0 30px rgba(0, 217, 255, 0.1),
-      inset -2px -2px 0 rgba(255, 255, 255, 0.15);
-  }
-
-  /* Text Hover Effects - 2D Version */
-  .heading-3d {
-    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .heading-3d:hover {
-    transform: scale(1.02) translateY(-4px);
-    text-shadow:
-      -5px -5px 15px rgba(0, 100, 120, 0.5),
-      5px 5px 15px rgba(168, 85, 247, 0.3);
-  }
-
-  .heading-3d-light {
-    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .heading-3d-light:hover {
-    transform: scale(1.02) translateY(-4px);
-    filter: drop-shadow(-3px -3px 8px rgba(0, 100, 120, 0.4))
-      drop-shadow(3px 3px 8px rgba(168, 85, 247, 0.2));
-  }
-
-  /* Service Card Hover Effects - 2D Version */
-  .service-card-3d {
-    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-    position: relative;
-  }
-
-  .service-card-3d:hover {
-    box-shadow:
-      0 25px 50px rgba(0, 217, 255, 0.25),
-      0 15px 30px rgba(168, 85, 247, 0.2),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  }
-
-  .service-card-3d::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      135deg,
-      rgba(0, 217, 255, 0.1) 0%,
-      rgba(168, 85, 247, 0.12) 50%,
-      rgba(0, 217, 255, 0.05) 100%
-    );
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    pointer-events: none;
-    border-radius: inherit;
-  }
-
-  .service-card-3d:hover::before {
-    opacity: 1;
-  }
-}
-
-/* Hide global footer on profile page */
-main:has(.profile-layout) ~ footer {
-  display: none;
 }
 
 /* Chevron dropdown icon for <select> fields */
@@ -455,57 +92,126 @@ main:has(.profile-layout) ~ footer {
 /* Motion: subtle, quick, and switched off for "reduce motion" users.  */
 /* ------------------------------------------------------------------ */
 @keyframes ew-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @keyframes ew-fade-up {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes ew-pop {
-  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes ew-modal {
-  from { opacity: 0; transform: translateY(16px) scale(0.97); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes ew-slide-down {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Each page fades in when you navigate to it. */
-  .ew-page { animation: ew-fade-in 0.35s ease-out both; }
+  .ew-page {
+    animation: ew-fade-in 0.35s ease-out both;
+  }
 
   /* Sections below the fold rise in as you scroll to them (see ScrollReveal). */
   .ew-reveal {
     opacity: 0;
     transform: translateY(24px);
-    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .ew-reveal.ew-revealed { opacity: 1; transform: none; }
+  .ew-reveal.ew-revealed {
+    opacity: 1;
+    transform: none;
+  }
 
   /* Cards in a grid appear one after another. */
-  .ew-stagger > * { animation: ew-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .ew-stagger > *:nth-child(2) { animation-delay: 0.05s; }
-  .ew-stagger > *:nth-child(3) { animation-delay: 0.1s; }
-  .ew-stagger > *:nth-child(4) { animation-delay: 0.15s; }
-  .ew-stagger > *:nth-child(5) { animation-delay: 0.2s; }
-  .ew-stagger > *:nth-child(6) { animation-delay: 0.25s; }
-  .ew-stagger > *:nth-child(n + 7) { animation-delay: 0.3s; }
+  .ew-stagger > * {
+    animation: ew-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .ew-stagger > *:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  .ew-stagger > *:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  .ew-stagger > *:nth-child(4) {
+    animation-delay: 0.15s;
+  }
+  .ew-stagger > *:nth-child(5) {
+    animation-delay: 0.2s;
+  }
+  .ew-stagger > *:nth-child(6) {
+    animation-delay: 0.25s;
+  }
+  .ew-stagger > *:nth-child(n + 7) {
+    animation-delay: 0.3s;
+  }
 
-  .ew-fade-up { animation: ew-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .ew-pop { animation: ew-pop 0.16s ease-out both; transform-origin: top right; }
-  .ew-modal { animation: ew-modal 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .ew-backdrop { animation: ew-fade-in 0.2s ease-out both; }
-  .ew-slide-down { animation: ew-slide-down 0.22s ease-out both; }
+  .ew-fade-up {
+    animation: ew-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .ew-pop {
+    animation: ew-pop 0.16s ease-out both;
+    transform-origin: top right;
+  }
+  .ew-modal {
+    animation: ew-modal 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .ew-backdrop {
+    animation: ew-fade-in 0.2s ease-out both;
+  }
+  .ew-slide-down {
+    animation: ew-slide-down 0.22s ease-out both;
+  }
 
   /* Cards lift slightly on hover. */
-  .ew-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-  .ew-lift:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -14px rgba(19, 37, 74, 0.28); }
+  .ew-lift {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .ew-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -14px rgba(19, 37, 74, 0.28);
+  }
 
   /* Buttons press in a little when clicked (not ones positioned with translate). */
-  button:not(:disabled):not([class*="translate"]):active { transform: scale(0.98); }
+  button:not(:disabled):not([class*="translate"]):active {
+    transform: scale(0.98);
+  }
 }

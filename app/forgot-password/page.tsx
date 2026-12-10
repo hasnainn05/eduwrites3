@@ -53,9 +53,9 @@ export default function ForgotPassword() {
           <div className="flex items-start gap-3 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-4 text-sm text-emerald-900">
             <MailCheck size={18} className="mt-0.5 shrink-0" aria-hidden />
             <p>
-              If an account exists for <span className="font-semibold break-all">{sentTo}</span>, we&apos;ve emailed
-              it a link to reset the password. The link works for 60 minutes. Check your spam folder if you can&apos;t
-              see it.
+              If an account exists for <span className="font-semibold break-all">{sentTo}</span>, we&apos;ve emailed it
+              a link to reset the password. The link works for 60 minutes. Check your spam folder if you can&apos;t see
+              it.
             </p>
           </div>
           <button

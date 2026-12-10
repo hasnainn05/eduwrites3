@@ -20,7 +20,5 @@ export default function UserContextProvider({ children }: { children: ReactNode 
     };
   }, []);
 
-  return (
-    <UserContext.Provider value={{ user, setUser, isLoading: loading }}>{children}</UserContext.Provider>
-  );
+  return <UserContext.Provider value={{ user, setUser, isLoading: loading }}>{children}</UserContext.Provider>;
 }

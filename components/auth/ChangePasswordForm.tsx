@@ -8,7 +8,13 @@ import { toast } from "react-toastify";
  * Change (or, for Google-only accounts, set) the password. Other devices are
  * signed out; this one stays signed in.
  */
-export default function ChangePasswordForm({ hasPassword = true, onDone }: { hasPassword?: boolean; onDone?: () => void }) {
+export default function ChangePasswordForm({
+  hasPassword = true,
+  onDone,
+}: {
+  hasPassword?: boolean;
+  onDone?: () => void;
+}) {
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");

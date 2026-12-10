@@ -4,23 +4,10 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { Eye, EyeOff, KeyRound, Loader2, ShieldCheck, Trash2, UserPlus, UserRound } from "lucide-react";
 import { Badge, Panel, adminInput, adminLabel } from "@/components/admin/ui";
-import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
 import { cn, getAvatar } from "@/lib/utils";
 
 type Account = { _id: string; name: string; email: string; role: string; hasPassword: boolean };
 type AdminRow = { _id: string; name: string; email: string; role: string; createdAt?: string };
-
-const DEMO_ACCOUNT: Account = {
-  _id: "demo-admin",
-  name: "Demo Admin",
-  email: "admin@eduwrites.com",
-  role: "super_admin",
-  hasPassword: true,
-};
-const DEMO_ADMINS: AdminRow[] = [
-  { _id: "demo-admin", name: "Demo Admin", email: "admin@eduwrites.com", role: "super_admin", createdAt: "2026-01-10T09:00:00Z" },
-  { _id: "demo-admin-2", name: "Support Team", email: "support@eduwrites.com", role: "admin", createdAt: "2026-06-02T12:00:00Z" },
-];
 
 type Tab = "account" | "admins";
 const TABS: { id: Tab; label: string }[] = [
@@ -30,20 +17,12 @@ const TABS: { id: Tab; label: string }[] = [
 
 const roleLabel = (r: string) => (r === "super_admin" ? "Super admin" : "Admin");
 
-/** Call an admin API; in demo mode a rejected call is simulated instead. */
-async function call(url: string, init: RequestInit): Promise<{ ok: boolean; demo: boolean; data: any }> {
-  try {
-    const res = await fetch(url, { ...init, credentials: "include", headers: { "Content-Type": "application/json" } });
-    const data = await res.json().catch(() => ({}));
-    if ((res.status === 401 || res.status === 403 || res.status >= 500) && DEMO_BYPASS_AUTH) {
-      return { ok: true, demo: true, data };
-    }
-    if (!res.ok) throw new Error(data?.message || "Something went wrong");
-    return { ok: true, demo: false, data };
-  } catch (e) {
-    if (DEMO_BYPASS_AUTH) return { ok: true, demo: true, data: {} };
-    throw e;
-  }
+/** Call an admin API; throws with the server's message on failure. */
+async function call(url: string, init: RequestInit): Promise<any> {
+  const res = await fetch(url, { ...init, credentials: "include", headers: { "Content-Type": "application/json" } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data?.message || "Something went wrong");
+  return data;
 }
 
 function Card({
@@ -149,26 +128,18 @@ export default function AdminSettings() {
           return;
         }
       } catch {
-        /* fall through */
-      }
-      if (DEMO_BYPASS_AUTH) {
-        setAccount(DEMO_ACCOUNT);
-        setName(DEMO_ACCOUNT.name);
-        setAdmins(DEMO_ADMINS);
-        setMeId(DEMO_ACCOUNT._id);
+        toast.error("Couldn't load your settings. Please refresh the page.");
       }
     })().finally(() => setLoading(false));
   }, []);
 
-  const done = (demo: boolean, msg: string) => toast.success(demo ? `${msg} (demo — not saved)` : msg);
-
   const saveName = async () => {
     setBusy("name");
     try {
-      const r = await call("/api/admin/account", { method: "PATCH", body: JSON.stringify({ name }) });
+      await call("/api/admin/account", { method: "PATCH", body: JSON.stringify({ name }) });
       setAccount((a) => (a ? { ...a, name } : a));
       setAdmins((list) => list.map((x) => (x._id === meId ? { ...x, name } : x)));
-      done(r.demo, "Name updated");
+      toast.success("Name updated");
     } catch (e: any) {
       toast.error(e.message);
     } finally {
@@ -182,13 +153,13 @@ export default function AdminSettings() {
     if (account?.hasPassword && !pw.current) return toast.error("Enter your current password.");
     setBusy("pw");
     try {
-      const r = await call("/api/auth/password", {
+      await call("/api/auth/password", {
         method: "POST",
         body: JSON.stringify({ currentPassword: pw.current, newPassword: pw.next, scope: "admin" }),
       });
       setPw({ current: "", next: "", confirm: "" });
       setAccount((a) => (a ? { ...a, hasPassword: true } : a));
-      done(r.demo, "Password changed");
+      toast.success("Password changed");
     } catch (e: any) {
       toast.error(e.message);
     } finally {
@@ -205,19 +176,13 @@ export default function AdminSettings() {
     }
     setBusy("add");
     try {
-      const r = await call("/api/admin/admins", { method: "POST", body: JSON.stringify(newAdmin) });
-      const row: AdminRow = r.demo
-        ? {
-            _id: `demo-${Date.now()}`,
-            name: newAdmin.name.trim(),
-            email: newAdmin.email.trim().toLowerCase(),
-            role: "admin",
-            createdAt: new Date().toISOString(),
-          }
-        : r.data.admin;
+      const data = await call("/api/admin/admins", { method: "POST", body: JSON.stringify(newAdmin) });
+      const row: AdminRow = data.admin;
       setAdmins((list) => [...list, row]);
       setNewAdmin({ name: "", email: "", password: "" });
-      done(r.demo, r.data?.promoted ? `${row.name} already had an account and is now an admin` : `${row.name} added as an admin`);
+      toast.success(
+        data.promoted ? `${row.name} already had an account and is now an admin` : `${row.name} added as an admin`,
+      );
     } catch (e: any) {
       toast.error(e.message);
     } finally {
@@ -226,12 +191,15 @@ export default function AdminSettings() {
   };
 
   const removeAdmin = async (row: AdminRow) => {
-    if (!confirm(`Remove admin access for ${row.name}? Their account stays, but they can no longer open the admin panel.`)) return;
+    if (
+      !confirm(`Remove admin access for ${row.name}? Their account stays, but they can no longer open the admin panel.`)
+    )
+      return;
     setBusy(row._id);
     try {
-      const r = await call(`/api/admin/admins/${row._id}`, { method: "DELETE" });
+      await call(`/api/admin/admins/${row._id}`, { method: "DELETE" });
       setAdmins((list) => list.filter((x) => x._id !== row._id));
-      done(r.demo, `${row.name} is no longer an admin`);
+      toast.success(`${row.name} is no longer an admin`);
     } catch (e: any) {
       toast.error(e.message);
     } finally {
@@ -261,7 +229,9 @@ export default function AdminSettings() {
     <div className="space-y-5 p-4 sm:p-6">
       <div>
         <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Settings</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Your account, your password and who can use the admin panel.</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Your account, your password and who can use the admin panel.
+        </p>
       </div>
 
       <div role="tablist" aria-label="Settings" className="flex gap-1 border-b border-border">
@@ -273,7 +243,9 @@ export default function AdminSettings() {
             onClick={() => pickTab(t.id)}
             className={cn(
               "-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors",
-              tab === t.id ? "border-slate-900 text-slate-900" : "border-transparent text-slate-500 hover:text-slate-900",
+              tab === t.id
+                ? "border-slate-900 text-slate-900"
+                : "border-transparent text-slate-500 hover:text-slate-900",
             )}
           >
             {t.label}
@@ -281,134 +253,192 @@ export default function AdminSettings() {
         ))}
       </div>
 
-
       {tab === "account" && (
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-        {/* My account */}
-        <Card icon={UserRound} title="My account" description="Your name as other admins see it.">
-          <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#2bc0ff] to-[#3d5afe] text-sm font-semibold text-white">
-              {getAvatar(account.name)}
-            </span>
-            <div className="min-w-0">
-              <p className="truncate font-semibold text-ink">{account.name}</p>
-              <p className="truncate text-sm text-muted-foreground">{account.email}</p>
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+          {/* My account */}
+          <Card icon={UserRound} title="My account" description="Your name as other admins see it.">
+            <div className="flex items-center gap-3">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#2bc0ff] to-[#3d5afe] text-sm font-semibold text-white">
+                {getAvatar(account.name)}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate font-semibold text-ink">{account.name}</p>
+                <p className="truncate text-sm text-muted-foreground">{account.email}</p>
+              </div>
+              <span className="ml-auto">
+                <Badge tone="neutral">{roleLabel(account.role)}</Badge>
+              </span>
             </div>
-            <span className="ml-auto">
-              <Badge tone="neutral">{roleLabel(account.role)}</Badge>
-            </span>
-          </div>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="acc-name" className={adminLabel}>Name</label>
-              <input id="acc-name" value={name} onChange={(e) => setName(e.target.value)} className={adminInput} />
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="acc-name" className={adminLabel}>
+                  Name
+                </label>
+                <input id="acc-name" value={name} onChange={(e) => setName(e.target.value)} className={adminInput} />
+              </div>
+              <div>
+                <label htmlFor="acc-email" className={adminLabel}>
+                  Email
+                </label>
+                <input
+                  id="acc-email"
+                  value={account.email}
+                  disabled
+                  className={cn(adminInput, "bg-slate-50 text-muted-foreground")}
+                />
+              </div>
             </div>
-            <div>
-              <label htmlFor="acc-email" className={adminLabel}>Email</label>
-              <input id="acc-email" value={account.email} disabled className={cn(adminInput, "bg-slate-50 text-muted-foreground")} />
+            <div className="mt-4 flex justify-end">
+              <button
+                onClick={saveName}
+                disabled={busy !== null || name.trim() === account.name || name.trim().length < 2}
+                className={btn}
+              >
+                {busy === "name" && <Loader2 size={15} className="animate-spin" />} Save changes
+              </button>
             </div>
-          </div>
-          <div className="mt-4 flex justify-end">
-            <button
-              onClick={saveName}
-              disabled={busy !== null || name.trim() === account.name || name.trim().length < 2}
-              className={btn}
-            >
-              {busy === "name" && <Loader2 size={15} className="animate-spin" />} Save changes
-            </button>
-          </div>
-        </Card>
+          </Card>
 
-        {/* Password */}
-        <Card
-          icon={KeyRound}
-          title="Change password"
-          description={account.hasPassword ? "Use at least 6 characters." : "You signed in with Google — set a password to also log in with email."}
-        >
-          <div className="grid gap-4">
-            {account.hasPassword && (
-              <div>
-                <label htmlFor="pw-current" className={adminLabel}>Current password</label>
-                <PasswordInput id="pw-current" value={pw.current} onChange={(v) => setPw({ ...pw, current: v })} autoComplete="current-password" />
-              </div>
-            )}
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="pw-next" className={adminLabel}>New password</label>
-                <PasswordInput id="pw-next" value={pw.next} onChange={(v) => setPw({ ...pw, next: v })} autoComplete="new-password" />
-              </div>
-              <div>
-                <label htmlFor="pw-confirm" className={adminLabel}>Confirm new password</label>
-                <PasswordInput id="pw-confirm" value={pw.confirm} onChange={(v) => setPw({ ...pw, confirm: v })} autoComplete="new-password" />
+          {/* Password */}
+          <Card
+            icon={KeyRound}
+            title="Change password"
+            description={
+              account.hasPassword
+                ? "Use at least 6 characters."
+                : "You signed in with Google — set a password to also log in with email."
+            }
+          >
+            <div className="grid gap-4">
+              {account.hasPassword && (
+                <div>
+                  <label htmlFor="pw-current" className={adminLabel}>
+                    Current password
+                  </label>
+                  <PasswordInput
+                    id="pw-current"
+                    value={pw.current}
+                    onChange={(v) => setPw({ ...pw, current: v })}
+                    autoComplete="current-password"
+                  />
+                </div>
+              )}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="pw-next" className={adminLabel}>
+                    New password
+                  </label>
+                  <PasswordInput
+                    id="pw-next"
+                    value={pw.next}
+                    onChange={(v) => setPw({ ...pw, next: v })}
+                    autoComplete="new-password"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="pw-confirm" className={adminLabel}>
+                    Confirm new password
+                  </label>
+                  <PasswordInput
+                    id="pw-confirm"
+                    value={pw.confirm}
+                    onChange={(v) => setPw({ ...pw, confirm: v })}
+                    autoComplete="new-password"
+                  />
+                </div>
               </div>
             </div>
-          </div>
-          <div className="mt-4 flex justify-end">
-            <button onClick={changePassword} disabled={busy !== null || !pw.next} className={btn}>
-              {busy === "pw" && <Loader2 size={15} className="animate-spin" />} Update password
-            </button>
-          </div>
-        </Card>
-      </div>
-
+            <div className="mt-4 flex justify-end">
+              <button onClick={changePassword} disabled={busy !== null || !pw.next} className={btn}>
+                {busy === "pw" && <Loader2 size={15} className="animate-spin" />} Update password
+              </button>
+            </div>
+          </Card>
+        </div>
       )}
 
       {/* Admins */}
       {tab === "admins" && (
-      <Card icon={ShieldCheck} title="Admin users" description="Everyone here can open the admin panel and manage orders.">
-        <ul className="divide-y divide-border rounded-lg border border-border">
-          {admins.map((a) => (
-            <li key={a._id} className="flex flex-wrap items-center gap-3 px-4 py-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-700">
-                {getAvatar(a.name)}
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-ink">
-                  {a.name} {a._id === meId && <span className="font-normal text-muted-foreground">(you)</span>}
-                </p>
-                <p className="truncate text-xs text-muted-foreground">{a.email}</p>
-              </div>
-              <Badge tone="neutral">{roleLabel(a.role)}</Badge>
-              {a._id !== meId && (
-                <button
-                  onClick={() => removeAdmin(a)}
-                  disabled={busy !== null}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-red-600 hover:border-red-200 hover:bg-red-50 disabled:opacity-50"
-                >
-                  {busy === a._id ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />} Remove
-                </button>
-              )}
-            </li>
-          ))}
-        </ul>
+        <Card
+          icon={ShieldCheck}
+          title="Admin users"
+          description="Everyone here can open the admin panel and manage orders."
+        >
+          <ul className="divide-y divide-border rounded-lg border border-border">
+            {admins.map((a) => (
+              <li key={a._id} className="flex flex-wrap items-center gap-3 px-4 py-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-700">
+                  {getAvatar(a.name)}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-ink">
+                    {a.name} {a._id === meId && <span className="font-normal text-muted-foreground">(you)</span>}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">{a.email}</p>
+                </div>
+                <Badge tone="neutral">{roleLabel(a.role)}</Badge>
+                {a._id !== meId && (
+                  <button
+                    onClick={() => removeAdmin(a)}
+                    disabled={busy !== null}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-red-600 hover:border-red-200 hover:bg-red-50 disabled:opacity-50"
+                  >
+                    {busy === a._id ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />} Remove
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
 
-        <div className="mt-5 rounded-lg bg-slate-50 p-4">
-          <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-            <UserPlus size={16} /> Add an admin
-          </p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            They can log in with this email and password, then change the password in Settings. If the email
-            already has an EduWrites account, it is upgraded to admin and keeps its own password.
-          </p>
-          <div className="mt-4 grid gap-3 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end">
-            <div>
-              <label htmlFor="na-name" className={adminLabel}>Name</label>
-              <input id="na-name" value={newAdmin.name} onChange={(e) => setNewAdmin({ ...newAdmin, name: e.target.value })} className={adminInput} />
+          <div className="mt-5 rounded-lg bg-slate-50 p-4">
+            <p className="flex items-center gap-2 text-sm font-semibold text-ink">
+              <UserPlus size={16} /> Add an admin
+            </p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              They can log in with this email and password, then change the password in Settings. If the email already
+              has an EduWrites account, it is upgraded to admin and keeps its own password.
+            </p>
+            <div className="mt-4 grid gap-3 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end">
+              <div>
+                <label htmlFor="na-name" className={adminLabel}>
+                  Name
+                </label>
+                <input
+                  id="na-name"
+                  value={newAdmin.name}
+                  onChange={(e) => setNewAdmin({ ...newAdmin, name: e.target.value })}
+                  className={adminInput}
+                />
+              </div>
+              <div>
+                <label htmlFor="na-email" className={adminLabel}>
+                  Email
+                </label>
+                <input
+                  id="na-email"
+                  type="email"
+                  value={newAdmin.email}
+                  onChange={(e) => setNewAdmin({ ...newAdmin, email: e.target.value })}
+                  className={adminInput}
+                />
+              </div>
+              <div>
+                <label htmlFor="na-pw" className={adminLabel}>
+                  Temporary password
+                </label>
+                <PasswordInput
+                  id="na-pw"
+                  value={newAdmin.password}
+                  onChange={(v) => setNewAdmin({ ...newAdmin, password: v })}
+                  autoComplete="new-password"
+                />
+              </div>
+              <button onClick={addAdmin} disabled={busy !== null} className={btn}>
+                {busy === "add" ? <Loader2 size={15} className="animate-spin" /> : <UserPlus size={15} />} Add admin
+              </button>
             </div>
-            <div>
-              <label htmlFor="na-email" className={adminLabel}>Email</label>
-              <input id="na-email" type="email" value={newAdmin.email} onChange={(e) => setNewAdmin({ ...newAdmin, email: e.target.value })} className={adminInput} />
-            </div>
-            <div>
-              <label htmlFor="na-pw" className={adminLabel}>Temporary password</label>
-              <PasswordInput id="na-pw" value={newAdmin.password} onChange={(v) => setNewAdmin({ ...newAdmin, password: v })} autoComplete="new-password" />
-            </div>
-            <button onClick={addAdmin} disabled={busy !== null} className={btn}>
-              {busy === "add" ? <Loader2 size={15} className="animate-spin" /> : <UserPlus size={15} />} Add admin
-            </button>
           </div>
-        </div>
-      </Card>
+        </Card>
       )}
     </div>
   );

@@ -8,7 +8,7 @@ import { Badge, EmptyState, Panel } from "@/components/admin/ui";
 import { useNow } from "@/components/admin/orderBits";
 import { formatMoney } from "@/lib/orderPricing";
 import { STATUS_META, orderNo, topicOf, type AdminOrder } from "@/lib/adminOrders";
-import { DEMO_BYPASS_AUTH } from "@/lib/demoAuth";
+import { useAdminAccount } from "@/components/admin/AdminAccount";
 
 /** "2 days 5 h" until the order is removed for good. */
 function timeUntil(iso: string | undefined, now: number) {
@@ -23,29 +23,22 @@ function timeUntil(iso: string | undefined, now: number) {
 }
 
 const shortDate = (iso?: string) =>
-  iso ? new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "—";
+  iso
+    ? new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
+    : "—";
 
 export default function DeletedOrders() {
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
-  const [isSuper, setIsSuper] = useState(false);
+  const isSuper = useAdminAccount().account?.role === "super_admin";
   const now = useNow();
 
   useEffect(() => {
-    if (DEMO_BYPASS_AUTH) {
-      setLoading(false);
-      return;
-    }
-    Promise.all([
-      fetch("/api/orders/deleted", { credentials: "include" }).then((r) => (r.ok ? r.json() : [])),
-      fetch("/api/admin/account", { credentials: "include" }).then((r) => (r.ok ? r.json() : null)),
-    ])
-      .then(([list, account]) => {
-        setOrders(Array.isArray(list) ? list : []);
-        setIsSuper(account?.role === "super_admin");
-      })
-      .catch(() => {})
+    fetch("/api/orders/deleted", { credentials: "include", cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) => setOrders(Array.isArray(list) ? list : []))
+      .catch(() => toast.error("Couldn't load deleted orders. Please refresh."))
       .finally(() => setLoading(false));
   }, []);
 
@@ -93,8 +86,8 @@ export default function DeletedOrders() {
       <div>
         <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Deleted orders</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Deleted orders stay here for 3 days, then they and their files are removed for good. Restore an order to
-          bring it back, or delete it now.
+          Deleted orders stay here for 3 days, then they and their files are removed for good. Restore an order to bring
+          it back, or delete it now.
         </p>
       </div>
 
@@ -104,15 +97,25 @@ export default function DeletedOrders() {
             <Loader2 className="animate-spin" />
           </div>
         ) : orders.length === 0 ? (
-          <EmptyState icon={Trash2} title="No deleted orders" description="Orders you delete will wait here for 3 days." />
+          <EmptyState
+            icon={Trash2}
+            title="No deleted orders"
+            description="Orders you delete will wait here for 3 days."
+          />
         ) : (
           <ul className="divide-y divide-border">
             {orders.map((o) => (
-              <li key={o._id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+              <li
+                key={o._id}
+                className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+              >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Link href={`/admin/orders/${o._id}`} className="truncate font-semibold text-ink hover:text-[#3d5afe]">
-                      {o.paperType || o.service}
+                    <Link
+                      href={`/admin/orders/${o._id}`}
+                      className="truncate font-semibold text-ink hover:text-[#3d5afe]"
+                    >
+                      {o.paperType || o.service || "Order"}
                     </Link>
                     <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
                   </div>

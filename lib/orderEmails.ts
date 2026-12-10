@@ -5,6 +5,7 @@ import { getDB } from "@/lib/db";
 import { escape, layout, send } from "@/lib/email";
 import { LEVELS, formatMoney } from "@/lib/orderPricing";
 import type { OrderOut } from "@/lib/orders";
+import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
 const SITE = () => (process.env.APP_URL || "https://eduwrites.com").replace(/\/$/, "");
 const orderNo = (id: string) => `#${id.slice(-6).toUpperCase()}`;
@@ -28,6 +29,7 @@ const button = (href: string, label: string) =>
 function detailRows(o: OrderOut) {
   const rows: [string, string][] = [
     ["Order", orderNo(o._id)],
+    ["Service", o.orderType === "editing" ? "Editing & Proofreading" : "Writing"],
     ["Paper", o.paperType ?? o.service ?? ""],
     ["Subject", o.subject ?? ""],
     ["Level", levelLabel(o.academicLevel)],
@@ -46,7 +48,10 @@ function detailRows(o: OrderOut) {
     .filter(([, v]) => v)
     .map(([k, v]) => `${k}: ${v}`)
     .join("\n");
-  return { html: `<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px;margin:16px 0">${html}</table>`, text };
+  return {
+    html: `<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px;margin:16px 0">${html}</table>`,
+    text,
+  };
 }
 
 /** Everyone who should hear about new orders: all admins, plus ORDER_NOTIFY_EMAIL if set. */
@@ -57,7 +62,13 @@ async function teamEmails(): Promise<string[]> {
     .all<{ email: string }>();
   const list = results.map((r) => r.email);
   const extra = process.env.ORDER_NOTIFY_EMAIL;
-  if (extra) list.push(...extra.split(",").map((e) => e.trim()).filter(Boolean));
+  if (extra)
+    list.push(
+      ...extra
+        .split(",")
+        .map((e) => e.trim())
+        .filter(Boolean),
+    );
   return [...new Set(list.map((e) => e.toLowerCase()))];
 }
 
@@ -86,7 +97,7 @@ export async function sendNewOrderEmails(o: OrderOut) {
 <p>Thank you for your order. We've received it and our team is on it. You'll get another email when it's complete.</p>
 ${d.html}
 ${button(`${SITE()}/profile`, "View your order")}
-<p style="color:#64748b">Questions? Reply on WhatsApp at +44 7490 324140.</p>`),
+<p style="color:#64748b">Questions? Reply on WhatsApp at ${WHATSAPP_DISPLAY}.</p>`),
           `Hi ${name},\n\nThank you for your order. We've received it and our team is on it.\n\n${d.text}\n\nView your order: ${SITE()}/profile`,
         ),
       ),
@@ -124,7 +135,7 @@ export async function sendOrderCompletedEmail(o: OrderOut) {
 <p>Good news: your order <strong>${orderNo(o._id)}</strong> is complete.${files.length ? " Your files are ready to download:" : ""}</p>
 ${list}
 ${button(`${SITE()}/profile`, "Download your files")}
-<p style="color:#64748b">Need changes? Free revisions are included. Message us on WhatsApp at +44 7490 324140.</p>`),
+<p style="color:#64748b">Need changes? Free revisions are included. Message us on WhatsApp at ${WHATSAPP_DISPLAY}.</p>`),
       `Hi ${name},\n\nYour order ${orderNo(o._id)} is complete.${files.length ? `\nFiles: ${files.map((f) => f.filename).join(", ")}` : ""}\n\nDownload your files: ${SITE()}/profile`,
     ),
   );
@@ -145,7 +156,7 @@ export async function sendOrderCancelledEmail(o: OrderOut) {
 ${d.html}
 <p>If you've already paid, any refund follows our <a href="${SITE()}/terms" style="color:#0f172a">cancellation policy</a>, and our team will contact you about it.</p>
 ${button(`${SITE()}/profile`, "View your orders")}
-<p style="color:#64748b">Didn't expect this, or want to place it again? Message us on WhatsApp at +44 7490 324140.</p>`),
+<p style="color:#64748b">Didn't expect this, or want to place it again? Message us on WhatsApp at ${WHATSAPP_DISPLAY}.</p>`),
       `Hi ${name},\n\nYour order ${orderNo(o._id)} has been cancelled.\n\n${d.text}\n\nIf you've already paid, any refund follows our cancellation policy (${SITE()}/terms), and our team will contact you about it.\n\nView your orders: ${SITE()}/profile`,
     ),
   );

@@ -44,11 +44,7 @@ export const websiteSchema = {
   },
 };
 
-export const serviceSchema = (
-  slug: string,
-  serviceName: string,
-  description: string,
-) => ({
+export const serviceSchema = (slug: string, serviceName: string, description: string) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   name: serviceName,
@@ -74,9 +70,7 @@ export const breadcrumbSchema = (items: Array<{ name: string; url: string }>) =>
   })),
 });
 
-export const faqSchema = (
-  faqs: Array<{ question: string; answer: string }>
-) => ({
+export const faqSchema = (faqs: Array<{ question: string; answer: string }>) => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: faqs.map((faq) => ({
@@ -87,32 +81,4 @@ export const faqSchema = (
       text: faq.answer,
     },
   })),
-});
-
-export const articleSchema = (
-  title: string,
-  description: string,
-  imageUrl: string,
-  datePublished: string,
-  author: string = "EduWrites"
-) => ({
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: title,
-  description: description,
-  image: imageUrl,
-  datePublished: datePublished,
-  author: {
-    "@type": "Organization",
-    name: author,
-    url: "https://eduwrites.com",
-  },
-  publisher: {
-    "@type": "Organization",
-    name: "EduWrites",
-    logo: {
-      "@type": "ImageObject",
-      url: "https://eduwrites.com/logo.png",
-    },
-  },
 });

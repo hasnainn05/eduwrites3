@@ -37,9 +37,7 @@ export default function PriceCalculator({
   const id = useId();
   const [type, setType] = useState<OrderType>(defaultType);
   const [paper, setPaper] = useState(
-    PAPER_TYPES[defaultType].some((p) => p.value === defaultPaper)
-      ? defaultPaper!
-      : PAPER_TYPES[defaultType][0].value,
+    PAPER_TYPES[defaultType].some((p) => p.value === defaultPaper) ? defaultPaper! : PAPER_TYPES[defaultType][0].value,
   );
   const [pages, setPages] = useState(1);
   const [singleSpaced, setSingleSpaced] = useState(false);
@@ -57,9 +55,7 @@ export default function PriceCalculator({
   }, []);
 
   const deadlineFactor = useMemo(() => {
-    const hours = dueDate
-      ? (new Date(`${dueDate}T23:59`).getTime() - Date.now()) / 3_600_000
-      : 168; // default: 7 days
+    const hours = dueDate ? (new Date(`${dueDate}T23:59`).getTime() - Date.now()) / 3_600_000 : 168; // default: 7 days
     return deadlineFactorForHours(Math.max(hours, 1));
   }, [dueDate]);
 
@@ -124,13 +120,10 @@ export default function PriceCalculator({
         </div>
 
         <div className="mt-3 grid gap-2">
-          <label className="sr-only" htmlFor={`${id}-paper`}>Type of paper</label>
-          <select
-            id={`${id}-paper`}
-            className={selectClass}
-            value={paper}
-            onChange={(e) => setPaper(e.target.value)}
-          >
+          <label className="sr-only" htmlFor={`${id}-paper`}>
+            Type of paper
+          </label>
+          <select id={`${id}-paper`} className={selectClass} value={paper} onChange={(e) => setPaper(e.target.value)}>
             {groupedPaperTypes(type).map((g) =>
               g.label ? (
                 <optgroup key={g.label} label={g.label}>
@@ -242,7 +235,9 @@ export default function PriceCalculator({
 
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="sr-only" htmlFor={`${id}-level`}>Academic level</label>
+              <label className="sr-only" htmlFor={`${id}-level`}>
+                Academic level
+              </label>
               <select
                 id={`${id}-level`}
                 className={selectClass}
@@ -257,7 +252,9 @@ export default function PriceCalculator({
               </select>
             </div>
             <div>
-              <label className="sr-only" htmlFor={`${id}-language`}>Language</label>
+              <label className="sr-only" htmlFor={`${id}-language`}>
+                Language
+              </label>
               <select
                 id={`${id}-language`}
                 className={selectClass}
@@ -311,9 +308,7 @@ export default function PriceCalculator({
             )}
           </div>
           {full !== price && (
-            <p className="pb-1.5 text-sm text-muted-foreground line-through tabular-nums">
-              {formatMoney(full)}
-            </p>
+            <p className="pb-1.5 text-sm text-muted-foreground line-through tabular-nums">{formatMoney(full)}</p>
           )}
         </div>
 

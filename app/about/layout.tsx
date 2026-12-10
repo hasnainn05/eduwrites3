@@ -5,13 +5,7 @@ export const metadata: Metadata = {
   title: "About Us | EduWrites - Professional Academic Writers",
   description:
     "Learn about EduWrites' mission to provide professional academic writing services. Trusted by 50,000+ students with 98% satisfaction rate.",
-  keywords: [
-    "about us",
-    "academic writing company",
-    "professional writers",
-    "mission",
-    "vision",
-  ],
+  keywords: ["about us", "academic writing company", "professional writers", "mission", "vision"],
   alternates: {
     canonical: "https://eduwrites.com/about",
   },

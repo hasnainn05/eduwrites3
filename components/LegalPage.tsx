@@ -82,9 +82,14 @@ export default function LegalPage({
             </div>
             <p className="mt-4 text-xs text-muted-foreground">
               See also our{" "}
-              <Link href="/terms" className="underline underline-offset-2 hover:text-ink">Terms of Service</Link>
-              {" "}and{" "}
-              <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy Policy</Link>.
+              <Link href="/terms" className="underline underline-offset-2 hover:text-ink">
+                Terms of Service
+              </Link>{" "}
+              and{" "}
+              <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
+                Privacy Policy
+              </Link>
+              .
             </p>
           </section>
         </div>

@@ -10,9 +10,9 @@ const sections: LegalSection[] = [
     title: "Who we are",
     body: (
       <p>
-        EduWrites (&ldquo;we&rdquo;, &ldquo;us&rdquo;) provides academic writing, editing and
-        proofreading services through eduwrites.com. This policy explains what personal
-        information we collect, why we collect it, who we share it with and the choices you have.
+        EduWrites (&ldquo;we&rdquo;, &ldquo;us&rdquo;) provides academic writing, editing and proofreading services
+        through eduwrites.com. This policy explains what personal information we collect, why we collect it, who we
+        share it with and the choices you have.
       </p>
     ),
   },
@@ -21,7 +21,9 @@ const sections: LegalSection[] = [
     title: "Information we collect",
     body: (
       <>
-        <p><strong>Your account</strong></p>
+        <p>
+          <strong>Your account</strong>
+        </p>
         <LegalList
           items={[
             "Your name and email address.",
@@ -29,7 +31,9 @@ const sections: LegalSection[] = [
             "If you sign in with Google, the name and email address Google shares with us.",
           ]}
         />
-        <p><strong>Your orders</strong></p>
+        <p>
+          <strong>Your orders</strong>
+        </p>
         <LegalList
           items={[
             "Order details: type of paper, subject, academic level, language, length, deadline, topic, instructions, number of references, citation style and writer preference.",
@@ -37,23 +41,28 @@ const sections: LegalSection[] = [
             "The price, order status and order history.",
           ]}
         />
-        <p><strong>When you contact us</strong></p>
+        <p>
+          <strong>When you contact us</strong>
+        </p>
         <LegalList
           items={[
             "If you message us on WhatsApp, we receive your phone number, your WhatsApp name and the messages and files you send.",
             "If you email us, we receive your email address and your message.",
           ]}
         />
-        <p><strong>Payments</strong></p>
         <p>
-          Card and payment details are handled by our payment provider. We do not store your full
-          card number on our servers; we keep only a record of the payment (amount, date, status).
+          <strong>Payments</strong>
         </p>
-        <p><strong>Technical information</strong></p>
         <p>
-          Our hosting provider records basic technical logs (such as IP address, browser type and
-          the pages requested) to keep the site secure and working. We do not use advertising or
-          analytics trackers.
+          Card and payment details are handled by our payment provider. We do not store your full card number on our
+          servers; we keep only a record of the payment (amount, date, status).
+        </p>
+        <p>
+          <strong>Technical information</strong>
+        </p>
+        <p>
+          Our hosting provider records basic technical logs (such as IP address, browser type and the pages requested)
+          to keep the site secure and working. We do not use advertising or analytics trackers.
         </p>
       </>
     ),
@@ -80,9 +89,8 @@ const sections: LegalSection[] = [
     title: "What our writers see",
     body: (
       <p>
-        Writers receive only what they need to complete your order — the brief, instructions and
-        any files you uploaded. They do not receive your name, email address or phone number, and
-        they never contact you directly.
+        Writers receive only what they need to complete your order — the brief, instructions and any files you uploaded.
+        They do not receive your name, email address or phone number, and they never contact you directly.
       </p>
     ),
   },
@@ -101,8 +109,8 @@ const sections: LegalSection[] = [
           ]}
         />
         <p>
-          Some of these providers may store data outside your country. Where they do, we rely on
-          appropriate safeguards required by data-protection law.
+          Some of these providers may store data outside your country. Where they do, we rely on appropriate safeguards
+          required by data-protection law.
         </p>
       </>
     ),
@@ -112,10 +120,9 @@ const sections: LegalSection[] = [
     title: "Cookies",
     body: (
       <p>
-        We use one essential cookie to keep you signed in. It is needed for your account and orders
-        to work, so it cannot be switched off. We may also store your unsent order details in your
-        browser so you don&apos;t lose them while you log in. We do not use advertising or tracking
-        cookies.
+        We use one essential cookie to keep you signed in. It is needed for your account and orders to work, so it
+        cannot be switched off. We may also store your unsent order details in your browser so you don&apos;t lose them
+        while you log in. We do not use advertising or tracking cookies.
       </p>
     ),
   },
@@ -137,10 +144,9 @@ const sections: LegalSection[] = [
     title: "Security",
     body: (
       <p>
-        We use encrypted connections (HTTPS), store passwords only in hashed form, restrict access
-        to order data to the people who need it and keep files in secure storage. No system is
-        completely secure, but we work to protect your information and will tell you if a breach
-        affects you where the law requires.
+        We use encrypted connections (HTTPS), store passwords only in hashed form, restrict access to order data to the
+        people who need it and keep files in secure storage. No system is completely secure, but we work to protect your
+        information and will tell you if a breach affects you where the law requires.
       </p>
     ),
   },
@@ -160,8 +166,8 @@ const sections: LegalSection[] = [
           ]}
         />
         <p>
-          To make a request, contact us on WhatsApp ({WHATSAPP_DISPLAY}) or at info@eduwrites.com.
-          You can also complain to your local data-protection authority.
+          To make a request, contact us on WhatsApp ({WHATSAPP_DISPLAY}) or at info@eduwrites.com. You can also complain
+          to your local data-protection authority.
         </p>
       </>
     ),
@@ -172,8 +178,10 @@ const sections: LegalSection[] = [
     body: (
       <p>
         Our services are intended for students old enough to agree to our{" "}
-        <Link href="/terms" className="font-medium text-ink underline underline-offset-2">Terms of Service</Link>.
-        If you are younger, please use EduWrites only with permission from a parent or guardian.
+        <Link href="/terms" className="font-medium text-ink underline underline-offset-2">
+          Terms of Service
+        </Link>
+        . If you are younger, please use EduWrites only with permission from a parent or guardian.
       </p>
     ),
   },
@@ -182,8 +190,8 @@ const sections: LegalSection[] = [
     title: "Changes to this policy",
     body: (
       <p>
-        We may update this policy when our services change. The date at the top shows when it was
-        last updated. If we make significant changes, we will tell you on the website or by email.
+        We may update this policy when our services change. The date at the top shows when it was last updated. If we
+        make significant changes, we will tell you on the website or by email.
       </p>
     ),
   },
@@ -197,8 +205,8 @@ export default function PrivacyPolicy() {
       updated={UPDATED}
       intro={
         <p>
-          What we collect, why, and how we keep it safe. We only collect what we need to deliver
-          your orders, and we never sell your data.
+          What we collect, why, and how we keep it safe. We only collect what we need to deliver your orders, and we
+          never sell your data.
         </p>
       }
       sections={sections}

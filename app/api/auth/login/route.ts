@@ -20,7 +20,10 @@ export const POST = handle(async (req: Request) => {
   if (!user || !ok) {
     if (user && !user.password_hash && user.provider === "google") {
       return NextResponse.json(
-        { message: "This account uses Google sign-in. Continue with Google, or use “Forgot password” to set a password." },
+        {
+          message:
+            "This account uses Google sign-in. Continue with Google, or use “Forgot password” to set a password.",
+        },
         { status: 401 },
       );
     }

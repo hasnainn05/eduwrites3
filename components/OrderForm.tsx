@@ -3,16 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  FileText,
-  Minus,
-  Plus,
-  Upload,
-  X,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, FileText, Minus, Plus, Upload, X } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
 import LoginModal from "@/components/LoginModal";
 import { usePrices } from "@/lib/pricingClient";
@@ -95,15 +86,7 @@ const inputClass =
 const selectClass = cn(inputClass, "select-chevron");
 const labelClass = "text-sm font-semibold text-ink";
 
-function Chip({
-  active,
-  onClick,
-  children,
-}: {
-  active?: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
+function Chip({ active, onClick, children }: { active?: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
       type="button"
@@ -131,9 +114,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     paper: findPaperType(initialType, defaults.paper).value,
     subject: "",
     level: LEVELS.some((l) => l.value === defaults.level) ? defaults.level! : "undergraduate",
-    language: LANGUAGES.some((l) => l.value === defaults.language)
-      ? defaults.language!
-      : DEFAULT_LANGUAGE,
+    language: LANGUAGES.some((l) => l.value === defaults.language) ? defaults.language! : DEFAULT_LANGUAGE,
     pages: Math.min(Math.max(defaults.pages || 1, 1), MAX_PAGES),
     singleSpaced: Boolean(defaults.singleSpaced),
     deadlinePreset: initialPreset,
@@ -169,9 +150,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   // Set the deadline on the client (it depends on the current time) and restore
   // any unsent draft, unless the visitor arrived with fresh calculator choices.
   useEffect(() => {
-    const fromCalculator = Boolean(
-      defaults.type || defaults.paper || defaults.pages || defaults.deadlineAt,
-    );
+    const fromCalculator = Boolean(defaults.type || defaults.paper || defaults.pages || defaults.deadlineAt);
     let restored: Partial<Draft> | null = null;
     if (!fromCalculator) {
       try {
@@ -298,11 +277,8 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   // Actually create the order. Only called once the visitor is signed in.
   const placeOrder = async () => {
     const referencesText =
-      form.references > 0
-        ? `${form.references} reference${form.references === 1 ? "" : "s"}`
-        : "Writer's discretion";
-    const citationLabel =
-      CITATION_STYLES.find((c) => c.value === form.citationStyle)?.label ?? "Writer decides";
+      form.references > 0 ? `${form.references} reference${form.references === 1 ? "" : "s"}` : "Writer's discretion";
+    const citationLabel = CITATION_STYLES.find((c) => c.value === form.citationStyle)?.label ?? "Writer decides";
 
     const description = [
       `Topic: ${form.topic.trim()}`,
@@ -351,7 +327,10 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         try {
           res = await fetch("/api/orders", { method: "POST", body: fd, credentials: "include" });
         } catch (netErr) {
-          if (attempt === 2) throw new Error("Your connection dropped while placing the order. Please check your internet and try again.");
+          if (attempt === 2)
+            throw new Error(
+              "Your connection dropped while placing the order. Please check your internet and try again.",
+            );
           await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
         }
       }
@@ -371,7 +350,11 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
       } catch {
         /* ignore */
       }
-      setSubmitted({ id: String(order?._id || "").slice(-8).toUpperCase() });
+      setSubmitted({
+        id: String(order?._id || "")
+          .slice(-8)
+          .toUpperCase(),
+      });
       topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err: any) {
       toast.error(err?.message || "Something went wrong. Please try again.");
@@ -427,8 +410,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         <h1 className="mt-5 font-serif text-3xl font-medium text-ink">Order received</h1>
         <p className="mt-3 text-muted-foreground">
           Thank you. We&apos;re matching you with a writer and will contact you at{" "}
-          <span className="font-medium text-ink">{form.email}</span> within an hour to confirm the
-          details and price.
+          <span className="font-medium text-ink">{form.email}</span> within an hour to confirm the details and price.
         </p>
         <dl className="mt-6 grid gap-2 rounded-md bg-secondary p-5 text-left text-sm">
           {submitted.id && (
@@ -453,10 +435,16 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
           </div>
         </dl>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link href="/orders" className="rounded-md bg-ink px-5 py-3 text-sm font-semibold text-white hover:bg-ink-soft">
+          <Link
+            href="/orders"
+            className="rounded-md bg-ink px-5 py-3 text-sm font-semibold text-white hover:bg-ink-soft"
+          >
             View my orders
           </Link>
-          <Link href="/" className="rounded-md border border-ink px-5 py-3 text-sm font-semibold text-ink hover:bg-secondary">
+          <Link
+            href="/"
+            className="rounded-md border border-ink px-5 py-3 text-sm font-semibold text-ink hover:bg-secondary"
+          >
             Back to home
           </Link>
         </div>
@@ -487,7 +475,11 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               <span
                 className={cn(
                   "flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold",
-                  i === step ? "bg-ink text-white" : i < step ? "bg-gold text-ink" : "bg-secondary text-muted-foreground",
+                  i === step
+                    ? "bg-ink text-white"
+                    : i < step
+                      ? "bg-gold text-ink"
+                      : "bg-secondary text-muted-foreground",
                 )}
               >
                 {i < step ? <Check size={13} aria-hidden /> : i + 1}
@@ -536,13 +528,11 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                     Type of paper
                   </label>
                   <div className="flex flex-wrap gap-1.5">
-                    {POPULAR_PAPER_TYPES.filter((v) => PAPER_TYPES[form.type].some((p) => p.value === v)).map(
-                      (v) => (
-                        <Chip key={v} active={form.paper === v} onClick={() => update("paper", v)}>
-                          {findPaperType(form.type, v).label}
-                        </Chip>
-                      ),
-                    )}
+                    {POPULAR_PAPER_TYPES.filter((v) => PAPER_TYPES[form.type].some((p) => p.value === v)).map((v) => (
+                      <Chip key={v} active={form.paper === v} onClick={() => update("paper", v)}>
+                        {findPaperType(form.type, v).label}
+                      </Chip>
+                    ))}
                   </div>
                 </div>
                 <select
@@ -660,9 +650,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                       max={MAX_PAGES}
                       aria-label="Number of pages"
                       value={form.pages}
-                      onChange={(e) =>
-                        update("pages", Math.min(MAX_PAGES, Math.max(1, Number(e.target.value) || 1)))
-                      }
+                      onChange={(e) => update("pages", Math.min(MAX_PAGES, Math.max(1, Number(e.target.value) || 1)))}
                       className="w-16 border-x border-input py-3 text-center text-sm font-semibold text-ink tabular-nums [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <button
@@ -794,9 +782,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                       min={0}
                       max={999}
                       value={form.references}
-                      onChange={(e) =>
-                        update("references", Math.min(999, Math.max(0, Number(e.target.value) || 0)))
-                      }
+                      onChange={(e) => update("references", Math.min(999, Math.max(0, Number(e.target.value) || 0)))}
                       className="w-full border-x border-input py-3 text-center text-sm font-semibold text-ink tabular-nums [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <button
@@ -808,9 +794,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                       <Plus size={16} />
                     </button>
                   </div>
-                  <p className="mt-1.5 text-xs text-muted-foreground">
-                    Leave at 0 to let the writer decide.
-                  </p>
+                  <p className="mt-1.5 text-xs text-muted-foreground">Leave at 0 to let the writer decide.</p>
                 </div>
                 <div>
                   <label htmlFor="order-citation" className={labelClass}>
@@ -872,8 +856,8 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               <div>
                 <h1 className="font-serif text-3xl font-medium text-ink">Order preferences</h1>
                 <p className="mt-1.5 text-sm text-muted-foreground">
-                  Choose who writes your paper. You can stay with our best available expert, or
-                  upgrade for a higher-rated writer.
+                  Choose who writes your paper. You can stay with our best available expert, or upgrade for a
+                  higher-rated writer.
                 </p>
               </div>
 
@@ -889,9 +873,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                       onClick={() => update("writerTier", tier.value)}
                       className={cn(
                         "flex items-start gap-3 rounded-lg border p-4 text-left transition-colors",
-                        selected
-                          ? "border-ink bg-secondary ring-1 ring-ink"
-                          : "border-border hover:border-ink",
+                        selected ? "border-ink bg-secondary ring-1 ring-ink" : "border-border hover:border-ink",
                       )}
                     >
                       <span
@@ -909,9 +891,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                           <span
                             className={cn(
                               "rounded-full px-2 py-0.5 text-xs font-semibold",
-                              tier.factor === 1
-                                ? "bg-gold-soft text-ink"
-                                : "bg-ink text-white",
+                              tier.factor === 1 ? "bg-gold-soft text-ink" : "bg-ink text-white",
                             )}
                           >
                             {tier.badge}
@@ -953,7 +933,12 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
             <div>
               <p className="text-xs uppercase tracking-wide text-muted-foreground">Estimated total</p>
-              <p className={cn("font-serif text-3xl font-medium text-ink tabular-nums", !pricesReady && "animate-pulse text-transparent [&>*]:hidden rounded bg-secondary")}>
+              <p
+                className={cn(
+                  "font-serif text-3xl font-medium text-ink tabular-nums",
+                  !pricesReady && "animate-pulse text-transparent [&>*]:hidden rounded bg-secondary",
+                )}
+              >
                 {formatMoney(price)}
                 {full !== price && (
                   <span className="ml-2 text-base text-muted-foreground line-through">{formatMoney(full)}</span>
@@ -986,7 +971,10 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   className="inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors bg-[#ff6d1b] text-white hover:bg-[#f05f0e] disabled:opacity-60"
                 >
                   {submitting && (
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden />
+                    <span
+                      className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+                      aria-hidden
+                    />
                   )}
                   {submitting ? "Processing…" : "Proceed to pay"}
                 </button>
@@ -1038,7 +1026,14 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
             </ul>
             <div className="mt-5 flex items-baseline justify-between border-t border-dashed border-border pt-5">
               <span className="text-sm text-muted-foreground">Estimated total</span>
-              <span className={cn("font-serif text-3xl font-medium text-ink tabular-nums", !pricesReady && "animate-pulse rounded bg-secondary text-transparent")}>{formatMoney(price)}</span>
+              <span
+                className={cn(
+                  "font-serif text-3xl font-medium text-ink tabular-nums",
+                  !pricesReady && "animate-pulse rounded bg-secondary text-transparent",
+                )}
+              >
+                {formatMoney(price)}
+              </span>
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
               Secure checkout on the next step. We confirm every detail before work starts.

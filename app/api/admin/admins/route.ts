@@ -14,7 +14,9 @@ export const GET = handle(async () => {
   if (!admin) return forbidden();
   const db = await getDB();
   const { results } = await db
-    .prepare(`SELECT id, name, email, role, created_at FROM users WHERE role IN ('admin', 'super_admin') ORDER BY created_at`)
+    .prepare(
+      `SELECT id, name, email, role, created_at FROM users WHERE role IN ('admin', 'super_admin') ORDER BY created_at`,
+    )
     .all<{ id: string; name: string; email: string; role: string; created_at: string }>();
   return NextResponse.json({
     me: admin.id,
@@ -49,7 +51,13 @@ export const POST = handle(async (req: Request) => {
     const promoted = await updateUser(existing.id, { role: "admin" });
     return NextResponse.json({
       promoted: true,
-      admin: { _id: promoted.id, name: promoted.name, email: promoted.email, role: "admin", createdAt: promoted.created_at },
+      admin: {
+        _id: promoted.id,
+        name: promoted.name,
+        email: promoted.email,
+        role: "admin",
+        createdAt: promoted.created_at,
+      },
     });
   }
   const created = await createUser({

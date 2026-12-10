@@ -4,6 +4,7 @@ import { z } from "zod";
 import { handle, sessionResponse } from "@/lib/auth";
 import { consumeResetToken } from "@/lib/authTokens";
 import { applySuperAdmin, updateUser } from "@/lib/users";
+import { apiText, invalid } from "@/lib/i18n/server";
 import { passwordRule } from "@/validators/auth";
 
 const schema = z.object({ token: z.string().min(10).max(200), password: passwordRule });
@@ -13,14 +14,15 @@ const schema = z.object({ token: z.string().min(10).max(200), password: password
  * link came to that inbox), signs out every other session and signs in here.
  */
 export const POST = handle(async (req: Request) => {
+  const m = apiText(req);
   const parsed = schema.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) {
-    return NextResponse.json({ message: parsed.error.issues[0]?.message ?? "Invalid input" }, { status: 400 });
+    return NextResponse.json({ message: invalid(m, parsed.error.issues) }, { status: 400 });
   }
   const userId = await consumeResetToken(parsed.data.token);
   if (!userId) {
     return NextResponse.json(
-      { message: "This reset link has expired or was already used. Ask for a new one." },
+      { message: m.resetExpired },
       { status: 400 },
     );
   }

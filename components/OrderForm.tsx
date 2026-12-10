@@ -8,6 +8,9 @@ import { useUserContext } from "@/context/useUserContext";
 import LoginModal from "@/components/LoginModal";
 import { usePrices } from "@/lib/pricingClient";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/components/i18n/I18n";
+import { fill } from "@/lib/i18n/format";
+import * as opt from "@/lib/i18n/options";
 import {
   CITATION_STYLES,
   DEADLINES,
@@ -44,7 +47,7 @@ export interface OrderFormDefaults {
   singleSpaced?: boolean;
 }
 
-const STEPS = ["Requirements", "Paper details", "Order preferences"] as const;
+const STEP_COUNT = 3;
 const DRAFT_KEY = "eduwrites-order-draft";
 const MAX_FILE_MB = 10;
 
@@ -193,6 +196,8 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     }
   }, [form, submitted]);
 
+  const { t, lang, href } = useI18n();
+  const o = t.order;
   const paperType = findPaperType(form.type, form.paper);
   const typeLabel = ORDER_TYPES.find((t) => t.value === form.type)?.label ?? "";
   const levelLabel = LEVELS.find((l) => l.value === form.level)?.label ?? "";
@@ -217,7 +222,16 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
       }),
     [form.type, form.level, form.pages, form.singleSpaced, deadlineFactor, form.writerTier, prices],
   );
-  const tierLabel = WRITER_TIERS.find((t) => t.value === form.writerTier)?.label ?? "";
+  // English labels go to the team (admin panel, order notes); the student sees translations.
+  const tierLabel = WRITER_TIERS.find((w) => w.value === form.writerTier)?.label ?? "";
+  const shown = {
+    type: t.options.orderTypes[form.type],
+    paper: opt.paperLabel(t.options, form.paper),
+    level: opt.levelLabel(t.options, form.level),
+    pages: `${form.pages} ${form.pages === 1 ? t.calculator.page : t.calculator.pagesWord}`,
+    words: fill(t.calculator.words, { n: words.toLocaleString(lang) }),
+    tier: opt.writerTiers(t.options).find((w) => w.value === form.writerTier)?.label ?? "",
+  };
 
   const switchType = (next: OrderType) => {
     setForm((f) => ({
@@ -241,16 +255,15 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   const validate = (s: number) => {
     const e: Record<string, string> = {};
     if (s === 0) {
-      if (!form.subject) e.subject = "Choose the subject area of your paper.";
-      if (!form.deadlineAt || hoursLeft < 12) e.deadlineAt = "Choose a deadline at least 12 hours from now.";
+      if (!form.subject) e.subject = o.errSubject;
+      if (!form.deadlineAt || hoursLeft < 12) e.deadlineAt = o.errDeadline;
     }
     if (s === 1) {
-      if (!form.topic.trim()) e.topic = "Add a topic, or let the writer choose one.";
-      if (form.instructions.trim().length < 20)
-        e.instructions = "Describe what you need in at least a sentence or two.";
+      if (!form.topic.trim()) e.topic = o.errTopic;
+      if (form.instructions.trim().length < 20) e.instructions = o.errInstructions;
     }
     if (s === 2) {
-      if (!agreed) e.agreed = "Please accept the terms to continue.";
+      if (!agreed) e.agreed = o.errTerms;
     }
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -267,7 +280,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
 
   const onFile = (f: File | null) => {
     if (f && f.size > MAX_FILE_MB * 1024 * 1024) {
-      toast.error(`Files must be ${MAX_FILE_MB} MB or smaller.`);
+      toast.error(fill(o.fileTooBig, { n: MAX_FILE_MB }));
       return;
     }
     setFile(f);
@@ -328,19 +341,19 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         } catch (netErr) {
           if (attempt === 2)
             throw new Error(
-              "Your connection dropped while placing the order. Please check your internet and try again.",
+              o.connectionDropped,
             );
           await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
         }
       }
-      if (!res) throw new Error("We couldn't submit your order. Please try again.");
+      if (!res) throw new Error(o.submitFailed);
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         if (res.status === 401 || data?.needsVerification) {
           setLoginOpen(true);
           return;
         }
-        throw new Error(data?.message || "We couldn't submit your order. Please try again.");
+        throw new Error(data?.message || o.submitFailed);
       }
       const order = await res.json().catch(() => ({}));
       checkoutRef.current = null;
@@ -356,7 +369,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
       });
       topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err: any) {
-      toast.error(err?.message || "Something went wrong. Please try again.");
+      toast.error(err?.message || t.common.tryAgain);
     } finally {
       setSubmitting(false);
     }
@@ -386,7 +399,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   }, [payAfterLogin, user]);
 
   const deadlineText = form.deadlineAt
-    ? new Date(form.deadlineAt).toLocaleString("en-US", {
+    ? new Date(form.deadlineAt).toLocaleString(lang, {
         month: "short",
         day: "numeric",
         hour: "numeric",
@@ -406,45 +419,42 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold-soft text-ink">
           <Check size={28} aria-hidden />
         </span>
-        <h1 className="mt-5 font-serif text-3xl font-medium text-ink">Order received</h1>
-        <p className="mt-3 text-muted-foreground">
-          Thank you. We&apos;re matching you with a writer and will contact you at{" "}
-          <span className="font-medium text-ink">{form.email}</span> within an hour to confirm the details and price.
-        </p>
+        <h1 className="mt-5 font-serif text-3xl font-medium text-ink">{o.receivedTitle}</h1>
+        <p className="mt-3 text-muted-foreground">{o.receivedText}</p>
         <dl className="mt-6 grid gap-2 rounded-md bg-secondary p-5 text-left text-sm">
           {submitted.id && (
             <div className="flex justify-between gap-3">
-              <dt className="text-muted-foreground">Order number</dt>
+              <dt className="text-muted-foreground">{o.orderNumber}</dt>
               <dd className="font-semibold text-ink">#{submitted.id}</dd>
             </div>
           )}
           <div className="flex justify-between gap-3">
-            <dt className="text-muted-foreground">Paper</dt>
+            <dt className="text-muted-foreground">{o.paper}</dt>
             <dd className="text-ink">
-              {paperType.label}, {pagesLabel}
+              {shown.paper}, {shown.pages}
             </dd>
           </div>
           <div className="flex justify-between gap-3">
-            <dt className="text-muted-foreground">Due</dt>
+            <dt className="text-muted-foreground">{o.due}</dt>
             <dd className="text-ink">{deadlineText}</dd>
           </div>
           <div className="flex justify-between gap-3">
-            <dt className="text-muted-foreground">Estimated total</dt>
+            <dt className="text-muted-foreground">{o.estimatedTotal}</dt>
             <dd className="font-semibold text-ink">{money(price)}</dd>
           </div>
         </dl>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
-            href="/orders"
+            href={href("/profile")}
             className="rounded-md bg-ink px-5 py-3 text-sm font-semibold text-white hover:bg-ink-soft"
           >
-            View my orders
+            {o.viewOrders}
           </Link>
           <Link
-            href="/"
+            href={href("/")}
             className="rounded-md border border-ink px-5 py-3 text-sm font-semibold text-ink hover:bg-secondary"
           >
-            Back to home
+            {o.backHome}
           </Link>
         </div>
       </div>
@@ -455,7 +465,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     <div ref={topRef} className="scroll-mt-24">
       {/* Step indicator */}
       <ol className="mb-6 flex flex-wrap items-center gap-2 sm:gap-3">
-        {STEPS.map((label, i) => (
+        {o.steps.map((label, i) => (
           <li key={label} className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
@@ -485,7 +495,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               </span>
               <span className={i === step ? "" : "hidden sm:inline"}>{label}</span>
             </button>
-            {i < STEPS.length - 1 && <span className="hidden h-px w-6 bg-border sm:block" aria-hidden />}
+            {i < STEP_COUNT - 1 && <span className="hidden h-px w-6 bg-border sm:block" aria-hidden />}
           </li>
         ))}
       </ol>
@@ -494,28 +504,28 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         <div className="min-w-0 rounded-lg border border-border bg-white p-5 shadow-sm sm:p-8">
           {step === 0 && (
             <div className="grid gap-6">
-              <h1 className="font-serif text-3xl font-medium text-ink">Order requirements</h1>
+              <h1 className="font-serif text-3xl font-medium text-ink">{o.requirementsTitle}</h1>
 
               <div>
-                <p className={labelClass}>Type of order</p>
+                <p className={labelClass}>{o.typeOfOrder}</p>
                 <div
                   role="tablist"
-                  aria-label="Type of order"
+                  aria-label={o.typeOfOrder}
                   className="mt-2 inline-flex rounded-md border border-border bg-secondary p-1"
                 >
-                  {ORDER_TYPES.map((t) => (
+                  {opt.orderTypes(t.options).map((ot) => (
                     <button
-                      key={t.value}
+                      key={ot.value}
                       type="button"
                       role="tab"
-                      aria-selected={form.type === t.value}
-                      onClick={() => switchType(t.value)}
+                      aria-selected={form.type === ot.value}
+                      onClick={() => switchType(ot.value)}
                       className={cn(
                         "rounded px-5 py-2 text-sm font-semibold transition-colors",
-                        form.type === t.value ? "bg-ink text-white shadow" : "text-muted-foreground hover:text-ink",
+                        form.type === ot.value ? "bg-ink text-white shadow" : "text-muted-foreground hover:text-ink",
                       )}
                     >
-                      {t.label}
+                      {ot.label}
                     </button>
                   ))}
                 </div>
@@ -524,12 +534,12 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label htmlFor="order-paper" className={labelClass}>
-                    Type of paper
+                    {o.paperType}
                   </label>
                   <div className="flex flex-wrap gap-1.5">
                     {POPULAR_PAPER_TYPES.filter((v) => PAPER_TYPES[form.type].some((p) => p.value === v)).map((v) => (
                       <Chip key={v} active={form.paper === v} onClick={() => update("paper", v)}>
-                        {findPaperType(form.type, v).label}
+                        {opt.paperLabel(t.options, v)}
                       </Chip>
                     ))}
                   </div>
@@ -540,19 +550,19 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   value={form.paper}
                   onChange={(e) => update("paper", e.target.value)}
                 >
-                  {groupedPaperTypes(form.type).map((g) =>
+                  {opt.groupedPapers(t.options, form.type).map((g) =>
                     g.label ? (
                       <optgroup key={g.label} label={g.label}>
                         {g.items.map((p) => (
                           <option key={p.value} value={p.value}>
-                            {p.label}
+                            {p.text}
                           </option>
                         ))}
                       </optgroup>
                     ) : (
                       g.items.map((p) => (
                         <option key={p.value} value={p.value}>
-                          {p.label}
+                          {p.text}
                         </option>
                       ))
                     ),
@@ -563,12 +573,12 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label htmlFor="order-subject" className={labelClass}>
-                    Subject
+                    {o.subject}
                   </label>
                   <div className="flex flex-wrap gap-1.5">
                     {POPULAR_SUBJECTS.map((s) => (
                       <Chip key={s} active={form.subject === s} onClick={() => update("subject", s)}>
-                        {s.split(" & ")[0]}
+                        {opt.subjectLabel(t.options, s).split(" & ")[0]}
                       </Chip>
                     ))}
                   </div>
@@ -581,11 +591,11 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   aria-invalid={Boolean(errors.subject)}
                 >
                   <option value="" disabled>
-                    Select your subject area
+                    {o.selectSubject}
                   </option>
                   {SUBJECTS.map((s) => (
                     <option key={s} value={s} className="text-foreground">
-                      {s}
+                      {opt.subjectLabel(t.options, s)}
                     </option>
                   ))}
                 </select>
@@ -594,7 +604,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
 
               <div>
                 <label htmlFor="order-level" className={labelClass}>
-                  Academic level
+                  {o.level}
                 </label>
                 <select
                   id="order-level"
@@ -602,7 +612,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   value={form.level}
                   onChange={(e) => update("level", e.target.value)}
                 >
-                  {LEVELS.map((l) => (
+                  {opt.levels(t.options).map((l) => (
                     <option key={l.value} value={l.value}>
                       {l.label}
                     </option>
@@ -612,7 +622,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
 
               <div>
                 <label htmlFor="order-language" className={labelClass}>
-                  Language
+                  {o.language}
                 </label>
                 <select
                   id="order-language"
@@ -620,7 +630,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   value={form.language}
                   onChange={(e) => update("language", e.target.value)}
                 >
-                  {LANGUAGES.map((l) => (
+                  {opt.languages(t.options).map((l) => (
                     <option key={l.value} value={l.value}>
                       {l.label}
                     </option>
@@ -629,12 +639,12 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               </div>
 
               <div>
-                <p className={labelClass}>Number of pages</p>
+                <p className={labelClass}>{o.numberOfPages}</p>
                 <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <div className="flex items-center rounded-md border border-input">
                     <button
                       type="button"
-                      aria-label="Fewer pages"
+                      aria-label={t.calculator.fewerPages}
                       onClick={() => update("pages", Math.max(1, form.pages - 1))}
                       disabled={form.pages <= 1}
                       className="px-3.5 py-3 text-ink hover:bg-secondary disabled:opacity-40"
@@ -647,14 +657,14 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                       inputMode="numeric"
                       min={1}
                       max={MAX_PAGES}
-                      aria-label="Number of pages"
+                      aria-label={o.numberOfPages}
                       value={form.pages}
                       onChange={(e) => update("pages", Math.min(MAX_PAGES, Math.max(1, Number(e.target.value) || 1)))}
                       className="w-16 border-x border-input py-3 text-center text-sm font-semibold text-ink tabular-nums [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <button
                       type="button"
-                      aria-label="More pages"
+                      aria-label={t.calculator.morePages}
                       onClick={() => update("pages", Math.min(MAX_PAGES, form.pages + 1))}
                       className="px-3.5 py-3 text-ink hover:bg-secondary"
                     >
@@ -662,13 +672,13 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                     </button>
                   </div>
                   <span className="text-sm text-muted-foreground tabular-nums">
-                    = {words.toLocaleString("en-US")} words
+                    = {shown.words}
                   </span>
-                  <div className="flex items-center gap-2 text-sm" role="radiogroup" aria-label="Spacing">
+                  <div className="flex items-center gap-2 text-sm" role="radiogroup" aria-label={t.calculator.spacing}>
                     {(
                       [
-                        [false, "Double-spaced"],
-                        [true, "Single-spaced"],
+                        [false, o.doubleSpaced],
+                        [true, o.singleSpaced],
                       ] as const
                     ).map(([value, label]) => (
                       <button
@@ -694,10 +704,10 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label htmlFor="order-deadline" className={labelClass}>
-                    Deadline
+                    {o.deadline}
                   </label>
                   <div className="flex flex-wrap gap-1.5">
-                    {[...DEADLINES].reverse().map((d) => (
+                    {[...opt.deadlines(t.options)].reverse().map((d) => (
                       <Chip key={d.value} active={form.deadlinePreset === d.value} onClick={() => setPreset(d.value)}>
                         {d.label}
                       </Chip>
@@ -722,37 +732,37 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
 
           {step === 1 && (
             <div className="grid gap-6">
-              <h1 className="font-serif text-3xl font-medium text-ink">Paper details</h1>
+              <h1 className="font-serif text-3xl font-medium text-ink">{o.detailsTitle}</h1>
               <div>
                 <label htmlFor="order-topic" className={labelClass}>
-                  Topic
+                  {o.topic}
                 </label>
                 <input
                   id="order-topic"
                   className={cn(inputClass, "mt-2")}
-                  placeholder="e.g. The impact of social media on adolescent mental health"
+                  placeholder={o.topicPlaceholder}
                   value={form.topic}
                   onChange={(e) => update("topic", e.target.value)}
                   aria-invalid={Boolean(errors.topic)}
                 />
                 <button
                   type="button"
-                  onClick={() => update("topic", "Writer's choice")}
+                  onClick={() => update("topic", o.writersChoice)}
                   className="mt-1.5 text-xs font-semibold text-ink underline underline-offset-4"
                 >
-                  Let the writer choose a topic
+                  {o.letWriterChoose}
                 </button>
                 {fieldError("topic")}
               </div>
               <div>
                 <label htmlFor="order-instructions" className={labelClass}>
-                  Instructions
+                  {o.instructions}
                 </label>
                 <textarea
                   id="order-instructions"
                   rows={7}
                   className={cn(inputClass, "mt-2 resize-y")}
-                  placeholder="What does your tutor expect? Include the question or prompt, required structure, citation style, number of sources, and anything to avoid."
+                  placeholder={o.instructionsPlaceholder}
                   value={form.instructions}
                   onChange={(e) => update("instructions", e.target.value)}
                   aria-invalid={Boolean(errors.instructions)}
@@ -762,12 +772,12 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="order-references" className={labelClass}>
-                    Number of references
+                    {o.references}
                   </label>
                   <div className="mt-2 flex items-center rounded-md border border-input">
                     <button
                       type="button"
-                      aria-label="Fewer references"
+                      aria-label={o.fewerRefs}
                       onClick={() => update("references", Math.max(0, form.references - 1))}
                       disabled={form.references <= 0}
                       className="px-3.5 py-3 text-ink hover:bg-secondary disabled:opacity-40"
@@ -786,18 +796,18 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                     />
                     <button
                       type="button"
-                      aria-label="More references"
+                      aria-label={o.moreRefs}
                       onClick={() => update("references", Math.min(999, form.references + 1))}
                       className="px-3.5 py-3 text-ink hover:bg-secondary"
                     >
                       <Plus size={16} />
                     </button>
                   </div>
-                  <p className="mt-1.5 text-xs text-muted-foreground">Leave at 0 to let the writer decide.</p>
+                  <p className="mt-1.5 text-xs text-muted-foreground">{o.refsHint}</p>
                 </div>
                 <div>
                   <label htmlFor="order-citation" className={labelClass}>
-                    Citation style
+                    {o.citation}
                   </label>
                   <select
                     id="order-citation"
@@ -805,7 +815,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                     value={form.citationStyle}
                     onChange={(e) => update("citationStyle", e.target.value)}
                   >
-                    {CITATION_STYLES.map((c) => (
+                    {opt.citationStyles(t.options).map((c) => (
                       <option key={c.value} value={c.value}>
                         {c.label}
                       </option>
@@ -814,15 +824,15 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                 </div>
               </div>
               <div>
-                <p className={labelClass}>Files (optional)</p>
+                <p className={labelClass}>{o.files}</p>
                 <label
                   htmlFor="order-file"
                   className="mt-2 flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md border-2 border-dashed border-border px-4 py-7 text-center transition-colors hover:border-ink hover:bg-secondary"
                 >
                   <Upload size={20} className="text-gold" aria-hidden />
-                  <span className="text-sm font-semibold text-ink">Upload your rubric, readings or notes</span>
+                  <span className="text-sm font-semibold text-ink">{o.uploadTitle}</span>
                   <span className="text-xs text-muted-foreground">
-                    PDF, Word, PowerPoint, Excel or text, up to {MAX_FILE_MB} MB
+                    {fill(o.uploadHint, { n: MAX_FILE_MB })}
                   </span>
                   <input
                     id="order-file"
@@ -839,7 +849,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                     <button
                       type="button"
                       onClick={() => setFile(null)}
-                      aria-label="Remove file"
+                      aria-label={o.removeFile}
                       className="rounded p-1 hover:bg-secondary"
                     >
                       <X size={15} />
@@ -853,15 +863,12 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
           {step === 2 && (
             <div className="grid gap-6">
               <div>
-                <h1 className="font-serif text-3xl font-medium text-ink">Order preferences</h1>
-                <p className="mt-1.5 text-sm text-muted-foreground">
-                  Choose who writes your paper. You can stay with our best available expert, or upgrade for a
-                  higher-rated writer.
-                </p>
+                <h1 className="font-serif text-3xl font-medium text-ink">{o.preferencesTitle}</h1>
+                <p className="mt-1.5 text-sm text-muted-foreground">{o.preferencesIntro}</p>
               </div>
 
-              <div role="radiogroup" aria-label="Writer tier" className="grid gap-3">
-                {WRITER_TIERS.map((tier) => {
+              <div role="radiogroup" aria-label={o.tierAria} className="grid gap-3">
+                {opt.writerTiers(t.options).map((tier) => {
                   const selected = form.writerTier === tier.value;
                   return (
                     <button
@@ -912,13 +919,13 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                     className="mt-0.5 h-4 w-4 accent-[hsl(var(--primary))]"
                   />
                   <span>
-                    I agree to the{" "}
-                    <Link href="/terms" className="font-medium text-ink underline underline-offset-4">
-                      Terms of service
+                    {o.agreeBefore}{" "}
+                    <Link href={href("/terms")} className="font-medium text-ink underline underline-offset-4">
+                      {t.footer.terms}
                     </Link>{" "}
-                    and{" "}
-                    <Link href="/privacy" className="font-medium text-ink underline underline-offset-4">
-                      Privacy policy
+                    {t.auth.agreeAnd}{" "}
+                    <Link href={href("/privacy")} className="font-medium text-ink underline underline-offset-4">
+                      {t.footer.privacy}
                     </Link>
                     .
                   </span>
@@ -931,7 +938,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
           {/* Price and navigation */}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
             <div>
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">Estimated total</p>
+              <p className="text-xs uppercase tracking-wide text-muted-foreground">{o.estimatedTotal}</p>
               <p
                 className={cn(
                   "font-serif text-3xl font-medium text-ink tabular-nums",
@@ -951,16 +958,16 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   onClick={() => goTo(step - 1)}
                   className="inline-flex items-center gap-1.5 rounded-md border border-border px-4 py-3 text-sm font-semibold text-ink hover:bg-secondary"
                 >
-                  <ArrowLeft size={16} aria-hidden /> Back
+                  <ArrowLeft size={16} aria-hidden /> {o.back}
                 </button>
               )}
-              {step < STEPS.length - 1 ? (
+              {step < STEP_COUNT - 1 ? (
                 <button
                   type="button"
                   onClick={next}
                   className="inline-flex items-center gap-1.5 rounded-md px-6 py-3 text-sm font-semibold transition-colors bg-[#ff6d1b] text-white hover:bg-[#f05f0e]"
                 >
-                  Next step <ArrowRight size={16} aria-hidden />
+                  {o.nextStep} <ArrowRight size={16} aria-hidden />
                 </button>
               ) : (
                 <button
@@ -975,7 +982,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                       aria-hidden
                     />
                   )}
-                  {submitting ? "Processing…" : "Proceed to pay"}
+                  {submitting ? o.processing : o.proceedToPay}
                 </button>
               )}
             </div>
@@ -985,26 +992,26 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         {/* Order summary */}
         <aside className="rounded-lg border border-border bg-white lg:sticky lg:top-24">
           <div className="flex items-center justify-between rounded-t-lg border-b border-border bg-secondary px-6 py-4">
-            <h2 className="font-semibold text-ink">Your order summary</h2>
+            <h2 className="font-semibold text-ink">{o.summaryTitle}</h2>
             <FileText size={18} className="text-muted-foreground" aria-hidden />
           </div>
           <div className="px-6 py-5">
             <div className="space-y-1.5 text-sm text-muted-foreground">
-              <p>{typeLabel}</p>
-              <p className="font-medium text-ink">{paperType.label}</p>
-              {form.subject && <p>{form.subject}</p>}
+              <p>{shown.type}</p>
+              <p className="font-medium text-ink">{shown.paper}</p>
+              {form.subject && <p>{opt.subjectLabel(t.options, form.subject)}</p>}
               <p>
-                {levelLabel} · {pagesLabel} ({words.toLocaleString("en-US")} words)
+                {shown.level} · {shown.pages} ({shown.words})
               </p>
-              {deadlineText && <p>Due {deadlineText}</p>}
-              <p>Writer: {tierLabel}</p>
+              {deadlineText && <p>{fill(t.profile.due, { date: deadlineText })}</p>}
+              <p>{fill(o.writer, { tier: shown.tier })}</p>
             </div>
             <ul className="mt-5 space-y-2.5 border-t border-border pt-5 text-sm">
               {[
-                ["Price", money(full)],
-                ["Plagiarism check", "Free"],
-                ["Formatting & references", "Free"],
-                ["Unlimited revisions", "Free"],
+                [o.price, money(full)],
+                [o.plagiarism, o.free],
+                [o.formatting, o.free],
+                [o.revisions, o.free],
               ].map(([label, value]) => (
                 <li key={label} className="flex items-center justify-between gap-3">
                   <span className="text-muted-foreground">{label}</span>
@@ -1017,14 +1024,14 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               {full !== price && (
                 <li className="flex items-center justify-between gap-3">
                   <span className="text-muted-foreground">
-                    First-order discount ({Math.round(FIRST_ORDER_DISCOUNT * 100)}%)
+                    {fill(o.firstOrderDiscount, { n: Math.round(FIRST_ORDER_DISCOUNT * 100) })}
                   </span>
                   <span className="font-medium text-ink">−{money(full - price)}</span>
                 </li>
               )}
             </ul>
             <div className="mt-5 flex items-baseline justify-between border-t border-dashed border-border pt-5">
-              <span className="text-sm text-muted-foreground">Estimated total</span>
+              <span className="text-sm text-muted-foreground">{o.estimatedTotal}</span>
               <span
                 className={cn(
                   "font-serif text-3xl font-medium text-ink tabular-nums",
@@ -1035,7 +1042,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               </span>
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
-              Secure checkout on the next step. We confirm every detail before work starts.
+              {o.secureNote}
             </p>
           </div>
         </aside>

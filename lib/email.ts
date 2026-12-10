@@ -1,4 +1,7 @@
 import { EMAIL_LOGO_PNG_BASE64 } from "@/lib/emailLogo";
+import type { Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { fill } from "@/lib/i18n/format";
 // Sends account emails through Resend (https://resend.com).
 // Without RESEND_API_KEY (local development) the email is printed to the
 // server log instead, so codes and links can still be tested.
@@ -51,7 +54,7 @@ export const escape = (s: string) =>
 const LOGO_CID = "eduwrites-logo";
 const LOGO_URL = `cid:${LOGO_CID}`;
 
-export function layout(body: string) {
+export function layout(body: string, footer = "You received this email because of an action on your EduWrites account.") {
   return `<!doctype html><html><body style="margin:0;background:#f5f6f8;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:12px;padding:32px">
@@ -63,41 +66,57 @@ export function layout(body: string) {
 </td></tr>
 <tr><td style="font-size:15px;line-height:1.6">${body}</td></tr>
 </table>
-<p style="font-size:12px;color:#64748b;margin-top:16px">You received this email because of an action on your EduWrites account.</p>
+<p style="font-size:12px;color:#64748b;margin-top:16px">${escape(footer)}</p>
 </td></tr></table></body></html>`;
 }
 
-export async function sendVerificationCode(to: string, name: string, code: string, minutes: number) {
+/** The orange call-to-action button used in emails. */
+export const emailButton = (href: string, label: string) =>
+  `<p style="margin:28px 0"><a href="${escape(href)}" style="background:#ff6d1b;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:6px;display:inline-block">${escape(label)}</a></p>`;
+
+export async function sendVerificationCode(to: string, name: string, code: string, minutes: number, lang: Locale) {
+  const e = getDictionary(lang).email;
   await send(
     to,
-    `${code} is your EduWrites verification code`,
-    layout(`<p>Hi ${escape(name)},</p>
-<p>Enter this code to verify your email address:</p>
+    fill(e.codeSubject, { code }),
+    layout(
+      `<p>${escape(fill(e.hi, { name }))}</p>
+<p>${escape(e.codeIntro)}</p>
 <p style="font-size:32px;font-weight:bold;letter-spacing:8px;margin:24px 0">${code}</p>
-<p style="color:#64748b">The code expires in ${minutes} minutes. If you didn't create an EduWrites account, you can ignore this email.</p>`),
-    `Hi ${name},\n\nYour EduWrites verification code is ${code}. It expires in ${minutes} minutes.\n\nIf you didn't create an EduWrites account, you can ignore this email.`,
+<p style="color:#64748b">${escape(fill(e.codeExpires, { n: minutes }))}</p>`,
+      e.footer,
+    ),
+    `${fill(e.hi, { name })}\n\n${fill(e.codeText, { code, n: minutes })}\n\n${fill(e.codeExpires, { n: minutes })}`,
   );
 }
 
-export async function sendPasswordReset(to: string, name: string, link: string, minutes: number) {
+export async function sendPasswordReset(to: string, name: string, link: string, minutes: number, lang: Locale) {
+  const e = getDictionary(lang).email;
   await send(
     to,
-    "Reset your EduWrites password",
-    layout(`<p>Hi ${escape(name)},</p>
-<p>We received a request to reset your password. Click the button below to choose a new one.</p>
-<p style="margin:28px 0"><a href="${escape(link)}" style="background:#ff6d1b;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:6px;display:inline-block">Reset password</a></p>
-<p style="color:#64748b">The link expires in ${minutes} minutes and works once. If you didn't ask to reset your password, you can ignore this email; your password stays the same.</p>`),
-    `Hi ${name},\n\nReset your EduWrites password here (expires in ${minutes} minutes):\n${link}\n\nIf you didn't ask for this, you can ignore this email.`,
+    e.resetSubject,
+    layout(
+      `<p>${escape(fill(e.hi, { name }))}</p>
+<p>${escape(e.resetIntro)}</p>
+${emailButton(link, e.resetButton)}
+<p style="color:#64748b">${escape(fill(e.resetExpires, { n: minutes }))}</p>`,
+      e.footer,
+    ),
+    `${fill(e.hi, { name })}\n\n${e.resetIntro}\n${link}\n\n${fill(e.resetExpires, { n: minutes })}`,
   );
 }
 
-export async function sendPasswordChanged(to: string, name: string) {
+export async function sendPasswordChanged(to: string, name: string, lang: Locale) {
+  const e = getDictionary(lang).email;
   await send(
     to,
-    "Your EduWrites password was changed",
-    layout(`<p>Hi ${escape(name)},</p>
-<p>The password for your EduWrites account was just changed, and other devices were signed out.</p>
-<p style="color:#64748b">If this wasn't you, reset your password straight away using “Forgot password” on the login page, and contact us on WhatsApp.</p>`),
-    `Hi ${name},\n\nThe password for your EduWrites account was just changed. If this wasn't you, reset it straight away using "Forgot password" on the login page.`,
+    e.changedSubject,
+    layout(
+      `<p>${escape(fill(e.hi, { name }))}</p>
+<p>${escape(e.changedIntro)}</p>
+<p style="color:#64748b">${escape(e.changedWarning)}</p>`,
+      e.footer,
+    ),
+    `${fill(e.hi, { name })}\n\n${e.changedIntro}\n\n${e.changedWarning}`,
   );
 }

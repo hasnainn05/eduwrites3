@@ -3,6 +3,7 @@ import { setSession } from "@/lib/auth";
 import { appUrl } from "@/lib/email";
 import { applySuperAdmin, createUser, findUserByEmail, updateUser } from "@/lib/users";
 import { safeNextPath } from "@/lib/safeNext";
+import { splitLocale } from "@/lib/i18n/config";
 
 const STATE_COOKIE = "g_state";
 
@@ -55,6 +56,7 @@ export async function GET(req: NextRequest) {
         provider: "google",
         avatar: profile.picture ?? null,
         emailVerified: true,
+        locale: splitLocale(safeNextPath(saved.next)).lang,
       });
     } else if (!user.email_verified || !user.avatar) {
       // Google has confirmed this address belongs to them.

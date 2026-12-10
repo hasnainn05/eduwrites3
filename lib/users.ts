@@ -53,14 +53,15 @@ export async function createUser(input: {
   avatar?: string | null;
   role?: Role;
   emailVerified?: boolean;
+  locale?: string;
 }) {
   const db = await getDB();
   const now = nowIso();
   const id = newId();
   await db
     .prepare(
-      `INSERT INTO users (id, name, email, password_hash, provider, avatar, role, email_verified, token_version, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)`,
+      `INSERT INTO users (id, name, email, password_hash, provider, avatar, role, email_verified, token_version, created_at, updated_at, locale)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?)`,
     )
     .bind(
       id,
@@ -73,6 +74,7 @@ export async function createUser(input: {
       input.emailVerified ? 1 : 0,
       now,
       now,
+      input.locale ?? "en",
     )
     .run();
   return (await findUserById(id))!;

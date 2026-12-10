@@ -1,18 +1,23 @@
 // Emails about orders: confirmation to the student, an alert to the team,
-// and "your order is complete" when the admin marks it completed.
-// Sending never blocks or breaks the order itself; failures are only logged.
+// "complete" and "cancelled" when the admin changes the status. Student
+// emails use the language the order was placed in; the team alert is
+// English. Sending never blocks or breaks the order; failures are logged.
 import { getDB } from "@/lib/db";
-import { escape, layout, send } from "@/lib/email";
+import { emailButton, escape, layout, send } from "@/lib/email";
 import { LEVELS, formatMoney } from "@/lib/orderPricing";
 import type { OrderOut } from "@/lib/orders";
 import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
+import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { fill } from "@/lib/i18n/format";
+import { levelLabel, paperFromLabel, subjectLabel } from "@/lib/i18n/options";
 
 const SITE = () => (process.env.APP_URL || "https://eduwrites.com").replace(/\/$/, "");
 const orderNo = (id: string) => `#${id.slice(-6).toUpperCase()}`;
-const levelLabel = (v?: string) => LEVELS.find((l) => l.value === v)?.label ?? v ?? "";
-const when = (iso?: string) =>
+const langOf = (o: OrderOut): Locale => (isLocale(o.locale) ? o.locale : "en");
+const when = (iso: string | undefined, lang: string) =>
   iso
-    ? new Date(iso).toLocaleString("en-GB", {
+    ? new Date(iso).toLocaleString(lang === "en" ? "en-GB" : lang, {
         weekday: "short",
         day: "numeric",
         month: "short",
@@ -23,35 +28,48 @@ const when = (iso?: string) =>
       }) + " (UTC)"
     : "";
 
-const button = (href: string, label: string) =>
-  `<p style="margin:28px 0"><a href="${escape(href)}" style="background:#ff6d1b;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:6px;display:inline-block">${escape(label)}</a></p>`;
+function table(rows: [string, string][]) {
+  const shown = rows.filter(([, v]) => v);
+  return {
+    html: `<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px;margin:16px 0">${shown
+      .map(
+        ([k, v]) =>
+          `<tr><td style="padding:6px 12px 6px 0;color:#64748b;white-space:nowrap">${escape(k)}</td><td style="padding:6px 0;font-weight:bold">${escape(v)}</td></tr>`,
+      )
+      .join("")}</table>`,
+    text: shown.map(([k, v]) => `${k}: ${v}`).join("\n"),
+  };
+}
 
-function detailRows(o: OrderOut) {
-  const rows: [string, string][] = [
+/** Order details in the student's language. */
+function studentRows(o: OrderOut, lang: Locale) {
+  const t = getDictionary(lang);
+  const r = t.email.rows;
+  return table([
+    [r.order, orderNo(o._id)],
+    [r.service, t.options.orderTypes[o.orderType === "editing" ? "editing" : "writing"]],
+    [r.paper, paperFromLabel(t.options, o.paperType) || o.service || ""],
+    [r.subject, o.subject ? subjectLabel(t.options, o.subject) : ""],
+    [r.level, levelLabel(t.options, o.academicLevel)],
+    [r.length, o.wordCount ? fill(t.calculator.words, { n: o.wordCount.toLocaleString(lang) }) : ""],
+    [r.deadline, when(o.deadline, lang)],
+    [r.price, o.budget !== undefined ? formatMoney(o.budget, o.currency) : ""],
+  ]);
+}
+
+/** Order details for the team, in English. */
+function teamRows(o: OrderOut) {
+  return table([
     ["Order", orderNo(o._id)],
     ["Service", o.orderType === "editing" ? "Editing & Proofreading" : "Writing"],
     ["Paper", o.paperType ?? o.service ?? ""],
     ["Subject", o.subject ?? ""],
-    ["Level", levelLabel(o.academicLevel)],
+    ["Level", LEVELS.find((l) => l.value === o.academicLevel)?.label ?? o.academicLevel ?? ""],
     ["Length", o.wordCount ? `${o.wordCount.toLocaleString("en-US")} words` : ""],
-    ["Deadline", when(o.deadline)],
+    ["Deadline", when(o.deadline, "en")],
     ["Price", o.budget !== undefined ? formatMoney(o.budget, o.currency) : ""],
-  ];
-  const html = rows
-    .filter(([, v]) => v)
-    .map(
-      ([k, v]) =>
-        `<tr><td style="padding:6px 12px 6px 0;color:#64748b;white-space:nowrap">${k}</td><td style="padding:6px 0;font-weight:bold">${escape(v)}</td></tr>`,
-    )
-    .join("");
-  const text = rows
-    .filter(([, v]) => v)
-    .map(([k, v]) => `${k}: ${v}`)
-    .join("\n");
-  return {
-    html: `<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px;margin:16px 0">${html}</table>`,
-    text,
-  };
+    ["Site language", o.locale ?? "en"],
+  ]);
 }
 
 /** Everyone who should hear about new orders: all admins, plus ORDER_NOTIFY_EMAIL if set. */
@@ -62,13 +80,7 @@ async function teamEmails(): Promise<string[]> {
     .all<{ email: string }>();
   const list = results.map((r) => r.email);
   const extra = process.env.ORDER_NOTIFY_EMAIL;
-  if (extra)
-    list.push(
-      ...extra
-        .split(",")
-        .map((e) => e.trim())
-        .filter(Boolean),
-    );
+  if (extra) list.push(...extra.split(",").map((e) => e.trim()).filter(Boolean));
   return [...new Set(list.map((e) => e.toLowerCase()))];
 }
 
@@ -80,39 +92,48 @@ async function safely(label: string, job: () => Promise<void>) {
   }
 }
 
+const studentOf = (o: OrderOut) => ({ to: o.user?.email || o.email, name: o.user?.name || o.fullName || "" });
+
 /** After an order is placed: confirmation to the student and an alert to the team. */
 export async function sendNewOrderEmails(o: OrderOut) {
-  const d = detailRows(o);
-  const name = o.user?.name || o.fullName || "there";
-  const studentTo = o.user?.email || o.email;
+  const { to, name } = studentOf(o);
+  const lang = langOf(o);
+  const e = getDictionary(lang).email;
+  const d = studentRows(o, lang);
+  const profile = SITE() + localePath(lang, "/profile");
+  const no = orderNo(o._id);
+  const team = teamRows(o);
   const files = o.attachments?.length ?? 0;
 
   await Promise.all([
-    studentTo &&
+    to &&
       safely("student confirmation", () =>
         send(
-          studentTo,
-          `We've received your order ${orderNo(o._id)}`,
-          layout(`<p>Hi ${escape(name)},</p>
-<p>Thank you for your order. We've received it and our team is on it. You'll get another email when it's complete.</p>
+          to,
+          fill(e.receivedSubject, { no }),
+          layout(
+            `<p>${escape(fill(e.hi, { name }))}</p>
+<p>${escape(e.receivedIntro)}</p>
 ${d.html}
-${button(`${SITE()}/profile`, "View your order")}
-<p style="color:#64748b">Questions? Reply on WhatsApp at ${WHATSAPP_DISPLAY}.</p>`),
-          `Hi ${name},\n\nThank you for your order. We've received it and our team is on it.\n\n${d.text}\n\nView your order: ${SITE()}/profile`,
+${emailButton(profile, e.viewOrder)}
+<p style="color:#64748b">${escape(fill(e.questions, { phone: WHATSAPP_DISPLAY }))}</p>`,
+            e.footer,
+          ),
+          `${fill(e.hi, { name })}\n\n${e.receivedIntro}\n\n${d.text}\n\n${e.viewOrder}: ${profile}`,
         ),
       ),
     safely("team alert", async () => {
-      const to = await teamEmails();
-      if (to.length === 0) return;
+      const recipients = await teamEmails();
+      if (recipients.length === 0) return;
       await send(
-        to,
-        `New order ${orderNo(o._id)} – ${o.budget !== undefined ? formatMoney(o.budget, o.currency) : ""}`,
+        recipients,
+        `New order ${no} – ${o.budget !== undefined ? formatMoney(o.budget, o.currency) : ""}`,
         layout(`<p><strong>A new order was placed.</strong></p>
-<p>Student: ${escape(name)}${studentTo ? ` (${escape(studentTo)})` : ""}${o.whatsapp ? `<br>WhatsApp: ${escape(o.whatsapp)}` : ""}</p>
-${d.html}
+<p>Student: ${escape(name)}${to ? ` (${escape(to)})` : ""}${o.whatsapp ? `<br>WhatsApp: ${escape(o.whatsapp)}` : ""}</p>
+${team.html}
 <p>Files attached by the student: <strong>${files}</strong></p>
-${button(`${SITE()}/admin/orders/${o._id}`, "Open in admin")}`),
-        `New order ${orderNo(o._id)}\nStudent: ${name} ${studentTo ?? ""}\n\n${d.text}\n\nFiles attached: ${files}\n\nOpen in admin: ${SITE()}/admin/orders/${o._id}`,
+${emailButton(`${SITE()}/admin/orders/${o._id}`, "Open in admin")}`),
+        `New order ${no}\nStudent: ${name} ${to ?? ""}\n\n${team.text}\n\nFiles attached: ${files}\n\nOpen in admin: ${SITE()}/admin/orders/${o._id}`,
       );
     }),
   ]);
@@ -120,9 +141,12 @@ ${button(`${SITE()}/admin/orders/${o._id}`, "Open in admin")}`),
 
 /** When the team marks an order completed: tell the student their files are ready. */
 export async function sendOrderCompletedEmail(o: OrderOut) {
-  const to = o.user?.email || o.email;
+  const { to, name } = studentOf(o);
   if (!to) return;
-  const name = o.user?.name || o.fullName || "there";
+  const lang = langOf(o);
+  const e = getDictionary(lang).email;
+  const no = orderNo(o._id);
+  const profile = SITE() + localePath(lang, "/profile");
   const files = o.deliverables ?? [];
   const list = files.length
     ? `<ul style="padding-left:18px">${files.map((f) => `<li>${escape(f.filename)}</li>`).join("")}</ul>`
@@ -130,34 +154,44 @@ export async function sendOrderCompletedEmail(o: OrderOut) {
   await safely("order completed", () =>
     send(
       to,
-      `Your order ${orderNo(o._id)} is complete`,
-      layout(`<p>Hi ${escape(name)},</p>
-<p>Good news: your order <strong>${orderNo(o._id)}</strong> is complete.${files.length ? " Your files are ready to download:" : ""}</p>
+      fill(e.completedSubject, { no }),
+      layout(
+        `<p>${escape(fill(e.hi, { name }))}</p>
+<p>${escape(fill(e.completedIntro, { no }))}${files.length ? ` ${escape(e.filesReady)}` : ""}</p>
 ${list}
-${button(`${SITE()}/profile`, "Download your files")}
-<p style="color:#64748b">Need changes? Free revisions are included. Message us on WhatsApp at ${WHATSAPP_DISPLAY}.</p>`),
-      `Hi ${name},\n\nYour order ${orderNo(o._id)} is complete.${files.length ? `\nFiles: ${files.map((f) => f.filename).join(", ")}` : ""}\n\nDownload your files: ${SITE()}/profile`,
+${emailButton(profile, e.downloadFiles)}
+<p style="color:#64748b">${escape(fill(e.revisionsNote, { phone: WHATSAPP_DISPLAY }))}</p>`,
+        e.footer,
+      ),
+      `${fill(e.hi, { name })}\n\n${fill(e.completedIntro, { no })}${files.length ? `\n${files.map((f) => f.filename).join(", ")}` : ""}\n\n${e.downloadFiles}: ${profile}`,
     ),
   );
 }
 
 /** When the team cancels an order: let the student know. */
 export async function sendOrderCancelledEmail(o: OrderOut) {
-  const to = o.user?.email || o.email;
+  const { to, name } = studentOf(o);
   if (!to) return;
-  const name = o.user?.name || o.fullName || "there";
-  const d = detailRows(o);
+  const lang = langOf(o);
+  const e = getDictionary(lang).email;
+  const no = orderNo(o._id);
+  const d = studentRows(o, lang);
+  const profile = SITE() + localePath(lang, "/profile");
+  const terms = SITE() + localePath(lang, "/terms");
   await safely("order cancelled", () =>
     send(
       to,
-      `Your order ${orderNo(o._id)} has been cancelled`,
-      layout(`<p>Hi ${escape(name)},</p>
-<p>Your order <strong>${orderNo(o._id)}</strong> has been cancelled.</p>
+      fill(e.cancelledSubject, { no }),
+      layout(
+        `<p>${escape(fill(e.hi, { name }))}</p>
+<p>${escape(fill(e.cancelledIntro, { no }))}</p>
 ${d.html}
-<p>If you've already paid, any refund follows our <a href="${SITE()}/terms" style="color:#0f172a">cancellation policy</a>, and our team will contact you about it.</p>
-${button(`${SITE()}/profile`, "View your orders")}
-<p style="color:#64748b">Didn't expect this, or want to place it again? Message us on WhatsApp at ${WHATSAPP_DISPLAY}.</p>`),
-      `Hi ${name},\n\nYour order ${orderNo(o._id)} has been cancelled.\n\n${d.text}\n\nIf you've already paid, any refund follows our cancellation policy (${SITE()}/terms), and our team will contact you about it.\n\nView your orders: ${SITE()}/profile`,
+<p>${escape(e.refundBefore)} <a href="${terms}" style="color:#0f172a">${escape(e.refundPolicy)}</a>${escape(e.refundAfter)}</p>
+${emailButton(profile, e.viewOrders)}
+<p style="color:#64748b">${escape(fill(e.cancelledNote, { phone: WHATSAPP_DISPLAY }))}</p>`,
+        e.footer,
+      ),
+      `${fill(e.hi, { name })}\n\n${fill(e.cancelledIntro, { no })}\n\n${d.text}\n\n${e.refundBefore} ${e.refundPolicy} (${terms})${e.refundAfter}\n\n${e.viewOrders}: ${profile}`,
     ),
   );
 }

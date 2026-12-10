@@ -126,6 +126,11 @@ const MIGRATIONS: string[][] = [
   [`ALTER TABLE orders ADD COLUMN order_type TEXT NOT NULL DEFAULT 'writing'`],
   // 5 — the currency the student saw (same amount; € in Europe, $ elsewhere)
   [`ALTER TABLE orders ADD COLUMN currency TEXT NOT NULL DEFAULT 'USD'`],
+  // 6 — each student's website language, for their emails
+  [
+    `ALTER TABLE users ADD COLUMN locale TEXT NOT NULL DEFAULT 'en'`,
+    `ALTER TABLE orders ADD COLUMN locale TEXT NOT NULL DEFAULT 'en'`,
+  ],
 ];
 
 let ready: Promise<void> | null = null;

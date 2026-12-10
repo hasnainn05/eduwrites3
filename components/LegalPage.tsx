@@ -1,8 +1,11 @@
+"use client";
+
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/whatsapp";
+import { useI18n } from "@/components/i18n/I18n";
 
 export interface LegalSection {
   id: string;
@@ -10,7 +13,10 @@ export interface LegalSection {
   body: ReactNode;
 }
 
-/** Shared layout for the Terms and Privacy pages. */
+/**
+ * Shared layout for the Terms and Privacy pages. The legal text itself is
+ * English (the official version); other languages show a note saying so.
+ */
 export default function LegalPage({
   eyebrow,
   title,
@@ -24,19 +30,33 @@ export default function LegalPage({
   intro: ReactNode;
   sections: LegalSection[];
 }) {
+  const { t, lang, href } = useI18n();
+  const l = t.legal;
   return (
-    <div className="mx-auto max-w-5xl pb-8">
+    <div className="mx-auto max-w-5xl pb-8" lang="en">
+      {lang !== "en" && (
+        <p
+          lang={lang}
+          className="mb-8 rounded-lg border border-gold/40 bg-gold-soft px-4 py-3 text-sm text-ink"
+        >
+          {l.englishOnly}
+        </p>
+      )}
       <header className="border-b border-border pb-8">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold">{eyebrow}</p>
         <h1 className="mt-2 font-serif text-4xl font-medium text-ink sm:text-5xl">{title}</h1>
-        <p className="mt-3 text-sm text-muted-foreground">Last updated: {updated}</p>
+        <p className="mt-3 text-sm text-muted-foreground" lang={lang}>
+          {l.updated} {updated}
+        </p>
         <div className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">{intro}</div>
       </header>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <nav aria-label="On this page" className="hidden lg:block">
+        <nav aria-label={l.onThisPage} className="hidden lg:block">
           <div className="sticky top-28">
-            <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">On this page</p>
+            <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground" lang={lang}>
+              {l.onThisPage}
+            </p>
             <ol className="mt-3 space-y-2 text-sm">
               {sections.map((s, i) => (
                 <li key={s.id}>
@@ -59,14 +79,12 @@ export default function LegalPage({
             </section>
           ))}
 
-          <section className="rounded-xl border border-border bg-secondary/60 p-6">
-            <h2 className="font-serif text-xl font-medium text-ink">Questions?</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Contact us any time and a member of our team will help.
-            </p>
+          <section className="rounded-xl border border-border bg-secondary/60 p-6" lang={lang}>
+            <h2 className="font-serif text-xl font-medium text-ink">{l.questions}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{l.questionsText}</p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
               <a
-                href={whatsappUrl("Hi EduWrites, I have a question about your policies.")}
+                href={whatsappUrl(t.common.whatsappQuestion)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1fb857]"
@@ -81,13 +99,13 @@ export default function LegalPage({
               </a>
             </div>
             <p className="mt-4 text-xs text-muted-foreground">
-              See also our{" "}
-              <Link href="/terms" className="underline underline-offset-2 hover:text-ink">
-                Terms of Service
+              {l.seeAlso}{" "}
+              <Link href={href("/terms")} className="underline underline-offset-2 hover:text-ink">
+                {t.footer.terms}
               </Link>{" "}
-              and{" "}
-              <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
-                Privacy Policy
+              {t.auth.agreeAnd}{" "}
+              <Link href={href("/privacy")} className="underline underline-offset-2 hover:text-ink">
+                {t.footer.privacy}
               </Link>
               .
             </p>

@@ -5,7 +5,7 @@ import { getDB, getFiles, newId, nowIso } from "@/lib/db";
 export const ORDER_STATUSES = ["pending", "in-progress", "completed", "cancelled"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
-const MAX_FILE_MB = 25;
+export const MAX_FILE_MB = 25;
 
 /** Deleted orders stay in "Deleted orders" this long, then are removed for good. */
 export const DELETE_AFTER_DAYS = 3;
@@ -20,6 +20,7 @@ type OrderRow = {
   service: string | null;
   order_type: string | null;
   currency: string | null;
+  locale: string | null;
   package_type: string | null;
   word_count: number | null;
   deadline: string | null;
@@ -72,6 +73,7 @@ function orderOut(o: OrderRow, files: FileRow[]) {
     service: o.service ?? undefined,
     orderType: o.order_type === "editing" ? "editing" : "writing",
     currency: o.currency === "EUR" ? "EUR" : "USD",
+    locale: o.locale ?? "en",
     packageType: o.package_type ?? undefined,
     wordCount: o.word_count ?? undefined,
     deadline: o.deadline ?? undefined,
@@ -160,6 +162,7 @@ export type NewOrder = {
   service?: string;
   orderType: "writing" | "editing";
   currency: "USD" | "EUR";
+  locale: string;
   packageType?: string;
   wordCount: number;
   deadline?: string | null;
@@ -182,8 +185,8 @@ export async function createOrder(o: NewOrder) {
     .prepare(
       `INSERT INTO orders (id, user_id, full_name, email, whatsapp, service, package_type, word_count, deadline, budget,
         academic_level, language, subject, paper_type, references_count, citation_style, writer_tier, description,
-        status, created_at, updated_at, client_ref, order_type, currency)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?)`,
+        status, created_at, updated_at, client_ref, order_type, currency, locale)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
       id,
@@ -209,6 +212,7 @@ export async function createOrder(o: NewOrder) {
       o.clientRef ?? null,
       o.orderType,
       o.currency,
+      o.locale,
     )
     .run();
   return id;

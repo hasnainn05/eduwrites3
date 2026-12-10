@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { getUserFromToken, handle, unauthorized } from "@/lib/auth";
 import { getPrices } from "@/lib/pricingStore";
-import { addOrderFile, checkUpload, createOrder, findOrderByClientRef, getOrder } from "@/lib/orders";
+import { MAX_FILE_MB, addOrderFile, checkUpload, createOrder, findOrderByClientRef, getOrder } from "@/lib/orders";
 import { sendNewOrderEmails } from "@/lib/orderEmails";
 import { afterResponse } from "@/lib/db";
 import { currencyForRequest } from "@/lib/currency";
+import { apiText, requestLang } from "@/lib/i18n/server";
+import { fill } from "@/lib/i18n/format";
 import { WORDS_PER_PAGE, calculatePrice, deadlineFactorForHours, type OrderType } from "@/lib/orderPricing";
 
 const text = (fd: FormData, key: string, max = 200) => {
@@ -14,11 +16,12 @@ const text = (fd: FormData, key: string, max = 200) => {
 
 /** Place an order. The student must be signed in with a verified email. */
 export const POST = handle(async (req: Request) => {
+  const m = apiText(req);
   const user = await getUserFromToken();
   if (!user) return unauthorized();
   if (!user.emailVerified) {
     return NextResponse.json(
-      { message: "Please verify your email before placing an order.", needsVerification: true },
+      { message: m.verifyFirst, needsVerification: true },
       { status: 403 },
     );
   }
@@ -37,8 +40,8 @@ export const POST = handle(async (req: Request) => {
     .map(checkUpload)
     .filter((f) => f !== null);
   const tooBig = uploads.find((f) => typeof f === "string");
-  if (tooBig) return NextResponse.json({ message: tooBig }, { status: 400 });
-  if (uploads.length > 10) return NextResponse.json({ message: "Attach up to 10 files." }, { status: 400 });
+  if (tooBig) return NextResponse.json({ message: fill(m.fileTooBig, { n: MAX_FILE_MB }) }, { status: 400 });
+  if (uploads.length > 10) return NextResponse.json({ message: m.tooManyFiles }, { status: 400 });
 
   // Recompute the price on the server; never trust a price from the browser.
   const orderType: OrderType = fd.get("orderType") === "editing" ? "editing" : "writing";
@@ -51,7 +54,7 @@ export const POST = handle(async (req: Request) => {
 
   const deadlineDate = new Date(String(fd.get("deadline") ?? ""));
   if (Number.isNaN(deadlineDate.getTime()) || deadlineDate.getTime() < Date.now()) {
-    return NextResponse.json({ message: "Please choose a deadline in the future." }, { status: 400 });
+    return NextResponse.json({ message: m.deadlinePast }, { status: 400 });
   }
   const hoursLeft = Math.max((deadlineDate.getTime() - Date.now()) / 3_600_000, 1);
   const perPageWords = WORDS_PER_PAGE * (singleSpaced ? 2 : 1);
@@ -78,6 +81,7 @@ export const POST = handle(async (req: Request) => {
       service: text(fd, "serviceType", 60),
       orderType,
     currency: currencyForRequest(req),
+    locale: requestLang(req),
       packageType: text(fd, "packageType", 60),
       wordCount,
       deadline: deadlineDate.toISOString(),

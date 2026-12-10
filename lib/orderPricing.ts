@@ -49,22 +49,14 @@ const chapters = (doc: "thesis" | "dissertation", docLabel: string): PaperType[]
     group: `${docLabel} chapters`,
   }));
 
-/** Data analysis, by method or software. All use the data analysis price. */
+/** Data analysis: one option for every kind of analysis, at the package price. */
 const DATA_ANALYSIS_PAPERS: PaperType[] = [
-  ["data-analysis-interviews", "Interview analysis"],
-  ["data-analysis-spss", "SPSS"],
-  ["data-analysis-stata", "Stata"],
-  ["data-analysis-r", "R"],
-  ["data-analysis-python", "Python"],
-  ["data-analysis-nvivo", "NVivo"],
-  ["data-analysis-excel", "Excel"],
-  ["data-analysis", "Other / not sure"],
-].map(([value, label]) => ({
-  value,
-  label: `Data analysis: ${label}`,
-  service: "data-analysis",
-  group: "Data analysis",
-}));
+  {
+    value: "data-analysis",
+    label: "Data analysis (interviews, SPSS, Stata, R, Python, NVivo, Excel…)",
+    service: "data-analysis",
+  },
+];
 
 export const isDataAnalysisPaper = (value?: string | null) => !!value && value.startsWith("data-analysis");
 
@@ -235,9 +227,9 @@ export function deadlineFactorForHours(hours: number) {
 }
 
 /**
- * Data analysis is priced as a package, not per page: `base` covers the
- * analysis and up to DATA_ANALYSIS_INCLUDED_PAGES pages of write-up; each page
- * above that adds `extraPerPage`. The standard delivery time depends on the
+ * Data analysis is priced as a package: `base` covers the analysis and up
+ * to DATA_ANALYSIS_INCLUDED_PAGES (30) pages of write-up; each page above
+ * that adds `extraPerPage`. The standard delivery time depends on the
  * length (see dataAnalysisDays); asking for it sooner adds up to `maxRush`
  * (0.5 = +50% for the fastest possible delivery). Editable in Admin > Pricing.
  */
@@ -246,7 +238,7 @@ export interface DataAnalysisPrices {
   extraPerPage: number;
   maxRush: number;
 }
-export const DATA_ANALYSIS_INCLUDED_PAGES = 100;
+export const DATA_ANALYSIS_INCLUDED_PAGES = 30;
 export const DEFAULT_DATA_ANALYSIS: DataAnalysisPrices = { base: 200, extraPerPage: 2, maxRush: 0.5 };
 
 /** Standard delivery time for a data analysis order: 30 pages → 7 days, 50 → 14, more → 30. */

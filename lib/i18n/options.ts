@@ -33,11 +33,7 @@ export function groupedPapers(o: O, type: OrderType) {
   const groups: { label: string | null; items: (PaperType & { text: string })[] }[] = [];
   for (const p of PAPER_TYPES[type]) {
     const ch = p.value.match(CHAPTER_RE);
-    const label = ch
-      ? fill(o.chaptersGroup, { doc: ch[1] === "thesis" ? o.thesis : o.dissertation })
-      : p.group === "Data analysis"
-        ? o.dataAnalysisGroup
-        : null;
+    const label = ch ? fill(o.chaptersGroup, { doc: ch[1] === "thesis" ? o.thesis : o.dissertation }) : null;
     const last = groups[groups.length - 1];
     const item = { ...p, text: paperLabel(o, p.value) };
     if (last && last.label === label) last.items.push(item);

@@ -489,7 +489,7 @@ const pt: Dict = {
       "metaDescription": "Artigos acadêmicos e profissionais bem pesquisados, de revisão, opinião ou blog, escritos no estilo da sua publicação."
     },
     "data-analysis": {
-      "name": "Análise de dados (entrevistas, SPSS, R)",
+      "name": "Análise de dados (entrevistas, SPSS, Stata, R, Python, NVivo, Excel…)",
       "h1": "Análise de dados: entrevistas, SPSS, R, NVivo e mais",
       "intro": "Nosso serviço de análise de dados transforma os dados da sua pesquisa, experimento ou entrevistas em resultados claros e bem apresentados: estatística no SPSS, R, Stata ou Python, codificação qualitativa no NVivo, ATLAS.ti ou MAXQDA e um capítulo de resultados escrito conforme as normas da sua universidade.",
       "metaTitle": "Análise de dados: SPSS, R, NVivo e entrevistas | EduWrites",
@@ -519,7 +519,7 @@ const pt: Dict = {
     "page": "página",
     "pagesWord": "páginas",
     "proceed": "Continuar",
-    "daHint": "Preço fixo: análise de dados e até {pages} páginas. Prazo padrão: {days} dias."
+    "daHint": "Preço fixo: análise de dados e {pages} páginas; cada página extra é cobrada à parte. Prazo padrão: {days} dias."
   },
   "options": {
     "orderTypes": {
@@ -539,14 +539,7 @@ const pt: Dict = {
       "thesis": "TCC / tese (completo)",
       "dissertation": "Dissertação (completa)",
       "other": "Outro",
-      "data-analysis-interviews": "Análise de dados: Análise de entrevistas",
-      "data-analysis-spss": "Análise de dados: SPSS",
-      "data-analysis-stata": "Análise de dados: Stata",
-      "data-analysis-r": "Análise de dados: R",
-      "data-analysis-python": "Análise de dados: Python",
-      "data-analysis-nvivo": "Análise de dados: NVivo",
-      "data-analysis-excel": "Análise de dados: Excel",
-      "data-analysis": "Análise de dados: Outro / não sei"
+      "data-analysis": "Análise de dados (entrevistas, SPSS, Stata, R, Python, NVivo, Excel…)"
     },
     "chapters": {
       "introduction": "Introdução",
@@ -633,8 +626,7 @@ const pt: Dict = {
       "English & Literature": "Inglês e literatura",
       "Arts & Design": "Artes e design",
       "Other": "Outra"
-    },
-    "dataAnalysisGroup": "Análise de dados"
+    }
   },
   "about": {
     "metaTitle": "Sobre nós | EduWrites - Redatores acadêmicos profissionais",

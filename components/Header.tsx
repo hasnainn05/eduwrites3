@@ -109,7 +109,7 @@ export default function Header() {
               />
             </button>
             <div className="invisible absolute left-0 top-full z-50 translate-y-1 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-              <div className="w-[480px] rounded-lg border border-border bg-white p-4 shadow-[0_18px_40px_-12px_rgba(19,37,74,0.25)]">
+              <div className="w-[480px] whitespace-normal rounded-lg border border-border bg-white p-4 shadow-[0_18px_40px_-12px_rgba(19,37,74,0.25)]">
                 <ul className="grid grid-cols-2 gap-0.5">
                   {SERVICES.map((service) => (
                     <li key={service.slug}>

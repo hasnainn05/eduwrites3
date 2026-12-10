@@ -110,7 +110,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "data-analysis",
-    name: "Data analysis (interviews, SPSS, R)",
+    name: "Data analysis (interviews, SPSS, Stata, R, Python, NVivo, Excel…)",
     h1: "Data analysis help: interviews, SPSS, R, NVivo and more",
     intro:
       "Our data analysis service turns your survey, experimental or interview data into clear, correctly reported results — statistics in SPSS, R, Stata or Python, qualitative coding in NVivo, ATLAS.ti or MAXQDA, and a results chapter written to your university's guidelines.",

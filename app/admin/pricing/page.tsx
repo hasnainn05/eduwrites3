@@ -257,14 +257,15 @@ export default function AdminPricing() {
             <h2 className="font-semibold text-ink">Data analysis</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               A fixed price instead of a price per page: it covers the analysis (interviews, SPSS, Stata, R, Python,
-              NVivo, Excel…) and up to {DATA_ANALYSIS_INCLUDED_PAGES} pages. Standard delivery: up to 30 pages 7 days,
-              up to 50 pages 14 days, more 30 days. Academic level doesn&apos;t change it; writer preference does.
+              NVivo, Excel…) and up to {DATA_ANALYSIS_INCLUDED_PAGES} pages; each page above that adds the price per
+              page below. Standard delivery: up to 30 pages 7 days, up to 50 pages 14 days, more 30 days. Academic
+              level doesn&apos;t change it; writer preference does.
             </p>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               {(
                 [
                   ["base", "Price", "$", `Analysis + up to ${DATA_ANALYSIS_INCLUDED_PAGES} pages`],
-                  ["extraPerPage", "Each page above 100", "$", "Added per extra page"],
+                  ["extraPerPage", `Each page above ${DATA_ANALYSIS_INCLUDED_PAGES}`, "$", "Added per extra page"],
                   ["maxRush", "Fastest delivery adds up to", "%", "Less when the deadline is closer to standard"],
                 ] as [keyof DataDraft, string, string, string][]
               ).map(([key, label, unit, hint]) => {
@@ -299,9 +300,9 @@ export default function AdminPricing() {
             </div>
             {!errors["da.base"] && !errors["da.extraPerPage"] && (
               <p className="mt-4 rounded-md bg-secondary/60 px-3 py-2 text-xs text-muted-foreground">
-                Examples: 30 pages in 7 days {formatMoney(Number(draft.dataAnalysis.base))} · 100 pages in 30 days{" "}
-                {formatMoney(Number(draft.dataAnalysis.base))} · 150 pages in 30 days{" "}
-                {formatMoney(Number(draft.dataAnalysis.base) + 50 * Number(draft.dataAnalysis.extraPerPage))}
+                Examples: 30 pages in 7 days {formatMoney(Number(draft.dataAnalysis.base))} · 50 pages in 14 days{" "}
+                {formatMoney(Number(draft.dataAnalysis.base) + 20 * Number(draft.dataAnalysis.extraPerPage))} · 100 pages
+                in 30 days {formatMoney(Number(draft.dataAnalysis.base) + 70 * Number(draft.dataAnalysis.extraPerPage))}
               </p>
             )}
           </div>

@@ -489,7 +489,7 @@ const es: Dict = {
       "metaDescription": "Artículos académicos y profesionales bien documentados, de revisión, opinión o blog, escritos con el estilo de tu publicación."
     },
     "data-analysis": {
-      "name": "Análisis de datos (entrevistas, SPSS, R)",
+      "name": "Análisis de datos (entrevistas, SPSS, Stata, R, Python, NVivo, Excel…)",
       "h1": "Análisis de datos: entrevistas, SPSS, R, NVivo y más",
       "intro": "Nuestro servicio de análisis de datos convierte tus datos de encuestas, experimentos o entrevistas en resultados claros y bien presentados: estadística en SPSS, R, Stata o Python, codificación cualitativa en NVivo, ATLAS.ti o MAXQDA y un capítulo de resultados redactado según las normas de tu universidad.",
       "metaTitle": "Análisis de datos: SPSS, R, NVivo y entrevistas | EduWrites",
@@ -519,7 +519,7 @@ const es: Dict = {
     "page": "página",
     "pagesWord": "páginas",
     "proceed": "Continuar",
-    "daHint": "Precio fijo: análisis de datos y hasta {pages} páginas. Plazo estándar: {days} días."
+    "daHint": "Precio fijo: análisis de datos y {pages} páginas; cada página adicional se cobra aparte. Plazo estándar: {days} días."
   },
   "options": {
     "orderTypes": {
@@ -539,14 +539,7 @@ const es: Dict = {
       "thesis": "Tesis / TFG (completo)",
       "dissertation": "TFM (completo)",
       "other": "Otro",
-      "data-analysis-interviews": "Análisis de datos: Análisis de entrevistas",
-      "data-analysis-spss": "Análisis de datos: SPSS",
-      "data-analysis-stata": "Análisis de datos: Stata",
-      "data-analysis-r": "Análisis de datos: R",
-      "data-analysis-python": "Análisis de datos: Python",
-      "data-analysis-nvivo": "Análisis de datos: NVivo",
-      "data-analysis-excel": "Análisis de datos: Excel",
-      "data-analysis": "Análisis de datos: Otro / no lo sé"
+      "data-analysis": "Análisis de datos (entrevistas, SPSS, Stata, R, Python, NVivo, Excel…)"
     },
     "chapters": {
       "introduction": "Introducción",
@@ -633,8 +626,7 @@ const es: Dict = {
       "English & Literature": "Filología inglesa y literatura",
       "Arts & Design": "Arte y diseño",
       "Other": "Otra"
-    },
-    "dataAnalysisGroup": "Análisis de datos"
+    }
   },
   "about": {
     "metaTitle": "Sobre nosotros | EduWrites - Redactores académicos profesionales",

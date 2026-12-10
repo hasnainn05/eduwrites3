@@ -489,7 +489,7 @@ const nl: Dict = {
       "metaDescription": "Goed onderbouwde academische en professionele artikelen, van overzichtsartikel tot blog, in de stijl van jouw publicatie."
     },
     "data-analysis": {
-      "name": "Data-analyse (interviews, SPSS, R)",
+      "name": "Data-analyse (interviews, SPSS, Stata, R, Python, NVivo, Excel…)",
       "h1": "Hulp bij data-analyse: interviews, SPSS, R, NVivo en meer",
       "intro": "Onze dienst voor data-analyse maakt van je enquête-, experiment- of interviewdata heldere, correct gerapporteerde resultaten: statistiek in SPSS, R, Stata of Python, kwalitatieve codering in NVivo, ATLAS.ti of MAXQDA, en een resultatenhoofdstuk volgens de richtlijnen van je opleiding.",
       "metaTitle": "Data-analyse: SPSS, R, NVivo en interviews | EduWrites",
@@ -519,7 +519,7 @@ const nl: Dict = {
     "page": "pagina",
     "pagesWord": "pagina's",
     "proceed": "Verder",
-    "daHint": "Vaste prijs: data-analyse plus tot {pages} pagina's. Standaardlevertijd: {days} dagen."
+    "daHint": "Vaste prijs: data-analyse plus {pages} pagina's; elke extra pagina kost extra. Standaardlevertijd: {days} dagen."
   },
   "options": {
     "orderTypes": {
@@ -539,14 +539,7 @@ const nl: Dict = {
       "thesis": "Scriptie (volledig)",
       "dissertation": "Proefschrift (volledig)",
       "other": "Overig",
-      "data-analysis-interviews": "Data-analyse: Interviewanalyse",
-      "data-analysis-spss": "Data-analyse: SPSS",
-      "data-analysis-stata": "Data-analyse: Stata",
-      "data-analysis-r": "Data-analyse: R",
-      "data-analysis-python": "Data-analyse: Python",
-      "data-analysis-nvivo": "Data-analyse: NVivo",
-      "data-analysis-excel": "Data-analyse: Excel",
-      "data-analysis": "Data-analyse: Overig / weet ik niet"
+      "data-analysis": "Data-analyse (interviews, SPSS, Stata, R, Python, NVivo, Excel…)"
     },
     "chapters": {
       "introduction": "Inleiding",
@@ -633,8 +626,7 @@ const nl: Dict = {
       "English & Literature": "Engels en literatuur",
       "Arts & Design": "Kunst en design",
       "Other": "Overig"
-    },
-    "dataAnalysisGroup": "Data-analyse"
+    }
   },
   "about": {
     "metaTitle": "Over ons | EduWrites - Professionele academische schrijvers",

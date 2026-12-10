@@ -488,7 +488,7 @@ const en = {
       "metaDescription": "Well-researched academic and professional articles, from review articles to blog posts, written in your publication's style."
     },
     "data-analysis": {
-      "name": "Data analysis (interviews, SPSS, R)",
+      "name": "Data analysis (interviews, SPSS, Stata, R, Python, NVivo, Excel…)",
       "h1": "Data analysis help: interviews, SPSS, R, NVivo and more",
       "intro": "Our data analysis service turns your survey, experimental or interview data into clear, correctly reported results: statistics in SPSS, R, Stata or Python, qualitative coding in NVivo, ATLAS.ti or MAXQDA, and a results chapter written to your university's guidelines.",
       "metaTitle": "Data Analysis Help: SPSS, R, NVivo & Interviews | EduWrites",
@@ -518,7 +518,7 @@ const en = {
     "page": "page",
     "pagesWord": "pages",
     "proceed": "Proceed",
-    "daHint": "Fixed price: data analysis plus up to {pages} pages. Standard delivery: {days} days."
+    "daHint": "Fixed price: data analysis plus {pages} pages; each extra page costs extra. Standard delivery: {days} days."
   },
   "options": {
     "orderTypes": {
@@ -538,14 +538,7 @@ const en = {
       "thesis": "Thesis (full)",
       "dissertation": "Dissertation (full)",
       "other": "Other",
-      "data-analysis-interviews": "Data analysis: Interview analysis",
-      "data-analysis-spss": "Data analysis: SPSS",
-      "data-analysis-stata": "Data analysis: Stata",
-      "data-analysis-r": "Data analysis: R",
-      "data-analysis-python": "Data analysis: Python",
-      "data-analysis-nvivo": "Data analysis: NVivo",
-      "data-analysis-excel": "Data analysis: Excel",
-      "data-analysis": "Data analysis: Other / not sure"
+      "data-analysis": "Data analysis (interviews, SPSS, Stata, R, Python, NVivo, Excel…)"
     },
     "chapters": {
       "introduction": "Introduction",
@@ -632,8 +625,7 @@ const en = {
       "English & Literature": "English & Literature",
       "Arts & Design": "Arts & Design",
       "Other": "Other"
-    },
-    "dataAnalysisGroup": "Data analysis"
+    }
   },
   "about": {
     "metaTitle": "About Us | EduWrites - Professional Academic Writers",

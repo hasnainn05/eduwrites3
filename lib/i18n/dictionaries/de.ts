@@ -489,7 +489,7 @@ const de: Dict = {
       "metaDescription": "Gut recherchierte wissenschaftliche und berufliche Artikel, vom Übersichtsartikel bis zum Blogbeitrag, im Stil Ihrer Publikation."
     },
     "data-analysis": {
-      "name": "Datenanalyse (Interviews, SPSS, R)",
+      "name": "Datenanalyse (Interviews, SPSS, Stata, R, Python, NVivo, Excel…)",
       "h1": "Datenanalyse: Interviews auswerten, SPSS, R, NVivo und mehr",
       "intro": "Unser Service für Datenanalyse macht aus Ihren Umfrage-, Experiment- oder Interviewdaten klare, korrekt berichtete Ergebnisse: Statistik mit SPSS, R, Stata oder Python, qualitative Auswertung mit NVivo, ATLAS.ti oder MAXQDA und ein Ergebniskapitel nach den Vorgaben Ihrer Hochschule.",
       "metaTitle": "SPSS-Auswertung, R, NVivo & Interviews auswerten | EduWrites",
@@ -519,7 +519,7 @@ const de: Dict = {
     "page": "Seite",
     "pagesWord": "Seiten",
     "proceed": "Weiter",
-    "daHint": "Festpreis: Datenanalyse plus bis zu {pages} Seiten. Standardlieferzeit: {days} Tage."
+    "daHint": "Festpreis: Datenanalyse plus {pages} Seiten; jede weitere Seite kostet extra. Standardlieferzeit: {days} Tage."
   },
   "options": {
     "orderTypes": {
@@ -539,14 +539,7 @@ const de: Dict = {
       "thesis": "Abschlussarbeit (komplett)",
       "dissertation": "Dissertation (komplett)",
       "other": "Sonstiges",
-      "data-analysis-interviews": "Datenanalyse: Interviewauswertung",
-      "data-analysis-spss": "Datenanalyse: SPSS",
-      "data-analysis-stata": "Datenanalyse: Stata",
-      "data-analysis-r": "Datenanalyse: R",
-      "data-analysis-python": "Datenanalyse: Python",
-      "data-analysis-nvivo": "Datenanalyse: NVivo",
-      "data-analysis-excel": "Datenanalyse: Excel",
-      "data-analysis": "Datenanalyse: Sonstiges / weiß nicht"
+      "data-analysis": "Datenanalyse (Interviews, SPSS, Stata, R, Python, NVivo, Excel…)"
     },
     "chapters": {
       "introduction": "Einleitung",
@@ -633,8 +626,7 @@ const de: Dict = {
       "English & Literature": "Anglistik & Literatur",
       "Arts & Design": "Kunst & Design",
       "Other": "Sonstiges"
-    },
-    "dataAnalysisGroup": "Datenanalyse"
+    }
   },
   "about": {
     "metaTitle": "Über uns | EduWrites – Professionelle akademische Autoren",

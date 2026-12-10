@@ -1,19 +1,24 @@
-// Prices are the same number everywhere; visitors in Europe see them in
-// euros (€), everyone else in US dollars ($). The visitor's country comes
-// from Cloudflare (the cf-ipcountry request header).
+// Prices are the same number everywhere; only the currency changes with the
+// visitor's country: pounds (£) in the UK, euros (€) elsewhere in Europe,
+// US dollars ($) everywhere else. The country comes from Cloudflare (the
+// cf-ipcountry request header).
 
-export type Currency = "USD" | "EUR";
+export type Currency = "USD" | "EUR" | "GBP";
 
-// European countries (ISO 3166 codes), including non-EU ones like the UK,
+// The UK and the Crown Dependencies.
+const POUND = new Set(["GB", "GG", "JE", "IM"]);
+
+// Other European countries (ISO 3166 codes), including non-EU ones like
 // Switzerland and Norway.
 const EUROPE = new Set(
-  "AD AL AT AX BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SJ SK SM UA VA XK".split(
+  "AD AL AT AX BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GI GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SJ SK SM UA VA XK".split(
     " ",
   ),
 );
 
 export function currencyForCountry(country: string | null | undefined): Currency {
-  return country && EUROPE.has(country.toUpperCase()) ? "EUR" : "USD";
+  const c = (country ?? "").toUpperCase();
+  return POUND.has(c) ? "GBP" : EUROPE.has(c) ? "EUR" : "USD";
 }
 
 /** The currency for this request, from the visitor's country. */
@@ -21,4 +26,7 @@ export function currencyForRequest(req: Request): Currency {
   return currencyForCountry(req.headers.get("cf-ipcountry"));
 }
 
-export const asCurrency = (v: unknown): Currency => (v === "EUR" ? "EUR" : "USD");
+export const asCurrency = (v: unknown): Currency => {
+  const s = String(v ?? "").toUpperCase();
+  return s === "EUR" ? "EUR" : s === "GBP" ? "GBP" : "USD";
+};

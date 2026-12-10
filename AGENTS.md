@@ -49,6 +49,9 @@ types/               minimal Cloudflare binding types
   confirms the payment, which starts it. A paid order (card, confirmed
   transfer, or "Mark as paid") goes straight to "in-progress" (Active); the
   admin "Pending" list holds unpaid orders and transfers to confirm.
+- Currencies: the same price number in £ (UK, `lib/currency.ts`), € (rest of
+  Europe) or $ (elsewhere). Bank transfers go to the GBP account (£ and $
+  orders, $ converted with `lib/fx.ts`) or the EUR account (€ orders).
 - Schema changes: add a new entry to `MIGRATIONS` in `lib/db.ts`; never edit
   an old one.
 - Admin-only APIs call `requireAdmin()`; super-admin-only actions also check

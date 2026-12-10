@@ -328,12 +328,10 @@ export function calculatePrice({
   return { full, price: discounted };
 }
 
-/** "$48.00" or "€48.00" (the same number; only the currency sign changes). */
-export function formatMoney(value: number, currency: "USD" | "EUR" | string = "USD") {
-  return value.toLocaleString(currency === "EUR" ? "en-IE" : "en-US", {
-    style: "currency",
-    currency: currency === "EUR" ? "EUR" : "USD",
-  });
+/** "$48.00", "€48.00" or "£48.00" (the same number; only the currency sign changes). */
+export function formatMoney(value: number, currency: "USD" | "EUR" | "GBP" | string = "USD") {
+  const c = currency === "EUR" ? "EUR" : currency === "GBP" ? "GBP" : "USD";
+  return value.toLocaleString(c === "EUR" ? "en-IE" : c === "GBP" ? "en-GB" : "en-US", { style: "currency", currency: c });
 }
 
 export function findPaperType(type: OrderType, value: string | null | undefined) {

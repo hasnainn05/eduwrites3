@@ -135,7 +135,7 @@ ${emailButton(profile, e.viewOrder)}
         layout(`<p><strong>A new order was placed.</strong></p>
 ${
   bankCheck
-    ? `<p style="border-left:4px solid #ff6d1b;padding:8px 14px;background:#fff7f0"><strong>Paid by bank transfer.</strong> The student uploaded a receipt. Check that ${escape(o.budget !== undefined ? formatMoney(o.budget, o.currency) : "the amount")} with reference ${escape(no)} arrived in your bank account, then click <strong>Confirm payment</strong> in the admin panel before starting work.</p>`
+    ? `<p style="border-left:4px solid #ff6d1b;padding:8px 14px;background:#fff7f0"><strong>Paid by bank transfer.</strong> The student uploaded a receipt. Check that ${escape(o.budget !== undefined ? formatMoney(o.budget, o.currency) : "the amount")}${o.currency === "USD" ? " (sent in £ at that day's rate, to your GBP account)" : ""} with reference ${escape(no)} arrived in your bank account, then click <strong>Confirm payment</strong> in the admin panel before starting work.</p>`
     : ""
 }
 <p>Student: ${escape(name)}${to ? ` (${escape(to)})` : ""}${o.whatsapp ? `<br>WhatsApp: ${escape(o.whatsapp)}` : ""}</p>

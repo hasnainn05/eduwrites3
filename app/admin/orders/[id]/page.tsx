@@ -862,7 +862,8 @@ export default function AdminOrderDetail() {
                 </p>
                 <p className="mt-1 text-xs leading-relaxed">
                   Sent {order.receiptAt ? formatDue(order.receiptAt) : ""}. Check that{" "}
-                  <strong>{formatMoney(order.budget || 0, order.currency)}</strong> with reference{" "}
+                  <strong>{formatMoney(order.budget || 0, order.currency)}</strong>
+                  {order.currency === "USD" ? " (sent in £ at that day's rate, to your GBP account)" : ""} with reference{" "}
                   <strong>{orderNo(order._id)}</strong> arrived in your bank account, then confirm.
                 </p>
                 <div className="mt-3 grid grid-cols-2 gap-2">

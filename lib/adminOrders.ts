@@ -21,7 +21,7 @@ export interface AdminOrder {
   service?: string;
   /** "writing" or "editing" (Editing & Proofreading). */
   orderType?: string;
-  /** Currency the student saw: "USD" or "EUR" (same amount either way). */
+  /** Currency the student saw: "USD", "EUR" or "GBP" (same amount either way). */
   currency?: string;
   paperType?: string;
   academicLevel?: string;

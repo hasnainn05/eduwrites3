@@ -884,7 +884,9 @@ const es: Dict = {
     "receiptChecking": "Estamos comprobando tu transferencia (comprobante enviado el {date}). El trabajo empieza en cuanto se confirme, normalmente en un día hábil.",
     "orPayBank": "O paga por transferencia bancaria",
     "orPayCard": "¿Prefieres pagar con tarjeta?",
-    "receiptRequired": "Elige primero el archivo del comprobante."
+    "receiptRequired": "Elige primero el archivo del comprobante.",
+    "bankConverted": "Tu pedido es de {amount}; este es el mismo importe en libras al tipo de cambio de hoy.",
+    "bankSendEquivalent": "Envía el equivalente de {amount} en {currency} (tu banco hace la conversión)."
   },
   "order": {
     "loading": "Cargando el formulario de pedido…",

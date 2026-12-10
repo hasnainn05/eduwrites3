@@ -219,7 +219,15 @@ function CopyValue({ text }: { text: string }) {
 
 type PaymentInfo = {
   card: boolean;
-  bank: { details: string; reference: string; amount: number; currency: string } | null;
+  bank: {
+    details: string;
+    reference: string;
+    amount: number;
+    currency: string;
+    /** The amount to send in the account's currency ($ orders go to the GBP account); null if no rate. */
+    sendAmount: number | null;
+    sendCurrency: string;
+  } | null;
 };
 
 const RECEIPT_MAX_FILES = 5;
@@ -313,6 +321,11 @@ function PaymentPanel({
   const bank = info?.bank;
   const card = info ? info.card : true;
   const amount = formatMoney(order.budget || 0, order.currency);
+  // What to transfer: the order amount, or (for a $ order paid into the GBP
+  // account) the amount in £ at today's rate.
+  const converted = bank && bank.sendCurrency !== bank.currency;
+  const sendText =
+    bank && converted && bank.sendAmount !== null ? formatMoney(bank.sendAmount, bank.sendCurrency) : amount;
 
   const cardButton = (
     <button
@@ -348,13 +361,22 @@ function PaymentPanel({
             <Landmark size={16} className="text-gold" aria-hidden /> {p.bankTitle}
           </p>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            {fill(p.bankIntro, { amount, ref: bank.reference })}
+            {fill(p.bankIntro, { amount: sendText, ref: bank.reference })}
           </p>
           <dl className="mt-3 grid gap-2 text-sm">
             <div className="flex items-center justify-between gap-3 rounded-md bg-secondary px-3 py-2">
               <dt className="text-muted-foreground">{p.bankAmount}</dt>
-              <dd className="flex items-center gap-2 font-semibold text-ink tabular-nums">{amount}</dd>
+              <dd className="flex items-center gap-2 font-semibold text-ink tabular-nums">
+                {sendText} <CopyValue text={sendText.replace(/[^\d.,]/g, "")} />
+              </dd>
             </div>
+            {converted && (
+              <p className="px-1 text-xs text-muted-foreground">
+                {bank.sendAmount !== null
+                  ? fill(p.bankConverted, { amount })
+                  : fill(p.bankSendEquivalent, { amount, currency: bank.sendCurrency })}
+              </p>
+            )}
             <div className="flex items-center justify-between gap-3 rounded-md bg-secondary px-3 py-2">
               <dt className="text-muted-foreground">{p.bankReference}</dt>
               <dd className="flex items-center gap-2 font-semibold text-ink">

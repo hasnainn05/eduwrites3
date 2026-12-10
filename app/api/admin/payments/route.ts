@@ -14,7 +14,7 @@ export const GET = handle(async () => {
 
 const schema = z.object({
   enabled: z.boolean(),
-  usd: z.string().max(BANK_DETAILS_MAX),
+  gbp: z.string().max(BANK_DETAILS_MAX),
   eur: z.string().max(BANK_DETAILS_MAX),
 });
 
@@ -27,8 +27,8 @@ export const PUT = handle(async (req: Request) => {
   }
   const parsed = schema.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) return NextResponse.json({ message: "Invalid settings" }, { status: 400 });
-  const s = { enabled: parsed.data.enabled, usd: parsed.data.usd.trim(), eur: parsed.data.eur.trim() };
-  if (s.enabled && !s.usd && !s.eur) {
+  const s = { enabled: parsed.data.enabled, gbp: parsed.data.gbp.trim(), eur: parsed.data.eur.trim() };
+  if (s.enabled && !s.gbp && !s.eur) {
     return NextResponse.json({ message: "Add the account details for at least one currency." }, { status: 400 });
   }
   await saveBankSettings(s, admin.email);

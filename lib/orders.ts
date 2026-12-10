@@ -1,6 +1,7 @@
 // Orders and their files in D1 + R2. API responses keep the shape the pages
 // already use (`_id`, camelCase, attachments/deliverables arrays).
 import { getDB, getFiles, newId, nowIso } from "@/lib/db";
+import { asCurrency, type Currency } from "@/lib/currency";
 
 /**
  * unpaid → pending → in-progress → delivered ⇄ revision → completed (or cancelled).
@@ -130,7 +131,7 @@ function orderOut(o: OrderRow, files: FileRow[], revisions: RevisionRow[] = [], 
     whatsapp: o.whatsapp ?? undefined,
     service: o.service ?? undefined,
     orderType: o.order_type === "editing" ? "editing" : "writing",
-    currency: o.currency === "EUR" ? "EUR" : "USD",
+    currency: asCurrency(o.currency),
     locale: o.locale ?? "en",
     packageType: o.package_type ?? undefined,
     wordCount: o.word_count ?? undefined,
@@ -164,7 +165,7 @@ function orderOut(o: OrderRow, files: FileRow[], revisions: RevisionRow[] = [], 
       ? {
           paidAt: o.paid_at,
           amount: o.amount_paid ?? o.budget ?? 0,
-          currency: o.paid_currency === "EUR" ? "EUR" : "USD",
+          currency: asCurrency(o.paid_currency),
           method: o.payment_method ?? "stripe",
           stripePaymentIntent: o.stripe_payment_intent ?? undefined,
         }
@@ -253,7 +254,7 @@ export type NewOrder = {
   whatsapp?: string;
   service?: string;
   orderType: "writing" | "editing";
-  currency: "USD" | "EUR";
+  currency: Currency;
   locale: string;
   packageType?: string;
   wordCount: number;
@@ -562,7 +563,7 @@ export async function markOrderPaid(
     .bind(
       now,
       p.amount,
-      p.currency.toUpperCase() === "EUR" ? "EUR" : "USD",
+      asCurrency(p.currency),
       p.method,
       p.sessionId ?? null,
       p.paymentIntent ?? null,

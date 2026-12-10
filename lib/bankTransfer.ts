@@ -1,17 +1,18 @@
 // Bank transfer payments (to the business's own account, e.g. Wise). The
 // account details are entered by a super admin in Admin → Settings and kept
-// in the database, not in this (public) code. One block of details per
-// currency; bank transfer is offered only for a currency that has details.
+// in the database, not in this (public) code. Two accounts: pounds (GBP) and
+// euros (EUR). £ orders and $ orders go to the GBP account ($ converted to £
+// at today's rate); € orders go to the EUR account.
 import { getDB, nowIso } from "@/lib/db";
 
 export type BankSettings = {
   enabled: boolean;
   /** Free text exactly as the bank shows it (account holder, numbers, bank name…). */
-  usd: string;
+  gbp: string;
   eur: string;
 };
 
-export const EMPTY_BANK: BankSettings = { enabled: false, usd: "", eur: "" };
+export const EMPTY_BANK: BankSettings = { enabled: false, gbp: "", eur: "" };
 export const BANK_DETAILS_MAX = 2000;
 
 /** Receipts per upload, and their size. */
@@ -25,7 +26,7 @@ export async function getBankSettings(): Promise<BankSettings> {
     const v = JSON.parse(row.value) as Partial<BankSettings>;
     return {
       enabled: Boolean(v.enabled),
-      usd: String(v.usd ?? "").slice(0, BANK_DETAILS_MAX),
+      gbp: String(v.gbp ?? "").slice(0, BANK_DETAILS_MAX),
       eur: String(v.eur ?? "").slice(0, BANK_DETAILS_MAX),
     };
   } catch (e) {
@@ -45,8 +46,11 @@ export async function saveBankSettings(s: BankSettings, updatedBy?: string) {
     .run();
 }
 
+/** Which account an order in this currency is paid into. */
+export const bankCurrencyFor = (currency: string): "GBP" | "EUR" => (currency === "EUR" ? "EUR" : "GBP");
+
 /** The account details for an order in this currency, or "" when bank transfer isn't offered. */
 export function bankDetailsFor(s: BankSettings, currency: string) {
   if (!s.enabled) return "";
-  return (currency === "EUR" ? s.eur : s.usd).trim();
+  return (bankCurrencyFor(currency) === "EUR" ? s.eur : s.gbp).trim();
 }

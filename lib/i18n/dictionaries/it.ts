@@ -884,7 +884,9 @@ const it: Dict = {
     "receiptChecking": "Stiamo verificando il tuo bonifico (ricevuta inviata il {date}). Il lavoro parte appena confermato, di solito entro un giorno lavorativo.",
     "orPayBank": "Oppure paga con bonifico bancario",
     "orPayCard": "Preferisci pagare con carta?",
-    "receiptRequired": "Scegli prima il file della ricevuta."
+    "receiptRequired": "Scegli prima il file della ricevuta.",
+    "bankConverted": "Il tuo ordine è di {amount}; questo è lo stesso importo in sterline al cambio di oggi.",
+    "bankSendEquivalent": "Invia l'equivalente di {amount} in {currency} (la tua banca fa la conversione)."
   },
   "order": {
     "loading": "Caricamento del modulo d'ordine…",

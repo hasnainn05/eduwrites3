@@ -67,7 +67,7 @@ export function createCheckoutSession(o: {
   orderNo: string;
   title: string;
   amount: number;
-  currency: "USD" | "EUR";
+  currency: "USD" | "EUR" | "GBP";
   email?: string;
   locale: string;
   successUrl: string;

@@ -884,7 +884,9 @@ const de: Dict = {
     "receiptChecking": "Wir prüfen Ihre Überweisung (Beleg gesendet am {date}). Die Arbeit beginnt, sobald sie bestätigt ist, meist innerhalb eines Werktags.",
     "orPayBank": "Oder per Banküberweisung bezahlen",
     "orPayCard": "Lieber per Karte bezahlen?",
-    "receiptRequired": "Wählen Sie zuerst die Belegdatei aus."
+    "receiptRequired": "Wählen Sie zuerst die Belegdatei aus.",
+    "bankConverted": "Ihre Bestellung kostet {amount}; das ist derselbe Betrag in Pfund zum heutigen Wechselkurs.",
+    "bankSendEquivalent": "Überweisen Sie den Gegenwert von {amount} in {currency} (Ihre Bank rechnet um)."
   },
   "order": {
     "loading": "Bestellformular wird geladen…",

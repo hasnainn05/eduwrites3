@@ -884,7 +884,9 @@ const fr: Dict = {
     "receiptChecking": "Nous vérifions votre virement (reçu envoyé le {date}). Le travail commence dès qu'il est confirmé, généralement sous un jour ouvré.",
     "orPayBank": "Ou payer par virement bancaire",
     "orPayCard": "Vous préférez payer par carte ?",
-    "receiptRequired": "Choisissez d'abord le fichier du reçu."
+    "receiptRequired": "Choisissez d'abord le fichier du reçu.",
+    "bankConverted": "Votre commande est de {amount} ; voici le même montant en livres au taux de change du jour.",
+    "bankSendEquivalent": "Envoyez l'équivalent de {amount} en {currency} (votre banque fait la conversion)."
   },
   "order": {
     "loading": "Chargement du formulaire de commande…",

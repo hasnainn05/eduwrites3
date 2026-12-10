@@ -5,6 +5,7 @@ import { afterResponse } from "@/lib/db";
 import { localePath, isLocale } from "@/lib/i18n/config";
 import { sendNewOrderEmails, sendPaymentConfirmedEmail } from "@/lib/orderEmails";
 import { getCheckoutInfo, getOrder, markOrderPaid, setCheckoutSession, type OrderOut } from "@/lib/orders";
+import { asCurrency } from "@/lib/currency";
 import { createCheckoutSession, getCheckoutSession, toCents, type CheckoutSession } from "@/lib/stripe";
 
 const orderNo = (id: string) => `#${id.slice(-6).toUpperCase()}`;
@@ -29,7 +30,7 @@ export async function checkoutUrlFor(order: OrderOut, origin: string) {
     orderNo: orderNo(order._id),
     title: [order.paperType, order.subject].filter(Boolean).join(" · ") || "Academic writing",
     amount: order.budget ?? 0,
-    currency: order.currency === "EUR" ? "EUR" : "USD",
+    currency: asCurrency(order.currency),
     email: order.user?.email || order.email,
     locale: lang,
     successUrl: `${profile}?payment=success&order=${order._id}&session_id={CHECKOUT_SESSION_ID}`,
@@ -65,7 +66,7 @@ export async function confirmSession(session: CheckoutSession): Promise<OrderOut
   if (order.payment) return order; // already recorded
   const expected = toCents(order.budget ?? 0);
   const currency = (session.currency || "").toUpperCase();
-  if (session.amount_total !== expected || currency !== (order.currency === "EUR" ? "EUR" : "USD")) {
+  if (session.amount_total !== expected || currency !== asCurrency(order.currency)) {
     console.error(`Stripe payment for order ${orderId} doesn't match: ${session.amount_total} ${currency}, expected ${expected}`);
     return null;
   }

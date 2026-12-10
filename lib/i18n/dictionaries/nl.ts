@@ -884,7 +884,9 @@ const nl: Dict = {
     "receiptChecking": "We controleren je overschrijving (bewijs verstuurd op {date}). Het werk start zodra die bevestigd is, meestal binnen één werkdag.",
     "orPayBank": "Of betaal per bankoverschrijving",
     "orPayCard": "Liever met je kaart betalen?",
-    "receiptRequired": "Kies eerst het bestand met je betaalbewijs."
+    "receiptRequired": "Kies eerst het bestand met je betaalbewijs.",
+    "bankConverted": "Je bestelling is {amount}; dit is hetzelfde bedrag in ponden tegen de wisselkoers van vandaag.",
+    "bankSendEquivalent": "Maak het equivalent van {amount} over in {currency} (je bank rekent het om)."
   },
   "order": {
     "loading": "Bestelformulier laden…",

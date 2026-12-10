@@ -10,7 +10,7 @@ import { asCurrency, type Currency } from "@/lib/currency";
 type Ctx = {
   prices: PriceTable;
   ready: boolean;
-  /** € for visitors in Europe, $ elsewhere. */
+  /** £ in the UK, € elsewhere in Europe, $ everywhere else. */
   currency: Currency;
   /** Format an amount in the visitor's currency. */
   money: (value: number) => string;

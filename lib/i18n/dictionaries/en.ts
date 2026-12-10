@@ -883,7 +883,9 @@ const en = {
     "receiptChecking": "We're checking your bank transfer (receipt sent {date}). Work starts as soon as it's confirmed, usually within one working day.",
     "orPayBank": "Or pay by bank transfer",
     "orPayCard": "Prefer to pay by card instead?",
-    "receiptRequired": "Choose your receipt file first."
+    "receiptRequired": "Choose your receipt file first.",
+    "bankConverted": "Your order is {amount}; this is the same amount in pounds at today's exchange rate.",
+    "bankSendEquivalent": "Send the equivalent of {amount} in {currency} (your bank converts it)."
   },
   "order": {
     "loading": "Loading the order form…",

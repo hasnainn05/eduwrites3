@@ -52,8 +52,10 @@ mode have separate keys and webhook secrets: switch both together.
 ### Bank transfer
 
 Admin → Settings → Payments: switch on "Offer bank transfer" and paste the
-account details per currency (e.g. from Wise → Account details for USD and
-EUR). They are stored in the database, not in this repository. With both card
+GBP and EUR account details (e.g. from Wise). £ orders (UK) and $ orders pay
+into the GBP account ($ shown converted to £ at the day's rate, from public
+ECB rates via frankfurter.app, cached 12 hours); € orders pay into the EUR
+account. They are stored in the database, not in this repository. With both card
 and bank transfer on, the student chooses at checkout. A bank transfer order
 stays "Awaiting payment" until the student uploads the receipt in their
 profile; it then shows in Pending with "Receipt to check". "Confirm payment &

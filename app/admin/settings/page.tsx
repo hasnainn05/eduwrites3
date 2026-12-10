@@ -16,7 +16,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "payments", label: "Payments" },
 ];
 
-type BankSettings = { enabled: boolean; usd: string; eur: string };
+type BankSettings = { enabled: boolean; gbp: string; eur: string };
 
 /**
  * Payments: card payments (Stripe, switched on by its key in Cloudflare) and
@@ -52,7 +52,7 @@ function PaymentsTab({ isSuper }: { isSuper: boolean }) {
     }
     setSaving(false);
   };
-  const area = (id: "usd" | "eur", label: string, example: string) => (
+  const area = (id: "gbp" | "eur", label: string, example: string, note: string) => (
     <div>
       <label htmlFor={`bank-${id}`} className={adminLabel}>
         {label}
@@ -67,7 +67,7 @@ function PaymentsTab({ isSuper }: { isSuper: boolean }) {
         className={cn(adminInput, "h-auto resize-y py-2.5 font-mono text-[13px] leading-relaxed")}
       />
       <p className="mt-1 text-xs text-muted-foreground">
-        {bank[id].trim() ? "Shown to students paying in this currency." : "Empty: bank transfer isn't offered in this currency."}
+        {bank[id].trim() ? note : "Empty: bank transfer isn't offered for these orders."}
       </p>
     </div>
   );
@@ -103,11 +103,22 @@ function PaymentsTab({ isSuper }: { isSuper: boolean }) {
           Offer bank transfer at checkout
         </label>
         <div className="mt-4 grid gap-4">
-          {area("usd", "Account details for US dollar ($) orders", "Account holder: …\nAccount number: …\nRouting number (ACH/wire): …\nBank: …")}
-          {area("eur", "Account details for euro (€) orders", "Account holder: …\nIBAN: …\nBIC/SWIFT: …\nBank: …")}
+          {area(
+            "gbp",
+            "Pound (GBP) account: for £ orders (UK) and $ orders",
+            "Account holder: …\nSort code: …\nAccount number: …\nIBAN (from abroad): …\nBIC/SWIFT: …\nBank: …",
+            "Shown for £ orders, and for $ orders with the amount converted to £ at today's rate.",
+          )}
+          {area(
+            "eur",
+            "Euro (EUR) account: for € orders (Europe)",
+            "Account holder: …\nIBAN: …\nBIC/SWIFT: …\nBank: …",
+            "Shown for € orders.",
+          )}
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
-          Copy the details from Wise (Account details for USD and EUR). Students use their order number as the
+          Copy the details from Wise (Account details for GBP and EUR). For clients abroad, include the IBAN and
+          BIC/SWIFT of the GBP account. Students use their order number as the
           payment reference. These details are stored in your database, not in the website code.
         </p>
         {isSuper ? (

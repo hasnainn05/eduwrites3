@@ -3,7 +3,7 @@
 
 import { LEVELS, WRITER_TIERS, CITATION_STYLES } from "@/lib/orderPricing";
 
-export type OrderStatus = "pending" | "in-progress" | "completed" | "cancelled";
+export type OrderStatus = "pending" | "in-progress" | "delivered" | "revision" | "completed" | "cancelled";
 
 export interface FileRef {
   _id?: string;
@@ -37,6 +37,8 @@ export interface AdminOrder {
   description?: string;
   attachments?: FileRef[];
   deliverables?: FileRef[];
+  /** The student's revision requests, oldest first. */
+  revisions?: { _id: string; message: string; createdAt: string; files: FileRef[] }[];
   status: OrderStatus;
   createdAt?: string;
   updatedAt?: string;
@@ -50,6 +52,8 @@ export interface AdminOrder {
 export const STATUS_META: Record<OrderStatus, { label: string; tone: OrderStatus }> = {
   pending: { label: "Pending", tone: "pending" },
   "in-progress": { label: "Active", tone: "in-progress" },
+  delivered: { label: "Delivered", tone: "delivered" },
+  revision: { label: "Revision requested", tone: "revision" },
   completed: { label: "Completed", tone: "completed" },
   cancelled: { label: "Cancelled", tone: "cancelled" },
 };
@@ -60,8 +64,8 @@ export const tierLabel = (v?: string) => WRITER_TIERS.find((t) => t.value === v)
 export const citationLabel = (v?: string) => CITATION_STYLES.find((c) => c.value === v)?.label ?? "Writer decides";
 /** Active = paid and being worked on. */
 export const isActive = (o: AdminOrder) => o.status === "in-progress";
-/** Open = still to be delivered (pending or in progress). */
-export const isOpen = (o: AdminOrder) => o.status === "pending" || o.status === "in-progress";
+/** Open = still to be delivered (pending, in progress, or a requested revision). */
+export const isOpen = (o: AdminOrder) => o.status === "pending" || o.status === "in-progress" || o.status === "revision";
 
 /** "Topic: …" is the first line of the description the order form builds. */
 export function topicOf(o: AdminOrder) {

@@ -19,7 +19,7 @@ import {
   type AdminOrder,
 } from "@/lib/adminOrders";
 
-type Filter = "all" | "active" | "pending" | "completed" | "cancelled";
+type Filter = "all" | "active" | "pending" | "revision" | "delivered" | "completed" | "cancelled";
 type Sort = "deadline" | "newest" | "price";
 
 const VIEWS: Record<Filter, { title: string; subtitle: string; empty: string }> = {
@@ -30,13 +30,26 @@ const VIEWS: Record<Filter, { title: string; subtitle: string; empty: string }> 
     empty: "No active orders right now.",
   },
   pending: { title: "Pending orders", subtitle: "Orders placed but not started yet.", empty: "No pending orders." },
+  revision: {
+    title: "Revision requests",
+    subtitle: "Students asked for changes. Upload the new version, then deliver it.",
+    empty: "No revision requests right now.",
+  },
+  delivered: {
+    title: "Delivered orders",
+    subtitle: "Files sent; the student can still ask for a revision until you mark the order completed.",
+    empty: "No delivered orders waiting.",
+  },
   completed: {
     title: "Completed orders",
-    subtitle: "Delivered orders and their files.",
+    subtitle: "Closed orders. Students can no longer ask for revisions.",
     empty: "No completed orders yet.",
   },
   cancelled: { title: "Cancelled orders", subtitle: "Orders that were cancelled.", empty: "No cancelled orders." },
 };
+
+/** The original deadline only matters until the first delivery. */
+const beforeDelivery = (o: AdminOrder) => o.status === "pending" || o.status === "in-progress";
 
 const matches = (o: AdminOrder, f: Filter) => (f === "all" ? true : f === "active" ? isActive(o) : o.status === f);
 
@@ -182,7 +195,7 @@ function OrdersInner() {
                       <p className="text-xs text-muted-foreground">{tierLabel(o.writerTier)}</p>
                     </td>
                     <td className="px-3 py-3.5">
-                      {isOpen(o) ? (
+                      {beforeDelivery(o) ? (
                         <DueChip deadline={o.deadline} now={now} />
                       ) : (
                         <span className="text-xs text-muted-foreground">
@@ -220,7 +233,7 @@ function OrdersInner() {
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
-                      {isOpen(o) && <DueChip deadline={o.deadline} now={now} />}
+                      {beforeDelivery(o) && <DueChip deadline={o.deadline} now={now} />}
                     </div>
                   </Link>
                 </li>

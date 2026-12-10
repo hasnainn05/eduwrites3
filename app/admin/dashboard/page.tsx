@@ -29,7 +29,7 @@ const PERIODS: { id: Period; label: string }[] = [
 ];
 
 const DAY = 86_400_000;
-const isPaid = (o: AdminOrder) => o.status === "in-progress" || o.status === "completed";
+const isPaid = (o: AdminOrder) => o.status !== "pending" && o.status !== "cancelled";
 const created = (o: AdminOrder) => new Date(o.createdAt ?? 0).getTime();
 const startOfDay = (t: number) => {
   const d = new Date(t);
@@ -171,6 +171,8 @@ function Kpi({
 const STATUS_COLOR: Record<OrderStatus, string> = {
   pending: "bg-amber-400",
   "in-progress": "bg-[#3d5afe]",
+  delivered: "bg-violet-500",
+  revision: "bg-orange-400",
   completed: "bg-emerald-500",
   cancelled: "bg-slate-300",
 };

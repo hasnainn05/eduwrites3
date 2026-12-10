@@ -15,6 +15,7 @@ import {
   Hourglass,
   Loader2,
   Mail,
+  PackageCheck,
   Play,
   RotateCcw,
   Trash2,
@@ -312,27 +313,49 @@ export default function AdminOrderDetail() {
   }
 
   const status = order.status;
-  const actions: { to: OrderStatus; label: string; icon: typeof Play; style: string }[] = [];
+  const hasDeliverables = (order.deliverables?.length ?? 0) > 0;
+  const actions: {
+    to: OrderStatus;
+    label: string;
+    icon: typeof Play;
+    style: string;
+    done: string;
+    disabled?: string;
+  }[] = [];
   if (status === "pending")
     actions.push({
       to: "in-progress",
       label: "Start order",
       icon: Play,
       style: "bg-[#3d5afe] text-white hover:bg-[#3246e8]",
+      done: "Order started",
     });
-  if (status === "in-progress")
+  // Deliver: the student is notified and can download the files and ask for a revision.
+  if (status === "in-progress" || status === "revision")
+    actions.push({
+      to: "delivered",
+      label: status === "revision" ? "Deliver revision" : "Mark delivered",
+      icon: PackageCheck,
+      style: "bg-violet-600 text-white hover:bg-violet-700",
+      done: status === "revision" ? "Revision delivered" : "Order delivered",
+      disabled: hasDeliverables ? undefined : "Upload the finished file first",
+    });
+  // Complete: closes the order; no more revisions.
+  if (status === "delivered")
     actions.push({
       to: "completed",
       label: "Mark completed",
       icon: CheckCircle2,
       style: "bg-emerald-600 text-white hover:bg-emerald-700",
+      done: "Order completed",
     });
-  if (status === "completed" || status === "cancelled")
+  if (status === "delivered" || status === "completed" || status === "cancelled")
     actions.push({
       to: "in-progress",
       label: "Reopen",
       icon: RotateCcw,
       style: "border border-border bg-white text-ink hover:bg-secondary",
+      done: "Order reopened",
     });
   if (isOpen(order))
     actions.push({
@@ -340,6 +363,7 @@ export default function AdminOrderDetail() {
       label: "Cancel",
       icon: XCircle,
       style: "border border-red-200 bg-white text-red-600 hover:bg-red-50",
+      done: "Order cancelled",
     });
 
   const instructions = instructionsOf(order);
@@ -402,8 +426,9 @@ export default function AdminOrderDetail() {
           {actions.map((a) => (
             <button
               key={a.to + a.label}
-              disabled={saving !== null}
-              onClick={() => save({ status: a.to }, a.to, `Order ${STATUS_META[a.to].label.toLowerCase()}`)}
+              disabled={saving !== null || !!a.disabled}
+              title={a.disabled}
+              onClick={() => save({ status: a.to }, a.to, a.done)}
               className={cn(
                 "inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-60",
                 a.style,
@@ -467,10 +492,50 @@ export default function AdminOrderDetail() {
             )}
           </Section>
 
+          {(order.revisions?.length ?? 0) > 0 && (
+            <Section
+              title={`Revision requests (${order.revisions!.length})`}
+              action={
+                status === "revision" ? <Badge tone="revision">Waiting for a new version</Badge> : undefined
+              }
+            >
+              <ol className="space-y-4">
+                {[...order.revisions!].reverse().map((r, i) => (
+                  <li
+                    key={r._id}
+                    className={cn(
+                      "rounded-lg border p-4",
+                      i === 0 && status === "revision" ? "border-orange-200 bg-orange-50/60" : "border-border",
+                    )}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        {i === 0 ? "Latest request" : "Earlier request"} · {formatDue(r.createdAt)}
+                      </p>
+                      <CopyButton text={r.message} />
+                    </div>
+                    <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-ink">{r.message}</p>
+                    {r.files.length > 0 && (
+                      <ul className="mt-3 space-y-2">
+                        {r.files.map((f, j) => (
+                          <FileRow key={f._id ?? j} f={f} />
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </Section>
+          )}
+
           <Section
             title="Delivered files"
             action={
-              <span className="text-xs text-muted-foreground">The student downloads these from their profile</span>
+              <span className="text-xs text-muted-foreground">
+                {status === "revision"
+                  ? "Upload the new version, then click Deliver revision"
+                  : "The student downloads these from their profile"}
+              </span>
             }
           >
             {order.deliverables?.length ? (
@@ -512,7 +577,7 @@ export default function AdminOrderDetail() {
         {/* Side column */}
         <aside className="space-y-5 lg:sticky lg:top-24">
           <Panel className="p-5">
-            {isOpen(order) ? (
+            {status === "pending" || status === "in-progress" ? (
               <Countdown deadline={order.deadline} />
             ) : (
               <div>

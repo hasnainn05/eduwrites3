@@ -3,7 +3,15 @@
 import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
-type OrderCounts = { active: number; pending: number; completed: number; cancelled: number; all: number };
+type OrderCounts = {
+  active: number;
+  pending: number;
+  revision: number;
+  delivered: number;
+  completed: number;
+  cancelled: number;
+  all: number;
+};
 
 /**
  * Order counts for the sidebar badges. Refreshed when the admin moves

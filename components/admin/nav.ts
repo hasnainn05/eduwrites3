@@ -1,4 +1,6 @@
 import {
+  PackageCheck,
+  RotateCcw,
   CheckCircle2,
   Clock,
   Hourglass,
@@ -30,6 +32,8 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
     items: [
       { label: "Active orders", href: "/admin/orders?status=active", icon: Clock, status: "active" },
       { label: "Pending orders", href: "/admin/orders?status=pending", icon: Hourglass, status: "pending" },
+      { label: "Revision requests", href: "/admin/orders?status=revision", icon: RotateCcw, status: "revision" },
+      { label: "Delivered orders", href: "/admin/orders?status=delivered", icon: PackageCheck, status: "delivered" },
       { label: "Completed orders", href: "/admin/orders?status=completed", icon: CheckCircle2, status: "completed" },
       { label: "Cancelled orders", href: "/admin/orders?status=cancelled", icon: XCircle, status: "cancelled" },
       { label: "All orders", href: "/admin/orders", icon: ListOrdered, status: "" },
@@ -60,7 +64,7 @@ export function isNavActive(item: AdminNavItem, pathname: string, status: string
       );
     }
     const s = status === "in-progress" ? "active" : status;
-    const current = s && ["active", "pending", "completed", "cancelled"].includes(s) ? s : "";
+    const current = s && ["active", "pending", "revision", "delivered", "completed", "cancelled"].includes(s) ? s : "";
     return current === item.status;
   }
   return pathname === item.href || pathname.startsWith(item.href + "/");

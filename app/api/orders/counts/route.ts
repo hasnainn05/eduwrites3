@@ -15,6 +15,8 @@ export const GET = handle(async () => {
   const counts = {
     active: by["in-progress"] ?? 0,
     pending: by.pending ?? 0,
+    revision: by.revision ?? 0,
+    delivered: by.delivered ?? 0,
     completed: by.completed ?? 0,
     cancelled: by.cancelled ?? 0,
     all: results.reduce((s, r) => s + r.n, 0),

@@ -129,3 +129,24 @@ ${button(`${SITE()}/profile`, "Download your files")}
     ),
   );
 }
+
+/** When the team cancels an order: let the student know. */
+export async function sendOrderCancelledEmail(o: OrderOut) {
+  const to = o.user?.email || o.email;
+  if (!to) return;
+  const name = o.user?.name || o.fullName || "there";
+  const d = detailRows(o);
+  await safely("order cancelled", () =>
+    send(
+      to,
+      `Your order ${orderNo(o._id)} has been cancelled`,
+      layout(`<p>Hi ${escape(name)},</p>
+<p>Your order <strong>${orderNo(o._id)}</strong> has been cancelled.</p>
+${d.html}
+<p>If you've already paid, any refund follows our <a href="${SITE()}/terms" style="color:#0f172a">cancellation policy</a>, and our team will contact you about it.</p>
+${button(`${SITE()}/profile`, "View your orders")}
+<p style="color:#64748b">Didn't expect this, or want to place it again? Message us on WhatsApp at +44 7490 324140.</p>`),
+      `Hi ${name},\n\nYour order ${orderNo(o._id)} has been cancelled.\n\n${d.text}\n\nIf you've already paid, any refund follows our cancellation policy (${SITE()}/terms), and our team will contact you about it.\n\nView your orders: ${SITE()}/profile`,
+    ),
+  );
+}

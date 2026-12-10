@@ -10,7 +10,7 @@ import {
   updateOrder,
   type OrderStatus,
 } from "@/lib/orders";
-import { sendOrderCompletedEmail } from "@/lib/orderEmails";
+import { sendOrderCancelledEmail, sendOrderCompletedEmail } from "@/lib/orderEmails";
 import { afterResponse } from "@/lib/db";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -44,6 +44,8 @@ export const PATCH = handle(async (req: NextRequest, { params }: Ctx) => {
   if (!order) return NextResponse.json({ message: "Order not found" }, { status: 404 });
   // Email the student once, when the order first becomes completed.
   if (order.status === "completed" && before.status !== "completed") await afterResponse(sendOrderCompletedEmail(order));
+  // Email the student once, when the order first becomes cancelled.
+  if (order.status === "cancelled" && before.status !== "cancelled") await afterResponse(sendOrderCancelledEmail(order));
   return NextResponse.json(order);
 });
 

@@ -7,7 +7,8 @@ function secret() {
   return new TextEncoder().encode(s);
 }
 
-export const SESSION_DAYS = 7;
+/** Sessions last 30 days and are renewed while in use (see lib/auth.ts). */
+export const SESSION_DAYS = 30;
 
 /**
  * Sign a session token. `v` is the user's token_version: changing or

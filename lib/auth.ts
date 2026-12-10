@@ -32,9 +32,9 @@ export type AuthUser = {
 export async function getUserFromToken(scope: Scope = "user"): Promise<AuthUser | null> {
   const token = (await cookies()).get(cookieFor(scope))?.value;
   if (!token) return null;
-  let payload: { userId?: string; v?: number };
+  let payload: { userId?: string; v?: number; iat?: number };
   try {
-    ({ payload } = (await verifyToken(token)) as { payload: { userId?: string; v?: number } });
+    ({ payload } = (await verifyToken(token)) as { payload: { userId?: string; v?: number; iat?: number } });
   } catch {
     return null;
   }
@@ -42,6 +42,15 @@ export async function getUserFromToken(scope: Scope = "user"): Promise<AuthUser 
   const user = await findUserById(payload.userId);
   if (!user || (payload.v ?? 0) !== user.token_version) return null;
   if (isAdminRow(user) !== (scope === "admin")) return null;
+  // Stay signed in while active: once a day, renew the session for another
+  // SESSION_DAYS. (Only possible in route handlers; elsewhere it's skipped.)
+  if (payload.iat && Date.now() / 1000 - payload.iat > RENEW_AFTER_SECONDS) {
+    try {
+      (await cookies()).set(cookieFor(scope), await signToken(user.id, user.token_version), cookieOptions());
+    } catch {
+      /* read-only context */
+    }
+  }
   return {
     id: user.id,
     role: user.role,
@@ -75,25 +84,27 @@ export function unauthorized() {
   return NextResponse.json({ message: "Please log in." }, { status: 401 });
 }
 
-/**
- * Sign the user in: admins get the admin cookie, students the student
- * cookie, and the other one is cleared.
- */
-export async function setSession(res: NextResponse, user: UserRow) {
-  const scope: Scope = isAdminRow(user) ? "admin" : "user";
-  res.cookies.set(cookieFor(scope === "admin" ? "user" : "admin"), "", {
-    httpOnly: true,
-    expires: new Date(0),
-    path: "/",
-  });
-  res.cookies.set(cookieFor(scope), await signToken(user.id, user.token_version), {
+const RENEW_AFTER_SECONDS = 60 * 60 * 24;
+
+function cookieOptions() {
+  return {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     // "lax" so the cookie is sent when Google sends the visitor back here.
-    sameSite: "lax",
+    sameSite: "lax" as const,
     maxAge: 60 * 60 * 24 * SESSION_DAYS,
     path: "/",
-  });
+  };
+}
+
+/**
+ * Sign the user in: admins get the admin cookie, students the student
+ * cookie. The two are independent, so signing in to one never signs you out
+ * of the other.
+ */
+export async function setSession(res: NextResponse, user: UserRow) {
+  const scope: Scope = isAdminRow(user) ? "admin" : "user";
+  res.cookies.set(cookieFor(scope), await signToken(user.id, user.token_version), cookieOptions());
   return res;
 }
 

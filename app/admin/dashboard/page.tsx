@@ -10,6 +10,7 @@ import {
   Loader2,
   ShoppingBag,
   Wallet,
+  XCircle,
 } from "lucide-react";
 import { Badge, Panel } from "@/components/admin/ui";
 import { DueChip, useNow } from "@/components/admin/orderBits";
@@ -175,6 +176,8 @@ export default function AdminDashboard() {
       ordersPrev: prev ? prev.length : null,
       completed: cur.filter((o) => o.status === "completed").length,
       completedPrev: prev ? prev.filter((o) => o.status === "completed").length : null,
+      cancelled: cur.filter((o) => o.status === "cancelled").length,
+      cancelledPrev: prev ? prev.filter((o) => o.status === "cancelled").length : null,
       revenue: revenue(cur),
       revenuePrev: prev ? revenue(prev) : null,
       avg: cur.filter(isPaid).length ? revenue(cur) / cur.filter(isPaid).length : 0,
@@ -227,7 +230,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* KPIs */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
         <Kpi label="Revenue" value={formatMoney(m.revenue)} icon={Wallet}>
           <Delta now={m.revenue} prev={m.revenuePrev} label={m.compare} />
           {period === "all" && <p className="mt-2 text-xs text-muted-foreground">Avg. order {formatMoney(m.avg)}</p>}
@@ -246,6 +249,11 @@ export default function AdminDashboard() {
             <span className={cn(m.dueToday ? "font-semibold text-amber-600" : "")}>
               {m.dueToday} due within 24h
             </span>
+          </p>
+        </Kpi>
+        <Kpi label="Cancelled orders" value={m.cancelled} icon={XCircle}>
+          <p className="mt-2 text-xs text-muted-foreground">
+            {m.orders ? `${Math.round((m.cancelled / m.orders) * 100)}% of orders in this period` : "In this period"}
           </p>
         </Kpi>
       </div>

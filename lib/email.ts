@@ -1,3 +1,4 @@
+import { EMAIL_LOGO_PNG_BASE64 } from "@/lib/emailLogo";
 // Sends account emails through Resend (https://resend.com).
 // Without RESEND_API_KEY (local development) the email is printed to the
 // server log instead, so codes and links can still be tested.
@@ -18,7 +19,16 @@ export async function send(to: string | string[], subject: string, html: string,
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: Array.isArray(to) ? to : [to], subject, html, text }),
+    body: JSON.stringify({
+      from,
+      to: Array.isArray(to) ? to : [to],
+      subject,
+      html,
+      text,
+      attachments: html.includes(LOGO_URL)
+        ? [{ filename: "eduwrites-logo.png", content: EMAIL_LOGO_PNG_BASE64, content_id: LOGO_CID, content_type: "image/png" }]
+        : undefined,
+    }),
   });
   if (!res.ok) {
     console.error("Resend error", res.status, await res.text().catch(() => ""));
@@ -29,8 +39,10 @@ export async function send(to: string | string[], subject: string, html: string,
 export const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-// Emails need an absolute address for images; PNG works in every mail app.
-const LOGO_URL = "https://eduwrites.com/logo.png";
+// The logo is attached to each email and shown with cid:, so it appears
+// without the mail app having to download it from the website.
+const LOGO_CID = "eduwrites-logo";
+const LOGO_URL = `cid:${LOGO_CID}`;
 
 export function layout(body: string) {
   return `<!doctype html><html><body style="margin:0;background:#f5f6f8;font-family:Arial,Helvetica,sans-serif;color:#0f172a">

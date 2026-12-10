@@ -5,6 +5,7 @@ import { MoreVertical, Home, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ADMIN_NAV, isNavActive } from "@/client/components/admin/nav";
+import { countFor, useOrderCounts } from "@/client/components/admin/useOrderCounts";
 
 export function AdminMobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,6 +25,7 @@ export function AdminMobileMenu() {
   }, []);
 
   useEffect(() => setIsOpen(false), [pathname]);
+  const counts = useOrderCounts();
 
   return (
     <div className="relative md:hidden" ref={menuRef}>
@@ -49,7 +51,12 @@ export function AdminMobileMenu() {
                 }`}
               >
                 <Icon size={17} className={active ? "text-slate-900" : "text-slate-500"} />
-                {item.label}
+                <span className="flex-1">{item.label}</span>
+                {countFor(counts, item.status) !== undefined && (
+                  <span className="rounded-full bg-slate-100 px-1.5 text-xs font-semibold tabular-nums text-slate-600">
+                    {countFor(counts, item.status)}
+                  </span>
+                )}
               </Link>
             );
           })}

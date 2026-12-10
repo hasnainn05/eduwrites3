@@ -5,8 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useSearchParams } from "next/navigation";
 import { ADMIN_NAV_FOOTER, ADMIN_NAV_SECTIONS, isNavActive, type AdminNavItem } from "@/client/components/admin/nav";
+import { countFor, useOrderCounts } from "@/client/components/admin/useOrderCounts";
 
-function NavLink({ item, active }: { item: AdminNavItem; active: boolean }) {
+function NavLink({ item, active, count }: { item: AdminNavItem; active: boolean; count?: number }) {
   const Icon = item.icon;
   return (
     <Link
@@ -18,7 +19,16 @@ function NavLink({ item, active }: { item: AdminNavItem; active: boolean }) {
     >
       {active && <span className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-slate-300" aria-hidden />}
       <Icon size={18} className={active ? "text-white" : "text-slate-500"} />
-      <span>{item.label}</span>
+      <span className="flex-1">{item.label}</span>
+      {count !== undefined && (
+        <span
+          className={`min-w-[1.5rem] rounded-full px-1.5 py-0.5 text-center text-[11px] font-semibold tabular-nums ${
+            active ? "bg-white/20 text-white" : "bg-white/[0.07] text-slate-300"
+          }`}
+        >
+          {count}
+        </span>
+      )}
     </Link>
   );
 }
@@ -26,6 +36,7 @@ function NavLink({ item, active }: { item: AdminNavItem; active: boolean }) {
 function SidebarNav() {
   const pathname = usePathname();
   const status = useSearchParams().get("status");
+  const counts = useOrderCounts();
 
   return (
     <nav className="min-h-0 flex-1 space-y-6 overflow-y-auto px-3 py-2">
@@ -38,7 +49,14 @@ function SidebarNav() {
           )}
           <div className="space-y-1">
             {section.items.map((item) => {
-              return <NavLink key={item.href} item={item} active={isNavActive(item, pathname, status)} />;
+              return (
+                <NavLink
+                  key={item.href}
+                  item={item}
+                  active={isNavActive(item, pathname, status)}
+                  count={countFor(counts, item.status)}
+                />
+              );
             })}
           </div>
         </div>

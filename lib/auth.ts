@@ -127,7 +127,16 @@ export async function sessionResponse(user: UserRow, extra: Record<string, unkno
 export function handle<A extends unknown[]>(fn: (...args: A) => Promise<Response>) {
   return async (...args: A): Promise<Response> => {
     try {
-      return await fn(...args);
+      const res = await fn(...args);
+      // Account and order data must never be cached by browsers or CDNs.
+      if (!res.headers.has("Cache-Control")) {
+        try {
+          res.headers.set("Cache-Control", "private, no-store");
+        } catch {
+          /* immutable headers (e.g. a streamed file) */
+        }
+      }
+      return res;
     } catch (err) {
       if (err instanceof NoDatabaseError) {
         return NextResponse.json({ message: err.message, noDatabase: true }, { status: 503 });

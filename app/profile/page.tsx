@@ -16,6 +16,7 @@ import {
   Mail,
   Plus,
   Wallet,
+  XCircle,
 } from "lucide-react";
 import { cn, formatDate, getAvatar, getServiceType } from "@/lib/utils";
 import { ProfileSkeleton } from "@/components/ProfileSkeleton";
@@ -60,7 +61,7 @@ type TUser = {
   hasPassword?: boolean;
 };
 
-type Tab = "active" | "completed" | "all";
+type Tab = "active" | "completed" | "cancelled" | "all";
 
 const orderNo = (id: string) => `#${id.slice(-6).toUpperCase()}`;
 const levelLabel = (v?: string) => LEVELS.find((l) => l.value === v)?.label ?? v ?? "";
@@ -269,15 +270,19 @@ export default function Profile() {
   };
 
   useEffect(() => {
-    const load = async () => {
-      setLoading(1);
+    let alive = true;
+    // `quiet`: refresh in the background without the loading skeleton.
+    const load = async (quiet = false) => {
+      if (!quiet) setLoading(1);
       try {
         const [meRes, ordersRes] = await Promise.all([
-          fetch("/api/auth/me", { credentials: "include" }),
-          fetch("/api/orders/my", { credentials: "include" }),
+          fetch("/api/auth/me", { credentials: "include", cache: "no-store" }),
+          fetch("/api/orders/my", { credentials: "include", cache: "no-store" }),
         ]);
+        if (!alive) return;
         // Not signed in, or no database here (demo previews).
         if (!meRes.ok || !ordersRes.ok) {
+          if (quiet) return;
           if (DEMO_BYPASS_AUTH) {
             setUserDetail(DEMO_USER);
             setOrders(demoOrders());
@@ -288,37 +293,57 @@ export default function Profile() {
         }
         const me = await meRes.json();
         const data = await ordersRes.json();
+        if (!alive) return;
         setUserDetail(me?.user);
         setOrders(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("Failed to load profile", error);
-        if (DEMO_BYPASS_AUTH) {
+        if (!quiet && DEMO_BYPASS_AUTH) {
           setUserDetail(DEMO_USER);
           setOrders(demoOrders());
         }
       } finally {
-        setLoading(0);
+        if (!quiet && alive) setLoading(0);
       }
     };
     load();
+    // Keep orders up to date: when the tab becomes visible again, when the
+    // page is restored from the browser's back/forward cache, and every minute.
+    const refresh = () => document.visibilityState === "visible" && load(true);
+    const onShow = (e: PageTransitionEvent) => e.persisted && load(true);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("focus", refresh);
+    window.addEventListener("pageshow", onShow);
+    const t = setInterval(refresh, 60_000);
+    return () => {
+      alive = false;
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("pageshow", onShow);
+      clearInterval(t);
+    };
   }, [router]);
 
   if (loading === 1) return <ProfileSkeleton />;
 
   const activeOrders = orders.filter((o) => o.status === "pending" || o.status === "in-progress");
   const completedOrders = orders.filter((o) => o.status === "completed");
+  const cancelledOrders = orders.filter((o) => o.status === "cancelled");
   const totalSpent = completedOrders.reduce((sum, o) => sum + (o.budget || 0), 0);
 
   const tabs: { id: Tab; label: string; count: number }[] = [
     { id: "active", label: "In progress", count: activeOrders.length },
     { id: "completed", label: "Completed", count: completedOrders.length },
-    { id: "all", label: "All orders", count: orders.length },
+    { id: "cancelled", label: "Cancelled", count: cancelledOrders.length },
+    { id: "all", label: "All", count: orders.length },
   ];
-  const visible = tab === "active" ? activeOrders : tab === "completed" ? completedOrders : orders;
+  const visible =
+    tab === "active" ? activeOrders : tab === "completed" ? completedOrders : tab === "cancelled" ? cancelledOrders : orders;
 
   const stats = [
     { label: "In progress", value: String(activeOrders.length), icon: Clock },
     { label: "Completed", value: String(completedOrders.length), icon: CheckCircle2 },
+    { label: "Cancelled", value: String(cancelledOrders.length), icon: XCircle },
     { label: "Total spent", value: formatMoney(totalSpent), icon: Wallet },
   ];
 
@@ -401,7 +426,7 @@ export default function Profile() {
       )}
 
       {/* Stats */}
-      <div className="mt-4 grid grid-cols-3 gap-3 sm:gap-4">
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
         {stats.map((s) => {
           const Icon = s.icon;
           return (
@@ -418,7 +443,7 @@ export default function Profile() {
       <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         {/* Orders */}
         <section className="min-w-0">
-          <div role="tablist" aria-label="Orders" className="flex gap-1 overflow-x-auto rounded-lg bg-secondary p-1">
+          <div role="tablist" aria-label="Orders" className="grid grid-cols-4 gap-1 rounded-lg bg-secondary p-1">
             {tabs.map((t) => (
               <button
                 key={t.id}
@@ -426,14 +451,14 @@ export default function Profile() {
                 aria-selected={tab === t.id}
                 onClick={() => setTab(t.id)}
                 className={cn(
-                  "flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-[13px] font-semibold transition-colors sm:gap-2 sm:px-3 sm:text-sm",
+                  "flex min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-md px-1 py-2 text-[12px] font-semibold transition-colors sm:gap-2 sm:px-3 sm:text-sm",
                   tab === t.id ? "bg-white text-ink shadow-sm" : "text-muted-foreground hover:text-ink",
                 )}
               >
                 {t.label}
                 <span
                   className={cn(
-                    "rounded-full px-1.5 text-xs tabular-nums",
+                    "hidden rounded-full px-1.5 text-xs tabular-nums sm:inline",
                     tab === t.id ? "bg-ink text-white" : "bg-white text-muted-foreground",
                   )}
                 >
@@ -452,7 +477,9 @@ export default function Profile() {
                 <p className="text-muted-foreground">
                   {tab === "completed"
                     ? "No completed orders yet."
-                    : tab === "active"
+                    : tab === "cancelled"
+                      ? "No cancelled orders."
+                      : tab === "active"
                       ? "No orders in progress."
                       : "You have no orders yet."}
                 </p>

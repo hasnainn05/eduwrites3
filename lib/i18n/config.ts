@@ -1,0 +1,55 @@
+// Languages the website is available in. English is the default and has no
+// prefix (eduwrites.com/about); the others live under their code
+// (eduwrites.com/fr/about). The admin panel is English only.
+
+export const LOCALES = ["en", "fr", "de", "es", "it", "pt", "nl"] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = "en";
+
+export const SITE_URL = "https://eduwrites.com";
+
+/** Each language's own name, for the language switcher. */
+export const LOCALE_NAMES: Record<Locale, string> = {
+  en: "English",
+  fr: "Français",
+  de: "Deutsch",
+  es: "Español",
+  it: "Italiano",
+  pt: "Português",
+  nl: "Nederlands",
+};
+
+/** Open Graph / hreflang region codes. */
+export const LOCALE_TAGS: Record<Locale, string> = {
+  en: "en_US",
+  fr: "fr_FR",
+  de: "de_DE",
+  es: "es_ES",
+  it: "it_IT",
+  pt: "pt_PT",
+  nl: "nl_NL",
+};
+
+export const isLocale = (v: unknown): v is Locale => typeof v === "string" && (LOCALES as readonly string[]).includes(v);
+
+/** "/about" in French → "/fr/about"; in English → "/about". */
+export function localePath(lang: Locale, path: string) {
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  if (lang === DEFAULT_LOCALE) return clean;
+  return clean === "/" ? `/${lang}` : `/${lang}${clean}`;
+}
+
+/** Split "/fr/about" into { lang: "fr", path: "/about" }. */
+export function splitLocale(pathname: string): { lang: Locale; path: string } {
+  const [, first, ...rest] = pathname.split("/");
+  if (isLocale(first) && first !== DEFAULT_LOCALE) return { lang: first, path: `/${rest.join("/")}` };
+  return { lang: DEFAULT_LOCALE, path: pathname || "/" };
+}
+
+/** Metadata for search engines: this page's address in every language. */
+export function languageAlternates(lang: Locale, path: string) {
+  const languages: Record<string, string> = {};
+  for (const l of LOCALES) languages[l] = SITE_URL + localePath(l, path);
+  languages["x-default"] = SITE_URL + localePath(DEFAULT_LOCALE, path);
+  return { canonical: SITE_URL + localePath(lang, path), languages };
+}

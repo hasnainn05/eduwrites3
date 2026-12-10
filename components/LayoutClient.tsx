@@ -6,18 +6,17 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { PricingProvider } from "@/lib/pricingClient";
 import { usePathname } from "next/navigation";
 import ScrollReveal from "@/components/ScrollReveal";
+import { splitLocale } from "@/lib/i18n/config";
 
 export default function LayoutClient({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const isAdminRoute = pathname.startsWith("/admin");
+  const path = splitLocale(usePathname() || "/").path;
   // These pages are built from full-width bands, so they manage their own width.
-  const isFullBleed =
-    ["/", "/about", "/contact", "/login", "/signup"].includes(pathname) || pathname.startsWith("/services/");
+  const isFullBleed = ["/", "/about", "/contact", "/login", "/signup"].includes(path) || path.startsWith("/services/");
 
   return (
     <PricingProvider>
       <div className="flex min-h-screen flex-col bg-background">
-        {!isAdminRoute && <Header />}
+        <Header />
         <main
           className={
             isFullBleed
@@ -27,9 +26,9 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
         >
           {children}
         </main>
-        {!isAdminRoute && <Footer />}
-        {!isAdminRoute && <WhatsAppFloat />}
-        {!isAdminRoute && <ScrollReveal />}
+        <Footer />
+        <WhatsAppFloat />
+        <ScrollReveal />
       </div>
     </PricingProvider>
   );

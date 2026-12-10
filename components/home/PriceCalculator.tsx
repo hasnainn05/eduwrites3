@@ -8,17 +8,16 @@ import { usePrices } from "@/lib/pricingClient";
 import {
   DEFAULT_LANGUAGE,
   FIRST_ORDER_DISCOUNT,
-  LANGUAGES,
-  LEVELS,
   MAX_PAGES,
-  ORDER_TYPES,
   PAPER_TYPES,
   calculatePrice,
   deadlineFactorForHours,
-  groupedPaperTypes,
   wordsFor,
   type OrderType,
 } from "@/lib/orderPricing";
+import { useI18n } from "@/components/i18n/I18n";
+import { fill } from "@/lib/i18n/format";
+import { groupedPapers, languages, levels, orderTypes } from "@/lib/i18n/options";
 
 // yyyy-mm-dd for a native <input type="date"> (local time).
 function toDateInput(d: Date) {
@@ -34,6 +33,8 @@ export default function PriceCalculator({
   defaultPaper?: string;
 } = {}) {
   const id = useId();
+  const { t, lang, href } = useI18n();
+  const c = t.calculator;
   const [type, setType] = useState<OrderType>(defaultType);
   const [paper, setPaper] = useState(
     PAPER_TYPES[defaultType].some((p) => p.value === defaultPaper) ? defaultPaper! : PAPER_TYPES[defaultType][0].value,
@@ -72,7 +73,7 @@ export default function PriceCalculator({
     }
   };
 
-  const orderHref = `/order?${new URLSearchParams({
+  const orderHref = `${href("/order")}?${new URLSearchParams({
     type,
     paper,
     pages: String(pages),
@@ -90,29 +91,29 @@ export default function PriceCalculator({
   return (
     <div className="rounded-lg border border-border bg-white shadow-[0_18px_40px_-12px_rgba(19,37,74,0.18)]">
       {/* Writing / Editing tabs */}
-      <div role="tablist" aria-label="Type of order" className="grid grid-cols-2 border-b border-border">
-        {ORDER_TYPES.map((t) => (
+      <div role="tablist" aria-label={c.typeAria} className="grid grid-cols-2 border-b border-border">
+        {orderTypes(t.options).map((o) => (
           <button
-            key={t.value}
+            key={o.value}
             type="button"
             role="tab"
-            aria-selected={type === t.value}
-            onClick={() => switchType(t.value)}
+            aria-selected={type === o.value}
+            onClick={() => switchType(o.value)}
             className={cn(
               "relative px-2 py-2.5 text-center text-sm font-semibold leading-tight transition-colors first:rounded-tl-lg last:rounded-tr-lg",
-              type === t.value
+              type === o.value
                 ? "bg-white text-ink after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[3px] after:bg-gold"
                 : "bg-secondary text-muted-foreground hover:text-ink",
             )}
           >
-            {t.label}
+            {o.label}
           </button>
         ))}
       </div>
 
       <div className="p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-serif text-xl font-medium text-ink">Place an order</h2>
+          <h2 className="font-serif text-xl font-medium text-ink">{c.title}</h2>
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold-soft text-ink" aria-hidden>
             <Calculator size={16} />
           </span>
@@ -120,22 +121,22 @@ export default function PriceCalculator({
 
         <div className="mt-3 grid gap-2">
           <label className="sr-only" htmlFor={`${id}-paper`}>
-            Type of paper
+            {c.paper}
           </label>
           <select id={`${id}-paper`} className={selectClass} value={paper} onChange={(e) => setPaper(e.target.value)}>
-            {groupedPaperTypes(type).map((g) =>
+            {groupedPapers(t.options, type).map((g) =>
               g.label ? (
                 <optgroup key={g.label} label={g.label}>
                   {g.items.map((p) => (
                     <option key={p.value} value={p.value}>
-                      {p.label}
+                      {p.text}
                     </option>
                   ))}
                 </optgroup>
               ) : (
                 g.items.map((p) => (
                   <option key={p.value} value={p.value}>
-                    {p.label}
+                    {p.text}
                   </option>
                 ))
               ),
@@ -146,13 +147,13 @@ export default function PriceCalculator({
           <div className="rounded-md border border-input p-2.5">
             <div className="flex items-center justify-between gap-2">
               <label htmlFor={`${id}-pages`} className="text-sm font-medium text-ink">
-                Pages
+                {c.pages}
               </label>
               <div className="flex items-center gap-2">
                 <div className="flex items-center overflow-hidden rounded-md border border-input">
                   <button
                     type="button"
-                    aria-label="Fewer pages"
+                    aria-label={c.fewerPages}
                     onClick={() => setPages((n) => clampPages(n - 1))}
                     disabled={pages <= 1}
                     className="px-2.5 py-1.5 text-ink hover:bg-secondary disabled:opacity-40"
@@ -171,7 +172,7 @@ export default function PriceCalculator({
                   />
                   <button
                     type="button"
-                    aria-label="More pages"
+                    aria-label={c.morePages}
                     onClick={() => setPages((n) => clampPages(n + 1))}
                     disabled={pages >= MAX_PAGES}
                     className="px-2.5 py-1.5 text-ink hover:bg-secondary disabled:opacity-40"
@@ -180,16 +181,16 @@ export default function PriceCalculator({
                   </button>
                 </div>
                 <span className="whitespace-nowrap text-sm font-semibold text-ink tabular-nums">
-                  = {wordsFor(pages, singleSpaced).toLocaleString("en-US")} words
+                  = {fill(c.words, { n: wordsFor(pages, singleSpaced).toLocaleString(lang) })}
                 </span>
               </div>
             </div>
 
             <div className="mt-2 flex items-center justify-between gap-3 border-t border-dashed border-border pt-2">
-              <span className="text-xs font-medium text-muted-foreground">Line spacing</span>
+              <span className="text-xs font-medium text-muted-foreground">{c.spacing}</span>
               <div
                 role="radiogroup"
-                aria-label="Line spacing"
+                aria-label={c.spacing}
                 className="relative grid grid-cols-2 rounded-full bg-secondary p-1 text-xs font-semibold"
               >
                 <span
@@ -201,16 +202,8 @@ export default function PriceCalculator({
                 />
                 {(
                   [
-                    [
-                      false,
-                      "Double line",
-                      "Double line spacing — like 2.0 line spacing in MS Word. About 275 words per page.",
-                    ],
-                    [
-                      true,
-                      "Single line",
-                      "Single line spacing — like 1.0 line spacing in MS Word. About 550 words per page.",
-                    ],
+                    [false, c.double, c.doubleHint],
+                    [true, c.single, c.singleHint],
                   ] as const
                 ).map(([value, label, hint]) => (
                   <button
@@ -235,7 +228,7 @@ export default function PriceCalculator({
           <div className="grid grid-cols-2 gap-2">
             <div>
               <label className="sr-only" htmlFor={`${id}-level`}>
-                Academic level
+                {c.level}
               </label>
               <select
                 id={`${id}-level`}
@@ -243,7 +236,7 @@ export default function PriceCalculator({
                 value={level}
                 onChange={(e) => setLevel(e.target.value)}
               >
-                {LEVELS.map((l) => (
+                {levels(t.options).map((l) => (
                   <option key={l.value} value={l.value}>
                     {l.label}
                   </option>
@@ -252,7 +245,7 @@ export default function PriceCalculator({
             </div>
             <div>
               <label className="sr-only" htmlFor={`${id}-language`}>
-                Language
+                {c.language}
               </label>
               <select
                 id={`${id}-language`}
@@ -260,7 +253,7 @@ export default function PriceCalculator({
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
               >
-                {LANGUAGES.map((l) => (
+                {languages(t.options).map((l) => (
                   <option key={l.value} value={l.value}>
                     {l.label}
                   </option>
@@ -272,7 +265,7 @@ export default function PriceCalculator({
           <input
             id={`${id}-deadline`}
             type="date"
-            aria-label="Deadline"
+            aria-label={c.deadline}
             className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-foreground focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15"
             value={dueDate}
             min={minDate || undefined}
@@ -282,21 +275,24 @@ export default function PriceCalculator({
 
         {FIRST_ORDER_DISCOUNT > 0 && (
           <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-gold-soft px-3 py-1 text-xs font-semibold text-ink">
-            {Math.round(FIRST_ORDER_DISCOUNT * 100)}% off your first order
+            {fill(c.firstOrder, { n: Math.round(FIRST_ORDER_DISCOUNT * 100) })}
           </p>
         )}
 
         <div className="mt-3 flex items-end justify-between gap-3 border-t border-dashed border-border pt-3">
           <div>
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">Estimated price</p>
+            <p className="text-xs uppercase tracking-wide text-muted-foreground">{c.estimate}</p>
             {ready ? (
               <>
                 <p className="font-serif text-3xl font-medium text-ink tabular-nums" aria-live="polite">
                   {money(price)}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground tabular-nums">
-                  {pages} {pages === 1 ? "page" : "pages"} × {money(price / pages)} per{" "}
-                  {singleSpaced ? "single" : "double"}-spaced page
+                  {fill(singleSpaced ? c.perPageSingle : c.perPageDouble, {
+                    n: pages,
+                    pages: pages === 1 ? c.page : c.pagesWord,
+                    price: money(price / pages),
+                  })}
                 </p>
               </>
             ) : (
@@ -315,7 +311,7 @@ export default function PriceCalculator({
           href={orderHref}
           className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-3 text-[15px] font-semibold transition-colors bg-[#ff6d1b] text-white hover:bg-[#f05f0e]"
         >
-          Proceed
+          {c.proceed}
           <ArrowRight size={16} aria-hidden />
         </Link>
       </div>

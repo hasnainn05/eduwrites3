@@ -44,12 +44,12 @@ export const websiteSchema = {
   },
 };
 
-export const serviceSchema = (slug: string, serviceName: string, description: string) => ({
+export const serviceSchema = (slug: string, serviceName: string, description: string, url?: string) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   name: serviceName,
   serviceType: serviceName,
-  url: `https://eduwrites.com/services/${slug}`,
+  url: url ?? `https://eduwrites.com/services/${slug}`,
   description,
   provider: {
     "@type": "Organization",

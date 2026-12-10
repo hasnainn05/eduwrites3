@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { ChevronDown, Star } from "lucide-react";
+import { useI18n } from "@/components/i18n/I18n";
+import { fill } from "@/lib/i18n/format";
 
-export interface Review {
+interface Review {
   name: string;
   role: string;
   paper: string;
@@ -15,6 +17,7 @@ export interface Review {
 const INITIAL_VISIBLE = 4;
 
 export default function ReviewsGrid({ reviews }: { reviews: Review[] }) {
+  const { t: dict } = useI18n();
   const [expanded, setExpanded] = useState(false);
   const visible = expanded ? reviews : reviews.slice(0, INITIAL_VISIBLE);
   const hiddenCount = reviews.length - INITIAL_VISIBLE;
@@ -25,7 +28,7 @@ export default function ReviewsGrid({ reviews }: { reviews: Review[] }) {
         {visible.map((t) => (
           <figure key={t.name} className="flex flex-col rounded-lg border border-border bg-white p-6">
             <div className="flex items-center justify-between gap-3">
-              <div className="flex gap-0.5" aria-label={`${t.rating} out of 5 stars`}>
+              <div className="flex gap-0.5" aria-label={fill(dict.home.starsAria, { n: t.rating })}>
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}
@@ -67,7 +70,7 @@ export default function ReviewsGrid({ reviews }: { reviews: Review[] }) {
             onClick={() => setExpanded(true)}
             className="inline-flex items-center gap-2 rounded-md border border-border bg-white px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-secondary"
           >
-            See more reviews
+            {dict.home.moreReviews}
             <ChevronDown size={16} aria-hidden />
           </button>
         </div>

@@ -9,13 +9,9 @@ import { ChevronDown, LogOut, ChevronRight, Menu, User, X } from "lucide-react";
 import { SERVICES } from "@/lib/services";
 import { useUserContext } from "@/context/useUserContext";
 import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
-
-const navLinks = [
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "Reviews", href: "/#reviews" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
+import { useI18n } from "@/components/i18n/I18n";
+import { LanguageList, LanguageMenu } from "@/components/LanguageSwitcher";
+import { splitLocale } from "@/lib/i18n/config";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -23,12 +19,19 @@ export default function Header() {
   const [loading, setLoading] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname() || "/";
+  const { t, href } = useI18n();
+  const path = splitLocale(pathname).path;
+  const navLinks = [
+    { label: t.nav.howItWorks, href: href("/") + "#how-it-works" },
+    { label: t.nav.reviews, href: href("/") + "#reviews" },
+    { label: t.nav.about, href: href("/about") },
+    { label: t.nav.contact, href: href("/contact") },
+  ];
   // Log in from a page (e.g. the order form) and come back to it afterwards.
-  const loginHref =
-    pathname && !["/", "/login", "/signup", "/forgot-password", "/reset-password"].includes(pathname)
-      ? `/login?next=${encodeURIComponent(pathname)}`
-      : "/login";
+  const loginHref = !["/", "/login", "/signup", "/forgot-password", "/reset-password"].includes(path)
+    ? `${href("/login")}?next=${encodeURIComponent(pathname)}`
+    : href("/login");
   const { user, setUser } = useUserContext();
 
   // Close menus on navigation
@@ -62,9 +65,9 @@ export default function Header() {
       setLoading(true);
       await fetch("/api/auth/logout", { method: "POST" });
       setUser(null);
-      router.replace("/login");
-    } catch (err: any) {
-      toast.error(err?.message || "Couldn't log out. Please try again.");
+      router.replace(href("/login"));
+    } catch {
+      toast.error(t.common.tryAgain);
     } finally {
       setLoading(false);
       setUserMenuOpen(false);
@@ -78,20 +81,20 @@ export default function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-white">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="EduWrites home">
+        <Link href={href("/")} className="flex shrink-0 items-center gap-2.5" aria-label={t.nav.homeAria}>
           <Image src="/logo.webp" alt="" width={34} height={34} priority className="h-[34px] w-[34px]" />
           <span className="font-serif text-xl font-semibold tracking-tight text-ink">EduWrites</span>
         </Link>
 
         {/* Desktop navigation */}
-        <nav aria-label="Main" className="hidden flex-1 items-center gap-1 lg:flex">
+        <nav aria-label={t.nav.main} className="hidden flex-1 items-center gap-1 lg:flex">
           <div className="group relative flex h-16 items-center">
             <button
               type="button"
               className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-ink group-focus-within:text-ink group-hover:text-ink"
               aria-haspopup="true"
             >
-              Services
+              {t.nav.services}
               <ChevronDown
                 size={14}
                 aria-hidden
@@ -104,21 +107,21 @@ export default function Header() {
                   {SERVICES.map((service) => (
                     <li key={service.slug}>
                       <Link
-                        href={`/services/${service.slug}`}
+                        href={href(`/services/${service.slug}`)}
                         className={`block rounded px-3 py-2 text-sm transition-colors hover:bg-secondary hover:text-ink ${
-                          pathname === `/services/${service.slug}` ? "font-semibold text-ink" : "text-foreground/80"
+                          path === `/services/${service.slug}` ? "font-semibold text-ink" : "text-foreground/80"
                         }`}
                       >
-                        {service.name}
+                        {t.services[service.slug].name}
                       </Link>
                     </li>
                   ))}
                 </ul>
                 <Link
-                  href="/order?type=editing"
+                  href={href("/order?type=editing")}
                   className="mt-3 flex items-center justify-between rounded-md bg-secondary px-3 py-2.5 text-sm font-semibold text-ink hover:bg-gold-soft"
                 >
-                  Editing &amp; proofreading for any paper
+                  {t.nav.editingAny}
                   <span aria-hidden>→</span>
                 </Link>
               </div>
@@ -137,6 +140,9 @@ export default function Header() {
 
         {/* Right side */}
         <div className="ml-auto flex items-center gap-2">
+          <div className="hidden sm:block">
+            <LanguageMenu />
+          </div>
           {isLoggedIn ? (
             <div className="relative hidden sm:block" ref={userMenuRef}>
               <button
@@ -158,11 +164,11 @@ export default function Header() {
                   className="ew-pop absolute right-0 mt-2 w-52 overflow-hidden rounded-lg border border-border bg-white py-1 shadow-lg"
                 >
                   <Link
-                    href="/profile"
+                    href={href("/profile")}
                     role="menuitem"
                     className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground hover:bg-secondary"
                   >
-                    <User size={15} aria-hidden /> My profile
+                    <User size={15} aria-hidden /> {t.nav.myProfile}
                   </Link>
                   <button
                     type="button"
@@ -171,7 +177,7 @@ export default function Header() {
                     className="flex w-full items-center gap-2 border-t border-border px-4 py-2.5 text-left text-sm text-destructive hover:bg-red-50"
                   >
                     <LogOut size={15} aria-hidden />
-                    {loading ? "Signing out…" : "Sign out"}
+                    {loading ? t.nav.signingOut : t.nav.signOut}
                   </button>
                 </div>
               )}
@@ -181,27 +187,27 @@ export default function Header() {
               href={loginHref}
               className="hidden rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-secondary sm:inline-flex"
             >
-              Log in
+              {t.nav.logIn}
             </Link>
           )}
           <Link
-            href="/order"
+            href={href("/order")}
             className="hidden rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-ink-soft sm:inline-flex"
           >
-            Order now
+            {t.nav.orderNow}
           </Link>
           <Link
-            href="/order"
+            href={href("/order")}
             className="inline-flex rounded-md bg-[#ff6d1b] px-3 py-2 text-sm font-semibold text-white hover:bg-[#f05f0e] sm:hidden"
           >
-            Order now
+            {t.nav.orderNow}
           </Link>
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
             className="rounded-md p-2 text-ink hover:bg-secondary lg:hidden"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -215,31 +221,31 @@ export default function Header() {
           id="mobile-menu"
           className="ew-slide-down h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-white lg:hidden"
         >
-          <nav aria-label="Mobile" className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+          <nav aria-label={t.nav.mobile} className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
             <details className="group border-b border-border py-2">
               <summary className="flex cursor-pointer list-none items-center justify-between py-2 text-base font-medium text-ink [&::-webkit-details-marker]:hidden">
-                Services
+                {t.nav.services}
                 <ChevronDown size={18} aria-hidden className="transition-transform group-open:rotate-180" />
               </summary>
               <ul className="grid gap-x-6 pb-3 pt-1 sm:grid-cols-2">
                 {SERVICES.map((service) => (
                   <li key={service.slug}>
                     <Link
-                      href={`/services/${service.slug}`}
+                      href={href(`/services/${service.slug}`)}
                       onClick={() => setMenuOpen(false)}
                       className="block py-2 text-sm text-foreground/80"
                     >
-                      {service.name}
+                      {t.services[service.slug].name}
                     </Link>
                   </li>
                 ))}
                 <li>
                   <Link
-                    href="/order?type=editing"
+                    href={href("/order?type=editing")}
                     onClick={() => setMenuOpen(false)}
                     className="block py-2 text-sm font-semibold text-ink"
                   >
-                    Editing &amp; proofreading
+                    {t.nav.editing}
                   </Link>
                 </li>
               </ul>
@@ -258,27 +264,27 @@ export default function Header() {
 
             <div className="mt-6 grid gap-3">
               <Link
-                href="/order"
+                href={href("/order")}
                 onClick={() => setMenuOpen(false)}
                 className="rounded-md bg-[#ff6d1b] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[#f05f0e]"
               >
-                Order now
+                {t.nav.orderNow}
               </Link>
               {isLoggedIn ? (
                 <>
                   <Link
-                    href="/profile"
+                    href={href("/profile")}
                     onClick={() => setMenuOpen(false)}
                     className="rounded-md border border-ink px-4 py-3 text-center text-sm font-semibold text-ink"
                   >
-                    My profile
+                    {t.nav.myProfile}
                   </Link>
                   <button
                     type="button"
                     onClick={handleLogout}
                     className="rounded-md px-4 py-3 text-sm font-semibold text-destructive"
                   >
-                    {loading ? "Signing out…" : "Sign out"}
+                    {loading ? t.nav.signingOut : t.nav.signOut}
                   </button>
                 </>
               ) : (
@@ -287,9 +293,14 @@ export default function Header() {
                   onClick={() => setMenuOpen(false)}
                   className="rounded-md border border-ink px-4 py-3 text-center text-sm font-semibold text-ink"
                 >
-                  Log in
+                  {t.nav.logIn}
                 </Link>
               )}
+            </div>
+
+            <div className="mt-6">
+              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">{t.nav.language}</p>
+              <LanguageList />
             </div>
 
             <p className="mt-6 text-center text-sm text-muted-foreground">

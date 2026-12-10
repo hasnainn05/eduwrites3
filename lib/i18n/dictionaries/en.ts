@@ -1385,6 +1385,11 @@ const en = {
     "profileTitle": "Updates on your orders",
     "markAll": "Mark all as read",
     "delivered": "Your order {no} ({paper}) has been delivered. Download your files, or request a free revision if you need changes."
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "text": "This page hit an error. Reload it to try again; nothing you saved is lost.",
+    "reload": "Reload page"
   }
 };
 

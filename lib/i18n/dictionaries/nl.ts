@@ -1386,6 +1386,11 @@ const nl: Dict = {
     "profileTitle": "Updates over je bestellingen",
     "markAll": "Alles als gelezen markeren",
     "delivered": "Je bestelling {no} ({paper}) is geleverd. Download je bestanden, of vraag een gratis revisie aan als je aanpassingen wilt."
+  },
+  "errorPage": {
+    "title": "Er ging iets mis",
+    "text": "Er trad een fout op op deze pagina. Laad hem opnieuw om het nog eens te proberen; niets wat je hebt opgeslagen gaat verloren.",
+    "reload": "Pagina opnieuw laden"
   }
 };
 

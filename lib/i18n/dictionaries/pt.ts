@@ -1386,6 +1386,11 @@ const pt: Dict = {
     "profileTitle": "Atualizações dos seus pedidos",
     "markAll": "Marcar tudo como lido",
     "delivered": "Seu pedido {no} ({paper}) foi entregue. Baixe seus arquivos ou peça uma revisão gratuita se precisar de ajustes."
+  },
+  "errorPage": {
+    "title": "Algo deu errado",
+    "text": "Esta página teve um erro. Recarregue para tentar de novo; nada do que você salvou é perdido.",
+    "reload": "Recarregar página"
   }
 };
 

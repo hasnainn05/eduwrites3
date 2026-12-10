@@ -9,6 +9,7 @@ import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { LOCALES, LOCALE_TAGS, SITE_URL, isLocale, languageAlternates } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { inter, newsreader } from "../fonts";
+import StaleReload from "@/components/StaleReload";
 import "../globals.css";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -67,6 +68,7 @@ export default async function SiteLayout({ children, params }: Props & { childre
       </head>
       <body className={`${inter.className} overflow-x-hidden`} suppressHydrationWarning>
         <ToastContainer />
+        <StaleReload />
         <I18nProvider lang={lang} dict={getDictionary(lang)}>
           <UserContextProvider>
             <LayoutClient>{children}</LayoutClient>

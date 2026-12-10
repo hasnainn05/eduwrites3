@@ -1386,6 +1386,11 @@ const fr: Dict = {
     "profileTitle": "Suivi de vos commandes",
     "markAll": "Tout marquer comme lu",
     "delivered": "Votre commande {no} ({paper}) a été livrée. Téléchargez vos fichiers, ou demandez une révision gratuite si besoin."
+  },
+  "errorPage": {
+    "title": "Un problème est survenu",
+    "text": "Cette page a rencontré une erreur. Rechargez-la pour réessayer ; rien de ce que vous avez enregistré n'est perdu.",
+    "reload": "Recharger la page"
   }
 };
 

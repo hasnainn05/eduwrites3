@@ -1386,6 +1386,11 @@ const de: Dict = {
     "profileTitle": "Neuigkeiten zu Ihren Bestellungen",
     "markAll": "Alle als gelesen markieren",
     "delivered": "Ihre Bestellung {no} ({paper}) wurde geliefert. Laden Sie Ihre Dateien herunter oder fordern Sie bei Bedarf eine kostenlose Überarbeitung an."
+  },
+  "errorPage": {
+    "title": "Etwas ist schiefgelaufen",
+    "text": "Auf dieser Seite ist ein Fehler aufgetreten. Laden Sie sie neu, um es erneut zu versuchen; Gespeichertes geht nicht verloren.",
+    "reload": "Seite neu laden"
   }
 };
 

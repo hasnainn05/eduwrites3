@@ -84,14 +84,49 @@ export default function DeletedOrders() {
     }
   };
 
+  const deleteAllNow = async () => {
+    const list = orders;
+    if (!list.length) return;
+    const ok = window.confirm(
+      `Delete all ${list.length} ${list.length === 1 ? "order" : "orders"} in Deleted orders permanently now?\n\nThey and all their files will be removed and can't be recovered.`,
+    );
+    if (!ok) return;
+    setBusy("all");
+    let done = 0;
+    for (const o of list) {
+      const res = await fetch(`/api/orders/${o._id}?permanent=1`, { method: "DELETE", credentials: "include" }).catch(
+        () => null,
+      );
+      if (res?.ok) {
+        done++;
+        setOrders((cur) => cur.filter((x) => x._id !== o._id));
+      }
+    }
+    setBusy(null);
+    if (done === list.length) toast.success(`${done} ${done === 1 ? "order" : "orders"} deleted permanently`);
+    else toast.error(`${done} of ${list.length} deleted. Please try the rest again.`);
+  };
+
   return (
     <div className="space-y-5 p-4 sm:p-6">
-      <div>
-        <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Deleted orders</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Deleted orders stay here for 3 days, then they and their files are removed for good. Restore an order to bring
-          it back, or delete it now.
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="font-serif text-2xl font-medium text-ink sm:text-3xl">Deleted orders</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Deleted orders stay here for 3 days, then they and their files are removed for good. Restore an order to
+            bring it back, or delete it now.
+          </p>
+        </div>
+        {isSuper && orders.length > 0 && (
+          <button
+            disabled={busy !== null}
+            onClick={deleteAllNow}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+          >
+            {busy === "all" ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={15} />}
+            {busy === "all" ? "Deleting…" : `Delete all now (${orders.length})`}
+          </button>
+        )}
       </div>
 
       <Panel className="overflow-hidden">

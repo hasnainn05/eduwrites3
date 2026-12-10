@@ -1,6 +1,7 @@
 // /llms.txt: a plain-text summary of EduWrites for AI assistants
 // (https://llmstxt.org). Built from the same text as the website.
 import { SERVICES } from "@/lib/services";
+import { postHref, postsFor } from "@/lib/blog";
 import { LOCALES, LOCALE_NAMES, SITE_URL, localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
@@ -23,6 +24,10 @@ export function GET() {
     "## Services",
     "",
     ...SERVICES.map((s) => `- [${t.services[s.slug].h1}](${SITE_URL}/services/${s.slug}): ${t.serviceContent[s.slug].summary}`),
+    "",
+    "## Guides",
+    "",
+    ...postsFor("en").map((p) => `- [${p.title}](${SITE_URL}${postHref("en", p)}): ${p.description}`),
     "",
     "## Frequently asked questions",
     "",

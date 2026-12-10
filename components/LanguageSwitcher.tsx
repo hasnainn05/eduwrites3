@@ -11,12 +11,25 @@ function remember(lang: Locale) {
   document.cookie = `lang=${lang}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
 }
 
-/** Same page in another language: "/fr/about" → "/de/about". */
+/**
+ * Same page in another language: "/fr/about" → "/de/about". Pages whose
+ * address differs by language (blog articles) list their translations in
+ * <link rel="alternate" hreflang> tags, which take precedence.
+ */
 function useTargets() {
   const pathname = usePathname() || "/";
   const { path } = splitLocale(pathname);
+  const [alternates, setAlternates] = useState<Partial<Record<Locale, string>>>({});
+  useEffect(() => {
+    const found: Partial<Record<Locale, string>> = {};
+    document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach((link) => {
+      const l = link.getAttribute("hreflang") as Locale;
+      if ((LOCALES as readonly string[]).includes(l)) found[l] = new URL(link.href).pathname;
+    });
+    setAlternates(found);
+  }, [pathname]);
   const query = typeof window !== "undefined" ? window.location.search : "";
-  return (l: Locale) => localePath(l, path) + query;
+  return (l: Locale) => (alternates[l] ?? localePath(l, path)) + query;
 }
 
 /** Compact dropdown for the desktop header. */

@@ -29,6 +29,8 @@ lib/                 server and shared logic
   orderPricing.ts    price calculation (shared by the calculator and the server)
   email.ts orderEmails.ts   emails via Resend
   i18n/              languages: config, dictionaries (en.ts is the source text)
+content/blog/        blog articles, one file per language (lib/blog has the list)
+scripts/indexnow.mjs tells search engines about changed pages on deploy
 validators/          zod schemas
 types/               minimal Cloudflare binding types
 ```
@@ -52,6 +54,13 @@ types/               minimal Cloudflare binding types
   `lib/schema.ts`. Structured data must stay truthful: no invented social
   profiles, addresses or star ratings. `/llms.txt` is built from the English
   dictionary.
+- Blog: every article exists in all 7 languages with its own slug per
+  language (`content/blog/<lang>.ts`, ids in `lib/blog/types.ts`); the build
+  fails if one is missing. Internal links in articles use unprefixed paths
+  ("/blog/<slug>", "/services/<slug>") and are localized when rendered.
+- Deploy runs `pnpm cf:deploy` (Cloudflare Workers Builds): IndexNow compares
+  the new build with the live site and submits only changed pages. The key
+  file in public/ is public by design.
 - This repository is public: never commit secrets. Secrets live in the
   Cloudflare dashboard.
 

@@ -38,7 +38,8 @@ const es: Dict = {
     "homeAria": "Inicio de EduWrites",
     "main": "Principal",
     "mobile": "Móvil",
-    "language": "Idioma"
+    "language": "Idioma",
+    "blog": "Blog"
   },
   "common": {
     "tryAgain": "Algo salió mal. Inténtalo de nuevo.",
@@ -1291,6 +1292,22 @@ const es: Dict = {
         }
       ]
     }
+  },
+  "blog": {
+    "metaTitle": "Guías de redacción académica | Blog de EduWrites",
+    "metaDescription": "Guías prácticas de redactores académicos: cómo estructurar un TFM, hacer una revisión bibliográfica, citar fuentes y plantear tu investigación.",
+    "eyebrow": "Blog",
+    "title": "Guías de redacción académica",
+    "intro": "Consejos prácticos, paso a paso, de redactores con máster o doctorado: estructura, fuentes, citas y planificación de la investigación.",
+    "breadcrumb": "Blog",
+    "readMore": "Leer la guía",
+    "minutes": "{n} min de lectura",
+    "by": "Por el equipo de EduWrites",
+    "contents": "Índice",
+    "ctaTitle": "¿Necesitas ayuda con tu trabajo?",
+    "ctaText": "Nuestros redactores tienen máster o doctorado en tu área. Descubre cómo funciona nuestro servicio de {service} y obtén un precio en segundos.",
+    "ctaButton": "Ver el servicio",
+    "moreTitle": "Más guías"
   }
 };
 

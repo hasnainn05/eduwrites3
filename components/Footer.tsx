@@ -21,6 +21,7 @@ export default function Footer() {
     { label: f.about, href: href("/about") },
     { label: f.pricing, href: href("/") + "#pricing" },
     { label: t.nav.howItWorks, href: href("/") + "#how-it-works" },
+    { label: t.nav.blog, href: href("/blog") },
     { label: t.nav.contact, href: href("/contact") },
   ];
   const legal = [

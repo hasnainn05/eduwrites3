@@ -38,7 +38,8 @@ const it: Dict = {
     "homeAria": "Home di EduWrites",
     "main": "Principale",
     "mobile": "Mobile",
-    "language": "Lingua"
+    "language": "Lingua",
+    "blog": "Blog"
   },
   "common": {
     "tryAgain": "Qualcosa è andato storto. Riprova.",
@@ -1291,6 +1292,22 @@ const it: Dict = {
         }
       ]
     }
+  },
+  "blog": {
+    "metaTitle": "Guide alla scrittura accademica | Blog EduWrites",
+    "metaDescription": "Guide pratiche di autori accademici: come strutturare la tesi, scrivere la revisione della letteratura, citare le fonti e pianificare la ricerca.",
+    "eyebrow": "Blog",
+    "title": "Guide alla scrittura accademica",
+    "intro": "Consigli pratici, passo dopo passo, da autori con laurea magistrale o dottorato: struttura, fonti, citazioni e pianificazione della ricerca.",
+    "breadcrumb": "Blog",
+    "readMore": "Leggi la guida",
+    "minutes": "{n} min di lettura",
+    "by": "A cura del team EduWrites",
+    "contents": "Indice",
+    "ctaTitle": "Ti serve una mano con il tuo lavoro?",
+    "ctaText": "I nostri autori hanno una laurea magistrale o un dottorato nel tuo settore. Scopri il nostro servizio «{service}» e ottieni un prezzo in pochi secondi.",
+    "ctaButton": "Vedi il servizio",
+    "moreTitle": "Altre guide"
   }
 };
 

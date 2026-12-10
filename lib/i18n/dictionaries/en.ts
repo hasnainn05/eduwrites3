@@ -37,7 +37,8 @@ const en = {
     "homeAria": "EduWrites home",
     "main": "Main",
     "mobile": "Mobile",
-    "language": "Language"
+    "language": "Language",
+    "blog": "Blog"
   },
   "common": {
     "tryAgain": "Something went wrong. Please try again.",
@@ -1290,6 +1291,22 @@ const en = {
         }
       ]
     }
+  },
+  "blog": {
+    "metaTitle": "Academic Writing Guides & Tips | EduWrites Blog",
+    "metaDescription": "Practical guides from academic writers: how to structure a dissertation, write a literature review, cite sources and plan your research.",
+    "eyebrow": "Blog",
+    "title": "Academic writing guides",
+    "intro": "Practical, step-by-step advice from writers who hold master's and PhD degrees: structure, sources, citations and research planning.",
+    "breadcrumb": "Blog",
+    "readMore": "Read the guide",
+    "minutes": "{n} min read",
+    "by": "By the EduWrites team",
+    "contents": "Contents",
+    "ctaTitle": "Need a hand with your paper?",
+    "ctaText": "Our writers hold master's and PhD degrees in your field. See how our {service} service works and get a price in seconds.",
+    "ctaButton": "See the service",
+    "moreTitle": "More guides"
   }
 };
 

@@ -19,19 +19,19 @@ export function pageMetadata(
   path: string,
   title: string,
   description: string,
-  opts: { index?: boolean } = {},
+  opts: { index?: boolean; /** Paths that differ by language (blog articles). */ paths?: Record<Locale, string>; type?: "website" | "article" } = {},
 ): Metadata {
   const url = SITE_URL + localePath(lang, path);
   return {
     title,
     description,
-    alternates: languageAlternates(lang, path),
+    alternates: languageAlternates(lang, opts.paths ?? path),
     // Set in full on every page: Next.js replaces the layout's openGraph rather than merging it.
     openGraph: {
       title,
       description,
       url,
-      type: "website",
+      type: opts.type ?? "website",
       siteName: "EduWrites",
       locale: LOCALE_TAGS[lang],
       alternateLocale: LOCALES.filter((l) => l !== lang).map((l) => LOCALE_TAGS[l]),

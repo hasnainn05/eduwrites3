@@ -38,7 +38,8 @@ const nl: Dict = {
     "homeAria": "EduWrites home",
     "main": "Hoofdmenu",
     "mobile": "Mobiel",
-    "language": "Taal"
+    "language": "Taal",
+    "blog": "Blog"
   },
   "common": {
     "tryAgain": "Er ging iets mis. Probeer het opnieuw.",
@@ -1291,6 +1292,22 @@ const nl: Dict = {
         }
       ]
     }
+  },
+  "blog": {
+    "metaTitle": "Gidsen voor academisch schrijven | EduWrites blog",
+    "metaDescription": "Praktische gidsen van academische schrijvers: de opbouw van je scriptie, een literatuurstudie schrijven, bronnen vermelden en je onderzoek plannen.",
+    "eyebrow": "Blog",
+    "title": "Gidsen voor academisch schrijven",
+    "intro": "Praktisch advies, stap voor stap, van schrijvers met een master of PhD: opbouw, bronnen, bronvermelding en onderzoeksplanning.",
+    "breadcrumb": "Blog",
+    "readMore": "Lees de gids",
+    "minutes": "{n} min leestijd",
+    "by": "Door het EduWrites-team",
+    "contents": "Inhoud",
+    "ctaTitle": "Hulp nodig bij je werk?",
+    "ctaText": "Onze schrijvers hebben een master of PhD in jouw vakgebied. Bekijk hoe onze dienst ‘{service}’ werkt en zie direct je prijs.",
+    "ctaButton": "Bekijk de dienst",
+    "moreTitle": "Meer gidsen"
   }
 };
 

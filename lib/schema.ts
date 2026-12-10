@@ -84,3 +84,25 @@ export const faqSchema = (faqs: Array<{ question: string; answer: string }>) => 
     acceptedAnswer: { "@type": "Answer", text: faq.answer },
   })),
 });
+
+export const blogPostingSchema = (
+  lang: Locale,
+  post: { title: string; description: string },
+  url: string,
+  date: string,
+  words: number,
+) => ({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.title,
+  description: post.description,
+  url,
+  mainEntityOfPage: url,
+  inLanguage: LOCALE_TAGS[lang].replace("_", "-"),
+  datePublished: date,
+  dateModified: date,
+  wordCount: words,
+  image: `${SITE_URL}/og-image.jpg`,
+  author: { "@id": ORG_ID },
+  publisher: { "@id": ORG_ID },
+});

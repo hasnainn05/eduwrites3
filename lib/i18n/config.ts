@@ -46,10 +46,14 @@ export function splitLocale(pathname: string): { lang: Locale; path: string } {
   return { lang: DEFAULT_LOCALE, path: pathname || "/" };
 }
 
-/** Metadata for search engines: this page's address in every language. */
-export function languageAlternates(lang: Locale, path: string) {
+/**
+ * Metadata for search engines: this page's address in every language.
+ * `path` is the same in every language, or a map when it differs (blog articles).
+ */
+export function languageAlternates(lang: Locale, path: string | Record<Locale, string>) {
+  const at = (l: Locale) => (typeof path === "string" ? path : path[l]);
   const languages: Record<string, string> = {};
-  for (const l of LOCALES) languages[l] = SITE_URL + localePath(l, path);
-  languages["x-default"] = SITE_URL + localePath(DEFAULT_LOCALE, path);
-  return { canonical: SITE_URL + localePath(lang, path), languages };
+  for (const l of LOCALES) languages[l] = SITE_URL + localePath(l, at(l));
+  languages["x-default"] = SITE_URL + localePath(DEFAULT_LOCALE, at(DEFAULT_LOCALE));
+  return { canonical: SITE_URL + localePath(lang, at(lang)), languages };
 }

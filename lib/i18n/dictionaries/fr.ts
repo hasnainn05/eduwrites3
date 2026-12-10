@@ -38,7 +38,8 @@ const fr: Dict = {
     "homeAria": "Accueil EduWrites",
     "main": "Principal",
     "mobile": "Mobile",
-    "language": "Langue"
+    "language": "Langue",
+    "blog": "Blog"
   },
   "common": {
     "tryAgain": "Une erreur s'est produite. Veuillez réessayer.",
@@ -1291,6 +1292,22 @@ const fr: Dict = {
         }
       ]
     }
+  },
+  "blog": {
+    "metaTitle": "Guides de rédaction académique | Blog EduWrites",
+    "metaDescription": "Guides pratiques de rédacteurs universitaires : structurer un mémoire, rédiger une revue de littérature, citer ses sources, préparer sa recherche.",
+    "eyebrow": "Blog",
+    "title": "Guides de rédaction académique",
+    "intro": "Des conseils concrets, étape par étape, par des rédacteurs titulaires d'un master ou d'un doctorat : structure, sources, citations et méthode.",
+    "breadcrumb": "Blog",
+    "readMore": "Lire le guide",
+    "minutes": "{n} min de lecture",
+    "by": "Par l'équipe EduWrites",
+    "contents": "Sommaire",
+    "ctaTitle": "Besoin d'aide pour votre travail ?",
+    "ctaText": "Nos rédacteurs sont titulaires d'un master ou d'un doctorat dans votre domaine. Découvrez notre service « {service} » et obtenez un prix en quelques secondes.",
+    "ctaButton": "Voir le service",
+    "moreTitle": "Autres guides"
   }
 };
 

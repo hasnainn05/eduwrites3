@@ -12,6 +12,7 @@ import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 import { useI18n } from "@/components/i18n/I18n";
 import { LanguageList, LanguageMenu } from "@/components/LanguageSwitcher";
 import { splitLocale } from "@/lib/i18n/config";
+import { cn } from "@/lib/utils";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -23,8 +24,11 @@ export default function Header() {
   const { t, href } = useI18n();
   const path = splitLocale(pathname).path;
   const navLinks = [
-    { label: t.nav.howItWorks, href: href("/") + "#how-it-works" },
-    { label: t.nav.reviews, href: href("/") + "#reviews" },
+    // Home-page anchors: in the desktop bar only on wide screens, so longer
+    // languages (German, Portuguese) fit on one line at laptop widths.
+    { label: t.nav.howItWorks, href: href("/") + "#how-it-works", wide: true },
+    { label: t.nav.reviews, href: href("/") + "#reviews", wide: true },
+    { label: t.nav.blog, href: href("/blog") },
     { label: t.nav.about, href: href("/about") },
     { label: t.nav.contact, href: href("/contact") },
   ];
@@ -87,7 +91,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop navigation */}
-        <nav aria-label={t.nav.main} className="hidden flex-1 items-center gap-1 lg:flex">
+        <nav aria-label={t.nav.main} className="hidden flex-1 items-center gap-1 whitespace-nowrap lg:flex">
           <div className="group relative flex h-16 items-center">
             <button
               type="button"
@@ -131,7 +135,10 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-ink"
+              className={cn(
+                "rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-ink",
+                link.wide && "hidden xl:block",
+              )}
             >
               {link.label}
             </Link>

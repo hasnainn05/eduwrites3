@@ -38,7 +38,8 @@ const pt: Dict = {
     "homeAria": "Página inicial da EduWrites",
     "main": "Principal",
     "mobile": "Celular",
-    "language": "Idioma"
+    "language": "Idioma",
+    "blog": "Blog"
   },
   "common": {
     "tryAgain": "Algo deu errado. Tente novamente.",
@@ -1291,6 +1292,22 @@ const pt: Dict = {
         }
       ]
     }
+  },
+  "blog": {
+    "metaTitle": "Guias de redação acadêmica | Blog EduWrites",
+    "metaDescription": "Guias práticos de redatores acadêmicos: como estruturar o TCC, fazer a revisão de literatura, citar fontes e planejar sua pesquisa.",
+    "eyebrow": "Blog",
+    "title": "Guias de redação acadêmica",
+    "intro": "Dicas práticas, passo a passo, de redatores com mestrado ou doutorado: estrutura, fontes, citações e planejamento da pesquisa.",
+    "breadcrumb": "Blog",
+    "readMore": "Ler o guia",
+    "minutes": "{n} min de leitura",
+    "by": "Pela equipe EduWrites",
+    "contents": "Sumário",
+    "ctaTitle": "Precisa de ajuda com seu trabalho?",
+    "ctaText": "Nossos redatores têm mestrado ou doutorado na sua área. Veja como funciona nosso serviço de {service} e receba um preço em segundos.",
+    "ctaButton": "Ver o serviço",
+    "moreTitle": "Mais guias"
   }
 };
 

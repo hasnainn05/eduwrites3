@@ -42,3 +42,4 @@ coverage
 cloudflare-env.d.ts
 worker-configuration.d.ts
 tsconfig.tsbuildinfo
+.indexnow-urls.json

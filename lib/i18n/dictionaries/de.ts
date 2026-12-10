@@ -38,7 +38,8 @@ const de: Dict = {
     "homeAria": "EduWrites Startseite",
     "main": "Hauptmenü",
     "mobile": "Mobil",
-    "language": "Sprache"
+    "language": "Sprache",
+    "blog": "Blog"
   },
   "common": {
     "tryAgain": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
@@ -1291,6 +1292,22 @@ const de: Dict = {
         }
       ]
     }
+  },
+  "blog": {
+    "metaTitle": "Ratgeber für wissenschaftliches Schreiben | EduWrites Blog",
+    "metaDescription": "Praktische Ratgeber von akademischen Autoren: Gliederung der Abschlussarbeit, Literaturübersicht, richtig zitieren und das Exposé planen.",
+    "eyebrow": "Blog",
+    "title": "Ratgeber für wissenschaftliches Schreiben",
+    "intro": "Praktische Schritt-für-Schritt-Tipps von Autoren mit Master- oder Doktortitel: Gliederung, Quellen, Zitierweise und Forschungsplanung.",
+    "breadcrumb": "Blog",
+    "readMore": "Ratgeber lesen",
+    "minutes": "{n} Min. Lesezeit",
+    "by": "Vom EduWrites-Team",
+    "contents": "Inhalt",
+    "ctaTitle": "Brauchen Sie Unterstützung?",
+    "ctaText": "Unsere Autoren haben einen Master- oder Doktortitel in Ihrem Fach. Sehen Sie, wie unser Service „{service}“ funktioniert, und erhalten Sie sofort einen Preis.",
+    "ctaButton": "Zum Service",
+    "moreTitle": "Weitere Ratgeber"
   }
 };
 

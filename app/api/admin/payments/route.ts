@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { forbidden, handle, isSuperAdmin, requireAdmin } from "@/lib/auth";
-import { BANK_DETAILS_MAX, getBankSettings, saveBankSettings } from "@/lib/bankTransfer";
+import { BANK_FIELD_MAX, accountUsable, getBankSettings, saveBankSettings } from "@/lib/bankTransfer";
 import { stripeEnabled } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
@@ -12,11 +12,16 @@ export const GET = handle(async () => {
   return NextResponse.json({ bank: await getBankSettings(), cardEnabled: stripeEnabled() });
 });
 
-const schema = z.object({
-  enabled: z.boolean(),
-  gbp: z.string().max(BANK_DETAILS_MAX),
-  eur: z.string().max(BANK_DETAILS_MAX),
+const field = z.string().max(BANK_FIELD_MAX);
+const accountSchema = z.object({
+  holder: field,
+  sortCode: field,
+  accountNumber: field,
+  iban: field,
+  bic: field,
+  bank: field,
 });
+const schema = z.object({ enabled: z.boolean(), gbp: accountSchema, eur: accountSchema });
 
 /** Super admin: save the bank transfer details. */
 export const PUT = handle(async (req: Request) => {
@@ -27,10 +32,13 @@ export const PUT = handle(async (req: Request) => {
   }
   const parsed = schema.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) return NextResponse.json({ message: "Invalid settings" }, { status: 400 });
-  const s = { enabled: parsed.data.enabled, gbp: parsed.data.gbp.trim(), eur: parsed.data.eur.trim() };
-  if (s.enabled && !s.gbp && !s.eur) {
-    return NextResponse.json({ message: "Add the account details for at least one currency." }, { status: 400 });
+  const s = parsed.data;
+  if (s.enabled && !accountUsable(s.gbp) && !accountUsable(s.eur)) {
+    return NextResponse.json(
+      { message: "Add at least one account: the account holder, and the IBAN (or the sort code and account number)." },
+      { status: 400 },
+    );
   }
-  await saveBankSettings(s, admin.email);
-  return NextResponse.json({ bank: s, cardEnabled: stripeEnabled() });
+  const bank = await saveBankSettings(s, admin.email);
+  return NextResponse.json({ bank, cardEnabled: stripeEnabled() });
 });

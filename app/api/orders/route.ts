@@ -4,7 +4,7 @@ import { getPrices } from "@/lib/pricingStore";
 import { MAX_FILE_MB, addOrderFile, checkUpload, createOrder, findOrderByClientRef, getOrder, setPaymentChoice, type OrderOut } from "@/lib/orders";
 import { checkoutUrlFor } from "@/lib/payments";
 import { stripeEnabled } from "@/lib/stripe";
-import { bankDetailsFor, getBankSettings } from "@/lib/bankTransfer";
+import { bankAccountFor, getBankSettings } from "@/lib/bankTransfer";
 import { sendNewOrderEmails } from "@/lib/orderEmails";
 import { afterResponse } from "@/lib/db";
 import { currencyForRequest } from "@/lib/currency";
@@ -60,7 +60,7 @@ export const POST = handle(async (req: Request) => {
   // How to pay: bank transfer if chosen (and offered in this currency), else
   // card through Stripe; with neither switched on, the order is placed as is.
   const currency = currencyForRequest(req);
-  const bankOn = Boolean(bankDetailsFor(bankSettings, currency));
+  const bankOn = Boolean(bankAccountFor(bankSettings, currency));
   const cardOn = stripeEnabled();
   const paymentChoice =
     bankOn && (fd.get("paymentMethod") === "bank" || !cardOn) ? "bank_transfer" : cardOn ? "card" : undefined;

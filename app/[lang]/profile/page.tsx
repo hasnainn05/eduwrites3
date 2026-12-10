@@ -221,7 +221,7 @@ function CopyValue({ text }: { text: string }) {
 type PaymentInfo = {
   card: boolean;
   bank: {
-    details: string;
+    account: { holder: string; sortCode: string; accountNumber: string; iban: string; bic: string; bank: string };
     reference: string;
     amount: number;
     currency: string;
@@ -385,12 +385,31 @@ function PaymentPanel({
               </dd>
             </div>
           </dl>
-          <div className="mt-3 rounded-md border border-dashed border-border p-3">
-            <div className="flex items-start justify-between gap-3">
-              <pre className="min-w-0 whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-ink">{bank.details}</pre>
-              <CopyValue text={bank.details} />
-            </div>
-          </div>
+          <dl className="mt-3 divide-y divide-dashed divide-border rounded-md border border-dashed border-border">
+            {(
+              [
+                [p.bankHolder, bank.account.holder],
+                [p.bankSortCode, bank.account.sortCode],
+                [p.bankAccountNumber, bank.account.accountNumber],
+                [p.bankIban, bank.account.iban],
+                [p.bankBic, bank.account.bic],
+                [p.bankName, bank.account.bank],
+              ] as const
+            )
+              .filter(([, v]) => v)
+              .map(([label, value]) => (
+                <div key={label} className="flex flex-col gap-1 px-3 py-2.5 sm:flex-row sm:items-center sm:gap-3">
+                  <dt className="w-36 shrink-0 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</dt>
+                  <dd className="flex min-w-0 flex-1 items-center justify-between gap-3">
+                    <span className="min-w-0 break-words text-sm font-medium text-ink">{value}</span>
+                    <CopyValue text={value} />
+                  </dd>
+                </div>
+              ))}
+          </dl>
+          {bank.account.sortCode && bank.account.iban && (
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{p.bankHowTo}</p>
+          )}
 
           <p className="mt-4 text-sm font-semibold text-ink">{p.receiptLabel}</p>
           <p className="text-xs text-muted-foreground">{fill(p.receiptHint, { n: RECEIPT_MAX_MB })}</p>

@@ -886,7 +886,14 @@ const de: Dict = {
     "orPayCard": "Lieber per Karte bezahlen?",
     "receiptRequired": "Wählen Sie zuerst die Belegdatei aus.",
     "bankConverted": "Ihre Bestellung kostet {amount}; das ist derselbe Betrag in Pfund zum heutigen Wechselkurs.",
-    "bankSendEquivalent": "Überweisen Sie den Gegenwert von {amount} in {currency} (Ihre Bank rechnet um)."
+    "bankSendEquivalent": "Überweisen Sie den Gegenwert von {amount} in {currency} (Ihre Bank rechnet um).",
+    "bankHolder": "Kontoinhaber",
+    "bankSortCode": "Sort Code (UK-Bankleitzahl)",
+    "bankAccountNumber": "Kontonummer",
+    "bankIban": "IBAN",
+    "bankBic": "BIC / SWIFT",
+    "bankName": "Bank",
+    "bankHowTo": "Zahlen Sie von einer britischen Bank? Nutzen Sie Sort Code und Kontonummer. Aus dem Ausland? Nutzen Sie IBAN und BIC / SWIFT."
   },
   "order": {
     "loading": "Bestellformular wird geladen…",

@@ -886,7 +886,14 @@ const nl: Dict = {
     "orPayCard": "Liever met je kaart betalen?",
     "receiptRequired": "Kies eerst het bestand met je betaalbewijs.",
     "bankConverted": "Je bestelling is {amount}; dit is hetzelfde bedrag in ponden tegen de wisselkoers van vandaag.",
-    "bankSendEquivalent": "Maak het equivalent van {amount} over in {currency} (je bank rekent het om)."
+    "bankSendEquivalent": "Maak het equivalent van {amount} over in {currency} (je bank rekent het om).",
+    "bankHolder": "Rekeninghouder",
+    "bankSortCode": "Sort code (Britse bankcode)",
+    "bankAccountNumber": "Rekeningnummer",
+    "bankIban": "IBAN",
+    "bankBic": "BIC / SWIFT",
+    "bankName": "Bank",
+    "bankHowTo": "Betaal je vanaf een Britse bank? Gebruik de sort code en het rekeningnummer. Vanuit het buitenland? Gebruik de IBAN en BIC / SWIFT."
   },
   "order": {
     "loading": "Bestelformulier laden…",

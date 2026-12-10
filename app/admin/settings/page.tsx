@@ -16,7 +16,18 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "payments", label: "Payments" },
 ];
 
-type BankSettings = { enabled: boolean; gbp: string; eur: string };
+type BankAccount = { holder: string; sortCode: string; accountNumber: string; iban: string; bic: string; bank: string };
+type BankSettings = { enabled: boolean; gbp: BankAccount; eur: BankAccount };
+
+/** The fields of each account, with an example of what goes in. */
+const ACCOUNT_FIELDS: { key: keyof BankAccount; label: string; example: string; gbpOnly?: boolean }[] = [
+  { key: "holder", label: "Account holder", example: "e.g. EduWrites Ltd" },
+  { key: "sortCode", label: "Sort code", example: "e.g. 60-84-64", gbpOnly: true },
+  { key: "accountNumber", label: "Account number", example: "e.g. 73008372", gbpOnly: true },
+  { key: "iban", label: "IBAN", example: "e.g. GB54 TRWI 6084 6473 0083 72" },
+  { key: "bic", label: "BIC / SWIFT", example: "e.g. TRWIGB2LXXX" },
+  { key: "bank", label: "Bank name and address", example: "e.g. Wise Payments Limited, 65 Clifton Street, London EC2A 4JE" },
+];
 
 /**
  * Payments: card payments (Stripe, switched on by its key in Cloudflare) and
@@ -52,24 +63,28 @@ function PaymentsTab({ isSuper }: { isSuper: boolean }) {
     }
     setSaving(false);
   };
-  const area = (id: "gbp" | "eur", label: string, example: string, note: string) => (
-    <div>
-      <label htmlFor={`bank-${id}`} className={adminLabel}>
-        {label}
-      </label>
-      <textarea
-        id={`bank-${id}`}
-        value={bank[id]}
-        disabled={!isSuper}
-        onChange={(e) => setBank({ ...bank, [id]: e.target.value })}
-        rows={6}
-        placeholder={example}
-        className={cn(adminInput, "h-auto resize-y py-2.5 font-mono text-[13px] leading-relaxed")}
-      />
-      <p className="mt-1 text-xs text-muted-foreground">
-        {bank[id].trim() ? note : "Empty: bank transfer isn't offered for these orders."}
-      </p>
-    </div>
+  const accountForm = (id: "gbp" | "eur", title: string, note: string) => (
+    <fieldset className="rounded-lg border border-border p-4">
+      <legend className="px-1 text-sm font-semibold text-ink">{title}</legend>
+      <p className="mb-3 text-xs text-muted-foreground">{note}</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {ACCOUNT_FIELDS.filter((f) => id === "gbp" || !f.gbpOnly).map((f) => (
+          <div key={f.key} className={f.key === "bank" || f.key === "iban" ? "sm:col-span-2" : undefined}>
+            <label htmlFor={`bank-${id}-${f.key}`} className={adminLabel}>
+              {f.label}
+            </label>
+            <input
+              id={`bank-${id}-${f.key}`}
+              value={bank[id][f.key]}
+              disabled={!isSuper}
+              placeholder={f.example}
+              onChange={(e) => setBank({ ...bank, [id]: { ...bank[id], [f.key]: e.target.value } })}
+              className={cn(adminInput, f.key !== "holder" && f.key !== "bank" && "font-mono text-[13px]")}
+            />
+          </div>
+        ))}
+      </div>
+    </fieldset>
   );
   return (
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
@@ -103,22 +118,16 @@ function PaymentsTab({ isSuper }: { isSuper: boolean }) {
           Offer bank transfer at checkout
         </label>
         <div className="mt-4 grid gap-4">
-          {area(
+          {accountForm(
             "gbp",
-            "Pound (GBP) account: for £ orders (UK) and $ orders",
-            "Account holder: …\nSort code: …\nAccount number: …\nIBAN (from abroad): …\nBIC/SWIFT: …\nBank: …",
-            "Shown for £ orders, and for $ orders with the amount converted to £ at today's rate.",
+            "Pound (GBP) account",
+            "Shown for £ orders (UK) and $ orders (amount converted to £ at today's rate). Leave empty to offer bank transfer for € orders only.",
           )}
-          {area(
-            "eur",
-            "Euro (EUR) account: for € orders (Europe)",
-            "Account holder: …\nIBAN: …\nBIC/SWIFT: …\nBank: …",
-            "Shown for € orders.",
-          )}
+          {accountForm("eur", "Euro (EUR) account", "Shown for € orders (Europe). Leave empty to offer bank transfer for £ and $ orders only.")}
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
-          Copy the details from Wise (Account details for GBP and EUR). For clients abroad, include the IBAN and
-          BIC/SWIFT of the GBP account. Students use their order number as the
+          Copy each detail from Wise (Account details for GBP and EUR). Students see them with these labels and a copy
+          button for each. For clients abroad, fill in the IBAN and BIC/SWIFT of the GBP account too. Students use their order number as the
           payment reference. These details are stored in your database, not in the website code.
         </p>
         {isSuper ? (

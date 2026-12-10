@@ -5,10 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Bell,
+  PackageCheck,
+  RotateCcw,
   CalendarDays,
   CheckCircle2,
   Clock,
-  Download,
   FileText,
   Hourglass,
   KeyRound,
@@ -32,14 +33,9 @@ import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 import NotificationItem from "@/components/notifications/NotificationItem";
 import { OPEN_ORDER_EVENT, markNotificationsRead, useNotifications } from "@/components/notifications/store";
 import ChangePasswordForm from "@/components/auth/ChangePasswordForm";
+import { DeliveredFiles, RevisionForm, RevisionHistory, type FileRef, type Revision } from "@/components/profile/OrderRevision";
 
-type Status = "pending" | "in-progress" | "completed" | "cancelled";
-
-interface FileRef {
-  url: string;
-  filename: string;
-  uploadedAt?: string;
-}
+type Status = "pending" | "in-progress" | "delivered" | "revision" | "completed" | "cancelled";
 
 interface Order {
   _id: string;
@@ -55,6 +51,7 @@ interface Order {
   createdAt?: string;
   updatedAt?: string;
   deliverables?: FileRef[];
+  revisions?: Revision[];
 }
 
 type TUser = {
@@ -67,7 +64,10 @@ type TUser = {
   hasPassword?: boolean;
 };
 
-type Tab = "active" | "completed" | "cancelled" | "all";
+type Tab = "active" | "delivered" | "completed" | "cancelled" | "all";
+
+/** Being worked on: new orders and requested revisions. */
+const isActive = (o: Order) => o.status === "pending" || o.status === "in-progress" || o.status === "revision";
 
 const orderNo = (id: string) => `#${id.slice(-6).toUpperCase()}`;
 const dueText = (iso: string, lang: string) =>
@@ -80,9 +80,14 @@ const dueText = (iso: string, lang: string) =>
 
 // A paid order goes straight to "In progress"; there is no separate
 // "awaiting writer" stage for the student.
-const STATUS_STYLE: Record<Status, { key: "inProgress" | "completed" | "cancelled"; className: string }> = {
+const STATUS_STYLE: Record<
+  Status,
+  { key: "inProgress" | "statusDelivered" | "statusRevision" | "completed" | "cancelled"; className: string }
+> = {
   pending: { key: "inProgress", className: "bg-blue-50 text-blue-700 ring-blue-200" },
   "in-progress": { key: "inProgress", className: "bg-blue-50 text-blue-700 ring-blue-200" },
+  delivered: { key: "statusDelivered", className: "bg-violet-50 text-violet-700 ring-violet-200" },
+  revision: { key: "statusRevision", className: "bg-orange-50 text-orange-700 ring-orange-200" },
   completed: { key: "completed", className: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
   cancelled: { key: "cancelled", className: "bg-red-50 text-red-700 ring-red-200" },
 };
@@ -175,7 +180,15 @@ function Countdown({ deadline, createdAt }: { deadline: string; createdAt?: stri
   );
 }
 
-function OrderCard({ order, focused }: { order: Order; focused?: boolean }) {
+function OrderCard({
+  order,
+  focused,
+  onUpdated,
+}: {
+  order: Order;
+  focused?: boolean;
+  onUpdated: (order: Order) => void;
+}) {
   const { t, lang } = useI18n();
   const p = t.profile;
   const title = paperFromLabel(t.options, order.paperType) || order.service || p.order;
@@ -185,7 +198,9 @@ function OrderCard({ order, focused }: { order: Order; focused?: boolean }) {
     order.wordCount ? fill(t.calculator.words, { n: order.wordCount.toLocaleString(lang) }) : null,
   ].filter(Boolean);
   const files = order.deliverables ?? [];
-  const active = order.status === "pending" || order.status === "in-progress";
+  const revisions = order.revisions ?? [];
+  const lastRevision = revisions[revisions.length - 1];
+  const hasFiles = ["delivered", "revision", "completed"].includes(order.status);
 
   return (
     <article
@@ -216,48 +231,33 @@ function OrderCard({ order, focused }: { order: Order; focused?: boolean }) {
         </div>
       </div>
 
-      {active && (
+      {(order.status === "pending" || order.status === "in-progress") && (
         <div className="mt-4">
           <Countdown deadline={order.deadline} createdAt={order.createdAt} />
         </div>
       )}
 
-      {order.status === "completed" && (
+      {order.status === "revision" && lastRevision && (
+        <p className="mt-4 flex gap-2 rounded-lg bg-orange-50 px-3 py-2.5 text-sm leading-relaxed text-orange-800 ring-1 ring-inset ring-orange-200">
+          <RotateCcw size={16} className="mt-0.5 shrink-0" aria-hidden />
+          {fill(p.revisionInProgress, { date: formatDate(lastRevision.createdAt, lang) })}
+        </p>
+      )}
+
+      {hasFiles && (
         <div className="mt-4 border-t border-dashed border-border pt-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{p.yourFiles}</p>
-          {files.length > 0 ? (
-            <ul className="mt-2 space-y-2">
-              {files.map((f, i) => (
-                <li
-                  key={`${f.filename}-${i}`}
-                  className="flex items-center gap-3 rounded-lg border border-border px-3 py-2.5"
-                >
-                  <FileText size={16} className="shrink-0 text-gold" aria-hidden />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-ink">{f.filename}</p>
-                    {f.uploadedAt && (
-                      <p className="text-xs text-muted-foreground">{fill(p.delivered, { date: formatDate(f.uploadedAt, lang) })}</p>
-                    )}
-                  </div>
-                  <a
-                    href={f.url}
-                    download={f.filename}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-ink px-3 py-1.5 text-xs font-semibold text-white hover:bg-ink-soft"
-                  >
-                    <Download size={14} aria-hidden /> {p.download}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-2 text-sm text-muted-foreground">
-              {p.preparing}
+          <DeliveredFiles files={files} />
+          {order.status === "delivered" && <RevisionForm<Order> orderId={order._id} onDone={onUpdated} />}
+          {order.status === "completed" && (
+            <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-emerald-700">
+              <CheckCircle2 size={15} aria-hidden /> {p.completedNote}
             </p>
           )}
         </div>
       )}
+
+      <RevisionHistory revisions={revisions} />
     </article>
   );
 }
@@ -345,7 +345,11 @@ export default function Profile() {
     const show = (id: string) => {
       const order = orders.find((o) => o._id === id);
       if (!order) return;
-      setTab(order.status === "completed" ? "completed" : order.status === "cancelled" ? "cancelled" : "active");
+      setTab(
+        order.status === "completed" || order.status === "cancelled" || order.status === "delivered"
+          ? order.status
+          : "active",
+      );
       setFocusId(id);
       markNotificationsRead(notifications.filter((n) => n.orderId === id && !n.read).map((n) => n._id));
       setTimeout(() => document.getElementById(`order-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
@@ -363,13 +367,16 @@ export default function Profile() {
 
   if (loading === 1) return <ProfileSkeleton />;
 
-  const activeOrders = orders.filter((o) => o.status === "pending" || o.status === "in-progress");
+  const activeOrders = orders.filter(isActive);
+  const deliveredOrders = orders.filter((o) => o.status === "delivered");
   const completedOrders = orders.filter((o) => o.status === "completed");
   const cancelledOrders = orders.filter((o) => o.status === "cancelled");
-  const totalSpent = completedOrders.reduce((sum, o) => sum + (o.budget || 0), 0);
+  // Everything not cancelled has been paid for.
+  const totalSpent = orders.filter((o) => o.status !== "cancelled").reduce((sum, o) => sum + (o.budget || 0), 0);
 
   const tabs: { id: Tab; label: string; count: number }[] = [
     { id: "active", label: p.inProgress, count: activeOrders.length },
+    { id: "delivered", label: p.statusDelivered, count: deliveredOrders.length },
     { id: "completed", label: p.completed, count: completedOrders.length },
     { id: "cancelled", label: p.cancelled, count: cancelledOrders.length },
     { id: "all", label: p.all, count: orders.length },
@@ -377,7 +384,9 @@ export default function Profile() {
   const visible =
     tab === "active"
       ? activeOrders
-      : tab === "completed"
+      : tab === "delivered"
+        ? deliveredOrders
+        : tab === "completed"
         ? completedOrders
         : tab === "cancelled"
           ? cancelledOrders
@@ -385,6 +394,7 @@ export default function Profile() {
 
   const stats = [
     { label: p.inProgress, value: String(activeOrders.length), icon: Clock },
+    { label: p.statusDelivered, value: String(deliveredOrders.length), icon: PackageCheck },
     { label: p.completed, value: String(completedOrders.length), icon: CheckCircle2 },
     { label: p.cancelled, value: String(cancelledOrders.length), icon: XCircle },
     { label: p.totalSpent, value: formatMoney(totalSpent, orders[0]?.currency), icon: Wallet },
@@ -491,7 +501,7 @@ export default function Profile() {
       )}
 
       {/* Stats */}
-      <div className="ew-stagger mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+      <div className="ew-stagger mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-4 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
         {stats.map((s) => {
           const Icon = s.icon;
           return (
@@ -510,7 +520,11 @@ export default function Profile() {
       <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         {/* Orders */}
         <section className="min-w-0">
-          <div role="tablist" aria-label="Orders" className="grid grid-cols-4 gap-1 rounded-lg bg-secondary p-1">
+          <div
+            role="tablist"
+            aria-label="Orders"
+            className="flex gap-1 overflow-x-auto rounded-lg bg-secondary p-1 [scrollbar-width:none] sm:grid sm:grid-cols-5"
+          >
             {tabs.map((t) => (
               <button
                 key={t.id}
@@ -518,7 +532,7 @@ export default function Profile() {
                 aria-selected={tab === t.id}
                 onClick={() => setTab(t.id)}
                 className={cn(
-                  "flex min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-md px-1 py-2 text-[12px] font-semibold transition-colors sm:gap-2 sm:px-3 sm:text-sm",
+                  "flex flex-1 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-[12px] font-semibold transition-colors sm:min-w-0 sm:gap-2 sm:px-2 sm:text-sm",
                   tab === t.id ? "bg-white text-ink shadow-sm" : "text-muted-foreground hover:text-ink",
                 )}
               >
@@ -537,7 +551,14 @@ export default function Profile() {
 
           <div key={tab} className="ew-stagger mt-4 space-y-3">
             {visible.length > 0 ? (
-              visible.map((o) => <OrderCard key={o._id} order={o} focused={o._id === focusId} />)
+              visible.map((o) => (
+                <OrderCard
+                  key={o._id}
+                  order={o}
+                  focused={o._id === focusId}
+                  onUpdated={(updated) => setOrders((cur) => cur.map((x) => (x._id === updated._id ? updated : x)))}
+                />
+              ))
             ) : (
               <div className="rounded-2xl border border-dashed border-border bg-white p-10 text-center">
                 <FileText size={32} className="mx-auto mb-3 text-muted-foreground/50" aria-hidden />

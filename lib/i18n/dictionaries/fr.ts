@@ -805,7 +805,7 @@ const fr: Dict = {
     "finishing": "Votre rédacteur termine — les fichiers apparaîtront ici très bientôt.",
     "order": "Commande",
     "yourFiles": "Vos fichiers",
-    "delivered": "Livrée",
+    "delivered": "Livré le {date}",
     "download": "Télécharger",
     "preparing": "Vos fichiers sont en préparation et apparaîtront ici très bientôt.",
     "hi": "Bonjour, {name}",
@@ -834,7 +834,6 @@ const fr: Dict = {
     "newPasswordShort": "Le nouveau mot de passe doit contenir au moins 6 caractères.",
     "newPasswordMismatch": "Les nouveaux mots de passe ne correspondent pas.",
     "changeFailed": "Impossible de modifier votre mot de passe. Veuillez réessayer.",
-    "revision": "Révision demandée",
     "requestRevision": "Demander une révision",
     "revisionHelp": "Indiquez précisément ce qu'il faut modifier : parties, pages, remarques de votre enseignant. Les révisions sont gratuites.",
     "revisionPlaceholder": "ex. Merci de développer la partie 2 avec deux sources récentes et de raccourcir la conclusion.",
@@ -848,7 +847,9 @@ const fr: Dict = {
     "revisionHistory": "Vos demandes de révision ({n})",
     "revisionMin": "Décrivez les modifications en au moins {n} caractères.",
     "deliveredHelp": "Pas tout à fait comme prévu ? Demandez une révision gratuite.",
-    "completedNote": "Cette commande est terminée."
+    "completedNote": "Cette commande est terminée.",
+    "statusDelivered": "Livrée",
+    "statusRevision": "Révision demandée"
   },
   "order": {
     "loading": "Chargement du formulaire de commande…",

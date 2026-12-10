@@ -804,7 +804,7 @@ const en = {
     "finishing": "Your writer is finishing up — files will appear here shortly.",
     "order": "Order",
     "yourFiles": "Your files",
-    "delivered": "Delivered",
+    "delivered": "Delivered {date}",
     "download": "Download",
     "preparing": "Your files are being prepared and will appear here shortly.",
     "hi": "Hi, {name}",
@@ -833,7 +833,6 @@ const en = {
     "newPasswordShort": "The new password must be at least 6 characters.",
     "newPasswordMismatch": "The new passwords do not match.",
     "changeFailed": "We couldn't change your password. Please try again.",
-    "revision": "Revision requested",
     "requestRevision": "Request a revision",
     "revisionHelp": "Tell us exactly what to change: sections, pages, your tutor's feedback. Revisions are free.",
     "revisionPlaceholder": "e.g. Please expand section 2 with two more recent sources and shorten the conclusion.",
@@ -847,7 +846,9 @@ const en = {
     "revisionHistory": "Your revision requests ({n})",
     "revisionMin": "Please describe the changes in at least {n} characters.",
     "deliveredHelp": "Not quite right? Request a free revision.",
-    "completedNote": "This order is complete."
+    "completedNote": "This order is complete.",
+    "statusDelivered": "Delivered",
+    "statusRevision": "Revision requested"
   },
   "order": {
     "loading": "Loading the order form…",

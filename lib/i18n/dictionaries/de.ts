@@ -805,7 +805,7 @@ const de: Dict = {
     "finishing": "Ihr Autor stellt die Arbeit fertig – die Dateien erscheinen in Kürze hier.",
     "order": "Bestellung",
     "yourFiles": "Ihre Dateien",
-    "delivered": "Geliefert",
+    "delivered": "Geliefert am {date}",
     "download": "Herunterladen",
     "preparing": "Ihre Dateien werden vorbereitet und erscheinen in Kürze hier.",
     "hi": "Hallo, {name}",
@@ -834,7 +834,6 @@ const de: Dict = {
     "newPasswordShort": "Das neue Passwort muss mindestens 6 Zeichen lang sein.",
     "newPasswordMismatch": "Die neuen Passwörter stimmen nicht überein.",
     "changeFailed": "Wir konnten Ihr Passwort nicht ändern. Bitte versuchen Sie es erneut.",
-    "revision": "Überarbeitung angefordert",
     "requestRevision": "Überarbeitung anfordern",
     "revisionHelp": "Beschreiben Sie genau, was geändert werden soll: Abschnitte, Seiten, Feedback Ihres Dozenten. Überarbeitungen sind kostenlos.",
     "revisionPlaceholder": "z. B. Bitte Abschnitt 2 um zwei aktuelle Quellen erweitern und das Fazit kürzen.",
@@ -848,7 +847,9 @@ const de: Dict = {
     "revisionHistory": "Ihre Überarbeitungswünsche ({n})",
     "revisionMin": "Bitte beschreiben Sie die Änderungen in mindestens {n} Zeichen.",
     "deliveredHelp": "Nicht ganz passend? Fordern Sie eine kostenlose Überarbeitung an.",
-    "completedNote": "Diese Bestellung ist abgeschlossen."
+    "completedNote": "Diese Bestellung ist abgeschlossen.",
+    "statusDelivered": "Geliefert",
+    "statusRevision": "Überarbeitung angefordert"
   },
   "order": {
     "loading": "Bestellformular wird geladen…",

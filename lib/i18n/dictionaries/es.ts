@@ -805,7 +805,7 @@ const es: Dict = {
     "finishing": "Tu redactor está terminando; los archivos aparecerán aquí en breve.",
     "order": "Pedido",
     "yourFiles": "Tus archivos",
-    "delivered": "Entregado",
+    "delivered": "Entregado el {date}",
     "download": "Descargar",
     "preparing": "Tus archivos se están preparando y aparecerán aquí en breve.",
     "hi": "Hola, {name}",
@@ -834,7 +834,6 @@ const es: Dict = {
     "newPasswordShort": "La contraseña nueva debe tener al menos 6 caracteres.",
     "newPasswordMismatch": "Las contraseñas nuevas no coinciden.",
     "changeFailed": "No pudimos cambiar tu contraseña. Inténtalo de nuevo.",
-    "revision": "Revisión solicitada",
     "requestRevision": "Pedir una revisión",
     "revisionHelp": "Indica exactamente qué cambiar: apartados, páginas, comentarios de tu profesor. Las revisiones son gratuitas.",
     "revisionPlaceholder": "p. ej. Amplía el apartado 2 con dos fuentes recientes y acorta las conclusiones.",
@@ -848,7 +847,9 @@ const es: Dict = {
     "revisionHistory": "Tus solicitudes de revisión ({n})",
     "revisionMin": "Describe los cambios en al menos {n} caracteres.",
     "deliveredHelp": "¿No es exactamente lo que buscabas? Pide una revisión gratuita.",
-    "completedNote": "Este pedido está completado."
+    "completedNote": "Este pedido está completado.",
+    "statusDelivered": "Entregado",
+    "statusRevision": "Revisión solicitada"
   },
   "order": {
     "loading": "Cargando el formulario de pedido…",

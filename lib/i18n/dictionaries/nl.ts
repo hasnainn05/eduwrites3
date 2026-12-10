@@ -805,7 +805,7 @@ const nl: Dict = {
     "finishing": "Je schrijver rondt af; de bestanden verschijnen hier binnenkort.",
     "order": "Bestelling",
     "yourFiles": "Je bestanden",
-    "delivered": "Geleverd",
+    "delivered": "Geleverd op {date}",
     "download": "Downloaden",
     "preparing": "Je bestanden worden klaargezet en verschijnen hier binnenkort.",
     "hi": "Hoi, {name}",
@@ -834,7 +834,6 @@ const nl: Dict = {
     "newPasswordShort": "Het nieuwe wachtwoord moet minimaal 6 tekens bevatten.",
     "newPasswordMismatch": "De nieuwe wachtwoorden komen niet overeen.",
     "changeFailed": "We konden je wachtwoord niet wijzigen. Probeer het opnieuw.",
-    "revision": "Revisie aangevraagd",
     "requestRevision": "Revisie aanvragen",
     "revisionHelp": "Geef precies aan wat er moet veranderen: onderdelen, pagina's, feedback van je docent. Revisies zijn gratis.",
     "revisionPlaceholder": "bijv. Breid paragraaf 2 uit met twee recente bronnen en maak de conclusie korter.",
@@ -848,7 +847,9 @@ const nl: Dict = {
     "revisionHistory": "Je revisieverzoeken ({n})",
     "revisionMin": "Beschrijf de aanpassingen in minstens {n} tekens.",
     "deliveredHelp": "Niet helemaal goed? Vraag een gratis revisie aan.",
-    "completedNote": "Deze bestelling is afgerond."
+    "completedNote": "Deze bestelling is afgerond.",
+    "statusDelivered": "Geleverd",
+    "statusRevision": "Revisie aangevraagd"
   },
   "order": {
     "loading": "Bestelformulier laden…",

@@ -189,7 +189,8 @@ function writerFactor(tier: string | null | undefined) {
   return WRITER_TIERS.find((t) => t.value === tier)?.factor ?? 1;
 }
 
-export const MAX_PAGES = 200;
+/** A sanity limit, not a business rule: high enough for any real order. */
+export const MAX_PAGES = 10_000;
 
 export function wordsFor(pages: number, singleSpaced = false) {
   return pages * WORDS_PER_PAGE * (singleSpaced ? 2 : 1);

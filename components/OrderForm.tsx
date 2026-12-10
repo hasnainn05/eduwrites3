@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/i18n/I18n";
 import { fill } from "@/lib/i18n/format";
 import * as opt from "@/lib/i18n/options";
+import PagesInput from "@/components/PagesInput";
 import {
   CITATION_STYLES,
   DEADLINES,
@@ -649,16 +650,12 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                     >
                       <Minus size={16} />
                     </button>
-                    <input
+                    <PagesInput
                       id="order-pages"
-                      type="number"
-                      inputMode="numeric"
-                      min={1}
-                      max={MAX_PAGES}
-                      aria-label={o.numberOfPages}
+                      label={o.numberOfPages}
                       value={form.pages}
-                      onChange={(e) => update("pages", Math.min(MAX_PAGES, Math.max(1, Number(e.target.value) || 1)))}
-                      className="w-16 border-x border-input py-3 text-center text-sm font-semibold text-ink tabular-nums [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
+                      onChange={(n) => update("pages", n)}
+                      className="w-16 border-x border-input py-3 text-center text-sm font-semibold text-ink tabular-nums focus:outline-none"
                     />
                     <button
                       type="button"

@@ -18,6 +18,7 @@ import {
 import { useI18n } from "@/components/i18n/I18n";
 import { fill } from "@/lib/i18n/format";
 import { groupedPapers, languages, levels, orderTypes } from "@/lib/i18n/options";
+import PagesInput from "@/components/PagesInput";
 
 // yyyy-mm-dd for a native <input type="date"> (local time).
 function toDateInput(d: Date) {
@@ -160,15 +161,11 @@ export default function PriceCalculator({
                   >
                     <Minus size={15} />
                   </button>
-                  <input
+                  <PagesInput
                     id={`${id}-pages`}
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    max={MAX_PAGES}
                     value={pages}
-                    onChange={(e) => setPages(clampPages(Number(e.target.value)))}
-                    className="w-12 border-x border-input py-1.5 text-center text-sm font-semibold text-ink tabular-nums [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
+                    onChange={setPages}
+                    className="w-14 border-x border-input py-1.5 text-center text-sm font-semibold text-ink tabular-nums focus:outline-none"
                   />
                   <button
                     type="button"

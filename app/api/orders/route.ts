@@ -7,7 +7,7 @@ import { afterResponse } from "@/lib/db";
 import { currencyForRequest } from "@/lib/currency";
 import { apiText, requestLang } from "@/lib/i18n/server";
 import { fill } from "@/lib/i18n/format";
-import { WORDS_PER_PAGE, calculatePrice, deadlineFactorForHours, type OrderType } from "@/lib/orderPricing";
+import { MAX_PAGES, WORDS_PER_PAGE, calculatePrice, deadlineFactorForHours, wordsFor, type OrderType } from "@/lib/orderPricing";
 
 const text = (fd: FormData, key: string, max = 200) => {
   const v = fd.get(key);
@@ -47,7 +47,7 @@ export const POST = handle(async (req: Request) => {
   const orderType: OrderType = fd.get("orderType") === "editing" ? "editing" : "writing";
   const academicLevel = text(fd, "academicLevel", 40) ?? "undergraduate";
   const singleSpaced = fd.get("singleSpaced") === "true";
-  const wordCount = Math.min(Math.max(Math.round(Number(fd.get("wordCount")) || 0), 0), 200_000);
+  const wordCount = Math.min(Math.max(Math.round(Number(fd.get("wordCount")) || 0), 0), wordsFor(MAX_PAGES, true));
   const writerTier = text(fd, "writerTier", 20) ?? "standard";
   const references = Math.min(Math.max(Math.round(Number(fd.get("references")) || 0), 0), 500);
   const citationStyle = text(fd, "citationStyle", 40) ?? "any";

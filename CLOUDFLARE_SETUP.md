@@ -34,9 +34,10 @@ Google sign-in redirect URI: `<APP_URL>/api/auth/google/callback`.
 
 ### Stripe payments
 
-"Proceed to pay" saves the order as **Awaiting payment** and opens Stripe
-Checkout. The order is placed (confirmation and team emails) once Stripe
-confirms the payment, either when the student returns or through the webhook.
+"Proceed to pay" saves the order as **Awaiting payment** (shown under Pending
+orders) and opens Stripe Checkout. Once Stripe confirms the payment, either
+when the student returns or through the webhook, the order goes straight to
+Active and the confirmation and team emails go out.
 Unpaid orders are cancelled after 7 days; the team can also mark an order paid.
 
 Webhook (Stripe → Developers → Webhooks → Add endpoint), in test and in live mode:
@@ -55,9 +56,8 @@ account details per currency (e.g. from Wise → Account details for USD and
 EUR). They are stored in the database, not in this repository. With both card
 and bank transfer on, the student chooses at checkout. A bank transfer order
 stays "Awaiting payment" until the student uploads the receipt in their
-profile; it then shows in Pending with "Receipt to check". The team confirms
-the payment (or rejects the receipt, which emails the student) before
-starting work.
+profile; it then shows in Pending with "Receipt to check". "Confirm payment &
+start" moves it to Active; "Reject receipt" emails the student to send it again.
 
 ## Commands
 

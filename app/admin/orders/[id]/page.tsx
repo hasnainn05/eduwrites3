@@ -556,10 +556,10 @@ export default function AdminOrderDetail() {
     const bank = receiptToCheck(order);
     const ok = window.confirm(
       bank
-        ? `Confirm the bank transfer for order ${orderNo(order._id)} (${formatMoney(order.budget || 0, order.currency)})?\n\nOnly if the money is in your account. The student is emailed that the payment is confirmed, and you can start the order.`
-        : `Mark order ${orderNo(order._id)} as paid (${formatMoney(order.budget || 0, order.currency)})?\n\nOnly do this if you received the payment another way, e.g. bank transfer. The student gets the order confirmation email.`,
+        ? `Confirm the bank transfer for order ${orderNo(order._id)} (${formatMoney(order.budget || 0, order.currency)}) and start the order?\n\nOnly if the money is in your account. The order moves to Active and the student is emailed that the payment is confirmed.`
+        : `Mark order ${orderNo(order._id)} as paid (${formatMoney(order.budget || 0, order.currency)})?\n\nOnly do this if you received the payment another way. The order moves to Active and the student gets the order confirmation email.`,
     );
-    if (ok) request("paid", `/api/orders/${order._id}/payment`, json("POST", { action: "mark-paid" }), bank ? "Payment confirmed. You can start the order." : "Marked as paid");
+    if (ok) request("paid", `/api/orders/${order._id}/payment`, json("POST", { action: "mark-paid" }), bank ? "Payment confirmed. The order is now active." : "Marked as paid. The order is now active.");
   };
 
   const rejectReceipt = () => {
@@ -872,7 +872,7 @@ export default function AdminOrderDetail() {
                     className="inline-flex items-center justify-center gap-1.5 rounded-md bg-emerald-600 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
                   >
                     {saving === "paid" ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
-                    Confirm payment
+                    Confirm payment &amp; start
                   </button>
                   <button
                     disabled={saving !== null}

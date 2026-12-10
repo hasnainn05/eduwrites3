@@ -11,7 +11,6 @@ import {
   Tags,
   Settings,
   Trash2,
-  CreditCard,
 } from "lucide-react";
 
 export type AdminNavItem = {
@@ -33,7 +32,6 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
     items: [
       { label: "Active orders", href: "/admin/orders?status=active", icon: Clock, status: "active" },
       { label: "Pending orders", href: "/admin/orders?status=pending", icon: Hourglass, status: "pending" },
-      { label: "Awaiting payment", href: "/admin/orders?status=unpaid", icon: CreditCard, status: "unpaid" },
       { label: "Revision requests", href: "/admin/orders?status=revision", icon: RotateCcw, status: "revision" },
       { label: "Delivered orders", href: "/admin/orders?status=delivered", icon: PackageCheck, status: "delivered" },
       { label: "Completed orders", href: "/admin/orders?status=completed", icon: CheckCircle2, status: "completed" },

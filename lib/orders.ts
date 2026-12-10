@@ -533,7 +533,8 @@ export async function getCheckoutInfo(orderId: string) {
 }
 
 /**
- * Record a payment and move the order from "unpaid" to "pending" (placed).
+ * Record a payment and move the order to "in-progress" (Active): from
+ * "unpaid" (card), or from "pending" (a bank transfer the team confirmed).
  * Only the first call changes anything, so the webhook and the student's
  * return can both report the same payment. Returns the order if this call
  * marked it paid, otherwise null.
@@ -552,7 +553,8 @@ export async function markOrderPaid(
   const now = nowIso();
   const res = await db
     .prepare(
-      `UPDATE orders SET status = CASE WHEN status = 'unpaid' THEN 'pending' ELSE status END, paid_at = ?, amount_paid = ?, paid_currency = ?, payment_method = ?,
+      // Paid (or a bank transfer confirmed by the team): work starts right away.
+      `UPDATE orders SET status = 'in-progress', paid_at = ?, amount_paid = ?, paid_currency = ?, payment_method = ?,
         stripe_session_id = COALESCE(?, stripe_session_id), stripe_payment_intent = COALESCE(?, stripe_payment_intent), updated_at = ?
        WHERE id = ? AND paid_at IS NULL AND deleted_at IS NULL
          AND (status = 'unpaid' OR (status = 'pending' AND payment_choice = 'bank_transfer'))`,

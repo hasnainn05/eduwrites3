@@ -46,7 +46,9 @@ types/               minimal Cloudflare binding types
   Bank transfer (`lib/bankTransfer.ts`): account details live in the
   `settings` table (Admin → Settings → Payments); the student uploads a receipt
   (order_files kind "receipt"), the order goes to "pending", and the team
-  confirms the payment before work starts.
+  confirms the payment, which starts it. A paid order (card, confirmed
+  transfer, or "Mark as paid") goes straight to "in-progress" (Active); the
+  admin "Pending" list holds unpaid orders and transfers to confirm.
 - Schema changes: add a new entry to `MIGRATIONS` in `lib/db.ts`; never edit
   an old one.
 - Admin-only APIs call `requireAdmin()`; super-admin-only actions also check

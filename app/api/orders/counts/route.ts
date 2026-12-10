@@ -14,14 +14,14 @@ export const GET = handle(async () => {
   const by = Object.fromEntries(results.map((r) => [r.status, r.n])) as Record<string, number>;
   const counts = {
     active: by["in-progress"] ?? 0,
-    pending: by.pending ?? 0,
+    // Pending = not started yet: waiting for payment, or a bank transfer to confirm.
+    pending: (by.pending ?? 0) + (by.unpaid ?? 0),
     unpaid: by.unpaid ?? 0,
     revision: by.revision ?? 0,
     delivered: by.delivered ?? 0,
     completed: by.completed ?? 0,
     cancelled: by.cancelled ?? 0,
-    // "All orders" leaves out orders still waiting for payment.
-    all: results.reduce((s, r) => s + (r.status === "unpaid" ? 0 : r.n), 0),
+    all: results.reduce((s, r) => s + r.n, 0),
   };
   return NextResponse.json(counts);
 });

@@ -23,21 +23,21 @@ import {
   type AdminOrder,
 } from "@/lib/adminOrders";
 
-type Filter = "all" | "active" | "pending" | "unpaid" | "revision" | "delivered" | "completed" | "cancelled";
+type Filter = "all" | "active" | "pending" | "revision" | "delivered" | "completed" | "cancelled";
 type Sort = "deadline" | "newest" | "price";
 
 const VIEWS: Record<Filter, { title: string; subtitle: string; empty: string }> = {
-  all: { title: "All orders", subtitle: "Every placed order (paid), with full details one click away.", empty: "No orders yet." },
+  all: { title: "All orders", subtitle: "Every order, with full details one click away.", empty: "No orders yet." },
   active: {
     title: "Active orders",
     subtitle: "Paid orders a writer is working on, nearest deadline first.",
     empty: "No active orders right now.",
   },
-  pending: { title: "Pending orders", subtitle: "Paid orders not started yet.", empty: "No pending orders." },
-  unpaid: {
-    title: "Awaiting payment",
-    subtitle: "Checkout started but not paid yet. They are cancelled automatically after 7 days. Don't start work until paid.",
-    empty: "No orders waiting for payment.",
+  pending: {
+    title: "Pending orders",
+    subtitle:
+      "Not started yet: waiting for payment, or a bank transfer receipt to check. Card payments go straight to Active. Unpaid orders are cancelled after 7 days.",
+    empty: "No pending orders.",
   },
   revision: {
     title: "Revision requests",
@@ -60,9 +60,15 @@ const VIEWS: Record<Filter, { title: string; subtitle: string; empty: string }> 
 /** The original deadline only matters until the first delivery. */
 const beforeDelivery = (o: AdminOrder) => o.status === "pending" || o.status === "in-progress";
 
-// "All" leaves out orders still waiting for payment; they have their own view.
+// "Pending" holds everything not started: unpaid orders and bank transfers to confirm.
 const matches = (o: AdminOrder, f: Filter) =>
-  f === "all" ? o.status !== "unpaid" : f === "active" ? isActive(o) : o.status === f;
+  f === "all"
+    ? true
+    : f === "active"
+      ? isActive(o)
+      : f === "pending"
+        ? o.status === "pending" || o.status === "unpaid"
+        : o.status === f;
 
 function OrdersInner() {
   const params = useSearchParams();
@@ -70,6 +76,7 @@ function OrdersInner() {
   const fromUrl = (): Filter => {
     const v = params.get("status");
     if (v === "in-progress") return "active";
+    if (v === "unpaid") return "pending"; // old "Awaiting payment" links
     return v && v in VIEWS ? (v as Filter) : "all";
   };
   const [filter, setFilter] = useState<Filter>(fromUrl);

@@ -96,7 +96,12 @@ export function createCheckoutSession(o: {
         },
       ],
       metadata: { order_id: o.orderId },
-      payment_intent_data: { metadata: { order_id: o.orderId }, description: `EduWrites order ${o.orderNo}` },
+      // receipt_email: Stripe emails the client a payment receipt (in live mode).
+      payment_intent_data: {
+        metadata: { order_id: o.orderId },
+        description: `EduWrites order ${o.orderNo}`,
+        receipt_email: o.email,
+      },
     },
     `checkout-${o.orderId}-${o.attempt}`,
   );

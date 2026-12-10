@@ -2,8 +2,8 @@ import type { Dict } from "./en";
 
 const es: Dict = {
   "meta": {
-    "homeTitle": "Servicio de redacción académica para todas las materias y niveles | EduWrites",
-    "homeDescription": "EduWrites es un servicio de redacción académica de ensayos, trabajos, artículos de investigación, TFG, TFM y tesis escritos por expertos con máster o doctorado: originales, con citas completas, sin plagio y entregados a tiempo, con revisiones ilimitadas.",
+    "homeTitle": "Redacción académica: TFG, TFM, tesis y ensayos | EduWrites",
+    "homeDescription": "Ensayos, trabajos, TFG, TFM y tesis escritos por expertos con máster o doctorado. Originales, sin plagio, entregados a tiempo y con revisiones gratis.",
     "loginTitle": "Iniciar sesión | EduWrites",
     "loginDescription": "Inicia sesión en tu cuenta de EduWrites para seguir tus pedidos y descargar tus trabajos terminados.",
     "signupTitle": "Crea tu cuenta | EduWrites",
@@ -15,9 +15,9 @@ const es: Dict = {
     "profileTitle": "Mi cuenta | EduWrites",
     "profileDescription": "Sigue tus pedidos en curso y descarga tus trabajos terminados.",
     "termsTitle": "Términos del servicio | EduWrites",
-    "termsDescription": "Términos del servicio de EduWrites: pedidos y precios, preferencias de redactor, entrega, revisiones gratuitas, nuestra garantía de texto 100 % humano y reembolsos por cancelación (90 % en 3 días, 50 % después).",
+    "termsDescription": "Términos del servicio de EduWrites: pedidos y precios, entrega, revisiones gratuitas, garantía de texto 100 % humano y reembolsos por cancelación.",
     "privacyTitle": "Política de privacidad | EduWrites",
-    "privacyDescription": "Política de privacidad de EduWrites: qué datos personales recopilamos para tu cuenta y tus pedidos, por qué, con quién los compartimos, la única cookie esencial que usamos y tus derechos. Nunca vendemos tus datos.",
+    "privacyDescription": "Política de privacidad de EduWrites: qué datos recopilamos, por qué, con quién, la única cookie que usamos y tus derechos. Nunca vendemos tus datos.",
     "notFoundTitle": "Página no encontrada | EduWrites"
   },
   "nav": {
@@ -414,67 +414,78 @@ const es: Dict = {
       "name": "Ensayo",
       "h1": "Redacción de ensayos",
       "intro": "Nuestro servicio de redacción de ensayos entrega ensayos argumentativos, analíticos y reflexivos originales y sin plagio, escritos desde cero por expertos en la materia: estructurados según tu rúbrica, citados en cualquier estilo y entregados a tiempo.",
-      "metaTitle": "Redacción de ensayos por expertos | EduWrites"
+      "metaTitle": "Redacción de ensayos por expertos | EduWrites",
+      "metaDescription": "Ensayos escritos desde cero por expertos en tu materia: argumentativos, analíticos o reflexivos, citados en cualquier estilo y sin plagio."
     },
     "assignment": {
       "name": "Trabajo académico",
       "h1": "Redacción de trabajos académicos",
       "intro": "Nuestro servicio de redacción de trabajos responde a cada punto de tu enunciado y de los criterios de evaluación, escrito por un especialista en tu materia: original, con referencias completas y entregado antes de tu fecha límite.",
-      "metaTitle": "Redacción de trabajos académicos por expertos | EduWrites"
+      "metaTitle": "Redacción de trabajos académicos por expertos | EduWrites",
+      "metaDescription": "Trabajos académicos hechos por especialistas en tu materia: cada pregunta resuelta según el enunciado, referenciada y entregada a tiempo."
     },
     "research-proposal": {
       "name": "Propuesta de investigación",
       "h1": "Redacción de propuestas de investigación",
       "intro": "Nuestro servicio de propuestas de investigación entrega proyectos con un planteamiento del problema claro, objetivos, metodología y cronograma, redactados por expertos académicos y listos para tu director, el comité de ética o una convocatoria de financiación.",
-      "metaTitle": "Redacción de propuestas de investigación | EduWrites"
+      "metaTitle": "Redacción de propuestas de investigación | EduWrites",
+      "metaDescription": "Propuestas de investigación para máster, doctorado y becas: problema, objetivos, metodología y cronograma redactados por académicos."
     },
     "report": {
       "name": "Informe",
       "h1": "Redacción de informes",
       "intro": "Nuestro servicio de redacción de informes produce informes empresariales, técnicos y académicos con resumen ejecutivo, resultados claros y recomendaciones prácticas, con el formato exacto de tu enunciado y entregados a tiempo.",
-      "metaTitle": "Redacción de informes por expertos | EduWrites"
+      "metaTitle": "Redacción de informes por expertos | EduWrites",
+      "metaDescription": "Informes empresariales, de laboratorio y técnicos con resumen ejecutivo, análisis de datos, resultados y recomendaciones."
     },
     "research": {
       "name": "Artículo de investigación",
       "h1": "Redacción de artículos de investigación",
       "intro": "Nuestro servicio de artículos de investigación entrega trabajos basados en fuentes revisadas por pares, con una pregunta de investigación precisa, un análisis riguroso y citas exactas en APA, MLA, Harvard o Chicago: originales y sin plagio.",
-      "metaTitle": "Redacción de artículos de investigación | EduWrites"
+      "metaTitle": "Redacción de artículos de investigación | EduWrites",
+      "metaDescription": "Artículos de investigación basados en fuentes revisadas por pares, con una pregunta clara, análisis riguroso y citas APA, MLA o Harvard."
     },
     "research-publication": {
       "name": "Artículo científico para publicación",
       "h1": "Redacción de artículos científicos para publicar en revistas",
       "intro": "Nuestro servicio de publicación prepara manuscritos listos para revisión por pares según las normas para autores de la revista elegida: una aportación clara, estructura de publicación y ayuda experta para responder a los revisores.",
-      "metaTitle": "Artículos científicos para publicación | EduWrites"
+      "metaTitle": "Artículos científicos para publicación | EduWrites",
+      "metaDescription": "Manuscritos para revistas científicas escritos por doctores según las normas para autores, con ayuda en las respuestas a revisores."
     },
     "case-study": {
       "name": "Caso práctico",
       "h1": "Redacción de casos prácticos",
       "intro": "Nuestro servicio de casos prácticos de empresa, enfermería, derecho y psicología identifica los problemas reales, aplica los marcos adecuados y defiende recomendaciones claras y basadas en la evidencia.",
-      "metaTitle": "Redacción de casos prácticos por expertos | EduWrites"
+      "metaTitle": "Redacción de casos prácticos por expertos | EduWrites",
+      "metaDescription": "Casos prácticos de empresa, enfermería, derecho y psicología con DAFO, PESTEL y recomendaciones basadas en la evidencia."
     },
     "literature-review": {
       "name": "Revisión bibliográfica",
       "h1": "Redacción de revisiones bibliográficas",
       "intro": "Nuestro servicio de revisión bibliográfica describe el estado de la cuestión, compara resultados e identifica el vacío que cubrirá tu estudio, como revisión sistemática o narrativa con referencias completas y exactas.",
-      "metaTitle": "Redacción de revisiones bibliográficas | EduWrites"
+      "metaTitle": "Redacción de revisiones bibliográficas | EduWrites",
+      "metaDescription": "Revisiones bibliográficas sistemáticas y narrativas: búsqueda en bases de datos, síntesis crítica y un vacío de investigación claro."
     },
     "thesis": {
       "name": "Tesis y TFG",
       "h1": "Redacción de tesis y TFG",
       "intro": "Nuestro servicio de redacción de tesis y TFG entrega trabajos completos o capítulos sueltos, de la introducción a la conclusión, escritos por un especialista en tu área según las normas de tu universidad, con borradores intermedios para los comentarios de tu tutor.",
-      "metaTitle": "Redacción de tesis y TFG por expertos | EduWrites"
+      "metaTitle": "Redacción de tesis y TFG por expertos | EduWrites",
+      "metaDescription": "Ayuda con el TFG y la tesis doctoral, completos o por capítulos, por un especialista de tu área según las normas de tu universidad."
     },
     "dissertation": {
       "name": "TFM",
       "h1": "Redacción de TFM (Trabajo Fin de Máster)",
       "intro": "Nuestro servicio de redacción de TFM entrega trabajos completos o capítulos sueltos, de la introducción a la conclusión, redactados según las normas de tu universidad, con una metodología sólida y referencias exactas en todo el documento.",
-      "metaTitle": "Redacción de TFM (Trabajo Fin de Máster) | EduWrites"
+      "metaTitle": "Redacción de TFM (Trabajo Fin de Máster) | EduWrites",
+      "metaDescription": "Ayuda con el TFM, completo o por capítulos: metodología sólida, análisis con SPSS, R o NVivo y referencias exactas."
     },
     "article": {
       "name": "Artículo",
       "h1": "Redacción de artículos",
       "intro": "Nuestro servicio de redacción de artículos entrega artículos académicos y profesionales bien documentados, de opinión o de revisión, con una voz clara y lista para publicar en tu revista, medio o blog.",
-      "metaTitle": "Redacción de artículos por expertos | EduWrites"
+      "metaTitle": "Redacción de artículos por expertos | EduWrites",
+      "metaDescription": "Artículos académicos y profesionales bien documentados, de revisión, opinión o blog, escritos con el estilo de tu publicación."
     }
   },
   "calculator": {

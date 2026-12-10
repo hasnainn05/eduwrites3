@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, t } = await pageLang(params);
   const text = t.services[slug];
   if (!getService(slug) || !text) return {};
-  return pageMetadata(lang, `/services/${slug}`, text.metaTitle, text.intro);
+  return pageMetadata(lang, `/services/${slug}`, text.metaTitle, text.metaDescription);
 }
 
 export default async function ServicePage({ params }: Props) {

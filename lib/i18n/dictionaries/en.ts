@@ -2,7 +2,7 @@
 const en = {
   "meta": {
     "homeTitle": "Academic Writing Services for Every Subject & Level | EduWrites",
-    "homeDescription": "EduWrites is an academic writing service providing custom essays, assignments, research papers, theses and dissertations by master's- and PhD-qualified experts — original, fully cited, plagiarism-free and delivered on time, with unlimited revisions.",
+    "homeDescription": "Custom essays, assignments, theses and dissertations written by master's and PhD experts. Original, plagiarism-free, on time, with free revisions.",
     "loginTitle": "Log in | EduWrites",
     "loginDescription": "Log in to your EduWrites account to track your orders and download your finished papers.",
     "signupTitle": "Create your account | EduWrites",
@@ -14,9 +14,9 @@ const en = {
     "profileTitle": "My account | EduWrites",
     "profileDescription": "Track orders in progress and download your completed papers.",
     "termsTitle": "Terms of Service | EduWrites",
-    "termsDescription": "EduWrites Terms of Service: ordering and pricing, writer preferences, delivery, free revisions, our 100% human-written guarantee, and cancellation refunds (90% within 3 days, 50% after).",
+    "termsDescription": "EduWrites Terms of Service: ordering and prices, delivery, free revisions, our 100% human-written guarantee and cancellation refunds.",
     "privacyTitle": "Privacy Policy | EduWrites",
-    "privacyDescription": "EduWrites Privacy Policy: what personal data we collect for your account and orders, why, who we share it with, the one essential cookie we use, and your rights. We never sell your data.",
+    "privacyDescription": "EduWrites Privacy Policy: what personal data we collect, why, who we share it with, the one cookie we use and your rights. We never sell your data.",
     "notFoundTitle": "Page not found | EduWrites"
   },
   "nav": {
@@ -413,67 +413,78 @@ const en = {
       "name": "Essay",
       "h1": "Essay writing service",
       "intro": "Our essay writing service delivers original, plagiarism-free argumentative, analytical and reflective essays written from scratch by subject-expert writers — structured to your rubric, cited in any style and delivered on time.",
-      "metaTitle": "Essay writing service by Subject Experts | EduWrites"
+      "metaTitle": "Essay writing service by Subject Experts | EduWrites",
+      "metaDescription": "Custom essays written from scratch by subject experts: argumentative, analytical and reflective, cited in any style, plagiarism-checked, on time."
     },
     "assignment": {
       "name": "Assignment",
       "h1": "Assignment writing service",
       "intro": "Our assignment writing service answers any assignment point by point against your brief and marking criteria, written by a specialist in your subject — original, fully referenced and delivered before your deadline.",
-      "metaTitle": "Assignment writing service by Subject Experts | EduWrites"
+      "metaTitle": "Assignment writing service by Subject Experts | EduWrites",
+      "metaDescription": "Assignment help from specialists in your subject: every question answered against your brief, fully referenced and delivered before your deadline."
     },
     "research-proposal": {
       "name": "Research proposal",
       "h1": "Research proposal writing",
       "intro": "Our research proposal writing service delivers proposals with a clear problem statement, aims, methodology and timeline — written by academic experts and ready for your supervisor, ethics board or funding panel.",
-      "metaTitle": "Research proposal writing by Subject Experts | EduWrites"
+      "metaTitle": "Research proposal writing by Subject Experts | EduWrites",
+      "metaDescription": "Research proposals for master's, PhD and funding: clear problem, aims, methodology and timeline, written by academics in your field."
     },
     "report": {
       "name": "Report",
       "h1": "Report writing service",
       "intro": "Our report writing service produces business, technical and academic reports with an executive summary, clear findings and practical recommendations — formatted exactly to your brief and delivered on time.",
-      "metaTitle": "Report writing service by Subject Experts | EduWrites"
+      "metaTitle": "Report writing service by Subject Experts | EduWrites",
+      "metaDescription": "Business, lab and technical reports with executive summary, data analysis, findings and recommendations, formatted to your brief."
     },
     "research": {
       "name": "Research paper",
       "h1": "Research paper writing service",
       "intro": "Our research paper writing service delivers papers built on peer-reviewed sources, with a focused research question, rigorous analysis and accurate citations in APA, MLA, Harvard or Chicago — original and plagiarism-free.",
-      "metaTitle": "Research paper writing service by Subject Experts | EduWrites"
+      "metaTitle": "Research paper writing service by Subject Experts | EduWrites",
+      "metaDescription": "Research papers built on peer-reviewed sources, with a focused question, rigorous analysis and accurate APA, MLA, Harvard or Chicago citations."
     },
     "research-publication": {
       "name": "Research paper for publication",
       "h1": "Research paper writing for journal publication",
       "intro": "Our journal publication service prepares peer-review-ready manuscripts written to your target journal's author guidelines — a sharp contribution, publication-standard structure and expert help responding to reviewers.",
-      "metaTitle": "Research paper writing for journal publication by Subject Experts | EduWrites"
+      "metaTitle": "Journal Publication Writing by PhD Experts | EduWrites",
+      "metaDescription": "Journal manuscripts written to your target journal's guidelines by PhD researchers, plus help with cover letters and reviewer responses."
     },
     "case-study": {
       "name": "Case study",
       "h1": "Case study writing",
       "intro": "Our case study writing service delivers business, nursing, law and psychology case studies that pinpoint the real issues, apply the right frameworks and argue clear, evidence-based recommendations.",
-      "metaTitle": "Case study writing by Subject Experts | EduWrites"
+      "metaTitle": "Case study writing by Subject Experts | EduWrites",
+      "metaDescription": "Business, nursing, law and psychology case studies using SWOT, PESTLE and other frameworks, with evidence-based recommendations."
     },
     "literature-review": {
       "name": "Literature review",
       "h1": "Literature review writing",
       "intro": "Our literature review writing service maps the existing research, compares findings and identifies the gap your study will fill — delivered as a systematic or narrative review with full, accurate referencing.",
-      "metaTitle": "Literature review writing by Subject Experts | EduWrites"
+      "metaTitle": "Literature review writing by Subject Experts | EduWrites",
+      "metaDescription": "Systematic and narrative literature reviews: database searches, critical synthesis by theme and a clear research gap, fully referenced."
     },
     "thesis": {
       "name": "Thesis",
       "h1": "Thesis writing service",
       "intro": "Our thesis writing service delivers full theses or single chapters, from introduction to conclusion, written by a specialist in your field to your university's guidelines — with drafts along the way for your supervisor's feedback.",
-      "metaTitle": "Thesis writing service by Subject Experts | EduWrites"
+      "metaTitle": "Thesis writing service by Subject Experts | EduWrites",
+      "metaDescription": "Bachelor's and master's thesis help, full or by chapter, written by a specialist in your field to your university's guidelines."
     },
     "dissertation": {
       "name": "Dissertation",
       "h1": "Dissertation writing service",
       "intro": "Our dissertation writing service delivers complete dissertations or individual chapters, from introduction to conclusion, written to your university's guidelines with sound methodology and accurate referencing throughout.",
-      "metaTitle": "Dissertation writing service by Subject Experts | EduWrites"
+      "metaTitle": "Dissertation writing service by Subject Experts | EduWrites",
+      "metaDescription": "Master's and PhD dissertation help, full or by chapter: sound methodology, SPSS, R or NVivo analysis and accurate referencing."
     },
     "article": {
       "name": "Article",
       "h1": "Article writing service",
       "intro": "Our article writing service delivers well-researched academic and professional articles — from opinion pieces to review articles — written in a clear, publication-ready voice for your target journal, magazine or blog.",
-      "metaTitle": "Article writing service by Subject Experts | EduWrites"
+      "metaTitle": "Article writing service by Subject Experts | EduWrites",
+      "metaDescription": "Well-researched academic and professional articles, from review articles to blog posts, written in your publication's style."
     }
   },
   "calculator": {

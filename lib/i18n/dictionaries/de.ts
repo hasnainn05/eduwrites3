@@ -2,8 +2,8 @@ import type { Dict } from "./en";
 
 const de: Dict = {
   "meta": {
-    "homeTitle": "Akademischer Schreibservice für jedes Fach und jedes Niveau | EduWrites",
-    "homeDescription": "EduWrites ist ein akademischer Schreibservice für Essays, Hausarbeiten, Forschungsarbeiten, Bachelor-, Masterarbeiten und Dissertationen – verfasst von Experten mit Master- oder Doktortitel, originell, vollständig zitiert, plagiatfrei und pünktlich geliefert, mit unbegrenzten Überarbeitungen.",
+    "homeTitle": "Akademischer Schreibservice für jedes Fach | EduWrites",
+    "homeDescription": "Essays, Hausarbeiten, Bachelor- und Masterarbeiten von Experten mit Master- oder Doktortitel. Originell, plagiatfrei, pünktlich, mit Überarbeitungen.",
     "loginTitle": "Anmelden | EduWrites",
     "loginDescription": "Melden Sie sich bei Ihrem EduWrites-Konto an, um Ihre Bestellungen zu verfolgen und fertige Arbeiten herunterzuladen.",
     "signupTitle": "Konto erstellen | EduWrites",
@@ -15,9 +15,9 @@ const de: Dict = {
     "profileTitle": "Mein Konto | EduWrites",
     "profileDescription": "Verfolgen Sie laufende Bestellungen und laden Sie Ihre fertigen Arbeiten herunter.",
     "termsTitle": "Nutzungsbedingungen | EduWrites",
-    "termsDescription": "Nutzungsbedingungen von EduWrites: Bestellung und Preise, Autorenwahl, Lieferung, kostenlose Überarbeitungen, unsere Garantie für 100 % menschlich verfasste Texte und Erstattungen bei Stornierung (90 % innerhalb von 3 Tagen, danach 50 %).",
+    "termsDescription": "Nutzungsbedingungen von EduWrites: Bestellung und Preise, Lieferung, kostenlose Überarbeitungen, 100 % menschlich geschrieben und Erstattungen.",
     "privacyTitle": "Datenschutzerklärung | EduWrites",
-    "privacyDescription": "Datenschutzerklärung von EduWrites: welche personenbezogenen Daten wir für Ihr Konto und Ihre Bestellungen erheben, warum, an wen wir sie weitergeben, das eine notwendige Cookie, das wir verwenden, und Ihre Rechte. Wir verkaufen Ihre Daten niemals.",
+    "privacyDescription": "Datenschutzerklärung von EduWrites: welche Daten wir erheben, warum, an wen sie gehen, unser einziges Cookie und Ihre Rechte. Kein Datenverkauf.",
     "notFoundTitle": "Seite nicht gefunden | EduWrites"
   },
   "nav": {
@@ -414,67 +414,78 @@ const de: Dict = {
       "name": "Essay",
       "h1": "Essay schreiben lassen",
       "intro": "Unser Essay-Schreibservice liefert originelle, plagiatfreie argumentative, analytische und reflektierende Essays, von Fachexperten von Grund auf geschrieben – nach Ihren Bewertungskriterien gegliedert, in jedem Zitierstil und pünktlich.",
-      "metaTitle": "Essay schreiben lassen von Fachexperten | EduWrites"
+      "metaTitle": "Essay schreiben lassen von Fachexperten | EduWrites",
+      "metaDescription": "Essays von Fachexperten, von Grund auf geschrieben: argumentativ, analytisch oder reflektierend, in jedem Zitierstil und auf Plagiate geprüft."
     },
     "assignment": {
       "name": "Hausarbeit",
       "h1": "Hausarbeit schreiben lassen",
       "intro": "Unser Service für Hausarbeiten beantwortet jede Aufgabe Punkt für Punkt nach Ihrer Aufgabenstellung und den Bewertungskriterien, verfasst von einem Spezialisten Ihres Fachs – originell, vollständig belegt und vor Ihrer Frist geliefert.",
-      "metaTitle": "Hausarbeit schreiben lassen von Fachexperten | EduWrites"
+      "metaTitle": "Hausarbeit schreiben lassen von Fachexperten | EduWrites",
+      "metaDescription": "Hausarbeiten von Spezialisten Ihres Fachs: jede Teilaufgabe nach den Bewertungskriterien gelöst, belegt und vor der Frist geliefert."
     },
     "research-proposal": {
       "name": "Exposé",
       "h1": "Exposé schreiben lassen",
       "intro": "Unser Service für Exposés und Forschungsanträge liefert Vorhaben mit klarer Problemstellung, Zielen, Methodik und Zeitplan – von akademischen Experten verfasst und bereit für Ihre Betreuung, die Ethikkommission oder Förderer.",
-      "metaTitle": "Exposé schreiben lassen von Fachexperten | EduWrites"
+      "metaTitle": "Exposé schreiben lassen von Fachexperten | EduWrites",
+      "metaDescription": "Exposés für Masterarbeit, Promotion und Förderanträge: Problemstellung, Ziele, Methodik und Zeitplan von Akademikern Ihres Fachs."
     },
     "report": {
       "name": "Bericht",
       "h1": "Bericht schreiben lassen",
       "intro": "Unser Service für Berichte erstellt betriebswirtschaftliche, technische und akademische Berichte mit Zusammenfassung, klaren Ergebnissen und praktischen Empfehlungen – exakt nach Ihren Vorgaben formatiert und pünktlich geliefert.",
-      "metaTitle": "Bericht schreiben lassen von Fachexperten | EduWrites"
+      "metaTitle": "Bericht schreiben lassen von Fachexperten | EduWrites",
+      "metaDescription": "Betriebswirtschaftliche, Labor- und technische Berichte mit Zusammenfassung, Datenanalyse, Ergebnissen und Empfehlungen nach Vorgabe."
     },
     "research": {
       "name": "Forschungsarbeit",
       "h1": "Forschungsarbeit schreiben lassen",
       "intro": "Unser Service für Forschungsarbeiten liefert Arbeiten auf Basis begutachteter Quellen, mit klarer Forschungsfrage, gründlicher Analyse und korrekten Zitaten in APA, MLA, Harvard oder Chicago – originell und plagiatfrei.",
-      "metaTitle": "Forschungsarbeit schreiben lassen von Fachexperten | EduWrites"
+      "metaTitle": "Forschungsarbeit schreiben lassen von Fachexperten | EduWrites",
+      "metaDescription": "Forschungsarbeiten auf Basis begutachteter Quellen, mit klarer Forschungsfrage, gründlicher Analyse und korrekten Zitaten."
     },
     "research-publication": {
       "name": "Fachartikel zur Veröffentlichung",
       "h1": "Fachartikel für die Veröffentlichung in Journals",
       "intro": "Unser Publikationsservice erstellt begutachtungsreife Manuskripte nach den Autorenrichtlinien Ihres Zieljournals – mit klarem Beitrag, publikationsgerechter Struktur und fachkundiger Hilfe bei der Antwort auf Gutachter.",
-      "metaTitle": "Fachartikel zur Veröffentlichung von Fachexperten | EduWrites"
+      "metaTitle": "Fachartikel zur Veröffentlichung von Fachexperten | EduWrites",
+      "metaDescription": "Fachartikel für Journals von promovierten Autoren nach den Autorenrichtlinien, inklusive Hilfe bei Anschreiben und Gutachterantworten."
     },
     "case-study": {
       "name": "Fallstudie",
       "h1": "Fallstudie schreiben lassen",
       "intro": "Unser Service für Fallstudien in Wirtschaft, Pflege, Recht und Psychologie erkennt die eigentlichen Probleme, wendet die passenden Modelle an und begründet klare, evidenzbasierte Empfehlungen.",
-      "metaTitle": "Fallstudie schreiben lassen von Fachexperten | EduWrites"
+      "metaTitle": "Fallstudie schreiben lassen von Fachexperten | EduWrites",
+      "metaDescription": "Fallstudien in BWL, Pflege, Jura und Psychologie mit SWOT, PESTEL und weiteren Modellen sowie evidenzbasierten Empfehlungen."
     },
     "literature-review": {
       "name": "Literaturübersicht",
       "h1": "Literaturübersicht schreiben lassen",
       "intro": "Unser Service für Literaturübersichten erfasst den Forschungsstand, vergleicht Ergebnisse und zeigt die Lücke auf, die Ihre Studie schließt – als systematische oder narrative Übersicht mit vollständigen, korrekten Quellenangaben.",
-      "metaTitle": "Literaturübersicht schreiben lassen von Fachexperten | EduWrites"
+      "metaTitle": "Literaturübersicht schreiben lassen von Fachexperten | EduWrites",
+      "metaDescription": "Systematische und narrative Literaturübersichten: Datenbankrecherche, kritische Synthese nach Themen und klare Forschungslücke."
     },
     "thesis": {
       "name": "Bachelor- & Masterarbeit",
       "h1": "Bachelorarbeit und Masterarbeit schreiben lassen",
       "intro": "Unser Service für Abschlussarbeiten liefert komplette Bachelor- und Masterarbeiten oder einzelne Kapitel, von der Einleitung bis zum Fazit, verfasst von einem Spezialisten Ihres Fachs nach den Vorgaben Ihrer Hochschule – mit Zwischenständen für das Feedback Ihrer Betreuung.",
-      "metaTitle": "Bachelorarbeit & Masterarbeit schreiben lassen | EduWrites"
+      "metaTitle": "Bachelorarbeit & Masterarbeit schreiben lassen | EduWrites",
+      "metaDescription": "Hilfe bei Bachelor- und Masterarbeit, komplett oder kapitelweise, von einem Spezialisten Ihres Fachs nach den Vorgaben Ihrer Hochschule."
     },
     "dissertation": {
       "name": "Dissertation",
       "h1": "Dissertation schreiben lassen",
       "intro": "Unser Service für Dissertationen liefert vollständige Arbeiten oder einzelne Kapitel, von der Einleitung bis zum Fazit, nach den Vorgaben Ihrer Hochschule – mit solider Methodik und durchgehend korrekten Quellenangaben.",
-      "metaTitle": "Dissertation schreiben lassen von Fachexperten | EduWrites"
+      "metaTitle": "Dissertation schreiben lassen von Fachexperten | EduWrites",
+      "metaDescription": "Hilfe bei der Dissertation, komplett oder kapitelweise, von promovierten Autoren: solide Methodik, Analyse mit SPSS, R oder NVivo."
     },
     "article": {
       "name": "Artikel",
       "h1": "Artikel schreiben lassen",
       "intro": "Unser Service für Artikel liefert gut recherchierte akademische und berufliche Artikel – vom Meinungsbeitrag bis zum Übersichtsartikel – in einem klaren, veröffentlichungsreifen Stil für Ihr Journal, Magazin oder Ihren Blog.",
-      "metaTitle": "Artikel schreiben lassen von Fachexperten | EduWrites"
+      "metaTitle": "Artikel schreiben lassen von Fachexperten | EduWrites",
+      "metaDescription": "Gut recherchierte wissenschaftliche und berufliche Artikel, vom Übersichtsartikel bis zum Blogbeitrag, im Stil Ihrer Publikation."
     }
   },
   "calculator": {

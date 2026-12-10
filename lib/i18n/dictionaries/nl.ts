@@ -3,7 +3,7 @@ import type { Dict } from "./en";
 const nl: Dict = {
   "meta": {
     "homeTitle": "Academische schrijfservice voor elk vak en elk niveau | EduWrites",
-    "homeDescription": "EduWrites is een academische schrijfservice voor essays, opdrachten, onderzoekspapers, scripties en proefschriften, geschreven door experts met een master- of doctorstitel: origineel, volledig gerefereerd, plagiaatvrij en op tijd geleverd, met onbeperkte revisies.",
+    "homeDescription": "Essays, opdrachten, scripties en proefschriften geschreven door experts met een master of PhD. Origineel, plagiaatvrij, op tijd en met gratis revisies.",
     "loginTitle": "Inloggen | EduWrites",
     "loginDescription": "Log in op je EduWrites-account om je bestellingen te volgen en je afgeronde werk te downloaden.",
     "signupTitle": "Account aanmaken | EduWrites",
@@ -15,9 +15,9 @@ const nl: Dict = {
     "profileTitle": "Mijn account | EduWrites",
     "profileDescription": "Volg lopende bestellingen en download je afgeronde werk.",
     "termsTitle": "Servicevoorwaarden | EduWrites",
-    "termsDescription": "Servicevoorwaarden van EduWrites: bestellen en prijzen, schrijversvoorkeuren, levering, gratis revisies, onze garantie op 100% door mensen geschreven werk en terugbetaling bij annulering (90% binnen 3 dagen, daarna 50%).",
+    "termsDescription": "Servicevoorwaarden van EduWrites: bestellen en prijzen, levering, gratis revisies, 100% door mensen geschreven en terugbetaling bij annulering.",
     "privacyTitle": "Privacybeleid | EduWrites",
-    "privacyDescription": "Privacybeleid van EduWrites: welke persoonsgegevens we voor je account en bestellingen verzamelen, waarom, met wie we ze delen, de ene noodzakelijke cookie die we gebruiken en je rechten. We verkopen je gegevens nooit.",
+    "privacyDescription": "Privacybeleid van EduWrites: welke gegevens we verzamelen, waarom, met wie, de ene cookie die we gebruiken en je rechten. We verkopen nooit gegevens.",
     "notFoundTitle": "Pagina niet gevonden | EduWrites"
   },
   "nav": {
@@ -414,67 +414,78 @@ const nl: Dict = {
       "name": "Essay",
       "h1": "Essay laten schrijven",
       "intro": "Onze essayservice levert originele, plagiaatvrije betogende, analytische en reflecterende essays, vanaf nul geschreven door vakexperts: opgebouwd volgens jouw beoordelingscriteria, in elke citatiestijl en op tijd geleverd.",
-      "metaTitle": "Essay laten schrijven door vakexperts | EduWrites"
+      "metaTitle": "Essay laten schrijven door vakexperts | EduWrites",
+      "metaDescription": "Essays vanaf nul geschreven door vakexperts: betogend, analytisch of reflecterend, in elke citatiestijl en gecontroleerd op plagiaat."
     },
     "assignment": {
       "name": "Opdracht",
       "h1": "Hulp bij het schrijven van opdrachten",
       "intro": "Onze service voor opdrachten beantwoordt elk onderdeel van je opdracht en de beoordelingscriteria punt voor punt, geschreven door een specialist in jouw vak: origineel, volledig gerefereerd en vóór je deadline geleverd.",
-      "metaTitle": "Opdracht laten schrijven door vakexperts | EduWrites"
+      "metaTitle": "Opdracht laten schrijven door vakexperts | EduWrites",
+      "metaDescription": "Opdrachten uitgewerkt door specialisten in jouw vak: elk onderdeel volgens de beoordelingscriteria, onderbouwd en op tijd geleverd."
     },
     "research-proposal": {
       "name": "Onderzoeksvoorstel",
       "h1": "Onderzoeksvoorstel laten schrijven",
       "intro": "Onze service voor onderzoeksvoorstellen levert voorstellen met een heldere probleemstelling, doelen, methode en planning, geschreven door academische experts en klaar voor je begeleider, de ethische commissie of een subsidieaanvraag.",
-      "metaTitle": "Onderzoeksvoorstel laten schrijven door vakexperts | EduWrites"
+      "metaTitle": "Onderzoeksvoorstel laten schrijven door vakexperts | EduWrites",
+      "metaDescription": "Onderzoeksvoorstellen voor master, promotie en subsidie: probleemstelling, doelen, methode en planning door academici."
     },
     "report": {
       "name": "Verslag",
       "h1": "Verslag laten schrijven",
       "intro": "Onze service voor verslagen maakt zakelijke, technische en academische rapporten met managementsamenvatting, heldere bevindingen en praktische aanbevelingen, precies opgemaakt volgens je opdracht en op tijd geleverd.",
-      "metaTitle": "Verslag laten schrijven door vakexperts | EduWrites"
+      "metaTitle": "Verslag laten schrijven door vakexperts | EduWrites",
+      "metaDescription": "Zakelijke, labo- en technische verslagen met managementsamenvatting, data-analyse, resultaten en aanbevelingen."
     },
     "research": {
       "name": "Onderzoekspaper",
       "h1": "Onderzoekspaper laten schrijven",
       "intro": "Onze service voor onderzoekspapers levert werk op basis van peer-reviewed bronnen, met een gerichte onderzoeksvraag, grondige analyse en nauwkeurige bronvermelding in APA, MLA, Harvard of Chicago: origineel en plagiaatvrij.",
-      "metaTitle": "Onderzoekspaper laten schrijven door vakexperts | EduWrites"
+      "metaTitle": "Onderzoekspaper laten schrijven door vakexperts | EduWrites",
+      "metaDescription": "Onderzoekspapers op basis van peer-reviewed bronnen, met een heldere onderzoeksvraag, grondige analyse en correcte APA- of Harvard-bronnen."
     },
     "research-publication": {
       "name": "Wetenschappelijk artikel voor publicatie",
       "h1": "Wetenschappelijk artikel schrijven voor publicatie",
       "intro": "Onze publicatieservice maakt manuscripten klaar voor peer review volgens de auteursrichtlijnen van het gekozen tijdschrift: een duidelijke bijdrage, een publicatiewaardige opbouw en deskundige hulp bij het beantwoorden van reviewers.",
-      "metaTitle": "Wetenschappelijk artikel voor publicatie | EduWrites"
+      "metaTitle": "Wetenschappelijk artikel voor publicatie | EduWrites",
+      "metaDescription": "Manuscripten voor wetenschappelijke tijdschriften door gepromoveerde schrijvers, met hulp bij het beantwoorden van reviewers."
     },
     "case-study": {
       "name": "Casus",
       "h1": "Casus laten schrijven",
       "intro": "Onze service voor casussen in bedrijfskunde, verpleegkunde, rechten en psychologie legt de echte problemen bloot, past de juiste modellen toe en onderbouwt heldere, evidence-based aanbevelingen.",
-      "metaTitle": "Casus laten schrijven door vakexperts | EduWrites"
+      "metaTitle": "Casus laten schrijven door vakexperts | EduWrites",
+      "metaDescription": "Casussen in bedrijfskunde, verpleegkunde, rechten en psychologie met SWOT, DESTEP en evidence-based aanbevelingen."
     },
     "literature-review": {
       "name": "Literatuurstudie",
       "h1": "Literatuurstudie laten schrijven",
       "intro": "Onze service voor literatuurstudies brengt het bestaande onderzoek in kaart, vergelijkt bevindingen en benoemt de lacune die jouw onderzoek gaat vullen, als systematische of narratieve review met volledige, correcte bronvermelding.",
-      "metaTitle": "Literatuurstudie laten schrijven door vakexperts | EduWrites"
+      "metaTitle": "Literatuurstudie laten schrijven door vakexperts | EduWrites",
+      "metaDescription": "Systematische en narratieve literatuurstudies: zoeken in databases, kritische synthese per thema en een duidelijke kennislacune."
     },
     "thesis": {
       "name": "Scriptie",
       "h1": "Hulp bij je scriptie",
       "intro": "Onze scriptieservice levert volledige bachelor- en masterscripties of losse hoofdstukken, van inleiding tot conclusie, geschreven door een specialist in jouw vakgebied volgens de richtlijnen van je onderwijsinstelling, met tussenversies voor feedback van je begeleider.",
-      "metaTitle": "Scriptie laten schrijven door vakexperts | EduWrites"
+      "metaTitle": "Scriptie laten schrijven door vakexperts | EduWrites",
+      "metaDescription": "Hulp bij je bachelor- of masterscriptie, volledig of per hoofdstuk, door een specialist in jouw vakgebied."
     },
     "dissertation": {
       "name": "Proefschrift",
       "h1": "Hulp bij je proefschrift",
       "intro": "Onze service voor proefschriften levert volledige proefschriften of losse hoofdstukken, van inleiding tot conclusie, geschreven volgens de richtlijnen van je universiteit, met een solide methodologie en overal correcte bronvermelding.",
-      "metaTitle": "Proefschrift laten schrijven door vakexperts | EduWrites"
+      "metaTitle": "Proefschrift laten schrijven door vakexperts | EduWrites",
+      "metaDescription": "Hulp bij je proefschrift, volledig of per hoofdstuk, door gepromoveerde schrijvers: solide methode en analyse in SPSS, R of NVivo."
     },
     "article": {
       "name": "Artikel",
       "h1": "Artikel laten schrijven",
       "intro": "Onze artikelservice levert goed onderbouwde academische en professionele artikelen, van opiniestuk tot overzichtsartikel, in een heldere, publicatieklare stijl voor jouw tijdschrift, magazine of blog.",
-      "metaTitle": "Artikel laten schrijven door vakexperts | EduWrites"
+      "metaTitle": "Artikel laten schrijven door vakexperts | EduWrites",
+      "metaDescription": "Goed onderbouwde academische en professionele artikelen, van overzichtsartikel tot blog, in de stijl van jouw publicatie."
     }
   },
   "calculator": {

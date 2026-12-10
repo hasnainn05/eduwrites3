@@ -2,8 +2,8 @@ import type { Dict } from "./en";
 
 const pt: Dict = {
   "meta": {
-    "homeTitle": "Serviço de redação acadêmica para todas as disciplinas e níveis | EduWrites",
-    "homeDescription": "A EduWrites é um serviço de redação acadêmica de ensaios, trabalhos, artigos científicos, TCC, dissertações e teses escritos por especialistas com mestrado ou doutorado: originais, com citações completas, sem plágio e entregues no prazo, com revisões ilimitadas.",
+    "homeTitle": "Redação acadêmica: TCC, dissertação e tese | EduWrites",
+    "homeDescription": "Ensaios, trabalhos, TCC, dissertações e teses escritos por especialistas com mestrado ou doutorado. Originais, sem plágio e entregues no prazo.",
     "loginTitle": "Entrar | EduWrites",
     "loginDescription": "Entre na sua conta EduWrites para acompanhar seus pedidos e baixar seus trabalhos prontos.",
     "signupTitle": "Crie sua conta | EduWrites",
@@ -15,9 +15,9 @@ const pt: Dict = {
     "profileTitle": "Minha conta | EduWrites",
     "profileDescription": "Acompanhe os pedidos em andamento e baixe seus trabalhos concluídos.",
     "termsTitle": "Termos de serviço | EduWrites",
-    "termsDescription": "Termos de serviço da EduWrites: pedidos e preços, preferências de redator, entrega, revisões gratuitas, nossa garantia de texto 100% humano e reembolsos por cancelamento (90% em até 3 dias, 50% depois).",
+    "termsDescription": "Termos de serviço da EduWrites: pedidos e preços, entrega, revisões gratuitas, garantia de texto 100% humano e reembolsos por cancelamento.",
     "privacyTitle": "Política de privacidade | EduWrites",
-    "privacyDescription": "Política de privacidade da EduWrites: quais dados pessoais coletamos para sua conta e seus pedidos, por quê, com quem os compartilhamos, o único cookie essencial que usamos e seus direitos. Nunca vendemos seus dados.",
+    "privacyDescription": "Política de privacidade da EduWrites: quais dados coletamos, por quê, com quem, o único cookie que usamos e seus direitos. Nunca vendemos seus dados.",
     "notFoundTitle": "Página não encontrada | EduWrites"
   },
   "nav": {
@@ -414,67 +414,78 @@ const pt: Dict = {
       "name": "Ensaio",
       "h1": "Redação de ensaios",
       "intro": "Nosso serviço de redação de ensaios entrega textos argumentativos, analíticos e reflexivos originais e sem plágio, escritos do zero por especialistas na disciplina: estruturados conforme seus critérios, citados em qualquer norma e entregues no prazo.",
-      "metaTitle": "Redação de ensaios por especialistas | EduWrites"
+      "metaTitle": "Redação de ensaios por especialistas | EduWrites",
+      "metaDescription": "Ensaios escritos do zero por especialistas na sua disciplina: argumentativos, analíticos ou reflexivos, em qualquer norma e sem plágio."
     },
     "assignment": {
       "name": "Trabalho acadêmico",
       "h1": "Redação de trabalhos acadêmicos",
       "intro": "Nosso serviço de trabalhos acadêmicos responde a cada ponto do enunciado e dos critérios de avaliação, escrito por um especialista na sua disciplina: original, totalmente referenciado e entregue antes do seu prazo.",
-      "metaTitle": "Redação de trabalhos acadêmicos por especialistas | EduWrites"
+      "metaTitle": "Redação de trabalhos acadêmicos por especialistas | EduWrites",
+      "metaDescription": "Trabalhos acadêmicos feitos por especialistas na sua disciplina: cada questão respondida, referenciada e entregue antes do prazo."
     },
     "research-proposal": {
       "name": "Projeto de pesquisa",
       "h1": "Redação de projeto de pesquisa",
       "intro": "Nosso serviço de projetos de pesquisa entrega propostas com problema bem definido, objetivos, metodologia e cronograma, escritas por especialistas acadêmicos e prontas para o orientador, o comitê de ética ou um edital de financiamento.",
-      "metaTitle": "Redação de projeto de pesquisa por especialistas | EduWrites"
+      "metaTitle": "Redação de projeto de pesquisa por especialistas | EduWrites",
+      "metaDescription": "Projetos de pesquisa para mestrado, doutorado e editais: problema, objetivos, metodologia e cronograma escritos por acadêmicos."
     },
     "report": {
       "name": "Relatório",
       "h1": "Redação de relatórios",
       "intro": "Nosso serviço de relatórios produz relatórios empresariais, técnicos e acadêmicos com sumário executivo, resultados claros e recomendações práticas, formatados exatamente conforme o enunciado e entregues no prazo.",
-      "metaTitle": "Redação de relatórios por especialistas | EduWrites"
+      "metaTitle": "Redação de relatórios por especialistas | EduWrites",
+      "metaDescription": "Relatórios empresariais, de laboratório e técnicos com sumário executivo, análise de dados, resultados e recomendações."
     },
     "research": {
       "name": "Artigo científico",
       "h1": "Redação de artigos científicos",
       "intro": "Nosso serviço de artigos científicos entrega trabalhos baseados em fontes revisadas por pares, com uma pergunta de pesquisa focada, análise rigorosa e citações exatas em APA, MLA, Harvard ou Chicago: originais e sem plágio.",
-      "metaTitle": "Redação de artigos científicos por especialistas | EduWrites"
+      "metaTitle": "Redação de artigos científicos por especialistas | EduWrites",
+      "metaDescription": "Artigos científicos baseados em fontes revisadas por pares, com pergunta clara, análise rigorosa e citações APA, MLA ou ABNT corretas."
     },
     "research-publication": {
       "name": "Artigo para publicação",
       "h1": "Redação de artigos para publicação em revistas",
       "intro": "Nosso serviço de publicação prepara manuscritos prontos para revisão por pares, seguindo as normas para autores da revista escolhida: uma contribuição clara, estrutura de publicação e ajuda especializada para responder aos revisores.",
-      "metaTitle": "Artigos científicos para publicação em revistas | EduWrites"
+      "metaTitle": "Artigos científicos para publicação em revistas | EduWrites",
+      "metaDescription": "Manuscritos para periódicos escritos por doutores conforme as normas para autores, com ajuda nas respostas aos revisores."
     },
     "case-study": {
       "name": "Estudo de caso",
       "h1": "Redação de estudos de caso",
       "intro": "Nosso serviço de estudos de caso em administração, enfermagem, direito e psicologia identifica os problemas reais, aplica os modelos certos e defende recomendações claras e baseadas em evidências.",
-      "metaTitle": "Redação de estudos de caso por especialistas | EduWrites"
+      "metaTitle": "Redação de estudos de caso por especialistas | EduWrites",
+      "metaDescription": "Estudos de caso de administração, enfermagem, direito e psicologia com SWOT, PESTEL e recomendações baseadas em evidências."
     },
     "literature-review": {
       "name": "Revisão de literatura",
       "h1": "Redação de revisão de literatura",
       "intro": "Nosso serviço de revisão de literatura mapeia o estado da arte, compara resultados e identifica a lacuna que seu estudo vai preencher, como revisão sistemática ou narrativa, com referências completas e exatas.",
-      "metaTitle": "Redação de revisão de literatura por especialistas | EduWrites"
+      "metaTitle": "Redação de revisão de literatura por especialistas | EduWrites",
+      "metaDescription": "Revisões de literatura sistemáticas e narrativas: busca em bases de dados, síntese crítica por tema e lacuna de pesquisa clara."
     },
     "thesis": {
       "name": "TCC e tese",
       "h1": "Redação de TCC, monografia e tese",
       "intro": "Nosso serviço de TCC, monografia e tese entrega trabalhos completos ou capítulos avulsos, da introdução à conclusão, escritos por um especialista da sua área conforme as normas da sua universidade, com versões intermediárias para os comentários do orientador.",
-      "metaTitle": "Redação de TCC, monografia e tese | EduWrites"
+      "metaTitle": "Redação de TCC, monografia e tese | EduWrites",
+      "metaDescription": "Ajuda com TCC, monografia e tese, completos ou por capítulo, por um especialista da sua área conforme as normas da universidade."
     },
     "dissertation": {
       "name": "Dissertação de mestrado",
       "h1": "Redação de dissertação de mestrado",
       "intro": "Nosso serviço de dissertação de mestrado entrega dissertações completas ou capítulos avulsos, da introdução à conclusão, escritas conforme as normas da sua universidade, com metodologia sólida e referências exatas do início ao fim.",
-      "metaTitle": "Redação de dissertação de mestrado | EduWrites"
+      "metaTitle": "Redação de dissertação de mestrado | EduWrites",
+      "metaDescription": "Ajuda com a dissertação de mestrado, completa ou por capítulo: metodologia sólida, análise no SPSS, R ou NVivo e referências corretas."
     },
     "article": {
       "name": "Artigo",
       "h1": "Redação de artigos",
       "intro": "Nosso serviço de redação de artigos entrega artigos acadêmicos e profissionais bem pesquisados, de opinião ou de revisão, com uma linguagem clara e pronta para publicar na revista, no veículo ou no blog escolhido.",
-      "metaTitle": "Redação de artigos por especialistas | EduWrites"
+      "metaTitle": "Redação de artigos por especialistas | EduWrites",
+      "metaDescription": "Artigos acadêmicos e profissionais bem pesquisados, de revisão, opinião ou blog, escritos no estilo da sua publicação."
     }
   },
   "calculator": {

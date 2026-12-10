@@ -2,8 +2,8 @@ import type { Dict } from "./en";
 
 const it: Dict = {
   "meta": {
-    "homeTitle": "Servizio di scrittura accademica per ogni materia e livello | EduWrites",
-    "homeDescription": "EduWrites è un servizio di scrittura accademica per saggi, elaborati, articoli di ricerca, tesi di laurea e tesi di dottorato scritti da esperti con laurea magistrale o dottorato: originali, con citazioni complete, senza plagio e consegnati in tempo, con revisioni illimitate.",
+    "homeTitle": "Scrittura accademica: tesi, saggi ed elaborati | EduWrites",
+    "homeDescription": "Saggi, elaborati, tesi di laurea e di dottorato scritti da esperti con laurea magistrale o dottorato. Originali, senza plagio, consegnati in tempo.",
     "loginTitle": "Accedi | EduWrites",
     "loginDescription": "Accedi al tuo account EduWrites per seguire i tuoi ordini e scaricare i lavori completati.",
     "signupTitle": "Crea il tuo account | EduWrites",
@@ -15,9 +15,9 @@ const it: Dict = {
     "profileTitle": "Il mio account | EduWrites",
     "profileDescription": "Segui gli ordini in corso e scarica i lavori completati.",
     "termsTitle": "Termini di servizio | EduWrites",
-    "termsDescription": "Termini di servizio di EduWrites: ordini e prezzi, preferenze sull'autore, consegna, revisioni gratuite, la nostra garanzia di testi 100% scritti da persone e rimborsi in caso di annullamento (90% entro 3 giorni, 50% dopo).",
+    "termsDescription": "Termini di servizio di EduWrites: ordini e prezzi, consegna, revisioni gratuite, garanzia 100% scritto da persone e rimborsi per annullamento.",
     "privacyTitle": "Informativa sulla privacy | EduWrites",
-    "privacyDescription": "Informativa sulla privacy di EduWrites: quali dati personali raccogliamo per il tuo account e i tuoi ordini, perché, con chi li condividiamo, l'unico cookie essenziale che usiamo e i tuoi diritti. Non vendiamo mai i tuoi dati.",
+    "privacyDescription": "Informativa sulla privacy di EduWrites: quali dati raccogliamo, perché, con chi, l'unico cookie che usiamo e i tuoi diritti. Non vendiamo i tuoi dati.",
     "notFoundTitle": "Pagina non trovata | EduWrites"
   },
   "nav": {
@@ -414,67 +414,78 @@ const it: Dict = {
       "name": "Saggio",
       "h1": "Scrittura di saggi e tesine",
       "intro": "Il nostro servizio di scrittura di saggi e tesine offre testi argomentativi, analitici e riflessivi originali e senza plagio, scritti da zero da esperti della materia: strutturati secondo i tuoi criteri, citati in qualsiasi stile e consegnati in tempo.",
-      "metaTitle": "Scrittura di saggi e tesine da esperti | EduWrites"
+      "metaTitle": "Scrittura di saggi e tesine da esperti | EduWrites",
+      "metaDescription": "Saggi e tesine scritti da zero da esperti della tua materia: argomentativi, analitici o riflessivi, in qualsiasi stile e senza plagio."
     },
     "assignment": {
       "name": "Elaborato",
       "h1": "Scrittura di elaborati universitari",
       "intro": "Il nostro servizio di scrittura di elaborati risponde punto per punto alla traccia e ai criteri di valutazione, scritto da uno specialista della tua materia: originale, con riferimenti completi e consegnato prima della scadenza.",
-      "metaTitle": "Scrittura di elaborati universitari da esperti | EduWrites"
+      "metaTitle": "Scrittura di elaborati universitari da esperti | EduWrites",
+      "metaDescription": "Elaborati universitari svolti da specialisti della tua materia: ogni punto della traccia svolto, documentato e consegnato in tempo."
     },
     "research-proposal": {
       "name": "Progetto di ricerca",
       "h1": "Scrittura di progetti di ricerca",
       "intro": "Il nostro servizio di scrittura di progetti di ricerca offre proposte con un problema chiaro, obiettivi, metodologia e cronoprogramma, scritte da esperti accademici e pronte per il relatore, il comitato etico o un bando di finanziamento.",
-      "metaTitle": "Scrittura di progetti di ricerca da esperti | EduWrites"
+      "metaTitle": "Scrittura di progetti di ricerca da esperti | EduWrites",
+      "metaDescription": "Progetti di ricerca per magistrale, dottorato e bandi: problema, obiettivi, metodologia e cronoprogramma scritti da accademici."
     },
     "report": {
       "name": "Relazione",
       "h1": "Scrittura di relazioni",
       "intro": "Il nostro servizio di scrittura di relazioni produce report aziendali, tecnici e accademici con executive summary, risultati chiari e raccomandazioni pratiche, formattati esattamente secondo la traccia e consegnati in tempo.",
-      "metaTitle": "Scrittura di relazioni da esperti | EduWrites"
+      "metaTitle": "Scrittura di relazioni da esperti | EduWrites",
+      "metaDescription": "Relazioni aziendali, di laboratorio e tecniche con executive summary, analisi dei dati, risultati e raccomandazioni."
     },
     "research": {
       "name": "Articolo di ricerca",
       "h1": "Scrittura di articoli di ricerca",
       "intro": "Il nostro servizio di scrittura di articoli di ricerca offre lavori basati su fonti sottoposte a revisione paritaria, con una domanda di ricerca mirata, un'analisi rigorosa e citazioni accurate in APA, MLA, Harvard o Chicago: originali e senza plagio.",
-      "metaTitle": "Scrittura di articoli di ricerca da esperti | EduWrites"
+      "metaTitle": "Scrittura di articoli di ricerca da esperti | EduWrites",
+      "metaDescription": "Articoli di ricerca basati su fonti peer-reviewed, con una domanda mirata, analisi rigorosa e citazioni APA, MLA o Harvard accurate."
     },
     "research-publication": {
       "name": "Articolo scientifico per pubblicazione",
       "h1": "Scrittura di articoli scientifici per riviste",
       "intro": "Il nostro servizio di pubblicazione prepara manoscritti pronti per la peer review secondo le linee guida per gli autori della rivista scelta: un contributo chiaro, una struttura da pubblicazione e un aiuto esperto nella risposta ai revisori.",
-      "metaTitle": "Articoli scientifici per pubblicazione su riviste | EduWrites"
+      "metaTitle": "Articoli scientifici per pubblicazione su riviste | EduWrites",
+      "metaDescription": "Manoscritti per riviste scientifiche scritti da dottori di ricerca secondo le linee guida, con aiuto nelle risposte ai revisori."
     },
     "case-study": {
       "name": "Caso studio",
       "h1": "Scrittura di casi studio",
       "intro": "Il nostro servizio di scrittura di casi studio in economia, infermieristica, diritto e psicologia individua i problemi reali, applica i modelli giusti e sostiene raccomandazioni chiare e basate sulle evidenze.",
-      "metaTitle": "Scrittura di casi studio da esperti | EduWrites"
+      "metaTitle": "Scrittura di casi studio da esperti | EduWrites",
+      "metaDescription": "Casi studio di economia, infermieristica, diritto e psicologia con SWOT, PESTEL e raccomandazioni basate sulle evidenze."
     },
     "literature-review": {
       "name": "Revisione della letteratura",
       "h1": "Scrittura di revisioni della letteratura",
       "intro": "Il nostro servizio di revisione della letteratura ricostruisce lo stato dell'arte, confronta i risultati e individua la lacuna che il tuo studio colmerà, come revisione sistematica o narrativa con riferimenti completi e accurati.",
-      "metaTitle": "Scrittura di revisioni della letteratura | EduWrites"
+      "metaTitle": "Scrittura di revisioni della letteratura | EduWrites",
+      "metaDescription": "Revisioni della letteratura sistematiche e narrative: ricerca nelle banche dati, sintesi critica per temi e gap di ricerca chiaro."
     },
     "thesis": {
       "name": "Tesi di laurea",
       "h1": "Scrittura di tesi di laurea",
       "intro": "Il nostro servizio per tesi di laurea triennale e magistrale offre tesi complete o singoli capitoli, dall'introduzione alle conclusioni, scritti da uno specialista del tuo settore secondo le linee guida del tuo ateneo, con bozze intermedie per i commenti del relatore.",
-      "metaTitle": "Scrittura di tesi di laurea da esperti | EduWrites"
+      "metaTitle": "Scrittura di tesi di laurea da esperti | EduWrites",
+      "metaDescription": "Aiuto per la tesi di laurea triennale e magistrale, completa o per capitoli, da uno specialista del tuo settore."
     },
     "dissertation": {
       "name": "Tesi di dottorato",
       "h1": "Scrittura di tesi di dottorato",
       "intro": "Il nostro servizio per tesi di dottorato offre tesi complete o singoli capitoli, dall'introduzione alle conclusioni, scritti secondo le linee guida del tuo ateneo con una metodologia solida e riferimenti accurati in tutto il testo.",
-      "metaTitle": "Scrittura di tesi di dottorato da esperti | EduWrites"
+      "metaTitle": "Scrittura di tesi di dottorato da esperti | EduWrites",
+      "metaDescription": "Aiuto per la tesi di dottorato, completa o per capitoli, da autori con dottorato: metodologia solida e analisi SPSS, R o NVivo."
     },
     "article": {
       "name": "Articolo",
       "h1": "Scrittura di articoli",
       "intro": "Il nostro servizio di scrittura di articoli offre articoli accademici e professionali ben documentati, dagli articoli d'opinione a quelli di rassegna, con una voce chiara e pronta per la pubblicazione su rivista, magazine o blog.",
-      "metaTitle": "Scrittura di articoli da esperti | EduWrites"
+      "metaTitle": "Scrittura di articoli da esperti | EduWrites",
+      "metaDescription": "Articoli accademici e professionali ben documentati, dalla rassegna al post per blog, scritti nello stile della tua pubblicazione."
     }
   },
   "calculator": {

@@ -2,8 +2,8 @@ import type { Dict } from "./en";
 
 const fr: Dict = {
   "meta": {
-    "homeTitle": "Rédaction académique pour toutes les matières et tous les niveaux | EduWrites",
-    "homeDescription": "EduWrites est un service de rédaction académique : dissertations, devoirs, articles de recherche, mémoires et thèses rédigés par des experts titulaires d'un master ou d'un doctorat — originaux, entièrement sourcés, sans plagiat et livrés à temps, avec révisions illimitées.",
+    "homeTitle": "Rédaction académique : mémoire, thèse, dissertation | EduWrites",
+    "homeDescription": "Dissertations, mémoires, thèses et devoirs rédigés par des experts titulaires d'un master ou d'un doctorat. Originaux, sans plagiat, livrés à temps.",
     "loginTitle": "Connexion | EduWrites",
     "loginDescription": "Connectez-vous à votre compte EduWrites pour suivre vos commandes et télécharger vos travaux terminés.",
     "signupTitle": "Créer votre compte | EduWrites",
@@ -15,9 +15,9 @@ const fr: Dict = {
     "profileTitle": "Mon compte | EduWrites",
     "profileDescription": "Suivez vos commandes en cours et téléchargez vos travaux terminés.",
     "termsTitle": "Conditions d'utilisation | EduWrites",
-    "termsDescription": "Conditions d'utilisation d'EduWrites : commandes et tarifs, choix du rédacteur, livraison, révisions gratuites, garantie 100 % rédigé par un humain et remboursements en cas d'annulation (90 % sous 3 jours, 50 % ensuite).",
+    "termsDescription": "Conditions d'utilisation d'EduWrites : commandes et prix, livraison, révisions gratuites, garantie 100 % humain et remboursements en cas d'annulation.",
     "privacyTitle": "Politique de confidentialité | EduWrites",
-    "privacyDescription": "Politique de confidentialité d'EduWrites : les données personnelles que nous collectons pour votre compte et vos commandes, pourquoi, avec qui nous les partageons, le seul cookie essentiel que nous utilisons et vos droits. Nous ne vendons jamais vos données.",
+    "privacyDescription": "Politique de confidentialité d'EduWrites : données collectées, pourquoi, avec qui, le seul cookie utilisé et vos droits. Nous ne vendons jamais vos données.",
     "notFoundTitle": "Page introuvable | EduWrites"
   },
   "nav": {
@@ -414,67 +414,78 @@ const fr: Dict = {
       "name": "Dissertation et essai",
       "h1": "Rédaction de dissertation et d'essai",
       "intro": "Notre service de rédaction de dissertations et d'essais livre des textes argumentatifs, analytiques et réflexifs originaux, sans plagiat, rédigés de A à Z par des experts de votre matière — structurés selon votre grille, cités dans le style voulu et livrés à temps.",
-      "metaTitle": "Rédaction de dissertation et d'essai par des experts | EduWrites"
+      "metaTitle": "Rédaction de dissertation et d'essai par des experts | EduWrites",
+      "metaDescription": "Dissertations et essais rédigés de A à Z par des experts de votre matière : argumentés, sourcés dans le style voulu, vérifiés anti-plagiat."
     },
     "assignment": {
       "name": "Devoir",
       "h1": "Aide à la rédaction de devoirs",
       "intro": "Notre service de rédaction de devoirs répond point par point à votre consigne et aux critères d'évaluation, sous la plume d'un spécialiste de votre matière — original, entièrement référencé et livré avant votre date limite.",
-      "metaTitle": "Aide à la rédaction de devoirs par des experts | EduWrites"
+      "metaTitle": "Aide à la rédaction de devoirs par des experts | EduWrites",
+      "metaDescription": "Aide aux devoirs universitaires par des spécialistes : chaque question traitée selon votre consigne, référencée et livrée avant l'échéance."
     },
     "research-proposal": {
       "name": "Projet de recherche",
       "h1": "Rédaction de projet de recherche",
       "intro": "Notre service de rédaction de projets de recherche livre des projets avec une problématique claire, des objectifs, une méthodologie et un calendrier — rédigés par des experts académiques et prêts pour votre directeur, votre comité d'éthique ou un financeur.",
-      "metaTitle": "Rédaction de projet de recherche par des experts | EduWrites"
+      "metaTitle": "Rédaction de projet de recherche par des experts | EduWrites",
+      "metaDescription": "Projets de recherche pour master, doctorat et financements : problématique, objectifs, méthodologie et calendrier rédigés par des experts."
     },
     "report": {
       "name": "Rapport",
       "h1": "Rédaction de rapport",
       "intro": "Notre service de rédaction de rapports produit des rapports professionnels, techniques et académiques avec synthèse, résultats clairs et recommandations concrètes — mis en forme selon votre consigne et livrés à temps.",
-      "metaTitle": "Rédaction de rapport par des experts | EduWrites"
+      "metaTitle": "Rédaction de rapport par des experts | EduWrites",
+      "metaDescription": "Rapports de gestion, de laboratoire et techniques : synthèse, analyse de données, résultats et recommandations, selon votre consigne."
     },
     "research": {
       "name": "Article de recherche",
       "h1": "Rédaction d'article de recherche",
       "intro": "Notre service de rédaction d'articles de recherche s'appuie sur des sources évaluées par les pairs, avec une question de recherche précise, une analyse rigoureuse et des citations exactes en APA, MLA, Harvard ou Chicago — original et sans plagiat.",
-      "metaTitle": "Rédaction d'article de recherche par des experts | EduWrites"
+      "metaTitle": "Rédaction d'article de recherche par des experts | EduWrites",
+      "metaDescription": "Articles de recherche fondés sur des sources évaluées par les pairs, avec une question précise et des citations APA, MLA ou Harvard exactes."
     },
     "research-publication": {
       "name": "Article scientifique pour publication",
       "h1": "Rédaction d'article scientifique pour publication",
       "intro": "Notre service de publication prépare des manuscrits prêts pour l'évaluation par les pairs, conformes aux consignes aux auteurs de la revue visée — une contribution nette, une structure aux standards de publication et une aide experte pour répondre aux relecteurs.",
-      "metaTitle": "Rédaction d'article scientifique pour publication | EduWrites"
+      "metaTitle": "Rédaction d'article scientifique pour publication | EduWrites",
+      "metaDescription": "Manuscrits pour revues scientifiques rédigés par des docteurs selon les consignes aux auteurs, avec aide aux réponses aux relecteurs."
     },
     "case-study": {
       "name": "Étude de cas",
       "h1": "Rédaction d'étude de cas",
       "intro": "Notre service de rédaction d'études de cas en commerce, soins infirmiers, droit et psychologie identifie les vrais enjeux, applique les bons cadres d'analyse et défend des recommandations claires et fondées sur des preuves.",
-      "metaTitle": "Rédaction d'étude de cas par des experts | EduWrites"
+      "metaTitle": "Rédaction d'étude de cas par des experts | EduWrites",
+      "metaDescription": "Études de cas en gestion, soins infirmiers, droit et psychologie : SWOT, PESTEL et recommandations fondées sur des preuves."
     },
     "literature-review": {
       "name": "Revue de littérature",
       "h1": "Rédaction de revue de littérature",
       "intro": "Notre service de rédaction de revues de littérature dresse l'état de l'art, compare les résultats et identifie le manque que votre étude viendra combler — en revue systématique ou narrative, avec des références complètes et exactes.",
-      "metaTitle": "Rédaction de revue de littérature par des experts | EduWrites"
+      "metaTitle": "Rédaction de revue de littérature par des experts | EduWrites",
+      "metaDescription": "Revues de littérature systématiques ou narratives : recherche dans les bases, synthèse critique par thème et manque de recherche identifié."
     },
     "thesis": {
       "name": "Thèse",
       "h1": "Rédaction de thèse",
       "intro": "Notre service de rédaction de thèse livre des thèses complètes ou des chapitres séparés, de l'introduction à la conclusion, rédigés par un spécialiste de votre domaine selon les normes de votre université — avec des versions intermédiaires pour les retours de votre directeur.",
-      "metaTitle": "Rédaction de thèse par des experts | EduWrites"
+      "metaTitle": "Rédaction de thèse par des experts | EduWrites",
+      "metaDescription": "Aide à la rédaction de thèse, complète ou par chapitre, par un docteur de votre domaine selon les normes de votre école doctorale."
     },
     "dissertation": {
       "name": "Mémoire",
       "h1": "Rédaction de mémoire",
       "intro": "Notre service de rédaction de mémoire livre des mémoires complets ou des chapitres séparés, de l'introduction à la conclusion, rédigés selon les normes de votre université avec une méthodologie solide et des références exactes.",
-      "metaTitle": "Rédaction de mémoire par des experts | EduWrites"
+      "metaTitle": "Rédaction de mémoire par des experts | EduWrites",
+      "metaDescription": "Aide à la rédaction de mémoire de master, complet ou par chapitre : méthodologie solide, analyse SPSS, R ou NVivo et références exactes."
     },
     "article": {
       "name": "Article",
       "h1": "Rédaction d'article",
       "intro": "Notre service de rédaction d'articles livre des articles académiques et professionnels bien documentés — de la tribune à l'article de synthèse — dans un style clair, prêt à publier dans la revue, le magazine ou le blog visé.",
-      "metaTitle": "Rédaction d'article par des experts | EduWrites"
+      "metaTitle": "Rédaction d'article par des experts | EduWrites",
+      "metaDescription": "Articles académiques et professionnels bien documentés, de l'article de synthèse au billet de blog, dans le style de votre publication."
     }
   },
   "calculator": {

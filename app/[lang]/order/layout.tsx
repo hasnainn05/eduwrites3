@@ -1,25 +1,11 @@
 import type { Metadata } from "next";
-import { ReactNode } from "react";
+import { pageLang, pageMetadata, type LangParams } from "@/lib/i18n/page";
 
-export const metadata: Metadata = {
-  title: "Place an Order | EduWrites Academic Writing Platform",
-  description:
-    "Place your academic writing order in 3 simple steps. Choose service, specify requirements, get instant quote. Start your order now.",
-  keywords: ["place order", "order form", "writing request", "academic help"],
-  alternates: {
-    canonical: "https://eduwrites.com/order",
-  },
-  robots: {
-    index: false,
-  },
-  openGraph: {
-    title: "Place Your Order | EduWrites",
-    description: "Order professional academic writing services",
-    type: "website",
-    url: "https://eduwrites.com/order",
-  },
-};
+export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
+  const { lang, t } = await pageLang(params);
+  return pageMetadata(lang, "/order", t.meta.orderTitle, t.meta.orderDescription, { index: false });
+}
 
-export default function OrderLayout({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children;
 }

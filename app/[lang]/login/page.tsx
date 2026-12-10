@@ -7,6 +7,7 @@ import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
 import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 import type { TUser } from "@/context/UserContext";
+import { useI18n } from "@/components/i18n/I18n";
 import AuthShell, {
   GoogleButton,
   googleHref,
@@ -25,20 +26,21 @@ export default function Login() {
   const router = useRouter();
   const { setUser } = useUserContext();
   const [verifyFor, setVerifyFor] = useState<string | null>(null);
+  const { t, href } = useI18n();
+  const a = t.auth;
 
   // Errors sent back from "Continue with Google".
   useEffect(() => {
     const code = new URLSearchParams(window.location.search).get("error");
-    if (code === "google") setError("Google sign-in didn't complete. Please try again.");
-    if (code === "google_unavailable")
-      setError("Google sign-in isn't available yet. Please use your email and password.");
-  }, []);
+    if (code === "google") setError(a.googleFailed);
+    if (code === "google_unavailable") setError(a.googleUnavailable);
+  }, [a]);
 
   const goOn = (u: TUser) => {
     const next = safeNext();
     if (next) router.push(next);
     else if (u?.role === "admin" || u?.role === "super_admin") router.push("/admin/dashboard");
-    else router.push("/");
+    else router.push(href("/"));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -55,7 +57,7 @@ export default function Login() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data?.errors?.[0]?.message || data?.message || "Login failed");
+        setError(data?.message || a.loginFailed);
         return;
       }
 
@@ -74,28 +76,24 @@ export default function Login() {
       }
       goOn(data?.user);
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(t.common.tryAgain);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const signupHref = safeNext() ? `/signup?next=${encodeURIComponent(safeNext()!)}` : "/signup";
+  const signupHref = safeNext() ? `${href("/signup")}?next=${encodeURIComponent(safeNext()!)}` : href("/signup");
 
   return (
     <AuthShell
-      eyebrow={verifyFor ? "One more step" : "Welcome back"}
-      title={verifyFor ? "Verify your email" : "Log in to EduWrites"}
-      subtitle={
-        verifyFor
-          ? "Confirm it's your email address to finish logging in."
-          : "Track your orders, see time left on each one and download finished papers."
-      }
+      eyebrow={verifyFor ? a.oneMoreStep : a.welcomeBack}
+      title={verifyFor ? a.verifyTitle : a.loginTitle}
+      subtitle={verifyFor ? a.verifyLoginSubtitle : a.loginSubtitle}
       footer={
         <>
-          New to EduWrites?{" "}
+          {a.newHere}{" "}
           <Link href={signupHref} className="font-semibold text-ink underline-offset-4 hover:underline">
-            Create an account
+            {a.createAccount}
           </Link>
         </>
       }
@@ -112,7 +110,7 @@ export default function Login() {
         />
       ) : (
         <>
-          <GoogleButton onClick={() => (window.location.href = googleHref(safeNext()))} disabled={isLoading} />
+          <GoogleButton onClick={() => (window.location.href = googleHref(safeNext() ?? href("/")))} disabled={isLoading} />
           <OrDivider />
 
           <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
@@ -124,7 +122,7 @@ export default function Login() {
 
             <div>
               <label htmlFor="login-email" className={labelClass}>
-                Email
+                {a.email}
               </label>
               <input
                 id="login-email"
@@ -132,7 +130,7 @@ export default function Login() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@university.edu"
+                placeholder={a.emailPlaceholder}
                 required
                 className={inputClass}
               />
@@ -140,7 +138,7 @@ export default function Login() {
 
             <div>
               <label htmlFor="login-password" className={labelClass}>
-                Password
+                {a.password}
               </label>
               <div className="relative">
                 <input
@@ -155,7 +153,7 @@ export default function Login() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={showPassword ? a.hidePassword : a.showPassword}
                   className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -168,13 +166,13 @@ export default function Login() {
               disabled={isLoading}
               className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-soft disabled:opacity-60"
             >
-              {isLoading ? "Logging in…" : "Log in"}
+              {isLoading ? a.loggingIn : a.logIn}
               {!isLoading && <ArrowRight size={16} aria-hidden />}
             </button>
 
             <p className="text-center text-sm text-muted-foreground">
-              <Link href="/forgot-password" className="font-medium text-ink underline-offset-4 hover:underline">
-                Forgot your password?
+              <Link href={href("/forgot-password")} className="font-medium text-ink underline-offset-4 hover:underline">
+                {a.forgot}
               </Link>
             </p>
           </form>

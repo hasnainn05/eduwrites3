@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { ArrowRight, MailCheck } from "lucide-react";
 import type { TUser } from "@/context/UserContext";
 import { inputClass } from "@/components/auth/AuthShell";
+import { useI18n } from "@/components/i18n/I18n";
+import { fill } from "@/lib/i18n/format";
 
 /**
  * Enter the 6-digit code we emailed. Used after signing up, after logging in
@@ -13,7 +15,7 @@ export default function VerifyEmailForm({
   email,
   sendOnOpen = false,
   onVerified,
-  submitLabel = "Verify email",
+  submitLabel,
 }: {
   email: string;
   /** Email a fresh code when the form opens (e.g. after logging in later). */
@@ -21,6 +23,8 @@ export default function VerifyEmailForm({
   onVerified: (user: TUser) => void;
   submitLabel?: string;
 }) {
+  const { t } = useI18n();
+  const a = t.auth;
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -40,13 +44,13 @@ export default function VerifyEmailForm({
       const res = await fetch("/api/auth/resend-code", { method: "POST", credentials: "include" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data?.message || "We couldn't send a new code. Please try again.");
+        setError(data?.message || a.codeSendFailed);
         return;
       }
-      setNotice(`We sent a new code to ${email}.`);
+      setNotice(fill(a.codeResent, { email }));
       setCooldown(60);
     } catch {
-      setError("We couldn't send a new code. Please try again.");
+      setError(a.codeSendFailed);
     }
   };
 
@@ -68,13 +72,13 @@ export default function VerifyEmailForm({
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data?.message || "That code didn't work. Please try again.");
+        setError(data?.message || a.codeWrong);
         if (data?.expired) setCode("");
         return;
       }
       onVerified(data.user);
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(t.common.tryAgain);
     } finally {
       setBusy(false);
     }
@@ -85,8 +89,7 @@ export default function VerifyEmailForm({
       <div className="flex items-start gap-3 rounded-md border border-border bg-secondary/60 px-4 py-3 text-sm text-ink">
         <MailCheck size={18} className="mt-0.5 shrink-0 text-gold" aria-hidden />
         <p>
-          We sent a 6-digit code to <span className="font-semibold break-all">{email}</span>. Enter it below to verify
-          your email. Check your spam folder if you can&apos;t see it.
+          {a.codeSentBefore} <span className="font-semibold break-all">{email}</span>. {a.codeSentAfter}
         </p>
       </div>
 
@@ -106,7 +109,7 @@ export default function VerifyEmailForm({
 
       <div>
         <label htmlFor="verify-code" className="sr-only">
-          Verification code
+          {a.codeLabel}
         </label>
         <input
           id="verify-code"
@@ -128,17 +131,17 @@ export default function VerifyEmailForm({
         disabled={busy || code.length !== 6}
         className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-soft disabled:opacity-60"
       >
-        {busy ? "Checking…" : submitLabel}
+        {busy ? a.checking : (submitLabel ?? a.verifyEmail)}
         {!busy && <ArrowRight size={16} aria-hidden />}
       </button>
 
       <p className="text-center text-sm text-muted-foreground">
-        Didn&apos;t get it?{" "}
+        {a.didntGet}{" "}
         {cooldown > 0 ? (
-          <span>Send a new code in {cooldown}s</span>
+          <span>{fill(a.resendIn, { n: cooldown })}</span>
         ) : (
           <button type="button" onClick={resend} className="font-semibold text-ink underline underline-offset-4">
-            Send a new code
+            {a.resend}
           </button>
         )}
       </p>

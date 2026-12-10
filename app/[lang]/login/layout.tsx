@@ -1,25 +1,11 @@
 import type { Metadata } from "next";
-import { ReactNode } from "react";
+import { pageLang, pageMetadata, type LangParams } from "@/lib/i18n/page";
 
-export const metadata: Metadata = {
-  title: "Login to Your Account | EduWrites Student Portal",
-  description:
-    "Login to your EduWrites account to track orders, manage projects, view history, and communicate with writers securely.",
-  keywords: ["login", "student account", "order tracking", "customer portal"],
-  alternates: {
-    canonical: "https://eduwrites.com/login",
-  },
-  robots: {
-    index: false,
-  },
-  openGraph: {
-    title: "Login | EduWrites Student Portal",
-    description: "Access your EduWrites account",
-    type: "website",
-    url: "https://eduwrites.com/login",
-  },
-};
+export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
+  const { lang, t } = await pageLang(params);
+  return pageMetadata(lang, "/login", t.meta.loginTitle, t.meta.loginDescription, { index: false });
+}
 
-export default function LoginLayout({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children;
 }

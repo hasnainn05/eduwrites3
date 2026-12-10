@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, MailCheck } from "lucide-react";
+import { useI18n } from "@/components/i18n/I18n";
 import AuthShell, { inputClass, labelClass } from "@/components/auth/AuthShell";
 
 export default function ForgotPassword() {
@@ -10,6 +11,8 @@ export default function ForgotPassword() {
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const { t, href } = useI18n();
+  const a = t.auth;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,12 +26,12 @@ export default function ForgotPassword() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data?.message || "Something went wrong. Please try again.");
+        setError(data?.message || t.common.tryAgain);
         return;
       }
       setSentTo(email.trim());
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(t.common.tryAgain);
     } finally {
       setBusy(false);
     }
@@ -36,14 +39,14 @@ export default function ForgotPassword() {
 
   return (
     <AuthShell
-      eyebrow="Account help"
-      title="Reset your password"
-      subtitle="Enter the email you signed up with and we'll send you a link to choose a new password."
+      eyebrow={a.accountHelp}
+      title={a.forgotTitle}
+      subtitle={a.forgotSubtitle}
       footer={
         <>
-          Remembered it?{" "}
-          <Link href="/login" className="font-semibold text-ink underline-offset-4 hover:underline">
-            Back to log in
+          {a.remembered}{" "}
+          <Link href={href("/login")} className="font-semibold text-ink underline-offset-4 hover:underline">
+            {a.backToLogin}
           </Link>
         </>
       }
@@ -53,9 +56,7 @@ export default function ForgotPassword() {
           <div className="flex items-start gap-3 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-4 text-sm text-emerald-900">
             <MailCheck size={18} className="mt-0.5 shrink-0" aria-hidden />
             <p>
-              If an account exists for <span className="font-semibold break-all">{sentTo}</span>, we&apos;ve emailed it
-              a link to reset the password. The link works for 60 minutes. Check your spam folder if you can&apos;t see
-              it.
+              {a.resetSentBefore} <span className="font-semibold break-all">{sentTo}</span>{a.resetSentAfter}
             </p>
           </div>
           <button
@@ -63,7 +64,7 @@ export default function ForgotPassword() {
             onClick={() => setSentTo(null)}
             className="text-sm font-medium text-ink underline underline-offset-4"
           >
-            Use a different email
+            {a.differentEmail}
           </button>
         </div>
       ) : (
@@ -75,7 +76,7 @@ export default function ForgotPassword() {
           )}
           <div>
             <label htmlFor="fp-email" className={labelClass}>
-              Email
+              {a.email}
             </label>
             <input
               id="fp-email"
@@ -83,7 +84,7 @@ export default function ForgotPassword() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@university.edu"
+              placeholder={a.emailPlaceholder}
               required
               className={inputClass}
             />
@@ -93,7 +94,7 @@ export default function ForgotPassword() {
             disabled={busy}
             className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-soft disabled:opacity-60"
           >
-            {busy ? "Sending…" : "Send reset link"}
+            {busy ? a.sending : a.sendResetLink}
             {!busy && <ArrowRight size={16} aria-hidden />}
           </button>
         </form>

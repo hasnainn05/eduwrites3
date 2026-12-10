@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { toast } from "react-toastify";
+import { useI18n } from "@/components/i18n/I18n";
 
 /**
  * Change (or, for Google-only accounts, set) the password. Other devices are
@@ -15,6 +16,8 @@ export default function ChangePasswordForm({
   hasPassword?: boolean;
   onDone?: () => void;
 }) {
+  const { t } = useI18n();
+  const p = t.profile;
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -28,8 +31,8 @@ export default function ChangePasswordForm({
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    if (next.length < 6) return setError("The new password must be at least 6 characters.");
-    if (next !== confirm) return setError("The new passwords do not match.");
+    if (next.length < 6) return setError(t.auth.passwordShort);
+    if (next !== confirm) return setError(t.auth.passwordMismatch);
     setBusy(true);
     try {
       const res = await fetch("/api/auth/password", {
@@ -40,16 +43,16 @@ export default function ChangePasswordForm({
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data?.message || "We couldn't change your password. Please try again.");
+        setError(data?.message || t.common.tryAgain);
         return;
       }
       setCurrent("");
       setNext("");
       setConfirm("");
-      toast.success(hasPassword ? "Password changed." : "Password set.");
+      toast.success(hasPassword ? p.passwordChanged : p.passwordSet);
       onDone?.();
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(t.common.tryAgain);
     } finally {
       setBusy(false);
     }
@@ -65,7 +68,7 @@ export default function ChangePasswordForm({
       {hasPassword && (
         <div>
           <label htmlFor="cp-current" className="mb-1 block text-xs font-medium text-ink">
-            Current password
+            {p.currentPassword}
           </label>
           <input
             id="cp-current"
@@ -80,7 +83,7 @@ export default function ChangePasswordForm({
       )}
       <div>
         <label htmlFor="cp-new" className="mb-1 block text-xs font-medium text-ink">
-          New password
+          {p.newPassword}
         </label>
         <div className="relative">
           <input
@@ -96,7 +99,7 @@ export default function ChangePasswordForm({
           <button
             type="button"
             onClick={() => setShow((s) => !s)}
-            aria-label={show ? "Hide passwords" : "Show passwords"}
+            aria-label={show ? t.auth.hidePassword : t.auth.showPassword}
             className="absolute right-1 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
           >
             {show ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -105,7 +108,7 @@ export default function ChangePasswordForm({
       </div>
       <div>
         <label htmlFor="cp-confirm" className="mb-1 block text-xs font-medium text-ink">
-          Confirm new password
+          {p.confirmNewPassword}
         </label>
         <input
           id="cp-confirm"
@@ -122,7 +125,7 @@ export default function ChangePasswordForm({
         disabled={busy}
         className="w-full rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-ink-soft disabled:opacity-60"
       >
-        {busy ? "Saving…" : hasPassword ? "Change password" : "Set password"}
+        {busy ? t.common.saving : hasPassword ? p.changePassword : p.setPassword}
       </button>
     </form>
   );

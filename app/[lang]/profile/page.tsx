@@ -23,7 +23,10 @@ import { ProfileSkeleton } from "@/components/ProfileSkeleton";
 import { useUserContext } from "@/context/useUserContext";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/whatsapp";
-import { LEVELS, formatMoney } from "@/lib/orderPricing";
+import { formatMoney } from "@/lib/orderPricing";
+import { useI18n } from "@/components/i18n/I18n";
+import { fill } from "@/lib/i18n/format";
+import { levelLabel, paperFromLabel, subjectLabel } from "@/lib/i18n/options";
 import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 import ChangePasswordForm from "@/components/auth/ChangePasswordForm";
 
@@ -64,25 +67,25 @@ type TUser = {
 type Tab = "active" | "completed" | "cancelled" | "all";
 
 const orderNo = (id: string) => `#${id.slice(-6).toUpperCase()}`;
-const levelLabel = (v?: string) => LEVELS.find((l) => l.value === v)?.label ?? v ?? "";
-const dueText = (iso: string) =>
-  new Date(iso).toLocaleString("en-US", {
+const dueText = (iso: string, lang: string) =>
+  new Date(iso).toLocaleString(lang, {
     month: "short",
     day: "numeric",
     hour: "numeric",
     minute: "2-digit",
   });
 
-const STATUS_STYLE: Record<Status, { label: string; className: string }> = {
-  // A paid order goes straight to "In progress"; there is no separate
-  // "awaiting writer" stage for the student.
-  pending: { label: "In progress", className: "bg-blue-50 text-blue-700 ring-blue-200" },
-  "in-progress": { label: "In progress", className: "bg-blue-50 text-blue-700 ring-blue-200" },
-  completed: { label: "Completed", className: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
-  cancelled: { label: "Cancelled", className: "bg-red-50 text-red-700 ring-red-200" },
+// A paid order goes straight to "In progress"; there is no separate
+// "awaiting writer" stage for the student.
+const STATUS_STYLE: Record<Status, { key: "inProgress" | "completed" | "cancelled"; className: string }> = {
+  pending: { key: "inProgress", className: "bg-blue-50 text-blue-700 ring-blue-200" },
+  "in-progress": { key: "inProgress", className: "bg-blue-50 text-blue-700 ring-blue-200" },
+  completed: { key: "completed", className: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
+  cancelled: { key: "cancelled", className: "bg-red-50 text-red-700 ring-red-200" },
 };
 
 function StatusPill({ status }: { status: Status }) {
+  const { t } = useI18n();
   const s = STATUS_STYLE[status] ?? STATUS_STYLE.pending;
   return (
     <span
@@ -91,7 +94,7 @@ function StatusPill({ status }: { status: Status }) {
         s.className,
       )}
     >
-      {s.label}
+      {t.profile[s.key]}
     </span>
   );
 }
@@ -108,6 +111,8 @@ function useNow() {
 }
 
 function Countdown({ deadline, createdAt }: { deadline: string; createdAt?: string }) {
+  const { t, lang } = useI18n();
+  const p = t.profile;
   const now = useNow();
   const end = new Date(deadline).getTime();
   const start = createdAt ? new Date(createdAt).getTime() : end - 7 * 86_400_000;
@@ -118,12 +123,12 @@ function Countdown({ deadline, createdAt }: { deadline: string; createdAt?: stri
     const ms = Math.max(left ?? 0, 0);
     const s = Math.floor(ms / 1000);
     return [
-      { label: "Days", value: Math.floor(s / 86400) },
-      { label: "Hours", value: Math.floor((s % 86400) / 3600) },
-      { label: "Min", value: Math.floor((s % 3600) / 60) },
-      { label: "Sec", value: s % 60 },
+      { label: p.days, value: Math.floor(s / 86400) },
+      { label: p.hours, value: Math.floor((s % 86400) / 3600) },
+      { label: p.min, value: Math.floor((s % 3600) / 60) },
+      { label: p.sec, value: s % 60 },
     ];
-  }, [left]);
+  }, [left, p]);
 
   const progress = now === null ? 0 : Math.min(100, Math.max(0, ((now - start) / Math.max(end - start, 1)) * 100));
   const urgent = left !== null && left < 24 * 3_600_000;
@@ -132,13 +137,13 @@ function Countdown({ deadline, createdAt }: { deadline: string; createdAt?: stri
     <div className="rounded-xl bg-secondary/70 p-3.5 sm:p-4">
       <div className="flex items-center justify-between gap-3">
         <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          <Hourglass size={13} aria-hidden /> {overdue ? "Deadline reached" : "Time left"}
+          <Hourglass size={13} aria-hidden /> {overdue ? p.deadlineReached : p.timeLeft}
         </p>
-        <p className="text-xs text-muted-foreground">Due {dueText(deadline)}</p>
+        <p className="text-xs text-muted-foreground">{fill(p.due, { date: dueText(deadline, lang) })}</p>
       </div>
       {overdue ? (
         <p className="mt-2 text-sm font-medium text-ink">
-          Your writer is finishing up — files will appear here shortly.
+          {p.finishing}
         </p>
       ) : (
         <div className="mt-2.5 grid grid-cols-4 gap-2" aria-live="off">
@@ -168,11 +173,13 @@ function Countdown({ deadline, createdAt }: { deadline: string; createdAt?: stri
 }
 
 function OrderCard({ order }: { order: Order }) {
-  const title = order.paperType || order.service || "Order";
+  const { t, lang } = useI18n();
+  const p = t.profile;
+  const title = paperFromLabel(t.options, order.paperType) || order.service || p.order;
   const meta = [
-    order.subject,
-    levelLabel(order.academicLevel),
-    order.wordCount ? `${order.wordCount.toLocaleString("en-US")} words` : null,
+    order.subject ? subjectLabel(t.options, order.subject) : null,
+    levelLabel(t.options, order.academicLevel),
+    order.wordCount ? fill(t.calculator.words, { n: order.wordCount.toLocaleString(lang) }) : null,
   ].filter(Boolean);
   const files = order.deliverables ?? [];
   const active = order.status === "pending" || order.status === "in-progress";
@@ -208,7 +215,7 @@ function OrderCard({ order }: { order: Order }) {
 
       {order.status === "completed" && (
         <div className="mt-4 border-t border-dashed border-border pt-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Your files</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{p.yourFiles}</p>
           {files.length > 0 ? (
             <ul className="mt-2 space-y-2">
               {files.map((f, i) => (
@@ -220,7 +227,7 @@ function OrderCard({ order }: { order: Order }) {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-ink">{f.filename}</p>
                     {f.uploadedAt && (
-                      <p className="text-xs text-muted-foreground">Delivered {formatDate(f.uploadedAt)}</p>
+                      <p className="text-xs text-muted-foreground">{fill(p.delivered, { date: formatDate(f.uploadedAt, lang) })}</p>
                     )}
                   </div>
                   <a
@@ -230,14 +237,14 @@ function OrderCard({ order }: { order: Order }) {
                     rel="noopener noreferrer"
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-ink px-3 py-1.5 text-xs font-semibold text-white hover:bg-ink-soft"
                   >
-                    <Download size={14} aria-hidden /> Download
+                    <Download size={14} aria-hidden /> {p.download}
                   </a>
                 </li>
               ))}
             </ul>
           ) : (
             <p className="mt-2 text-sm text-muted-foreground">
-              Your files are being prepared and will appear here shortly.
+              {p.preparing}
             </p>
           )}
         </div>
@@ -255,13 +262,15 @@ export default function Profile() {
   const { setUser } = useUserContext();
   const [showVerify, setShowVerify] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const { t, lang, href } = useI18n();
+  const p = t.profile;
 
   const handleLogout = async () => {
     try {
       setLoading(3);
       await fetch("/api/auth/logout", { method: "POST" });
       setUser(null);
-      router.replace("/login");
+      router.replace(href("/login"));
     } catch (err) {
       console.log("Error : ", err);
     } finally {
@@ -283,7 +292,7 @@ export default function Profile() {
         // Not signed in: log in and come back here.
         if (!meRes.ok || !ordersRes.ok) {
           if (quiet) return;
-          router.replace("/login?next=/profile");
+          router.replace(`${href("/login")}?next=${encodeURIComponent(href("/profile"))}`);
           return;
         }
         const me = await meRes.json();
@@ -323,10 +332,10 @@ export default function Profile() {
   const totalSpent = completedOrders.reduce((sum, o) => sum + (o.budget || 0), 0);
 
   const tabs: { id: Tab; label: string; count: number }[] = [
-    { id: "active", label: "In progress", count: activeOrders.length },
-    { id: "completed", label: "Completed", count: completedOrders.length },
-    { id: "cancelled", label: "Cancelled", count: cancelledOrders.length },
-    { id: "all", label: "All", count: orders.length },
+    { id: "active", label: p.inProgress, count: activeOrders.length },
+    { id: "completed", label: p.completed, count: completedOrders.length },
+    { id: "cancelled", label: p.cancelled, count: cancelledOrders.length },
+    { id: "all", label: p.all, count: orders.length },
   ];
   const visible =
     tab === "active"
@@ -338,10 +347,10 @@ export default function Profile() {
           : orders;
 
   const stats = [
-    { label: "In progress", value: String(activeOrders.length), icon: Clock },
-    { label: "Completed", value: String(completedOrders.length), icon: CheckCircle2 },
-    { label: "Cancelled", value: String(cancelledOrders.length), icon: XCircle },
-    { label: "Total spent", value: formatMoney(totalSpent, orders[0]?.currency), icon: Wallet },
+    { label: p.inProgress, value: String(activeOrders.length), icon: Clock },
+    { label: p.completed, value: String(completedOrders.length), icon: CheckCircle2 },
+    { label: p.cancelled, value: String(cancelledOrders.length), icon: XCircle },
+    { label: p.totalSpent, value: formatMoney(totalSpent, orders[0]?.currency), icon: Wallet },
   ];
 
   return (
@@ -354,7 +363,7 @@ export default function Profile() {
           </div>
           <div className="min-w-0">
             <h1 className="truncate font-serif text-2xl font-medium text-ink">
-              Hi, {user?.name?.split(" ")[0] ?? "there"}
+              {fill(p.hi, { name: user?.name?.split(" ")[0] ?? "" })}
             </h1>
             <div className="mt-1 flex flex-col gap-1 text-sm text-muted-foreground sm:flex-row sm:gap-4">
               {user?.email && (
@@ -364,7 +373,7 @@ export default function Profile() {
               )}
               {user?.createdAt && (
                 <span className="inline-flex items-center gap-1.5">
-                  <CalendarDays size={14} aria-hidden /> Member since {formatDate(user.createdAt)}
+                  <CalendarDays size={14} aria-hidden /> {fill(p.memberSince, { date: formatDate(user.createdAt, lang) })}
                 </span>
               )}
             </div>
@@ -372,17 +381,17 @@ export default function Profile() {
         </div>
         <div className="flex items-center gap-2.5">
           <Link
-            href="/order"
+            href={href("/order")}
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-gold px-5 py-2.5 text-sm font-bold text-ink hover:bg-gold/90 sm:flex-none"
           >
-            <Plus size={16} aria-hidden /> New order
+            <Plus size={16} aria-hidden /> {p.newOrder}
           </Link>
           <button
             onClick={handleLogout}
             className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2.5 text-sm font-semibold text-ink hover:bg-secondary"
           >
             {loading === 3 ? <Loader2 size={16} className="animate-spin" /> : <LogOut size={16} aria-hidden />}
-            Sign out
+            {t.nav.signOut}
           </button>
         </div>
       </section>
@@ -391,9 +400,9 @@ export default function Profile() {
         <section className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-semibold text-ink">Verify your email</h2>
+              <h2 className="font-semibold text-ink">{t.auth.verifyTitle}</h2>
               <p className="mt-0.5 text-sm text-amber-900">
-                Confirm your email address before placing an order, so we can send you updates.
+                {p.verifyText}
               </p>
             </div>
             {!showVerify && (
@@ -402,7 +411,7 @@ export default function Profile() {
                 onClick={() => setShowVerify(true)}
                 className="shrink-0 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-ink-soft"
               >
-                Verify now
+                {p.verifyNow}
               </button>
             )}
           </div>
@@ -475,18 +484,18 @@ export default function Profile() {
                 <FileText size={32} className="mx-auto mb-3 text-muted-foreground/50" aria-hidden />
                 <p className="text-muted-foreground">
                   {tab === "completed"
-                    ? "No completed orders yet."
+                    ? p.noCompleted
                     : tab === "cancelled"
-                      ? "No cancelled orders."
+                      ? p.noCancelled
                       : tab === "active"
-                        ? "No orders in progress."
-                        : "You have no orders yet."}
+                        ? p.noActive
+                        : p.noOrders}
                 </p>
                 <Link
-                  href="/order"
+                  href={href("/order")}
                   className="mt-5 inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink-soft"
                 >
-                  <Plus size={15} aria-hidden /> Place an order
+                  <Plus size={15} aria-hidden /> {p.placeOrder}
                 </Link>
               </div>
             )}
@@ -499,18 +508,15 @@ export default function Profile() {
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366]">
               <WhatsAppIcon size={24} className="!text-white" />
             </span>
-            <h2 className="mt-3 font-serif text-lg font-medium text-ink">Contact for live chat</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Questions about an order, a revision or your files? Chat with our team on WhatsApp — we usually reply
-              within minutes.
-            </p>
+            <h2 className="mt-3 font-serif text-lg font-medium text-ink">{t.common.liveChat}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{p.chatText}</p>
             <a
-              href={whatsappUrl("Hi EduWrites, I have a question about my order.")}
+              href={whatsappUrl(t.common.whatsappOrder)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#1fb857]"
             >
-              <WhatsAppIcon size={18} className="!text-white" /> Chat on WhatsApp
+              <WhatsAppIcon size={18} className="!text-white" /> {t.contact.chatButton}
             </a>
             <p className="mt-2 text-center text-xs text-muted-foreground">{WHATSAPP_DISPLAY}</p>
           </div>
@@ -518,7 +524,7 @@ export default function Profile() {
           <div className="mt-4 rounded-2xl border border-border bg-white p-5">
             <div className="flex items-center justify-between gap-3">
               <h2 className="flex items-center gap-2 font-semibold text-ink">
-                <KeyRound size={16} aria-hidden /> Password
+                <KeyRound size={16} aria-hidden /> {t.auth.password}
               </h2>
               <button
                 type="button"
@@ -526,7 +532,7 @@ export default function Profile() {
                 aria-expanded={showPassword}
                 className="text-sm font-semibold text-ink underline underline-offset-4"
               >
-                {showPassword ? "Cancel" : user?.hasPassword === false ? "Set password" : "Change"}
+                {showPassword ? t.common.cancel : user?.hasPassword === false ? p.setPassword : p.change}
               </button>
             </div>
             {showPassword ? (
@@ -542,8 +548,8 @@ export default function Profile() {
             ) : (
               <p className="mt-1 text-sm text-muted-foreground">
                 {user?.hasPassword === false
-                  ? "You sign in with Google. You can also set a password."
-                  : "Changing it signs you out on your other devices."}
+                  ? p.googleOnly
+                  : p.changeNote}
               </p>
             )}
           </div>

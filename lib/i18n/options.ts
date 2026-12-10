@@ -55,3 +55,10 @@ export const writerTiers = (o: O) =>
 /** Subjects are stored in English; show them translated. */
 export const subjectLabel = (o: O, subject: string) => o.subjects[subject] ?? subject;
 export const levelLabel = (o: O, v?: string) => (v ? (o.levels[v as keyof O["levels"]] ?? v) : "");
+
+/** Orders store the English paper-type label; show it in the page's language. */
+export function paperFromLabel(o: O, label?: string) {
+  if (!label) return "";
+  const match = PAPER_TYPES.writing.find((p) => p.label === label);
+  return match ? paperLabel(o, match.value) : label;
+}

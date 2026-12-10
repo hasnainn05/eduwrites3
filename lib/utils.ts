@@ -6,9 +6,9 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-/** "Dec 09, 2026" */
-export function formatDate(date: string) {
-  return new Date(date).toLocaleString("en-US", { month: "short", day: "2-digit", year: "numeric" });
+/** "Dec 09, 2026" (in the given language). */
+export function formatDate(date: string, lang = "en-US") {
+  return new Date(date).toLocaleString(lang, { month: "short", day: "2-digit", year: "numeric" });
 }
 
 /** Initials for an avatar: "Sarah Khan" → "SK" (at most two letters). */

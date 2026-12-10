@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
+import { useI18n } from "@/components/i18n/I18n";
 import AuthShell, { inputClass, labelClass } from "@/components/auth/AuthShell";
 
 export default function ResetPassword() {
@@ -16,6 +17,8 @@ export default function ResetPassword() {
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const { t, href } = useI18n();
+  const a = t.auth;
 
   useEffect(() => {
     setToken(new URLSearchParams(window.location.search).get("token") ?? "");
@@ -24,8 +27,8 @@ export default function ResetPassword() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    if (password.length < 6) return setError("Password must be at least 6 characters.");
-    if (password !== confirm) return setError("Passwords do not match.");
+    if (password.length < 6) return setError(a.passwordShort);
+    if (password !== confirm) return setError(a.passwordMismatch);
     setBusy(true);
     try {
       const res = await fetch("/api/auth/reset-password", {
@@ -35,7 +38,7 @@ export default function ResetPassword() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data?.message || "Something went wrong. Please try again.");
+        setError(data?.message || t.common.tryAgain);
         return;
       }
       const role = data.user?.role;
@@ -43,10 +46,10 @@ export default function ResetPassword() {
         router.push("/admin/dashboard");
       } else {
         setUser(data.user);
-        router.push("/");
+        router.push(href("/"));
       }
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(t.common.tryAgain);
     } finally {
       setBusy(false);
     }
@@ -56,21 +59,21 @@ export default function ResetPassword() {
 
   return (
     <AuthShell
-      eyebrow="Account help"
-      title="Choose a new password"
-      subtitle="Pick a password you don't use anywhere else. You'll be logged in straight away."
+      eyebrow={a.accountHelp}
+      title={a.resetTitle}
+      subtitle={a.resetSubtitle}
       footer={
         <>
-          Need a new link?{" "}
-          <Link href="/forgot-password" className="font-semibold text-ink underline-offset-4 hover:underline">
-            Send another
+          {a.needNewLink}{" "}
+          <Link href={href("/forgot-password")} className="font-semibold text-ink underline-offset-4 hover:underline">
+            {a.sendAnother}
           </Link>
         </>
       }
     >
       {missing ? (
         <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          This link is incomplete. Open the link from the email again, or ask for a new one.
+          {a.linkIncomplete}
         </p>
       ) : (
         <form onSubmit={submit} className="space-y-5">
@@ -81,7 +84,7 @@ export default function ResetPassword() {
           )}
           <div>
             <label htmlFor="rp-password" className={labelClass}>
-              New password
+              {t.profile.newPassword}
             </label>
             <div className="relative">
               <input
@@ -97,17 +100,17 @@ export default function ResetPassword() {
               <button
                 type="button"
                 onClick={() => setShow((s) => !s)}
-                aria-label={show ? "Hide passwords" : "Show passwords"}
+                aria-label={show ? a.hidePassword : a.showPassword}
                 className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
               >
                 {show ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
-            <p className="mt-1.5 text-xs text-muted-foreground">At least 6 characters.</p>
+            <p className="mt-1.5 text-xs text-muted-foreground">{a.passwordHint}</p>
           </div>
           <div>
             <label htmlFor="rp-confirm" className={labelClass}>
-              Confirm new password
+              {t.profile.confirmNewPassword}
             </label>
             <input
               id="rp-confirm"
@@ -124,7 +127,7 @@ export default function ResetPassword() {
             disabled={busy || token === null}
             className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-soft disabled:opacity-60"
           >
-            {busy ? "Saving…" : "Save new password"}
+            {busy ? t.common.saving : a.saveNewPassword}
             {!busy && <ArrowRight size={16} aria-hidden />}
           </button>
         </form>

@@ -6,6 +6,7 @@ import { ArrowRight, Eye, EyeOff, X } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
 import { GoogleButton, OrDivider, googleHref, inputClass, labelClass } from "@/components/auth/AuthShell";
 import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
+import { useI18n } from "@/components/i18n/I18n";
 
 /**
  * A log-in dialog shown inline when a signed-out visitor tries to pay for an
@@ -23,6 +24,8 @@ export default function LoginModal({
   onSuccess: () => void;
 }) {
   const { user, setUser } = useUserContext();
+  const { t, href } = useI18n();
+  const a = t.auth;
   // Signed in but the email isn't confirmed yet: ask for the code instead.
   const needsCode = Boolean(user?.email && user.emailVerified === false);
   const [email, setEmail] = useState("");
@@ -59,19 +62,19 @@ export default function LoginModal({
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data?.errors?.[0]?.message || data?.message || "Login failed");
+        setError(data?.message || a.loginFailed);
         return;
       }
       const role = data?.user?.role;
       if (role === "admin" || role === "super_admin") {
-        setError("This is an admin account. Admin accounts can't place orders; log in with a student account.");
+        setError(a.adminCantOrder);
         return;
       }
       setUser(data?.user);
       // An unverified account stays in the dialog to enter its code.
       if (!data?.needsVerification) onSuccess();
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(t.common.tryAgain);
     } finally {
       setIsLoading(false);
     }
@@ -89,7 +92,7 @@ export default function LoginModal({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t.common.close}
           className="absolute right-3 top-3 rounded-md p-2 text-muted-foreground hover:bg-secondary hover:text-ink"
         >
           <X size={18} />
@@ -97,12 +100,10 @@ export default function LoginModal({
 
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold">Almost there</p>
         <h2 id="login-modal-title" className="mt-2 font-serif text-2xl font-medium text-ink">
-          {needsCode ? "Verify your email to continue" : "Log in to pay for your order"}
+          {needsCode ? a.modalVerifyTitle : a.modalTitle}
         </h2>
         <p className="mt-1.5 text-sm text-muted-foreground">
-          {needsCode
-            ? "Your order details are saved. Confirm your email, then we'll continue to payment."
-            : "Your order details are saved — log in to continue to payment."}
+          {needsCode ? a.modalVerifyText : a.modalText}
         </p>
 
         {needsCode && user ? (
@@ -110,7 +111,7 @@ export default function LoginModal({
             <VerifyEmailForm
               email={user.email}
               sendOnOpen
-              submitLabel="Verify & continue"
+              submitLabel={a.verifyContinue}
               onVerified={(u) => {
                 setUser(u);
                 onSuccess();
@@ -119,7 +120,7 @@ export default function LoginModal({
           </div>
         ) : (
           <div className="mt-6">
-            <GoogleButton onClick={() => (window.location.href = googleHref("/order"))} disabled={isLoading} />
+            <GoogleButton onClick={() => (window.location.href = googleHref(href("/order")))} disabled={isLoading} />
             <OrDivider />
 
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -131,7 +132,7 @@ export default function LoginModal({
 
               <div>
                 <label htmlFor="login-modal-email" className={labelClass}>
-                  Email
+                  {a.email}
                 </label>
                 <input
                   id="login-modal-email"
@@ -139,7 +140,7 @@ export default function LoginModal({
                   autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@university.edu"
+                  placeholder={a.emailPlaceholder}
                   required
                   className={inputClass}
                 />
@@ -147,7 +148,7 @@ export default function LoginModal({
 
               <div>
                 <label htmlFor="login-modal-password" className={labelClass}>
-                  Password
+                  {a.password}
                 </label>
                 <div className="relative">
                   <input
@@ -162,7 +163,7 @@ export default function LoginModal({
                   <button
                     type="button"
                     onClick={() => setShowPassword((s) => !s)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={showPassword ? a.hidePassword : a.showPassword}
                     className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -175,26 +176,29 @@ export default function LoginModal({
                 disabled={isLoading}
                 className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-soft disabled:opacity-60"
               >
-                {isLoading ? "Logging in…" : "Log in & continue"}
+                {isLoading ? a.loggingIn : a.logInContinue}
                 {!isLoading && <ArrowRight size={16} aria-hidden />}
               </button>
 
               <p className="text-center text-sm">
                 <a
-                  href="/forgot-password"
+                  href={href("/forgot-password")}
                   target="_blank"
                   rel="noopener"
                   className="font-medium text-muted-foreground underline-offset-4 hover:text-ink hover:underline"
                 >
-                  Forgot your password?
+                  {a.forgot}
                 </a>
               </p>
             </form>
 
             <p className="mt-5 text-center text-sm text-muted-foreground">
-              New to EduWrites?{" "}
-              <Link href="/signup?next=/order" className="font-semibold text-ink underline underline-offset-4">
-                Create an account
+              {a.newHere}{" "}
+              <Link
+                href={`${href("/signup")}?next=${encodeURIComponent(href("/order"))}`}
+                className="font-semibold text-ink underline underline-offset-4"
+              >
+                {a.createAccount}
               </Link>
             </p>
           </div>

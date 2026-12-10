@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
 import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
+import { useI18n } from "@/components/i18n/I18n";
 import AuthShell, {
   GoogleButton,
   googleHref,
@@ -29,6 +30,8 @@ export default function Signup() {
   const router = useRouter();
   const { setUser } = useUserContext();
   const [verifyFor, setVerifyFor] = useState<string | null>(null);
+  const { t, href } = useI18n();
+  const a = t.auth;
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
@@ -39,8 +42,8 @@ export default function Signup() {
     e.preventDefault();
     setError("");
 
-    if (form.password.length < 6) return setError("Password must be at least 6 characters.");
-    if (form.password !== form.confirmPassword) return setError("Passwords do not match.");
+    if (form.password.length < 6) return setError(a.passwordShort);
+    if (form.password !== form.confirmPassword) return setError(a.passwordMismatch);
 
     setIsLoading(true);
     try {
@@ -56,35 +59,31 @@ export default function Signup() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data?.errors?.[0]?.message || data?.message || "Signup failed");
+        setError(data?.message || a.signupFailed);
         return;
       }
 
       setUser(data?.user);
       setVerifyFor(data?.user?.email ?? form.email);
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(t.common.tryAgain);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const loginHref = safeNext() ? `/login?next=${encodeURIComponent(safeNext()!)}` : "/login";
+  const loginHref = safeNext() ? `${href("/login")}?next=${encodeURIComponent(safeNext()!)}` : href("/login");
 
   return (
     <AuthShell
-      eyebrow={verifyFor ? "One more step" : "Create your account"}
-      title={verifyFor ? "Verify your email" : "Join EduWrites"}
-      subtitle={
-        verifyFor
-          ? "Confirm it's your email address to finish creating your account."
-          : "One account for all your orders, deadlines and finished files."
-      }
+      eyebrow={verifyFor ? a.oneMoreStep : a.signupEyebrow}
+      title={verifyFor ? a.verifyTitle : a.signupTitle}
+      subtitle={verifyFor ? a.verifySignupSubtitle : a.signupSubtitle}
       footer={
         <>
-          Already have an account?{" "}
+          {a.haveAccount}{" "}
           <Link href={loginHref} className="font-semibold text-ink underline-offset-4 hover:underline">
-            Log in
+            {a.logIn}
           </Link>
         </>
       }
@@ -92,7 +91,7 @@ export default function Signup() {
       {verifyFor ? (
         <VerifyEmailForm
           email={verifyFor}
-          submitLabel="Verify & continue"
+          submitLabel={a.verifyContinue}
           onVerified={(u) => {
             if (u?.role === "admin" || u?.role === "super_admin") {
               setUser(null);
@@ -100,12 +99,12 @@ export default function Signup() {
               return;
             }
             setUser(u);
-            router.push(safeNext() ?? "/");
+            router.push(safeNext() ?? href("/"));
           }}
         />
       ) : (
         <>
-          <GoogleButton onClick={() => (window.location.href = googleHref(safeNext()))} disabled={isLoading} />
+          <GoogleButton onClick={() => (window.location.href = googleHref(safeNext() ?? href("/")))} disabled={isLoading} />
           <OrDivider />
 
           <form onSubmit={handleSubmit} className="space-y-5">
@@ -117,7 +116,7 @@ export default function Signup() {
 
             <div>
               <label htmlFor="su-name" className={labelClass}>
-                Full name
+                {a.fullName}
               </label>
               <input
                 id="su-name"
@@ -133,7 +132,7 @@ export default function Signup() {
 
             <div>
               <label htmlFor="su-email" className={labelClass}>
-                Email
+                {a.email}
               </label>
               <input
                 id="su-email"
@@ -142,7 +141,7 @@ export default function Signup() {
                 autoComplete="email"
                 value={form.email}
                 onChange={onChange}
-                placeholder="you@university.edu"
+                placeholder={a.emailPlaceholder}
                 required
                 className={inputClass}
               />
@@ -151,7 +150,7 @@ export default function Signup() {
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="su-password" className={labelClass}>
-                  Password
+                  {a.password}
                 </label>
                 <div className="relative">
                   <input
@@ -168,7 +167,7 @@ export default function Signup() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((s) => !s)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={showPassword ? a.hidePassword : a.showPassword}
                     className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -177,7 +176,7 @@ export default function Signup() {
               </div>
               <div>
                 <label htmlFor="su-confirm" className={labelClass}>
-                  Confirm password
+                  {a.confirmPassword}
                 </label>
                 <div className="relative">
                   <input
@@ -193,7 +192,7 @@ export default function Signup() {
                   <button
                     type="button"
                     onClick={() => setShowConfirm((s) => !s)}
-                    aria-label={showConfirm ? "Hide password" : "Show password"}
+                    aria-label={showConfirm ? a.hidePassword : a.showPassword}
                     className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
                   >
                     {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -201,16 +200,16 @@ export default function Signup() {
                 </div>
               </div>
             </div>
-            <p className="-mt-3 text-xs text-muted-foreground">At least 6 characters.</p>
+            <p className="-mt-3 text-xs text-muted-foreground">{a.passwordHint}</p>
 
             <p className="text-sm text-muted-foreground">
-              By creating an account, you agree to our{" "}
-              <Link href="/terms" className="font-medium text-ink underline underline-offset-4">
-                terms of service
+              {a.agreeBefore}{" "}
+              <Link href={href("/terms")} className="font-medium text-ink underline underline-offset-4">
+                {a.agreeTerms}
               </Link>{" "}
-              and{" "}
-              <Link href="/privacy" className="font-medium text-ink underline underline-offset-4">
-                privacy policy
+              {a.agreeAnd}{" "}
+              <Link href={href("/privacy")} className="font-medium text-ink underline underline-offset-4">
+                {a.agreePrivacy}
               </Link>
               .
             </p>
@@ -220,7 +219,7 @@ export default function Signup() {
               disabled={isLoading}
               className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-soft disabled:opacity-60"
             >
-              {isLoading ? "Creating account…" : "Create account"}
+              {isLoading ? a.creatingAccount : a.createAccountButton}
               {!isLoading && <ArrowRight size={16} aria-hidden />}
             </button>
           </form>

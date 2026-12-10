@@ -1,14 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
-
-const points = [
-  "Writers with a master's or PhD in your field",
-  "Written from scratch, checked for plagiarism",
-  "Free revisions until it matches your brief",
-  "Private and confidential, always",
-];
+import { useI18n } from "@/components/i18n/I18n";
+import { rich } from "@/lib/i18n/format";
 
 /** Split-screen frame shared by the login and signup pages. */
 export default function AuthShell({
@@ -24,6 +21,8 @@ export default function AuthShell({
   children: ReactNode;
   footer: ReactNode;
 }) {
+  const { t, href } = useI18n();
+  const a = t.auth;
   return (
     <section className="grid min-h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       {/* Brand panel */}
@@ -38,7 +37,7 @@ export default function AuthShell({
         />
 
         <div className="relative">
-          <Link href="/" className="inline-flex items-center gap-2.5" aria-label="EduWrites home">
+          <Link href={href("/")} className="inline-flex items-center gap-2.5" aria-label={t.nav.homeAria}>
             <span className="flex h-11 w-11 items-center justify-center rounded-md bg-white">
               <Image src="/logo.webp" alt="" width={32} height={32} />
             </span>
@@ -46,11 +45,11 @@ export default function AuthShell({
           </Link>
 
           <h2 className="mt-14 max-w-md font-serif text-4xl font-medium leading-tight xl:text-[2.75rem]">
-            Your coursework, in the hands of people who have <em className="text-gold">done it before.</em>
+            {rich(a.shellTitle, "text-gold")}
           </h2>
 
           <ul className="mt-10 space-y-4">
-            {points.map((p) => (
+            {a.shellPoints.map((p) => (
               <li key={p} className="flex items-start gap-3 text-white/85">
                 <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold text-ink">
                   <Check size={13} strokeWidth={3} aria-hidden />
@@ -63,9 +62,9 @@ export default function AuthShell({
 
         <figure className="relative mt-14 border-l-2 border-gold pl-5">
           <blockquote className="font-serif text-lg italic leading-relaxed text-white/90">
-            “My writer clearly knew my field. Working on the research paper felt like collaborating with a colleague.”
+            “{a.shellQuote}”
           </blockquote>
-          <figcaption className="mt-3 text-sm text-white/60">David K., PhD researcher</figcaption>
+          <figcaption className="mt-3 text-sm text-white/60">{a.shellQuoteBy}</figcaption>
         </figure>
       </aside>
 
@@ -89,6 +88,7 @@ export const inputClass =
 export const labelClass = "mb-1.5 block text-sm font-medium text-ink";
 
 export function GoogleButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
+  const { t } = useI18n();
   return (
     <button
       type="button"
@@ -114,16 +114,17 @@ export function GoogleButton({ onClick, disabled }: { onClick: () => void; disab
           fill="#EA4335"
         />
       </svg>
-      Continue with Google
+      {t.auth.google}
     </button>
   );
 }
 
 export function OrDivider() {
+  const { t } = useI18n();
   return (
     <div className="my-6 flex items-center gap-4 text-xs uppercase tracking-wide text-muted-foreground">
       <span className="h-px flex-1 bg-border" />
-      or
+      {t.auth.or}
       <span className="h-px flex-1 bg-border" />
     </div>
   );

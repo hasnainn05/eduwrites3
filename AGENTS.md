@@ -42,7 +42,8 @@ types/               minimal Cloudflare binding types
 - Schema changes: add a new entry to `MIGRATIONS` in `lib/db.ts`; never edit
   an old one.
 - Admin-only APIs call `requireAdmin()`; super-admin-only actions also check
-  `isSuperAdmin()`.
+  `isSuperAdmin()`. Every delete (orders, delivered files, writers, admins)
+  is super-admin only, on the server and in the admin panel.
 - The website is in 7 languages (en at the root, /fr /de /es /it /pt /nl).
   Pages live in `app/[lang]`; `middleware.ts` maps unprefixed paths to English.
   New text goes in `lib/i18n/dictionaries/en.ts` and in every other

@@ -723,7 +723,7 @@ export default function AdminOrderDetail() {
                     {d.files.length > 0 && (
                       <ul className="mt-3 space-y-2">
                         {d.files.map((f, j) => (
-                          <FileRow key={f._id ?? j} f={f} onRemove={() => removeFile(f)} />
+                          <FileRow key={f._id ?? j} f={f} onRemove={canDelete ? () => removeFile(f) : undefined} />
                         ))}
                       </ul>
                     )}

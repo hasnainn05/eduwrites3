@@ -96,6 +96,8 @@ export default function AdminSettings() {
   const [meId, setMeId] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>("account");
+  // Only a super admin can remove admins.
+  const isSuper = account?.role === "super_admin";
 
   // Open a tab from the URL hash (e.g. /admin/settings#admins).
   useEffect(() => {
@@ -377,7 +379,7 @@ export default function AdminSettings() {
                   <p className="truncate text-xs text-muted-foreground">{a.email}</p>
                 </div>
                 <Badge tone="neutral">{roleLabel(a.role)}</Badge>
-                {a._id !== meId && (
+                {isSuper && a._id !== meId && (
                   <button
                     onClick={() => removeAdmin(a)}
                     disabled={busy !== null}

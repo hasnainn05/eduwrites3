@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import { Loader2, Pencil, Plus, Trash2, UserRound, X } from "lucide-react";
 import { Badge, adminInput, adminLabel } from "@/components/admin/ui";
+import { useAdminAccount } from "@/components/admin/AdminAccount";
 import { cn, getAvatar } from "@/lib/utils";
 import { loadAdminOrders, isOpen, type AdminOrder } from "@/lib/adminOrders";
 import {
@@ -128,6 +129,8 @@ function WriterForm({
 }
 
 export default function WritersManager() {
+  // Only a super admin can remove writers.
+  const isSuper = useAdminAccount().account?.role === "super_admin";
   const [writers, setWriters] = useState<Writer[]>([]);
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [loading, setLoading] = useState(true);
@@ -298,6 +301,7 @@ export default function WritersManager() {
                     >
                       <Pencil size={13} /> Edit
                     </button>
+                    {isSuper && (
                     <button
                       onClick={() => remove(w)}
                       disabled={busy !== null}
@@ -305,6 +309,7 @@ export default function WritersManager() {
                     >
                       {busy === w._id ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />} Remove
                     </button>
+                    )}
                   </div>
                 </div>
               )}

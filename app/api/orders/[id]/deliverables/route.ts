@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { forbidden, handle, requireAdmin } from "@/lib/auth";
+import { forbidden, handle, isSuperAdmin, requireAdmin } from "@/lib/auth";
 import { deleteOrderFile, getOrder, getOrderFile } from "@/lib/orders";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -7,9 +7,13 @@ type Ctx = { params: Promise<{ id: string }> };
 // Files are delivered with POST /api/orders/<id>/deliveries (files + message
 // in one step). This route only removes a file sent by mistake.
 
-/** Admin removes a delivered file uploaded by mistake (?file=<id>). */
+/** Super admin removes a delivered file sent by mistake (?file=<id>). */
 export const DELETE = handle(async (req: NextRequest, { params }: Ctx) => {
-  if (!(await requireAdmin())) return forbidden();
+  const admin = await requireAdmin();
+  if (!admin) return forbidden();
+  if (!isSuperAdmin(admin.role)) {
+    return NextResponse.json({ message: "Only a super admin can remove delivered files." }, { status: 403 });
+  }
   const { id } = await params;
   const fileId = req.nextUrl.searchParams.get("file") ?? "";
   const file = await getOrderFile(fileId);

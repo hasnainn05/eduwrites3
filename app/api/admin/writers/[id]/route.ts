@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { forbidden, handle, requireAdmin } from "@/lib/auth";
+import { forbidden, handle, isSuperAdmin, requireAdmin } from "@/lib/auth";
 import { deleteWriter, updateWriter } from "@/lib/writers";
 import { writerSchema } from "../schema";
 
@@ -20,7 +20,11 @@ export const PATCH = handle(async (req: NextRequest, { params }: Ctx) => {
 });
 
 export const DELETE = handle(async (_req: NextRequest, { params }: Ctx) => {
-  if (!(await requireAdmin())) return forbidden();
+  const admin = await requireAdmin();
+  if (!admin) return forbidden();
+  if (!isSuperAdmin(admin.role)) {
+    return NextResponse.json({ message: "Only a super admin can remove writers." }, { status: 403 });
+  }
   // Orders keep the writer's name, so past assignments stay readable.
   if (!(await deleteWriter((await params).id))) return NextResponse.json({ message: "Not found" }, { status: 404 });
   return NextResponse.json({ ok: true });

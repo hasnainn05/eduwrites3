@@ -8,6 +8,7 @@ import {
   PenLine,
   Tags,
   Settings,
+  Trash2,
 } from "lucide-react";
 
 export type AdminNavItem = {
@@ -32,6 +33,7 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
       { label: "Completed orders", href: "/admin/orders?status=completed", icon: CheckCircle2, status: "completed" },
       { label: "Cancelled orders", href: "/admin/orders?status=cancelled", icon: XCircle, status: "cancelled" },
       { label: "All orders", href: "/admin/orders", icon: ListOrdered, status: "" },
+      { label: "Deleted orders", href: "/admin/orders/deleted", icon: Trash2 },
     ],
   },
   {
@@ -55,7 +57,7 @@ export function isNavActive(item: AdminNavItem, pathname: string, status: string
   if (item.status !== undefined) {
     if (pathname !== "/admin/orders") {
       // On an order's detail page, highlight "All orders".
-      return item.status === "" && pathname.startsWith("/admin/orders/");
+      return item.status === "" && pathname.startsWith("/admin/orders/") && !pathname.startsWith("/admin/orders/deleted");
     }
     const s = status === "in-progress" ? "active" : status;
     const current = s && ["active", "pending", "completed", "cancelled"].includes(s) ? s : "";

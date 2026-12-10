@@ -38,6 +38,11 @@ export interface AdminOrder {
   status: OrderStatus;
   createdAt?: string;
   updatedAt?: string;
+  /** Set while the order is in "Deleted orders". */
+  deletedAt?: string;
+  deletedBy?: string;
+  /** When it will be removed for good. */
+  purgeAt?: string;
 }
 
 export const STATUS_META: Record<OrderStatus, { label: string; tone: OrderStatus }> = {

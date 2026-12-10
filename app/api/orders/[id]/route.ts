@@ -1,6 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
-import { forbidden, handle, requireAdmin } from "@/lib/auth";
-import { ORDER_STATUSES, getOrder, updateOrder, type OrderStatus } from "@/lib/orders";
+import { forbidden, handle, isSuperAdmin, requireAdmin } from "@/lib/auth";
+import {
+  DELETE_AFTER_DAYS,
+  ORDER_STATUSES,
+  getOrder,
+  hardDeleteOrder,
+  restoreOrder,
+  softDeleteOrder,
+  updateOrder,
+  type OrderStatus,
+} from "@/lib/orders";
 import { sendOrderCompletedEmail } from "@/lib/orderEmails";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -35,4 +44,44 @@ export const PATCH = handle(async (req: NextRequest, { params }: Ctx) => {
   // Email the student once, when the order first becomes completed.
   if (order.status === "completed" && before.status !== "completed") await sendOrderCompletedEmail(order);
   return NextResponse.json(order);
+});
+
+/**
+ * Super admin only.
+ * - DELETE                 → move to "Deleted orders" (removed for good after DELETE_AFTER_DAYS)
+ * - DELETE ?permanent=1    → delete now (only for an order already in "Deleted orders")
+ */
+export const DELETE = handle(async (req: NextRequest, { params }: Ctx) => {
+  const admin = await requireAdmin();
+  if (!admin) return forbidden();
+  if (!isSuperAdmin(admin.role)) {
+    return NextResponse.json({ message: "Only a super admin can delete orders." }, { status: 403 });
+  }
+  const id = (await params).id;
+  const order = await getOrder(id);
+  if (!order) return NextResponse.json({ message: "Order not found" }, { status: 404 });
+
+  if (req.nextUrl.searchParams.get("permanent") === "1") {
+    if (!order.deletedAt) {
+      return NextResponse.json({ message: "Move the order to Deleted orders first." }, { status: 400 });
+    }
+    await hardDeleteOrder(id);
+    return NextResponse.json({ ok: true, permanent: true });
+  }
+  await softDeleteOrder(id, admin.email);
+  return NextResponse.json({ ok: true, days: DELETE_AFTER_DAYS, order: await getOrder(id) });
+});
+
+/** Super admin only: restore an order from "Deleted orders". */
+export const POST = handle(async (req: NextRequest, { params }: Ctx) => {
+  const admin = await requireAdmin();
+  if (!admin) return forbidden();
+  if (!isSuperAdmin(admin.role)) {
+    return NextResponse.json({ message: "Only a super admin can restore orders." }, { status: 403 });
+  }
+  const body = (await req.json().catch(() => ({}))) as { action?: string };
+  if (body.action !== "restore") return NextResponse.json({ message: "Unknown action" }, { status: 400 });
+  const id = (await params).id;
+  if (!(await restoreOrder(id))) return NextResponse.json({ message: "Order not found in Deleted orders" }, { status: 404 });
+  return NextResponse.json(await getOrder(id));
 });

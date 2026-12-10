@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import {
   ArrowLeft,
@@ -141,10 +141,58 @@ export default function AdminOrderDetail() {
   const [saving, setSaving] = useState<string | null>(null);
   const [writer, setWriter] = useState("");
   const [writerList, setWriterList] = useState<Writer[]>([]);
+  const [canDelete, setCanDelete] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     loadWriters().then(({ data }) => setWriterList(data));
+    // Only a super admin may delete orders.
+    fetch("/api/admin/account", { credentials: "include" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((a) => setCanDelete(a?.role === "super_admin"))
+      .catch(() => {});
   }, []);
+
+  const removeOrder = async () => {
+    if (!order) return;
+    const ok = window.confirm(
+      `Delete order ${orderNo(order._id)}?\n\nIt moves to "Deleted orders" and is removed for good, with all its files, after 3 days. You can restore it until then.`,
+    );
+    if (!ok) return;
+    setSaving("delete");
+    try {
+      const res = await fetch(`/api/orders/${order._id}`, { method: "DELETE", credentials: "include" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.message || "Couldn't delete the order");
+      toast.success(`Order ${orderNo(order._id)} moved to Deleted orders`);
+      router.push("/admin/orders/deleted");
+    } catch (e: any) {
+      toast.error(e?.message || "Couldn't delete the order");
+      setSaving(null);
+    }
+  };
+
+  const restore = async () => {
+    if (!order) return;
+    setSaving("restore");
+    try {
+      const res = await fetch(`/api/orders/${order._id}`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "restore" }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.message || "Couldn't restore the order");
+      setOrder(data);
+      toast.success(`Order ${orderNo(order._id)} restored`);
+    } catch (e: any) {
+      toast.error(e?.message || "Couldn't restore the order");
+    } finally {
+      setSaving(null);
+    }
+  };
+
 
   useEffect(() => {
     loadAdminOrder(id).then(({ data, demo }) => {
@@ -299,6 +347,25 @@ export default function AdminOrderDetail() {
         <ArrowLeft size={15} /> All orders
       </Link>
 
+      {order.deletedAt && (
+        <div className="flex flex-col gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            <strong>This order is in Deleted orders.</strong> It will be removed for good, with all its files, on{" "}
+            {order.purgeAt ? formatDue(order.purgeAt) : "—"}.
+          </p>
+          {canDelete && (
+            <button
+              disabled={saving !== null}
+              onClick={restore}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-red-200 bg-white px-3.5 py-2 font-semibold text-ink hover:bg-secondary disabled:opacity-60"
+            >
+              {saving === "restore" ? <Loader2 size={15} className="animate-spin" /> : <RotateCcw size={15} />}
+              Restore order
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Header */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
@@ -327,6 +394,16 @@ export default function AdminOrderDetail() {
               {a.label}
             </button>
           ))}
+          {canDelete && !demo && !order.deletedAt && (
+            <button
+              disabled={saving !== null}
+              onClick={removeOrder}
+              className="inline-flex items-center gap-2 rounded-md border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50 disabled:opacity-60"
+            >
+              {saving === "delete" ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={15} />}
+              Delete order
+            </button>
+          )}
         </div>
       </div>
 

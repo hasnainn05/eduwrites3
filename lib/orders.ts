@@ -7,6 +7,10 @@ export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 export const MAX_FILE_MB = 25;
 
+/** Deleted orders stay in "Deleted orders" this long, then are removed for good. */
+export const DELETE_AFTER_DAYS = 3;
+const DELETE_AFTER_MS = DELETE_AFTER_DAYS * 24 * 60 * 60 * 1000;
+
 type OrderRow = {
   id: string;
   user_id: string | null;
@@ -30,6 +34,8 @@ type OrderRow = {
   status: OrderStatus;
   created_at: string;
   updated_at: string;
+  deleted_at?: string | null;
+  deleted_by?: string | null;
   user_email?: string | null;
   user_name?: string | null;
 };
@@ -80,6 +86,9 @@ function orderOut(o: OrderRow, files: FileRow[]) {
     status: o.status,
     createdAt: o.created_at,
     updatedAt: o.updated_at,
+    deletedAt: o.deleted_at ?? undefined,
+    deletedBy: o.deleted_by ?? undefined,
+    purgeAt: o.deleted_at ? new Date(Date.parse(o.deleted_at) + DELETE_AFTER_MS).toISOString() : undefined,
   };
 }
 
@@ -104,15 +113,28 @@ async function withFiles(rows: OrderRow[]) {
 }
 
 export async function listAllOrders() {
+  await purgeExpiredOrders();
   const db = await getDB();
-  const { results } = await db.prepare(`${SELECT} ORDER BY o.created_at DESC`).all<OrderRow>();
+  const { results } = await db
+    .prepare(`${SELECT} WHERE o.deleted_at IS NULL ORDER BY o.created_at DESC`)
+    .all<OrderRow>();
+  return withFiles(results);
+}
+
+/** Orders in "Deleted orders", most recently deleted first. */
+export async function listDeletedOrders() {
+  await purgeExpiredOrders();
+  const db = await getDB();
+  const { results } = await db
+    .prepare(`${SELECT} WHERE o.deleted_at IS NOT NULL ORDER BY o.deleted_at DESC`)
+    .all<OrderRow>();
   return withFiles(results);
 }
 
 export async function listOrdersForUser(userId: string) {
   const db = await getDB();
   const { results } = await db
-    .prepare(`${SELECT} WHERE o.user_id = ? ORDER BY o.created_at DESC`)
+    .prepare(`${SELECT} WHERE o.user_id = ? AND o.deleted_at IS NULL ORDER BY o.created_at DESC`)
     .bind(userId)
     .all<OrderRow>();
   return withFiles(results);
@@ -233,10 +255,10 @@ export async function getOrderFile(fileId: string) {
   const db = await getDB();
   return db
     .prepare(
-      `SELECT f.*, o.user_id AS owner_id FROM order_files f JOIN orders o ON o.id = f.order_id WHERE f.id = ?`,
+      `SELECT f.*, o.user_id AS owner_id, o.deleted_at AS order_deleted_at FROM order_files f JOIN orders o ON o.id = f.order_id WHERE f.id = ?`,
     )
     .bind(fileId)
-    .first<FileRow & { owner_id: string | null }>();
+    .first<FileRow & { owner_id: string | null; order_deleted_at: string | null }>();
 }
 
 export async function deleteOrderFile(fileId: string) {
@@ -253,4 +275,54 @@ export function checkUpload(value: FormDataEntryValue | null): File | string | n
   if (value.size === 0) return null;
   if (value.size > MAX_FILE_MB * 1024 * 1024) return `Files must be ${MAX_FILE_MB} MB or smaller.`;
   return value;
+}
+
+/** Move an order to "Deleted orders". It is removed for good after DELETE_AFTER_DAYS. */
+export async function softDeleteOrder(orderId: string, by?: string) {
+  const db = await getDB();
+  const res = await db
+    .prepare(`UPDATE orders SET deleted_at = ?, deleted_by = ? WHERE id = ? AND deleted_at IS NULL`)
+    .bind(nowIso(), by ?? null, orderId)
+    .run();
+  return res.meta.changes > 0;
+}
+
+/** Bring an order back from "Deleted orders". */
+export async function restoreOrder(orderId: string) {
+  const db = await getDB();
+  const res = await db
+    .prepare(`UPDATE orders SET deleted_at = NULL, deleted_by = NULL WHERE id = ? AND deleted_at IS NOT NULL`)
+    .bind(orderId)
+    .run();
+  return res.meta.changes > 0;
+}
+
+/** Permanently delete an order with all its files (R2 objects included). */
+export async function hardDeleteOrder(orderId: string) {
+  const db = await getDB();
+  const { results } = await db
+    .prepare(`SELECT r2_key FROM order_files WHERE order_id = ?`)
+    .bind(orderId)
+    .all<{ r2_key: string }>();
+  if (results.length) await (await getFiles()).delete(results.map((r) => r.r2_key));
+  const [, res] = await db.batch([
+    db.prepare(`DELETE FROM order_files WHERE order_id = ?`).bind(orderId),
+    db.prepare(`DELETE FROM orders WHERE id = ?`).bind(orderId),
+  ]);
+  return (res?.meta?.changes ?? 0) > 0;
+}
+
+/** Remove orders that have been in "Deleted orders" for DELETE_AFTER_DAYS. */
+export async function purgeExpiredOrders() {
+  try {
+    const db = await getDB();
+    const cutoff = new Date(Date.now() - DELETE_AFTER_MS).toISOString();
+    const { results } = await db
+      .prepare(`SELECT id FROM orders WHERE deleted_at IS NOT NULL AND deleted_at <= ? LIMIT 50`)
+      .bind(cutoff)
+      .all<{ id: string }>();
+    for (const r of results) await hardDeleteOrder(r.id);
+  } catch (err) {
+    console.error("Purging deleted orders failed:", err instanceof Error ? err.message : err);
+  }
 }

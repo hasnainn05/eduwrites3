@@ -11,7 +11,7 @@ export const GET = handle(async (_req: NextRequest, { params }: { params: Promis
   const [student, admin] = await Promise.all([getUserFromToken("user"), requireAdmin()]);
   if (!student && !admin) return unauthorized();
   const file = await getOrderFile((await params).id);
-  if (!file || (!admin && file.owner_id !== student?.id)) {
+  if (!file || (!admin && (file.owner_id !== student?.id || file.order_deleted_at))) {
     return NextResponse.json({ message: "File not found" }, { status: 404 });
   }
   const object = await (await getFiles()).get(file.r2_key);

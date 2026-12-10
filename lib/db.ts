@@ -111,6 +111,12 @@ const MIGRATIONS: string[][] = [
       updated_at TEXT NOT NULL
     )`,
   ],
+  // 2 — deleted orders wait 3 days in "Deleted orders" before removal
+  [
+    `ALTER TABLE orders ADD COLUMN deleted_at TEXT`,
+    `ALTER TABLE orders ADD COLUMN deleted_by TEXT`,
+    `CREATE INDEX IF NOT EXISTS orders_deleted ON orders(deleted_at)`,
+  ],
 ];
 
 let ready: Promise<void> | null = null;

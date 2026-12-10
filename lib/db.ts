@@ -131,6 +131,18 @@ const MIGRATIONS: string[][] = [
     `ALTER TABLE users ADD COLUMN locale TEXT NOT NULL DEFAULT 'en'`,
     `ALTER TABLE orders ADD COLUMN locale TEXT NOT NULL DEFAULT 'en'`,
   ],
+  // 7 — notifications for students (order completed / cancelled)
+  [
+    `CREATE TABLE IF NOT EXISTS notifications (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      order_id TEXT NOT NULL,
+      type TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      read_at TEXT
+    )`,
+    `CREATE INDEX IF NOT EXISTS notifications_user ON notifications(user_id, created_at)`,
+  ],
 ];
 
 let ready: Promise<void> | null = null;

@@ -1307,6 +1307,16 @@ const en = {
     "ctaText": "Our writers hold master's and PhD degrees in your field. See how our {service} service works and get a price in seconds.",
     "ctaButton": "See the service",
     "moreTitle": "More guides"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications yet. We'll let you know here when an order is completed or cancelled.",
+    "unread": "{n} unread",
+    "new": "New",
+    "completed": "Your order {no} ({paper}) is complete. Your files are ready to download.",
+    "cancelled": "Your order {no} ({paper}) has been cancelled.",
+    "profileTitle": "Updates on your orders",
+    "markAll": "Mark all as read"
   }
 };
 

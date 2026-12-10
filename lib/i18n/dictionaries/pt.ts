@@ -1308,6 +1308,16 @@ const pt: Dict = {
     "ctaText": "Nossos redatores têm mestrado ou doutorado na sua área. Veja como funciona nosso serviço de {service} e receba um preço em segundos.",
     "ctaButton": "Ver o serviço",
     "moreTitle": "Mais guias"
+  },
+  "notifications": {
+    "title": "Notificações",
+    "empty": "Nenhuma notificação ainda. Vamos avisar você aqui quando um pedido for concluído ou cancelado.",
+    "unread": "{n} não lida(s)",
+    "new": "Novo",
+    "completed": "Seu pedido {no} ({paper}) está pronto. Seus arquivos já podem ser baixados.",
+    "cancelled": "Seu pedido {no} ({paper}) foi cancelado.",
+    "profileTitle": "Atualizações dos seus pedidos",
+    "markAll": "Marcar tudo como lido"
   }
 };
 

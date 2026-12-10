@@ -1308,6 +1308,16 @@ const nl: Dict = {
     "ctaText": "Onze schrijvers hebben een master of PhD in jouw vakgebied. Bekijk hoe onze dienst ‘{service}’ werkt en zie direct je prijs.",
     "ctaButton": "Bekijk de dienst",
     "moreTitle": "Meer gidsen"
+  },
+  "notifications": {
+    "title": "Meldingen",
+    "empty": "Nog geen meldingen. We laten het je hier weten zodra een bestelling klaar is of geannuleerd wordt.",
+    "unread": "{n} ongelezen",
+    "new": "Nieuw",
+    "completed": "Je bestelling {no} ({paper}) is klaar. Je bestanden staan klaar om te downloaden.",
+    "cancelled": "Je bestelling {no} ({paper}) is geannuleerd.",
+    "profileTitle": "Updates over je bestellingen",
+    "markAll": "Alles als gelezen markeren"
   }
 };
 

@@ -1308,6 +1308,16 @@ const fr: Dict = {
     "ctaText": "Nos rédacteurs sont titulaires d'un master ou d'un doctorat dans votre domaine. Découvrez notre service « {service} » et obtenez un prix en quelques secondes.",
     "ctaButton": "Voir le service",
     "moreTitle": "Autres guides"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "Aucune notification pour le moment. Nous vous préviendrons ici lorsqu'une commande sera terminée ou annulée.",
+    "unread": "{n} non lue(s)",
+    "new": "Nouveau",
+    "completed": "Votre commande {no} ({paper}) est terminée. Vos fichiers sont prêts à être téléchargés.",
+    "cancelled": "Votre commande {no} ({paper}) a été annulée.",
+    "profileTitle": "Suivi de vos commandes",
+    "markAll": "Tout marquer comme lu"
   }
 };
 

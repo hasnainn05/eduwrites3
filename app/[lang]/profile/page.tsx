@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  Bell,
   CalendarDays,
   CheckCircle2,
   Clock,
@@ -28,6 +29,8 @@ import { useI18n } from "@/components/i18n/I18n";
 import { fill } from "@/lib/i18n/format";
 import { levelLabel, paperFromLabel, subjectLabel } from "@/lib/i18n/options";
 import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
+import NotificationItem from "@/components/notifications/NotificationItem";
+import { OPEN_ORDER_EVENT, markNotificationsRead, useNotifications } from "@/components/notifications/store";
 import ChangePasswordForm from "@/components/auth/ChangePasswordForm";
 
 type Status = "pending" | "in-progress" | "completed" | "cancelled";
@@ -172,7 +175,7 @@ function Countdown({ deadline, createdAt }: { deadline: string; createdAt?: stri
   );
 }
 
-function OrderCard({ order }: { order: Order }) {
+function OrderCard({ order, focused }: { order: Order; focused?: boolean }) {
   const { t, lang } = useI18n();
   const p = t.profile;
   const title = paperFromLabel(t.options, order.paperType) || order.service || p.order;
@@ -185,7 +188,13 @@ function OrderCard({ order }: { order: Order }) {
   const active = order.status === "pending" || order.status === "in-progress";
 
   return (
-    <article className="rounded-2xl border border-border bg-white p-4 sm:p-5">
+    <article
+      id={`order-${order._id}`}
+      className={cn(
+        "scroll-mt-24 rounded-2xl border bg-white p-4 transition-shadow sm:p-5",
+        focused ? "border-gold ring-2 ring-gold/50" : "border-border",
+      )}
+    >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink/5 text-ink">
@@ -260,6 +269,10 @@ export default function Profile() {
   const [loading, setLoading] = useState(1);
   const [tab, setTab] = useState<Tab>("active");
   const { setUser } = useUserContext();
+  const { items: notifications } = useNotifications();
+  const unreadNotifications = notifications.filter((n) => !n.read);
+  // An order opened from a notification: its tab is shown and the card highlighted.
+  const [focusId, setFocusId] = useState<string | null>(null);
   const [showVerify, setShowVerify] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const { t, lang, href } = useI18n();
@@ -323,6 +336,30 @@ export default function Profile() {
       clearInterval(t);
     };
   }, [router]);
+
+  // Open an order from a notification: from the address (#order-<id>) when the
+  // page loads, or from a click on a notification while already here.
+  const hashHandled = useRef(false);
+  useEffect(() => {
+    if (loading === 1) return;
+    const show = (id: string) => {
+      const order = orders.find((o) => o._id === id);
+      if (!order) return;
+      setTab(order.status === "completed" ? "completed" : order.status === "cancelled" ? "cancelled" : "active");
+      setFocusId(id);
+      markNotificationsRead(notifications.filter((n) => n.orderId === id && !n.read).map((n) => n._id));
+      setTimeout(() => document.getElementById(`order-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+      setTimeout(() => setFocusId((f) => (f === id ? null : f)), 4000);
+    };
+    if (!hashHandled.current && orders.length > 0) {
+      hashHandled.current = true;
+      const m = window.location.hash.match(/^#order-([0-9a-f]+)$/);
+      if (m) show(m[1]);
+    }
+    const onOpen = (e: Event) => show((e as CustomEvent<string>).detail);
+    window.addEventListener(OPEN_ORDER_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_ORDER_EVENT, onOpen);
+  }, [loading, orders, notifications]);
 
   if (loading === 1) return <ProfileSkeleton />;
 
@@ -395,6 +432,28 @@ export default function Profile() {
           </button>
         </div>
       </section>
+
+      {unreadNotifications.length > 0 && (
+        <section className="mt-4 overflow-hidden rounded-2xl border border-gold/60 bg-white">
+          <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
+            <h2 className="flex items-center gap-2 font-semibold text-ink">
+              <Bell size={16} className="text-gold" aria-hidden /> {t.notifications.profileTitle}
+            </h2>
+            <button
+              type="button"
+              onClick={() => markNotificationsRead()}
+              className="shrink-0 text-sm font-medium text-ink underline underline-offset-4 hover:text-ink-soft"
+            >
+              {t.notifications.markAll}
+            </button>
+          </div>
+          <div className="divide-y divide-border">
+            {unreadNotifications.map((n) => (
+              <NotificationItem key={n._id} n={n} highlight />
+            ))}
+          </div>
+        </section>
+      )}
 
       {user?.emailVerified === false && (
         <section className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-5">
@@ -478,7 +537,7 @@ export default function Profile() {
 
           <div key={tab} className="ew-stagger mt-4 space-y-3">
             {visible.length > 0 ? (
-              visible.map((o) => <OrderCard key={o._id} order={o} />)
+              visible.map((o) => <OrderCard key={o._id} order={o} focused={o._id === focusId} />)
             ) : (
               <div className="rounded-2xl border border-dashed border-border bg-white p-10 text-center">
                 <FileText size={32} className="mx-auto mb-3 text-muted-foreground/50" aria-hidden />

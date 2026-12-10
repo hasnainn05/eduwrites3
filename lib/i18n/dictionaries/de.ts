@@ -1308,6 +1308,16 @@ const de: Dict = {
     "ctaText": "Unsere Autoren haben einen Master- oder Doktortitel in Ihrem Fach. Sehen Sie, wie unser Service „{service}“ funktioniert, und erhalten Sie sofort einen Preis.",
     "ctaButton": "Zum Service",
     "moreTitle": "Weitere Ratgeber"
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "empty": "Noch keine Benachrichtigungen. Wir informieren Sie hier, sobald eine Bestellung fertig oder storniert ist.",
+    "unread": "{n} ungelesen",
+    "new": "Neu",
+    "completed": "Ihre Bestellung {no} ({paper}) ist fertig. Ihre Dateien stehen zum Download bereit.",
+    "cancelled": "Ihre Bestellung {no} ({paper}) wurde storniert.",
+    "profileTitle": "Neuigkeiten zu Ihren Bestellungen",
+    "markAll": "Alle als gelesen markieren"
   }
 };
 

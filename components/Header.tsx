@@ -13,6 +13,8 @@ import { useI18n } from "@/components/i18n/I18n";
 import { LanguageList, LanguageMenu } from "@/components/LanguageSwitcher";
 import { splitLocale } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
+import NotificationBell from "@/components/notifications/NotificationBell";
+import { clearNotifications } from "@/components/notifications/store";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -69,6 +71,7 @@ export default function Header() {
       setLoading(true);
       await fetch("/api/auth/logout", { method: "POST" });
       setUser(null);
+      clearNotifications();
       router.replace(href("/login"));
     } catch {
       toast.error(t.common.tryAgain);
@@ -146,10 +149,11 @@ export default function Header() {
         </nav>
 
         {/* Right side */}
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           <div className="hidden sm:block">
             <LanguageMenu />
           </div>
+          {isLoggedIn && <NotificationBell />}
           {isLoggedIn ? (
             <div className="relative hidden sm:block" ref={userMenuRef}>
               <button

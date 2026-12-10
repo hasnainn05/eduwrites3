@@ -38,7 +38,7 @@ export function AdminMobileMenu() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-12 z-50 w-56 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+        <div className="ew-pop absolute right-0 top-12 z-50 w-56 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
           {ADMIN_NAV.map((item) => {
             const Icon = item.icon;
             const active = isNavActive(item, pathname, status);

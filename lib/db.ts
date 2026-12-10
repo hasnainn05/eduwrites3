@@ -117,6 +117,11 @@ const MIGRATIONS: string[][] = [
     `ALTER TABLE orders ADD COLUMN deleted_by TEXT`,
     `CREATE INDEX IF NOT EXISTS orders_deleted ON orders(deleted_at)`,
   ],
+  // 3 — one order per checkout attempt, even if the browser retries
+  [
+    `ALTER TABLE orders ADD COLUMN client_ref TEXT`,
+    `CREATE UNIQUE INDEX IF NOT EXISTS orders_client_ref ON orders(user_id, client_ref) WHERE client_ref IS NOT NULL`,
+  ],
 ];
 
 let ready: Promise<void> | null = null;
@@ -154,6 +159,21 @@ export async function getFiles(): Promise<R2Bucket> {
   const files = (await env())?.FILES;
   if (!files) throw new NoDatabaseError();
   return files;
+}
+
+/**
+ * Run work after the response is sent (e.g. emails), so the visitor doesn't
+ * wait for it. Falls back to waiting where that isn't available.
+ */
+export async function afterResponse(work: Promise<unknown>) {
+  const live = (globalThis as Record<symbol, { ctx?: { waitUntil?: (p: Promise<unknown>) => void } } | undefined>)[
+    Symbol.for("__cloudflare-context__")
+  ];
+  if (live?.ctx?.waitUntil) {
+    live.ctx.waitUntil(work.catch((err) => console.error("Background task failed:", err)));
+    return;
+  }
+  await work.catch((err) => console.error("Background task failed:", err));
 }
 
 /** A new random id (32 hex characters). */

@@ -154,6 +154,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loginOpen, setLoginOpen] = useState(false);
   const [payAfterLogin, setPayAfterLogin] = useState(false);
+  const checkoutRef = useRef<string | null>(null);
 
   const update = <K extends keyof Draft>(key: K, value: Draft[K]) => {
     setForm((f) => ({ ...f, [key]: value }));
@@ -338,10 +339,23 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     fd.append("orderType", form.type);
     fd.append("description", description);
     if (file) fd.append("attachment", file);
+    // Same id for every try of this checkout, so a retry never makes a duplicate.
+    checkoutRef.current ??= crypto.randomUUID();
+    fd.append("clientRef", checkoutRef.current);
 
     try {
       setSubmitting(true);
-      const res = await fetch("/api/orders", { method: "POST", body: fd });
+      // Retry automatically if the connection drops (e.g. "Failed to fetch").
+      let res: Response | null = null;
+      for (let attempt = 0; attempt < 3 && !res; attempt++) {
+        try {
+          res = await fetch("/api/orders", { method: "POST", body: fd, credentials: "include" });
+        } catch (netErr) {
+          if (attempt === 2) throw new Error("Your connection dropped while placing the order. Please check your internet and try again.");
+          await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+        }
+      }
+      if (!res) throw new Error("We couldn't submit your order. Please try again.");
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         if (res.status === 401 || data?.needsVerification) {
@@ -351,6 +365,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         throw new Error(data?.message || "We couldn't submit your order. Please try again.");
       }
       const order = await res.json().catch(() => ({}));
+      checkoutRef.current = null;
       try {
         sessionStorage.removeItem(DRAFT_KEY);
       } catch {

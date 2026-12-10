@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { getUserFromToken, handle, unauthorized } from "@/lib/auth";
 import { getPrices } from "@/lib/pricingStore";
-import { addOrderFile, checkUpload, createOrder, getOrder } from "@/lib/orders";
+import { addOrderFile, checkUpload, createOrder, findOrderByClientRef, getOrder } from "@/lib/orders";
 import { sendNewOrderEmails } from "@/lib/orderEmails";
+import { afterResponse } from "@/lib/db";
 import { WORDS_PER_PAGE, calculatePrice, deadlineFactorForHours, type OrderType } from "@/lib/orderPricing";
 
 const text = (fd: FormData, key: string, max = 200) => {
@@ -22,6 +23,14 @@ export const POST = handle(async (req: Request) => {
   }
 
   const fd = await req.formData();
+
+  // The browser retries if the connection drops. If this checkout already
+  // created an order, return that one instead of making a duplicate.
+  const clientRef = text(fd, "clientRef", 64);
+  if (clientRef) {
+    const existing = await findOrderByClientRef(user.id, clientRef);
+    if (existing) return NextResponse.json(await getOrder(existing), { status: 200 });
+  }
   const uploads = fd.getAll("attachment").map(checkUpload).filter((f) => f !== null);
   const tooBig = uploads.find((f) => typeof f === "string");
   if (tooBig) return NextResponse.json({ message: tooBig }, { status: 400 });
@@ -54,8 +63,11 @@ export const POST = handle(async (req: Request) => {
     prices,
   });
 
-  const id = await createOrder({
+  let id: string;
+  try {
+    id = await createOrder({
     userId: user.id,
+    clientRef,
     fullName: user.row.name,
     email: user.row.email,
     whatsapp: text(fd, "whatsapp", 40),
@@ -73,9 +85,16 @@ export const POST = handle(async (req: Request) => {
     writerTier,
     description: text(fd, "description", 20_000),
   });
+  } catch (err) {
+    // Two copies of the same checkout arrived at once: return the first.
+    const existing = clientRef ? await findOrderByClientRef(user.id, clientRef) : null;
+    if (existing) return NextResponse.json(await getOrder(existing), { status: 200 });
+    throw err;
+  }
   for (const file of uploads as File[]) await addOrderFile(id, "attachment", file);
 
   const order = await getOrder(id);
-  if (order) await sendNewOrderEmails(order);
+  // Emails go out after the reply, so the student isn't kept waiting.
+  if (order) await afterResponse(sendNewOrderEmails(order));
   return NextResponse.json(order, { status: 201 });
 });

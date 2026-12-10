@@ -124,7 +124,7 @@ function Kpi({
   children?: React.ReactNode;
 }) {
   return (
-    <Panel className="min-w-0 p-4 sm:p-5">
+    <Panel className="ew-lift min-w-0 p-4 sm:p-5">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-medium text-muted-foreground">{label}</p>
         <span className="hidden h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600 sm:flex">
@@ -230,7 +230,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* KPIs */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="ew-stagger grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
         <Kpi label="Revenue" value={formatMoney(m.revenue)} icon={Wallet}>
           <Delta now={m.revenue} prev={m.revenuePrev} label={m.compare} />
           {period === "all" && <p className="mt-2 text-xs text-muted-foreground">Avg. order {formatMoney(m.avg)}</p>}

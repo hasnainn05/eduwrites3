@@ -450,3 +450,62 @@ main:has(.profile-layout) ~ footer {
   background-size: 14px;
   padding-right: 2.25rem;
 }
+
+/* ------------------------------------------------------------------ */
+/* Motion: subtle, quick, and switched off for "reduce motion" users.  */
+/* ------------------------------------------------------------------ */
+@keyframes ew-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ew-fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ew-pop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ew-modal {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ew-slide-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Each page fades in when you navigate to it. */
+  .ew-page { animation: ew-fade-in 0.35s ease-out both; }
+
+  /* Sections below the fold rise in as you scroll to them (see ScrollReveal). */
+  .ew-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ew-reveal.ew-revealed { opacity: 1; transform: none; }
+
+  /* Cards in a grid appear one after another. */
+  .ew-stagger > * { animation: ew-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .ew-stagger > *:nth-child(2) { animation-delay: 0.05s; }
+  .ew-stagger > *:nth-child(3) { animation-delay: 0.1s; }
+  .ew-stagger > *:nth-child(4) { animation-delay: 0.15s; }
+  .ew-stagger > *:nth-child(5) { animation-delay: 0.2s; }
+  .ew-stagger > *:nth-child(6) { animation-delay: 0.25s; }
+  .ew-stagger > *:nth-child(n + 7) { animation-delay: 0.3s; }
+
+  .ew-fade-up { animation: ew-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .ew-pop { animation: ew-pop 0.16s ease-out both; transform-origin: top right; }
+  .ew-modal { animation: ew-modal 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .ew-backdrop { animation: ew-fade-in 0.2s ease-out both; }
+  .ew-slide-down { animation: ew-slide-down 0.22s ease-out both; }
+
+  /* Cards lift slightly on hover. */
+  .ew-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .ew-lift:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -14px rgba(19, 37, 74, 0.28); }
+
+  /* Buttons press in a little when clicked (not ones positioned with translate). */
+  button:not(:disabled):not([class*="translate"]):active { transform: scale(0.98); }
+}

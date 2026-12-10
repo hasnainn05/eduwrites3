@@ -93,11 +93,11 @@ export default function LoginModal({
       aria-labelledby="login-modal-title"
     >
       <div
-        className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
+        className="ew-backdrop absolute inset-0 bg-ink/50 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden
       />
-      <div className="relative z-10 w-full max-w-md rounded-xl border border-border bg-white p-6 shadow-2xl sm:p-8">
+      <div className="ew-modal relative z-10 w-full max-w-md rounded-xl border border-border bg-white p-6 shadow-2xl sm:p-8">
         <button
           type="button"
           onClick={onClose}

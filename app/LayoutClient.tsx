@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { PricingProvider } from "@/lib/pricingClient";
 import { usePathname } from "next/navigation";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export default function LayoutClient({
   children,
@@ -33,6 +34,7 @@ export default function LayoutClient({
       </main>
       {!isAdminRoute && <Footer />}
       {!isAdminRoute && <WhatsAppFloat />}
+      {!isAdminRoute && <ScrollReveal />}
     </div>
     </PricingProvider>
   );

@@ -148,6 +148,8 @@ export async function getOrder(id: string) {
 
 export type NewOrder = {
   userId: string;
+  /** Random id from the browser for this checkout; repeats return the same order. */
+  clientRef?: string;
   fullName?: string;
   email?: string;
   whatsapp?: string;
@@ -174,8 +176,8 @@ export async function createOrder(o: NewOrder) {
     .prepare(
       `INSERT INTO orders (id, user_id, full_name, email, whatsapp, service, package_type, word_count, deadline, budget,
         academic_level, language, subject, paper_type, references_count, citation_style, writer_tier, description,
-        status, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`,
+        status, created_at, updated_at, client_ref)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)`,
     )
     .bind(
       id,
@@ -198,9 +200,20 @@ export async function createOrder(o: NewOrder) {
       o.description ?? null,
       now,
       now,
+      o.clientRef ?? null,
     )
     .run();
   return id;
+}
+
+/** The order a user already placed with this checkout id, if any. */
+export async function findOrderByClientRef(userId: string, clientRef: string) {
+  const db = await getDB();
+  const row = await db
+    .prepare(`SELECT id FROM orders WHERE user_id = ? AND client_ref = ?`)
+    .bind(userId, clientRef)
+    .first<{ id: string }>();
+  return row?.id ?? null;
 }
 
 export async function updateOrder(id: string, patch: { status?: OrderStatus; assignedWriter?: string }) {

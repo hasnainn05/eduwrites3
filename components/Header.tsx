@@ -125,7 +125,7 @@ export default function Header() {
               Services
               <ChevronDown size={14} aria-hidden className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
             </button>
-            <div className="invisible absolute left-0 top-full z-50 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+            <div className="invisible absolute left-0 top-full z-50 translate-y-1 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
               <div className="w-[480px] rounded-lg border border-border bg-white p-4 shadow-[0_18px_40px_-12px_rgba(19,37,74,0.25)]">
                 <ul className="grid grid-cols-2 gap-0.5">
                   {SERVICES.map((service) => (
@@ -184,7 +184,7 @@ export default function Header() {
               {userMenuOpen && (
                 <div
                   role="menu"
-                  className="absolute right-0 mt-2 w-52 overflow-hidden rounded-lg border border-border bg-white py-1 shadow-lg"
+                  className="ew-pop absolute right-0 mt-2 w-52 overflow-hidden rounded-lg border border-border bg-white py-1 shadow-lg"
                 >
                   <Link
                     href="/profile"
@@ -251,7 +251,7 @@ export default function Header() {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-white lg:hidden"
+          className="ew-slide-down h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-white lg:hidden"
         >
           <nav aria-label="Mobile" className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
             <details className="group border-b border-border py-2">

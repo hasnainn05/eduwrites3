@@ -55,7 +55,7 @@ export function StatCard({
   accent?: keyof typeof accentMap;
 }) {
   return (
-    <Panel className="min-w-0 p-4 sm:p-5">
+    <Panel className="ew-lift min-w-0 p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-medium leading-snug text-muted-foreground">{label}</p>

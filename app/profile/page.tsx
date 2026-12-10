@@ -426,7 +426,7 @@ export default function Profile() {
       )}
 
       {/* Stats */}
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+      <div className="ew-stagger mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
         {stats.map((s) => {
           const Icon = s.icon;
           return (
@@ -468,7 +468,7 @@ export default function Profile() {
             ))}
           </div>
 
-          <div className="mt-4 space-y-3">
+          <div key={tab} className="ew-stagger mt-4 space-y-3">
             {visible.length > 0 ? (
               visible.map((o) => <OrderCard key={o._id} order={o} />)
             ) : (

@@ -21,9 +21,9 @@ export default function Signup() {
     email: "",
     password: "",
     confirmPassword: "",
-    agreeToTerms: false,
   });
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter();
@@ -39,9 +39,8 @@ export default function Signup() {
     e.preventDefault();
     setError("");
 
-    if (form.password.length < 8) return setError("Password must be at least 8 characters.");
+    if (form.password.length < 6) return setError("Password must be at least 6 characters.");
     if (form.password !== form.confirmPassword) return setError("Passwords do not match.");
-    if (!form.agreeToTerms) return setError("Please agree to the terms of service and privacy policy.");
 
     setIsLoading(true);
     try {
@@ -91,6 +90,11 @@ export default function Signup() {
           email={verifyFor}
           submitLabel="Verify & continue"
           onVerified={(u) => {
+            if (u?.role === "admin" || u?.role === "super_admin") {
+              setUser(null);
+              router.push("/admin/dashboard");
+              return;
+            }
             setUser(u);
             router.push(safeNext() ?? "/profile");
           }}
@@ -148,13 +152,13 @@ export default function Signup() {
                 value={form.password}
                 onChange={onChange}
                 required
-                minLength={8}
+                minLength={6}
                 className={`${inputClass} pr-11`}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((s) => !s)}
-                aria-label={showPassword ? "Hide passwords" : "Show passwords"}
+                aria-label={showPassword ? "Hide password" : "Show password"}
                 className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -163,35 +167,36 @@ export default function Signup() {
           </div>
           <div>
             <label htmlFor="su-confirm" className={labelClass}>Confirm password</label>
-            <input
-              id="su-confirm"
-              name="confirmPassword"
-              type={showPassword ? "text" : "password"}
-              autoComplete="new-password"
-              value={form.confirmPassword}
-              onChange={onChange}
-              required
-              className={inputClass}
-            />
+            <div className="relative">
+              <input
+                id="su-confirm"
+                name="confirmPassword"
+                type={showConfirm ? "text" : "password"}
+                autoComplete="new-password"
+                value={form.confirmPassword}
+                onChange={onChange}
+                required
+                className={`${inputClass} pr-11`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirm((s) => !s)}
+                aria-label={showConfirm ? "Hide password" : "Show password"}
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
+              >
+                {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
           </div>
         </div>
-        <p className="-mt-3 text-xs text-muted-foreground">At least 8 characters.</p>
+        <p className="-mt-3 text-xs text-muted-foreground">At least 6 characters.</p>
 
-        <label className="flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
-          <input
-            type="checkbox"
-            name="agreeToTerms"
-            checked={form.agreeToTerms}
-            onChange={onChange}
-            className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--primary))]"
-          />
-          <span>
-            I agree to the{" "}
-            <Link href="/terms" className="font-medium text-ink underline underline-offset-4">terms of service</Link>{" "}
-            and{" "}
-            <Link href="/privacy" className="font-medium text-ink underline underline-offset-4">privacy policy</Link>.
-          </span>
-        </label>
+        <p className="text-sm text-muted-foreground">
+          By creating an account, you agree to our{" "}
+          <Link href="/terms" className="font-medium text-ink underline underline-offset-4">terms of service</Link>{" "}
+          and{" "}
+          <Link href="/privacy" className="font-medium text-ink underline underline-offset-4">privacy policy</Link>.
+        </p>
 
         <button
           type="submit"

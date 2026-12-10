@@ -22,7 +22,7 @@ export default function ChangePasswordForm({ hasPassword = true, onDone }: { has
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    if (next.length < 8) return setError("The new password must be at least 8 characters.");
+    if (next.length < 6) return setError("The new password must be at least 6 characters.");
     if (next !== confirm) return setError("The new passwords do not match.");
     setBusy(true);
     try {
@@ -84,7 +84,7 @@ export default function ChangePasswordForm({ hasPassword = true, onDone }: { has
             value={next}
             onChange={(e) => setNext(e.target.value)}
             required
-            minLength={8}
+            minLength={6}
             className={`${input} pr-10`}
           />
           <button

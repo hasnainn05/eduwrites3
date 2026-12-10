@@ -29,11 +29,19 @@ async function send(to: string, subject: string, html: string, text: string) {
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+// Emails need an absolute address for images; PNG works in every mail app.
+const LOGO_URL = "https://eduwrites.com/logo.png";
+
 function layout(body: string) {
   return `<!doctype html><html><body style="margin:0;background:#f5f6f8;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:12px;padding:32px">
-<tr><td style="font-size:20px;font-weight:bold;padding-bottom:20px">EduWrites</td></tr>
+<tr><td style="padding-bottom:24px">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="vertical-align:middle"><img src="${LOGO_URL}" width="40" height="40" alt="EduWrites" style="display:block;border:0;border-radius:8px"></td>
+<td style="vertical-align:middle;padding-left:10px;font-size:22px;font-weight:bold;color:#0f172a">EduWrites</td>
+</tr></table>
+</td></tr>
 <tr><td style="font-size:15px;line-height:1.6">${body}</td></tr>
 </table>
 <p style="font-size:12px;color:#64748b;margin-top:16px">You received this email because of an action on your EduWrites account.</p>

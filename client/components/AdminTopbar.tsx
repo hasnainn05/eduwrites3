@@ -28,7 +28,7 @@ export function AdminTopbar() {
   const logout = async () => {
     try {
       setLoggingOut(true);
-      await fetch("/api/auth/logout", { method: "POST" });
+      await fetch("/api/auth/logout?scope=admin", { method: "POST" });
       router.replace("/login");
     } finally {
       setLoggingOut(false);
@@ -42,10 +42,10 @@ export function AdminTopbar() {
     }
     (async () => {
       try {
-        const res = await fetch("/api/auth/me", { credentials: "include" });
+        const res = await fetch("/api/admin/account", { credentials: "include" });
         if (res.ok) {
           const data = await res.json();
-          setName(data?.user?.name ?? "");
+          setName(data?.name ?? "");
         }
       } catch {
         /* ignore */

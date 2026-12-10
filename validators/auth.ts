@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const passwordRule = z
   .string()
-  .min(8, "Password must be at least 8 characters.")
+  .min(6, "Password must be at least 6 characters.")
   .max(128, "Password must be 128 characters or fewer.");
 
 export const signupSchema = z.object({

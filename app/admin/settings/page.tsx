@@ -177,14 +177,14 @@ export default function AdminSettings() {
   };
 
   const changePassword = async () => {
-    if (pw.next.length < 8) return toast.error("The new password must be at least 8 characters.");
+    if (pw.next.length < 6) return toast.error("The new password must be at least 6 characters.");
     if (pw.next !== pw.confirm) return toast.error("The new passwords don't match.");
     if (account?.hasPassword && !pw.current) return toast.error("Enter your current password.");
     setBusy("pw");
     try {
       const r = await call("/api/auth/password", {
         method: "POST",
-        body: JSON.stringify({ currentPassword: pw.current, newPassword: pw.next }),
+        body: JSON.stringify({ currentPassword: pw.current, newPassword: pw.next, scope: "admin" }),
       });
       setPw({ current: "", next: "", confirm: "" });
       setAccount((a) => (a ? { ...a, hasPassword: true } : a));
@@ -199,7 +199,7 @@ export default function AdminSettings() {
   const addAdmin = async () => {
     if (newAdmin.name.trim().length < 2) return toast.error("Enter a name.");
     if (!/^\S+@\S+\.\S+$/.test(newAdmin.email)) return toast.error("Enter a valid email address.");
-    if (newAdmin.password.length < 8) return toast.error("The password must be at least 8 characters.");
+    if (newAdmin.password.length < 6) return toast.error("The password must be at least 6 characters.");
     if (admins.some((a) => a.email.toLowerCase() === newAdmin.email.trim().toLowerCase())) {
       return toast.error("This person is already an admin.");
     }
@@ -323,7 +323,7 @@ export default function AdminSettings() {
         <Card
           icon={KeyRound}
           title="Change password"
-          description={account.hasPassword ? "Use at least 8 characters." : "You signed in with Google — set a password to also log in with email."}
+          description={account.hasPassword ? "Use at least 6 characters." : "You signed in with Google — set a password to also log in with email."}
         >
           <div className="grid gap-4">
             {account.hasPassword && (

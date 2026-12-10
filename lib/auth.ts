@@ -4,7 +4,14 @@ import { SESSION_DAYS, signToken, verifyToken } from "@/lib/jwt";
 import { findUserById, publicUser, type UserRow } from "@/lib/users";
 import { NoDatabaseError } from "@/lib/db";
 
+/** Student session. */
 export const SESSION_COOKIE = "token";
+/** Admin session, kept separate so an admin login doesn't sign in the student site. */
+export const ADMIN_COOKIE = "admin_token";
+
+export type Scope = "user" | "admin";
+const cookieFor = (scope: Scope) => (scope === "admin" ? ADMIN_COOKIE : SESSION_COOKIE);
+const isAdminRow = (u: { role: string }) => u.role === "admin" || u.role === "super_admin";
 
 export type AuthUser = {
   id: string;
@@ -16,12 +23,14 @@ export type AuthUser = {
 };
 
 /**
- * The signed-in user, from the session cookie. The role is read from the
- * database on every request, so role changes apply at once, and a token from
- * before a password change (older token_version) is rejected.
+ * The signed-in user for the student site ("user") or the admin panel
+ * ("admin"). Each has its own cookie. The role is read from the database on
+ * every request, so role changes apply at once; a token from before a
+ * password change (older token_version) is rejected; and a student cookie
+ * never works for an admin account or the other way round.
  */
-export async function getUserFromToken(): Promise<AuthUser | null> {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+export async function getUserFromToken(scope: Scope = "user"): Promise<AuthUser | null> {
+  const token = (await cookies()).get(cookieFor(scope))?.value;
   if (!token) return null;
   let payload: { userId?: string; v?: number };
   try {
@@ -32,6 +41,7 @@ export async function getUserFromToken(): Promise<AuthUser | null> {
   if (!payload.userId) return null;
   const user = await findUserById(payload.userId);
   if (!user || (payload.v ?? 0) !== user.token_version) return null;
+  if (isAdminRow(user) !== (scope === "admin")) return null;
   return {
     id: user.id,
     role: user.role,
@@ -52,7 +62,7 @@ export function isSuperAdmin(role?: string): boolean {
 
 /** The current user if they may use the admin panel, otherwise null. */
 export async function requireAdmin(): Promise<AuthUser | null> {
-  const user = await getUserFromToken();
+  const user = await getUserFromToken("admin");
   if (!user || !isAdminRole(user.role)) return null;
   return user;
 }
@@ -65,9 +75,18 @@ export function unauthorized() {
   return NextResponse.json({ message: "Please log in." }, { status: 401 });
 }
 
-/** Sign the user in: set the session cookie on `res`. */
+/**
+ * Sign the user in: admins get the admin cookie, students the student
+ * cookie, and the other one is cleared.
+ */
 export async function setSession(res: NextResponse, user: UserRow) {
-  res.cookies.set(SESSION_COOKIE, await signToken(user.id, user.token_version), {
+  const scope: Scope = isAdminRow(user) ? "admin" : "user";
+  res.cookies.set(cookieFor(scope === "admin" ? "user" : "admin"), "", {
+    httpOnly: true,
+    expires: new Date(0),
+    path: "/",
+  });
+  res.cookies.set(cookieFor(scope), await signToken(user.id, user.token_version), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     // "lax" so the cookie is sent when Google sends the visitor back here.
@@ -78,8 +97,10 @@ export async function setSession(res: NextResponse, user: UserRow) {
   return res;
 }
 
-export function clearSession(res: NextResponse) {
-  res.cookies.set(SESSION_COOKIE, "", { httpOnly: true, expires: new Date(0), path: "/" });
+export function clearSession(res: NextResponse, scope?: Scope) {
+  for (const s of scope ? [scope] : (["user", "admin"] as Scope[])) {
+    res.cookies.set(cookieFor(s), "", { httpOnly: true, expires: new Date(0), path: "/" });
+  }
   return res;
 }
 

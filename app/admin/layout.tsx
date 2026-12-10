@@ -15,10 +15,10 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (DEMO_BYPASS_AUTH) return;
     const toLogin = () => router.replace(`/login?next=${encodeURIComponent(window.location.pathname)}`);
-    fetch("/api/auth/me", { credentials: "include", cache: "no-store" })
+    fetch("/api/admin/account", { credentials: "include", cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        const role = data?.user?.role;
+        const role = data?.role;
         if (role === "admin" || role === "super_admin") setAllowed(true);
         else toLogin();
       })

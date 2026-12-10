@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getUserFromToken, handle, isAdminRole, unauthorized } from "@/lib/auth";
+import { getUserFromToken, handle, requireAdmin, unauthorized } from "@/lib/auth";
 import { getOrderFile } from "@/lib/orders";
 import { getFiles } from "@/lib/db";
 
@@ -8,10 +8,10 @@ import { getFiles } from "@/lib/db";
  * can open it; files are never public.
  */
 export const GET = handle(async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
-  const user = await getUserFromToken();
-  if (!user) return unauthorized();
+  const [student, admin] = await Promise.all([getUserFromToken("user"), requireAdmin()]);
+  if (!student && !admin) return unauthorized();
   const file = await getOrderFile((await params).id);
-  if (!file || (file.owner_id !== user.id && !isAdminRole(user.role))) {
+  if (!file || (!admin && file.owner_id !== student?.id)) {
     return NextResponse.json({ message: "File not found" }, { status: 404 });
   }
   const object = await (await getFiles()).get(file.r2_key);

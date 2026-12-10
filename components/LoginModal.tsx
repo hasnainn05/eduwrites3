@@ -70,6 +70,11 @@ export default function LoginModal({
         setError(data?.errors?.[0]?.message || data?.message || "Login failed");
         return;
       }
+      const role = data?.user?.role;
+      if (role === "admin" || role === "super_admin") {
+        setError("This is an admin account. Admin accounts can't place orders; log in with a student account.");
+        return;
+      }
       setUser(data?.user);
       // An unverified account stays in the dialog to enter its code.
       if (!data?.needsVerification) onSuccess();

@@ -24,7 +24,7 @@ export default function ResetPassword() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    if (password.length < 8) return setError("Password must be at least 8 characters.");
+    if (password.length < 6) return setError("Password must be at least 6 characters.");
     if (password !== confirm) return setError("Passwords do not match.");
     setBusy(true);
     try {
@@ -38,9 +38,13 @@ export default function ResetPassword() {
         setError(data?.message || "Something went wrong. Please try again.");
         return;
       }
-      setUser(data.user);
       const role = data.user?.role;
-      router.push(role === "admin" || role === "super_admin" ? "/admin/dashboard" : "/profile");
+      if (role === "admin" || role === "super_admin") {
+        router.push("/admin/dashboard");
+      } else {
+        setUser(data.user);
+        router.push("/profile");
+      }
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -87,7 +91,7 @@ export default function ResetPassword() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                minLength={8}
+                minLength={6}
                 className={`${inputClass} pr-11`}
               />
               <button
@@ -99,7 +103,7 @@ export default function ResetPassword() {
                 {show ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
-            <p className="mt-1.5 text-xs text-muted-foreground">At least 8 characters.</p>
+            <p className="mt-1.5 text-xs text-muted-foreground">At least 6 characters.</p>
           </div>
           <div>
             <label htmlFor="rp-confirm" className={labelClass}>

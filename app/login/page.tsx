@@ -66,7 +66,14 @@ export default function Login() {
         return;
       }
 
-      // The session is set as an HttpOnly cookie by the API.
+      // The session is set as an HttpOnly cookie by the API. Admins get a
+      // separate admin session and go straight to the admin panel; the
+      // student site stays logged out.
+      const role = data?.user?.role;
+      if (role === "admin" || role === "super_admin") {
+        router.push("/admin/dashboard");
+        return;
+      }
       setUser(data?.user);
       if (data?.needsVerification) {
         setVerifyFor(data.user.email);
@@ -105,7 +112,8 @@ export default function Login() {
           email={verifyFor}
           sendOnOpen
           onVerified={(u) => {
-            setUser(u);
+            const admin = u?.role === "admin" || u?.role === "super_admin";
+            setUser(admin ? null : u);
             goOn(u);
           }}
         />

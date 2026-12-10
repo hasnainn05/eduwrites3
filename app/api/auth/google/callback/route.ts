@@ -62,7 +62,10 @@ export async function GET(req: NextRequest) {
     }
     user = await applySuperAdmin(user);
 
-    const res = NextResponse.redirect(new URL(safeNextPath(saved.next), req.url));
+    // Admins go to the admin panel; their login doesn't sign in the student site.
+    const isAdmin = user.role === "admin" || user.role === "super_admin";
+    const dest = isAdmin ? "/admin/dashboard" : safeNextPath(saved.next);
+    const res = NextResponse.redirect(new URL(dest, req.url));
     res.cookies.set(STATE_COOKIE, "", { expires: new Date(0), path: "/api/auth/google" });
     return setSession(res, user);
   } catch (err) {

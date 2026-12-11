@@ -52,9 +52,9 @@ export function AdminMobileMenu() {
               >
                 <Icon size={17} className={active ? "text-slate-900" : "text-slate-500"} />
                 <span className="flex-1">{item.label}</span>
-                {countFor(counts, item.status) !== undefined && (
+                {(item.countKey ? counts?.[item.countKey] || undefined : countFor(counts, item.status)) !== undefined && (
                   <span className="rounded-full bg-slate-100 px-1.5 text-xs font-semibold tabular-nums text-slate-600">
-                    {countFor(counts, item.status)}
+                    {item.countKey ? counts?.[item.countKey] : countFor(counts, item.status)}
                   </span>
                 )}
               </Link>

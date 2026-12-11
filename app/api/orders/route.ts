@@ -3,6 +3,7 @@ import { getUserFromToken, handle, unauthorized } from "@/lib/auth";
 import { getPrices } from "@/lib/pricingStore";
 import { MAX_FILE_MB, addOrderFile, checkUpload, createOrder, findOrderByClientRef, getOrder, setPaymentChoice, type OrderOut } from "@/lib/orders";
 import { checkoutUrlFor } from "@/lib/payments";
+import { linkOrderToLead } from "@/lib/leads";
 import { stripeEnabled } from "@/lib/stripe";
 import { bankAccountFor, getBankSettings } from "@/lib/bankTransfer";
 import { sendNewOrderEmails } from "@/lib/orderEmails";
@@ -151,6 +152,8 @@ export const POST = handle(async (req: Request) => {
   await Promise.all((uploads as File[]).map((file) => addOrderFile(id, "attachment", file)));
 
   const order = await getOrder(id);
+  // CRM: if this person is a lead (same email or phone), mark it Ordered.
+  if (order) await afterResponse(linkOrderToLead(order));
   // Paid straight away (no Stripe): emails go out after the reply, so the
   // student isn't kept waiting. With Stripe they go out once paid.
   if (order && order.status !== "unpaid") await afterResponse(sendNewOrderEmails(order));

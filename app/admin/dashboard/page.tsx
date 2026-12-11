@@ -3,7 +3,19 @@
 import { useAdminActivity } from "@/components/admin/AdminActivity";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, CheckCircle2, Clock, Loader2, ShoppingBag, Wallet, XCircle } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  BellRing,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  Contact,
+  Loader2,
+  ShoppingBag,
+  Wallet,
+  XCircle,
+} from "lucide-react";
 import { Badge, Panel } from "@/components/admin/ui";
 import { DueChip, useNow } from "@/components/admin/orderBits";
 import BarChart, { type BarDatum } from "@/components/admin/BarChart";
@@ -186,9 +198,17 @@ export default function AdminDashboard() {
   const [period, setPeriod] = useState<Period>("month");
   const [metric, setMetric] = useState<Metric>("revenue");
   const now = useNow();
+  // CRM reminders (new leads, follow-ups due), refreshed with the rest.
+  const [leadCounts, setLeadCounts] = useState<{ newLeads: number; followUpsDue: number } | null>(null);
 
   // Reload whenever an order changes (live refresh).
   const activity = useAdminActivity();
+  useEffect(() => {
+    fetch("/api/orders/counts", { credentials: "include", cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((c) => c && setLeadCounts({ newLeads: c.newLeads ?? 0, followUpsDue: c.followUpsDue ?? 0 }))
+      .catch(() => {});
+  }, [activity]);
   useEffect(() => {
     loadAdminOrders().then((data) => {
       // Orders still waiting for payment aren't placed yet: leave them out.
@@ -248,6 +268,36 @@ export default function AdminDashboard() {
 
   return (
     <div className="space-y-5 p-4 sm:p-6">
+      {/* CRM: new leads and follow-ups due */}
+      {leadCounts && (leadCounts.newLeads > 0 || leadCounts.followUpsDue > 0) && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {leadCounts.followUpsDue > 0 && (
+            <Link
+              href="/admin/leads"
+              className="flex items-center gap-3 rounded-xl bg-amber-50 px-4 py-3.5 ring-1 ring-inset ring-amber-200 hover:bg-amber-100"
+            >
+              <BellRing size={18} className="text-amber-700" />
+              <span className="flex-1 text-sm text-amber-900">
+                <strong>{leadCounts.followUpsDue}</strong> lead follow-up{leadCounts.followUpsDue === 1 ? "" : "s"} due today
+              </span>
+              <ChevronRight size={16} className="text-amber-700" />
+            </Link>
+          )}
+          {leadCounts.newLeads > 0 && (
+            <Link
+              href="/admin/leads"
+              className="flex items-center gap-3 rounded-xl bg-sky-50 px-4 py-3.5 ring-1 ring-inset ring-sky-200 hover:bg-sky-100"
+            >
+              <Contact size={18} className="text-sky-700" />
+              <span className="flex-1 text-sm text-sky-900">
+                <strong>{leadCounts.newLeads}</strong> new lead{leadCounts.newLeads === 1 ? "" : "s"} not contacted yet
+              </span>
+              <ChevronRight size={16} className="text-sky-700" />
+            </Link>
+          )}
+        </div>
+      )}
+
       {/* Period filter */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">

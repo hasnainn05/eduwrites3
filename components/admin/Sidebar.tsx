@@ -143,7 +143,7 @@ function SidebarNav() {
                   key={item.href}
                   item={item}
                   active={isNavActive(item, pathname, status)}
-                  count={countFor(counts, item.status)}
+                  count={item.countKey ? counts?.[item.countKey] || undefined : countFor(counts, item.status)}
                 />
               );
             })}

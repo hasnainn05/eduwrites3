@@ -21,7 +21,9 @@ export const GET = handle(async () => {
         (SELECT MAX(updated_at) FROM orders) AS updated,
         (SELECT MAX(deleted_at) FROM orders) AS deleted,
         (SELECT COUNT(*) FROM order_files) AS files,
-        (SELECT MAX(uploaded_at) FROM order_files) AS uploaded`,
+        (SELECT MAX(uploaded_at) FROM order_files) AS uploaded,
+        (SELECT COUNT(*) FROM leads) AS leads,
+        (SELECT MAX(updated_at) FROM leads) AS leads_updated`,
     ),
     // A new order is announced once it is placed: paid, or placed without payment.
     db.prepare(
@@ -38,7 +40,7 @@ export const GET = handle(async () => {
   const r = revision.results[0] as { order_id: string; created_at: string } | undefined;
   return NextResponse.json(
     {
-      stamp: [s.n, s.live, s.updated, s.deleted, s.files, s.uploaded].join("|"),
+      stamp: [s.n, s.live, s.updated, s.deleted, s.files, s.uploaded, s.leads, s.leads_updated].join("|"),
       lastOrder: o ? { id: o.id, at: o.created_at } : null,
       lastRevision: r ? { orderId: r.order_id, at: r.created_at } : null,
     },

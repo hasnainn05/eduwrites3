@@ -12,7 +12,13 @@ export function appUrl(req?: Request) {
   return req ? new URL(req.url).origin : "";
 }
 
-export async function send(to: string | string[], subject: string, html: string, text: string) {
+export async function send(
+  to: string | string[],
+  subject: string,
+  html: string,
+  text: string,
+  opts: { replyTo?: string } = {},
+) {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM || "EduWrites <no-reply@eduwrites.com>";
   if (!key) {
@@ -28,6 +34,7 @@ export async function send(to: string | string[], subject: string, html: string,
       subject,
       html,
       text,
+      reply_to: opts.replyTo,
       attachments: html.includes(LOGO_URL)
         ? [
             {

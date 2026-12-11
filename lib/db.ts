@@ -184,6 +184,43 @@ const MIGRATIONS: string[][] = [
   [`ALTER TABLE orders ADD COLUMN payment_choice TEXT`, `ALTER TABLE orders ADD COLUMN receipt_at TEXT`],
   // 12 — the student's specific field or research area within the subject
   [`ALTER TABLE orders ADD COLUMN subject_detail TEXT`],
+  // 13 — CRM: leads (from uploaded Meta lead files, or added by hand) and
+  // their timeline (notes, status changes, emails, WhatsApp, linked orders)
+  [
+    `CREATE TABLE IF NOT EXISTS leads (
+      id TEXT PRIMARY KEY,
+      name TEXT,
+      email TEXT,
+      phone TEXT,
+      status TEXT NOT NULL DEFAULT 'new',
+      source TEXT NOT NULL DEFAULT 'manual',
+      campaign TEXT,
+      ad_name TEXT,
+      form_name TEXT,
+      platform TEXT,
+      external_id TEXT,
+      answers TEXT,
+      follow_up_at TEXT,
+      order_id TEXT,
+      lead_at TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      last_contact_at TEXT
+    )`,
+    `CREATE INDEX IF NOT EXISTS leads_status ON leads(status, lead_at)`,
+    `CREATE INDEX IF NOT EXISTS leads_email ON leads(email)`,
+    `CREATE INDEX IF NOT EXISTS leads_phone ON leads(phone)`,
+    `CREATE INDEX IF NOT EXISTS leads_external ON leads(external_id)`,
+    `CREATE TABLE IF NOT EXISTS lead_activities (
+      id TEXT PRIMARY KEY,
+      lead_id TEXT NOT NULL,
+      type TEXT NOT NULL,
+      text TEXT,
+      by_email TEXT,
+      created_at TEXT NOT NULL
+    )`,
+    `CREATE INDEX IF NOT EXISTS lead_activities_lead ON lead_activities(lead_id, created_at)`,
+  ],
 ];
 
 let ready: Promise<void> | null = null;

@@ -53,6 +53,12 @@ types/               minimal Cloudflare binding types
   Large writing orders in a short time cost more on the extra pages only
   (`VOLUME_RULES` in `lib/orderPricing.ts`): each page above the limit costs
   +10%; the limit is 50 pages under 14 days, 100 for 14 days, 300 for 30 days.
+- CRM (Admin → Leads, `lib/leads.ts`): leads come from uploaded lead files
+  (Meta's CSV export, read in the browser by `lib/leadFile.ts`) or are added by
+  hand; duplicates (same Meta lead id, email or phone) are skipped. Each lead
+  has a status, a follow-up date and a timeline (notes, emails sent from the
+  CRM with Reply-To `CRM_REPLY_TO` or info@eduwrites.com, WhatsApp, status
+  changes). An order with the same email or phone marks the lead Ordered.
 - Currencies: the same price number in £ (UK, `lib/currency.ts`), € (rest of
   Europe) or $ (elsewhere). Bank transfers go to the GBP account (£ and $
   orders, $ converted with `lib/fx.ts`) or the EUR account (€ orders).

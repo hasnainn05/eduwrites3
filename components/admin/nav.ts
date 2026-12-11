@@ -12,6 +12,7 @@ import {
   CircleUserRound,
   CreditCard,
   ClipboardList,
+  Contact,
   Trash2,
 } from "lucide-react";
 
@@ -21,6 +22,8 @@ export type AdminNavItem = {
   icon: typeof LayoutDashboard;
   /** For order links: the ?status= value this item shows ("" = all). */
   status?: string;
+  /** Badge from the counts endpoint (e.g. new leads). */
+  countKey?: "newLeads";
   /** Shorter name inside its group (e.g. "Active" under Orders). */
   short?: string;
   /** A group that opens to show these links (e.g. Orders). */
@@ -46,6 +49,7 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
     items: [
       { label: "Overview", href: "/admin/dashboard", icon: LayoutDashboard },
       { label: "Orders", href: "/admin/orders", icon: ClipboardList, children: ORDER_NAV },
+      { label: "Leads", href: "/admin/leads", icon: Contact, countKey: "newLeads" },
     ],
   },
   {

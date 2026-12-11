@@ -8,6 +8,8 @@ type OrderCounts = {
   active: number;
   pending: number;
   unpaid: number;
+  newLeads: number;
+  followUpsDue: number;
   revision: number;
   delivered: number;
   completed: number;

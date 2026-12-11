@@ -11,6 +11,7 @@ const items = ADMIN_NAV.filter(
   (i) =>
     ![
       "/admin/account",
+      "/admin/leads",
       "/admin/payments",
       "/admin/orders?status=delivered",
       "/admin/orders?status=revision",

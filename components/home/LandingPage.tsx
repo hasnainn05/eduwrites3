@@ -159,7 +159,7 @@ export default function LandingPage({
             id="pricing"
             className="ew-fade-up relative isolate order-2 mx-auto w-full max-w-sm min-w-0 scroll-mt-24 [animation-delay:0.12s] lg:ml-auto lg:mr-0 lg:mt-10"
           >
-            <AcademicArt className="pointer-events-none absolute -bottom-7 -left-[205px] -z-10 hidden w-[290px] xl:block 2xl:-left-[250px] 2xl:w-[340px] [&>svg]:h-auto [&>svg]:w-full" />
+            <AcademicArt className="pointer-events-none absolute -bottom-7 -left-[205px] -z-10 hidden w-[290px] xl:block 2xl:-left-[250px] 2xl:w-[340px] [&>img]:h-auto [&>img]:w-full" />
             <PriceCalculator
               key={service?.slug ?? "home"}
               defaultType={calculator?.type}
@@ -424,7 +424,7 @@ export default function LandingPage({
               </p>
             </div>
           </div>
-          <ReviewsGrid reviews={reviews} />
+          <ReviewsGrid reviews={reviews} starsAria={h.starsAria} moreReviews={h.moreReviews} />
         </div>
       </section>
 

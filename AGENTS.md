@@ -89,6 +89,12 @@ types/               minimal Cloudflare binding types
   language (`content/blog/<lang>.ts`, ids in `lib/blog/types.ts`); the build
   fails if one is missing. Internal links in articles use unprefixed paths
   ("/blog/<slug>", "/services/<slug>") and are localized when rendered.
+- Speed: `cf-worker.js` (wrangler `main`) wraps the OpenNext worker and keeps
+  finished website pages (prerendered, shared-cacheable HTML only) in
+  Cloudflare's cache per data centre, keyed by the deployed version. Website
+  pages must stay the same for every visitor: personal data, prices and
+  currency are filled in by the browser. Only the text sections the browser
+  needs are sent to it (`lib/i18n/clientDict.ts`).
 - Deploy runs `pnpm cf:deploy` (Cloudflare Workers Builds): IndexNow compares
   the new build with the live site and submits only changed pages. The key
   file in public/ is public by design.

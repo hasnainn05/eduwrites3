@@ -20,7 +20,7 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
         <main
           className={
             isFullBleed
-              ? "w-full flex-grow pt-16"
+              ? "w-full flex-grow pt-[76px] sm:pt-[84px]"
               : "mx-auto w-full max-w-6xl flex-grow px-4 pb-16 pt-24 sm:px-6 md:px-8 md:pt-28 lg:px-10"
           }
         >

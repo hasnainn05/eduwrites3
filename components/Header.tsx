@@ -85,8 +85,8 @@ export default function Header() {
   const isLoggedIn = Boolean(user?._id);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-white">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 sm:px-6 lg:px-8">
+    <header className="fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-4 sm:pt-3">
+      <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center gap-6 rounded-2xl bg-white px-4 shadow-[0_10px_30px_-8px_rgba(20,10,60,0.3)] ring-1 ring-black/[0.03] sm:px-6 lg:px-7">
         {/* Logo */}
         <Link href={href("/")} className="flex shrink-0 items-center gap-2 sm:gap-2.5" aria-label={t.nav.homeAria}>
           <Image src="/logo.webp" alt="" width={34} height={34} priority className="h-7 w-7 sm:h-[34px] sm:w-[34px]" />
@@ -203,13 +203,13 @@ export default function Header() {
           )}
           <Link
             href={href("/order")}
-            className="hidden whitespace-nowrap rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-ink-soft sm:inline-flex"
+            className="hidden whitespace-nowrap rounded-xl bg-[#4c1d95] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5b21b6] sm:inline-flex"
           >
             {t.nav.orderNow}
           </Link>
           <Link
             href={href("/order")}
-            className="inline-flex whitespace-nowrap rounded-md bg-[#ff6d1b] px-2.5 py-1.5 text-[13px] font-semibold text-white hover:bg-[#f05f0e] sm:hidden"
+            className="inline-flex whitespace-nowrap rounded-lg bg-[#4c1d95] px-3 py-1.5 text-[13px] font-semibold text-white hover:bg-[#5b21b6] sm:hidden"
           >
             {t.nav.orderNow}
           </Link>
@@ -230,7 +230,7 @@ export default function Header() {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="ew-slide-down h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-white lg:hidden"
+          className="ew-slide-down mx-auto mt-2 h-[calc(100dvh-6rem)] max-w-[1240px] overflow-y-auto rounded-2xl bg-white shadow-[0_10px_30px_-8px_rgba(20,10,60,0.3)] lg:hidden"
         >
           <nav aria-label={t.nav.mobile} className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
             <details className="group border-b border-border py-2">

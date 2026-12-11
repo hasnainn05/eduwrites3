@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, BadgeCheck, Check, ChevronRight, PenLine, Plus, ShieldCheck, Star } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappUrl } from "@/lib/whatsapp";
-import AcademicArt from "@/components/home/AcademicArt";
+import AcademicArt, { HeroWaves } from "@/components/home/AcademicArt";
 import PriceCalculator from "@/components/home/PriceCalculator";
 import ReviewsGrid from "@/components/home/ReviewsGrid";
 import type { OrderType } from "@/lib/orderPricing";
@@ -94,45 +94,52 @@ export default function LandingPage({
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-border bg-background">
+      <section
+        className="relative -mt-[76px] overflow-hidden pt-[76px] text-white sm:-mt-[84px] sm:pt-[84px]"
+        style={{
+          background:
+            "radial-gradient(60% 70% at 85% 30%, rgba(196,181,253,.55), transparent 60%), radial-gradient(40% 60% at 60% 60%, rgba(124,58,237,.35), transparent 70%), linear-gradient(100deg, #160f3a 0%, #22185a 40%, #3a2a8f 65%, #7b63e0 85%, #c9bcff 100%)",
+        }}
+      >
+        <HeroWaves className="pointer-events-none absolute inset-x-0 bottom-0 h-[300px] [&>svg]:h-full [&>svg]:w-full" />
         <div
-          className={`${container} grid items-center gap-12 pb-14 pt-3 sm:pb-20 sm:pt-5 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-24 lg:pt-6`}
+          className={`${container} relative grid items-center gap-12 pb-14 pt-6 sm:pb-20 sm:pt-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-24 lg:pt-10`}
         >
           <div className="ew-fade-up order-1 min-w-0">
             {service ? (
               <nav aria-label="Breadcrumb" className="mb-5">
                 <ol className="flex flex-wrap items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em]">
                   <li>
-                    <Link href={href("/")} className="text-muted-foreground hover:text-ink">
+                    <Link href={href("/")} className="text-white/70 hover:text-white">
                       {h.breadcrumbHome}
                     </Link>
                   </li>
                   <li aria-hidden>
-                    <ChevronRight size={12} className="text-muted-foreground" />
+                    <ChevronRight size={12} className="text-white/60" />
                   </li>
-                  <li className="text-gold" aria-current="page">
+                  <li className="text-[#f0c979]" aria-current="page">
                     {t.services[service.slug].name}
                   </li>
                 </ol>
               </nav>
             ) : null}
-            <h1 className="font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="font-serif text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.4rem] [&_em]:bg-gradient-to-r [&_em]:from-[#f7d796] [&_em]:to-[#e7b05a] [&_em]:bg-clip-text [&_em]:text-transparent [&_i]:bg-gradient-to-r [&_i]:from-[#f7d796] [&_i]:to-[#e7b05a] [&_i]:bg-clip-text [&_i]:text-transparent [&_span]:bg-gradient-to-r [&_span]:from-[#f7d796] [&_span]:to-[#e7b05a] [&_span]:bg-clip-text [&_span]:text-transparent">
               {title}
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#e4e0f5]">{intro}</p>
             <p
               title={h.humanText}
-              className="mt-5 inline-flex max-w-xl items-center gap-2.5 rounded-lg border border-[#ff6d1b]/30 bg-[#ff6d1b]/[0.08] py-1.5 pl-1.5 pr-3.5"
+              className="mt-5 inline-flex max-w-xl items-center gap-3 rounded-[14px] border-[1.5px] border-[#f0c478]/70 bg-white/[0.04] py-2 pl-2 pr-4"
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#ff6d1b] text-white">
-                <ShieldCheck size={16} aria-hidden />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#f7d796] to-[#d99a3e] text-[#2a1a55]">
+                <ShieldCheck size={18} aria-hidden />
               </span>
-              <strong className="text-[15px] font-bold text-ink">{h.humanTitle}</strong>
+              <strong className="text-base font-bold text-white sm:text-[17px]">{h.humanTitle}</strong>
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={href(calculator ? `/order?type=${calculator.type}&paper=${calculator.paper}` : "/order")}
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-ink px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-soft"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f7d796] to-[#e7b05a] px-7 py-3.5 text-[15px] font-bold text-[#1f1650] shadow-[0_10px_30px_-10px_rgba(231,176,90,0.7)] transition hover:brightness-105"
               >
                 {h.startOrder} <ArrowRight size={16} aria-hidden />
               </Link>
@@ -140,17 +147,17 @@ export default function LandingPage({
                 href={whatsappUrl(h.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-ink px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/70 px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/10"
               >
                 <WhatsAppIcon size={16} /> {h.whatsappCta}
               </a>
             </div>
-            <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+            <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4 sm:gap-x-0">
               {h.stats.map((s) => (
-                <div key={s.label}>
+                <div key={s.label} className="sm:border-l sm:border-white/25 sm:px-8 sm:first:border-0 sm:first:pl-0">
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-serif text-2xl font-medium text-ink tabular-nums">{s.value}</dd>
-                  <dd className="text-sm text-muted-foreground">{s.label}</dd>
+                  <dd className="font-serif text-2xl font-medium text-white tabular-nums">{s.value}</dd>
+                  <dd className="text-sm text-[#d6d0ee]">{s.label}</dd>
                 </div>
               ))}
             </dl>
@@ -159,7 +166,7 @@ export default function LandingPage({
             id="pricing"
             className="ew-fade-up relative isolate order-2 mx-auto w-full max-w-sm min-w-0 scroll-mt-24 [animation-delay:0.12s] lg:ml-auto lg:mr-0 lg:mt-10"
           >
-            <AcademicArt className="pointer-events-none absolute -bottom-10 -left-[170px] -z-10 hidden w-[250px] xl:block 2xl:-left-[230px] 2xl:w-[320px]" />
+            <AcademicArt className="pointer-events-none absolute -bottom-7 -left-[205px] -z-10 hidden w-[290px] xl:block 2xl:-left-[250px] 2xl:w-[340px] [&>svg]:h-auto [&>svg]:w-full" />
             <PriceCalculator
               key={service?.slug ?? "home"}
               defaultType={calculator?.type}

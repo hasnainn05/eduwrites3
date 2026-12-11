@@ -104,7 +104,7 @@ export default function PriceCalculator({
     "select-chevron w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-foreground focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15";
 
   return (
-    <div className="rounded-lg border border-border bg-white shadow-[0_18px_40px_-12px_rgba(19,37,74,0.18)]">
+    <div className="overflow-hidden rounded-[20px] bg-white shadow-[0_30px_80px_-20px_rgba(40,10,120,0.55)] ring-[6px] ring-white/20">
       {/* Writing / Editing tabs */}
       <div role="tablist" aria-label={c.typeAria} className="grid grid-cols-2 border-b border-border">
         {orderTypes(t.options).map((o) => (
@@ -115,9 +115,9 @@ export default function PriceCalculator({
             aria-selected={type === o.value}
             onClick={() => switchType(o.value)}
             className={cn(
-              "relative px-2 py-2.5 text-center text-sm font-semibold leading-tight transition-colors first:rounded-tl-lg last:rounded-tr-lg",
+              "relative px-2 py-3 text-center text-sm font-semibold leading-tight transition-colors",
               type === o.value
-                ? "bg-white text-ink after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[3px] after:bg-gold"
+                ? "bg-white text-[#6d28d9] after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[3px] after:bg-[#6d28d9]"
                 : "bg-secondary text-muted-foreground hover:text-ink",
             )}
           >
@@ -128,8 +128,8 @@ export default function PriceCalculator({
 
       <div className="p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-serif text-xl font-medium text-ink">{c.title}</h2>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold-soft text-ink" aria-hidden>
+          <h2 className="text-xl font-bold tracking-tight text-[#1f1650]">{c.title}</h2>
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ede9fe] text-[#6d28d9]" aria-hidden>
             <Calculator size={16} />
           </span>
         </div>
@@ -207,7 +207,7 @@ export default function PriceCalculator({
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-ink shadow transition-transform duration-200",
+                    "absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#5b21b6] shadow transition-transform duration-200",
                     singleSpaced && "translate-x-full",
                   )}
                 />
@@ -298,7 +298,7 @@ export default function PriceCalculator({
             <p className="text-xs uppercase tracking-wide text-muted-foreground">{c.estimate}</p>
             {ready ? (
               <>
-                <p className="font-serif text-3xl font-medium text-ink tabular-nums" aria-live="polite">
+                <p className="text-3xl font-extrabold tracking-tight text-[#4c1d95] tabular-nums" aria-live="polite">
                   {money(price)}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground tabular-nums">
@@ -330,7 +330,7 @@ export default function PriceCalculator({
 
         <Link
           href={orderHref}
-          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-3 text-[15px] font-semibold transition-colors bg-[#ff6d1b] text-white hover:bg-[#f05f0e]"
+          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-base font-semibold text-white transition-all bg-gradient-to-r from-[#5b21b6] to-[#7c3aed] shadow-[0_10px_24px_-8px_rgba(91,33,182,0.7)] hover:brightness-110"
         >
           {c.proceed}
           <ArrowRight size={16} aria-hidden />

@@ -125,7 +125,7 @@ export const deadlinePresets = (dataAnalysis: boolean) => (dataAnalysis ? [LONG_
 export const dataAnalysisPreset = (pages: number) => `${dataAnalysisDays(pages)}d`;
 
 // Fields of study on the order form: broad categories (shown sorted by name
-// in each language, "Other & Interdisciplinary Studies" last). The student
+// in each language, "Other" last). The student
 // can add their specific field or research area in a separate, optional box.
 // Earlier subject names stay in the dictionaries so old orders still show.
 export const SUBJECTS = [
@@ -148,10 +148,10 @@ export const SUBJECTS = [
   "Sports & Physical Education",
   "Mathematics, Statistics & Research Methods",
   "Public Administration & Government",
-  "Other & Interdisciplinary Studies",
+  "Other",
 ];
 
-export const OTHER_SUBJECT = "Other & Interdisciplinary Studies";
+export const OTHER_SUBJECT = "Other";
 
 export const POPULAR_SUBJECTS = [
   "Business, Management & Economics",

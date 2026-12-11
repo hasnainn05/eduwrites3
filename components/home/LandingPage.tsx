@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, BadgeCheck, Check, ChevronRight, PenLine, Plus, ShieldCheck, Star } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappUrl } from "@/lib/whatsapp";
+import AcademicArt from "@/components/home/AcademicArt";
 import PriceCalculator from "@/components/home/PriceCalculator";
 import ReviewsGrid from "@/components/home/ReviewsGrid";
 import type { OrderType } from "@/lib/orderPricing";
@@ -158,8 +159,9 @@ export default function LandingPage({
           </div>
           <div
             id="pricing"
-            className="ew-fade-up order-2 mx-auto w-full max-w-sm min-w-0 scroll-mt-24 [animation-delay:0.12s] lg:ml-auto lg:mr-0 lg:mt-10"
+            className="ew-fade-up relative isolate order-2 mx-auto w-full max-w-sm min-w-0 scroll-mt-24 [animation-delay:0.12s] lg:ml-auto lg:mr-0 lg:mt-10"
           >
+            <AcademicArt className="pointer-events-none absolute -bottom-10 -left-[170px] -z-10 hidden w-[250px] xl:block 2xl:-left-[230px] 2xl:w-[320px]" />
             <PriceCalculator
               key={service?.slug ?? "home"}
               defaultType={calculator?.type}

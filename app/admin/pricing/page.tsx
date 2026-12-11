@@ -257,8 +257,9 @@ export default function AdminPricing() {
           <div className="min-w-0 flex-1">
             <h2 className="font-semibold text-ink">Large orders</h2>
             <p className="text-sm text-muted-foreground">
-              Writing orders with many pages for their deadline cost a little more. Added on top of the price above;
-              students see a note suggesting a longer deadline. Default deadline for new orders: 14 days.
+              Writing orders with many pages for their deadline cost a little more, on the extra pages only (the
+              first pages always cost the normal price). Students see a note suggesting a longer deadline. Default
+              deadline for new orders: 14 days.
             </p>
             <table className="mt-3 w-full text-sm">
               <thead>
@@ -276,7 +277,7 @@ export default function AdminPricing() {
                     </td>
                     <td className="py-2 pr-3 text-ink tabular-nums">{r.freePages} pages</td>
                     <td className="py-2 text-ink">
-                      +{r.percent}% for each extra {r.freePages} pages (or part)
+                      Next {r.freePages} pages +{r.percent}% each, the next {r.freePages} +{r.percent * 2}%, and so on
                     </td>
                   </tr>
                 ))}

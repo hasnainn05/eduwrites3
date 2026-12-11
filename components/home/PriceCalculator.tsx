@@ -75,7 +75,7 @@ export default function PriceCalculator({
   }, [dataAnalysis, dateTouched, standardDays]);
 
   const { prices, ready, money } = usePrices();
-  const { full, price, volumePercent } = useMemo(
+  const { full, price, volumePercent, volumeFreePages } = useMemo(
     () => calculatePrice({ type, level, pages, singleSpaced, deadlineFactor, prices, dataAnalysis, hours }),
     [type, level, pages, singleSpaced, deadlineFactor, prices, dataAnalysis, hours],
   );
@@ -312,7 +312,7 @@ export default function PriceCalculator({
                 </p>
                 {volumePercent > 0 && (
                   <p className="mt-1 text-xs leading-relaxed text-amber-800">
-                    {fill(c.volumeNote, { percent: volumePercent })}
+                    {fill(c.volumeNote, { percent: volumePercent, pages: volumeFreePages })}
                   </p>
                 )}
               </>

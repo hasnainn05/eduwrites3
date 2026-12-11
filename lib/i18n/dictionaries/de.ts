@@ -520,7 +520,7 @@ const de: Dict = {
     "pagesWord": "Seiten",
     "proceed": "Weiter",
     "daHint": "Festpreis: Datenanalyse plus {pages} Seiten; jede weitere Seite kostet extra. Standardlieferzeit: {days} Tage.",
-    "volumeNote": "Enthält +{percent} % für einen großen Auftrag in dieser Zeit. Eine längere Frist senkt den Preis."
+    "volumeNote": "Seiten über {pages} kosten bei dieser Frist bis zu +{percent} % mehr. Eine längere Frist senkt den Preis."
   },
   "options": {
     "orderTypes": {

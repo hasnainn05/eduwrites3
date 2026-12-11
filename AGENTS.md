@@ -50,10 +50,10 @@ types/               minimal Cloudflare binding types
   transfer, or "Mark as paid") goes straight to "in-progress" (Active); the
   admin "Pending" list holds unpaid orders and transfers to confirm.
 - Deadlines: 14 days is the default; 30 days is offered for every order.
-  Large writing orders in a short time cost more (`VOLUME_RULES` in
-  `lib/orderPricing.ts`): under 14 days 50 pages at the normal price, then
-  +10% per extra 50; 14 days 100 pages, then +5% per extra 100; 30 days 300
-  pages, then +10% per extra 300.
+  Large writing orders in a short time cost more on the extra pages only
+  (`VOLUME_RULES` in `lib/orderPricing.ts`): under 14 days pages 1–50 normal,
+  51–100 +10%, 101–150 +20%…; 14 days 1–100 normal, then +5% per further 100;
+  30 days 1–300 normal, then +10% per further 300.
 - Currencies: the same price number in £ (UK, `lib/currency.ts`), € (rest of
   Europe) or $ (elsewhere). Bank transfers go to the GBP account (£ and $
   orders, $ converted with `lib/fx.ts`) or the EUR account (€ orders).

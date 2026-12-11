@@ -264,7 +264,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   const [payMethod, setPayMethod] = useState<"card" | "bank">("card");
   const method: "card" | "bank" | null =
     payments.card && payments.bank ? payMethod : payments.card ? "card" : payments.bank ? "bank" : null;
-  const { full, price, volumePercent } = useMemo(
+  const { full, price, volumePercent, volumeFreePages } = useMemo(
     () =>
       calculatePrice({
         type: form.type,
@@ -1232,7 +1232,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
             </div>
             {volumePercent > 0 && (
               <p className="mt-2 rounded-md bg-amber-50 px-2.5 py-1.5 text-xs leading-relaxed text-amber-900 ring-1 ring-inset ring-amber-200">
-                {fill(t.calculator.volumeNote, { percent: volumePercent })}
+                {fill(t.calculator.volumeNote, { percent: volumePercent, pages: volumeFreePages })}
               </p>
             )}
             <p className="mt-2 text-xs text-muted-foreground">

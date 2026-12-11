@@ -520,7 +520,7 @@ const es: Dict = {
     "pagesWord": "páginas",
     "proceed": "Continuar",
     "daHint": "Precio fijo: análisis de datos y {pages} páginas; cada página adicional se cobra aparte. Plazo estándar: {days} días.",
-    "volumeNote": "Incluye +{percent} % por un pedido grande en este plazo. Un plazo más largo baja el precio."
+    "volumeNote": "Las páginas por encima de {pages} cuestan hasta un +{percent} % más con este plazo. Un plazo más largo baja el precio."
   },
   "options": {
     "orderTypes": {

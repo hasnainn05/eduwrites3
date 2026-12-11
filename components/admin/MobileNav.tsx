@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { ADMIN_NAV, isNavActive } from "@/components/admin/nav";
 
-// Bottom bar on phones: Dashboard + the main order views. Everything else
+// Bottom bar on phones: Overview + the main order views. Everything else
 // (other order lists, Writers, Pricing, Payments, Account) is in the ⋮ menu.
 const items = ADMIN_NAV.filter(
   (i) =>

@@ -44,7 +44,7 @@ export const ORDER_NAV: AdminNavItem[] = [
 export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
   {
     items: [
-      { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
+      { label: "Overview", href: "/admin/dashboard", icon: LayoutDashboard },
       { label: "Orders", href: "/admin/orders", icon: ClipboardList, children: ORDER_NAV },
     ],
   },

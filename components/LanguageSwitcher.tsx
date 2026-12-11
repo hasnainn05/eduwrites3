@@ -33,7 +33,11 @@ function useTargets() {
     setAlternates(found);
     setQuery(window.location.search);
   }, [pathname]);
-  return (l: Locale) => (alternates[l] ?? localePath(l, path)) + query;
+  // A blog article's address differs per language: until its translations
+  // are read (and for search engines reading the first HTML), link to that
+  // language's blog list rather than a guessed address that may not exist.
+  const fallback = (l: Locale) => (path.startsWith("/blog/") ? localePath(l, "/blog") : localePath(l, path));
+  return (l: Locale) => (alternates[l] ?? fallback(l)) + query;
 }
 
 /** Compact dropdown for the desktop header. */

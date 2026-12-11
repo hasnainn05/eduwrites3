@@ -66,7 +66,7 @@ const nl: Dict = {
   "home": {
     "eyebrow": "Academische schrijfservice voor elk vak en elk niveau",
     "title": "Academische schrijfservice *voor elk vak en elk niveau.*",
-    "intro": "EduWrites is een academische schrijfservice voor essays, opdrachten, onderzoekspapers, scripties en proefschriften, vanaf nul geschreven door experts met een master- of doctorstitel, in elke citatiestijl, plagiaatvrij en op tijd geleverd.",
+    "intro": "Essays, scripties en proefschriften door experts met een master- of doctorstitel – plagiaatvrij en op tijd.",
     "humanTitle": "100% door mensen geschreven. Gegarandeerd.",
     "humanText": "Geen door AI gegenereerde inhoud: elk stuk wordt geschreven door een echte expert.",
     "startOrder": "Start je bestelling",

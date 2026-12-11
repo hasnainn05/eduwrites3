@@ -66,7 +66,7 @@ const es: Dict = {
   "home": {
     "eyebrow": "Redacción académica para todas las materias y niveles",
     "title": "Servicio de redacción académica *para todas las materias y niveles.*",
-    "intro": "EduWrites es un servicio de redacción académica que ofrece ensayos, trabajos, artículos de investigación, TFG, TFM y tesis, escritos desde cero por expertos con máster o doctorado, citados en cualquier estilo, sin plagio y entregados a tiempo.",
+    "intro": "Ensayos, TFG, TFM y tesis escritos por expertos con máster o doctorado, sin plagio y entregados a tiempo.",
     "humanTitle": "100 % escrito por personas. Garantizado.",
     "humanText": "Sin contenido generado por IA: cada trabajo lo escribe un experto real.",
     "startOrder": "Empezar mi pedido",

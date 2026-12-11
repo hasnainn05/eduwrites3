@@ -66,7 +66,7 @@ const pt: Dict = {
   "home": {
     "eyebrow": "Redação acadêmica para todas as disciplinas e níveis",
     "title": "Serviços de redação acadêmica *para todas as disciplinas e níveis.*",
-    "intro": "A EduWrites é um serviço de redação acadêmica que oferece ensaios, trabalhos, artigos científicos, TCC, dissertações e teses, escritos do zero por especialistas com mestrado ou doutorado, citados em qualquer norma, sem plágio e entregues no prazo.",
+    "intro": "Ensaios, TCC, dissertações e teses escritos por especialistas com mestrado ou doutorado, sem plágio e no prazo.",
     "humanTitle": "100% escrito por pessoas. Garantido.",
     "humanText": "Nenhum conteúdo gerado por IA: cada trabalho é escrito por um especialista de verdade.",
     "startOrder": "Começar meu pedido",

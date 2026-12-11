@@ -115,23 +115,21 @@ export default function LandingPage({
                   </li>
                 </ol>
               </nav>
-            ) : (
-              <p className="mb-5 text-xs font-bold uppercase tracking-[0.14em] text-gold">{eyebrow}</p>
-            )}
+            ) : null}
             <h1 className="font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
               {title}
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
-            <p className="mt-6 inline-flex max-w-xl items-center gap-3 rounded-xl border border-[#ff6d1b]/30 bg-[#ff6d1b]/[0.08] py-2.5 pl-2.5 pr-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#ff6d1b] text-white">
-                <ShieldCheck size={20} aria-hidden />
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
+            <p
+              title={h.humanText}
+              className="mt-5 inline-flex max-w-xl items-center gap-2.5 rounded-lg border border-[#ff6d1b]/30 bg-[#ff6d1b]/[0.08] py-1.5 pl-1.5 pr-3.5"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#ff6d1b] text-white">
+                <ShieldCheck size={16} aria-hidden />
               </span>
-              <span className="leading-tight">
-                <strong className="block text-base font-bold text-ink">{h.humanTitle}</strong>
-                <span className="text-sm text-muted-foreground">{h.humanText}</span>
-              </span>
+              <strong className="text-[15px] font-bold text-ink">{h.humanTitle}</strong>
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={href(calculator ? `/order?type=${calculator.type}&paper=${calculator.paper}` : "/order")}
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-ink px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-soft"

@@ -66,7 +66,7 @@ const fr: Dict = {
   "home": {
     "eyebrow": "Rédaction académique pour toutes les matières et tous les niveaux",
     "title": "Services de rédaction académique *pour toutes les matières et tous les niveaux.*",
-    "intro": "EduWrites est un service de rédaction académique : dissertations, devoirs, articles de recherche, mémoires et thèses — rédigés de A à Z par des experts titulaires d'un master ou d'un doctorat, cités dans le style de votre choix, sans plagiat et livrés à temps.",
+    "intro": "Dissertations, mémoires et thèses rédigés par des experts titulaires d'un master ou d'un doctorat — sans plagiat, à temps.",
     "humanTitle": "100 % rédigé par un humain. Garanti.",
     "humanText": "Aucun contenu généré par IA — chaque travail est rédigé par un véritable expert.",
     "startOrder": "Commencer ma commande",

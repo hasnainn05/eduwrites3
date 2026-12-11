@@ -7,7 +7,16 @@ import { ArrowLeft, CheckCircle2, FileUp, Loader2 } from "lucide-react";
 import { Panel, adminInput } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
 import { leadApi } from "@/lib/adminLeads";
-import { LEAD_FIELDS, decodeFile, guessMapping, parseTable, toLeads, type Mapping } from "@/lib/leadFile";
+import {
+  COUNTRY_CODES,
+  LEAD_FIELDS,
+  decodeFile,
+  guessCountryCode,
+  guessMapping,
+  parseTable,
+  toLeads,
+  type Mapping,
+} from "@/lib/leadFile";
 
 const CHUNK = 500;
 
@@ -17,11 +26,12 @@ export default function ImportLeads() {
   const [fileName, setFileName] = useState("");
   const [rows, setRows] = useState<string[][]>([]);
   const [mapping, setMapping] = useState<Mapping>({});
+  const [countryCode, setCountryCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ added: number; duplicates: number; invalid: number } | null>(null);
 
   const headers = rows[0] ?? [];
-  const leads = rows.length > 1 ? toLeads(rows, mapping) : [];
+  const leads = rows.length > 1 ? toLeads(rows, mapping, countryCode) : [];
   const usable = leads.filter((l) => l.name || l.email || l.phone);
 
   const read = async (file: File | undefined) => {
@@ -35,7 +45,9 @@ export default function ImportLeads() {
       }
       setFileName(file.name);
       setRows(table);
-      setMapping(guessMapping(table[0]));
+      const m = guessMapping(table[0]);
+      setMapping(m);
+      setCountryCode(m.phone !== undefined ? guessCountryCode(table.slice(1).map((r) => r[m.phone!] ?? "")) : "");
     } catch {
       toast.error("Couldn't read this file. Save it as CSV and try again.");
     }
@@ -128,6 +140,26 @@ export default function ImportLeads() {
                   </select>
                 </label>
               ))}
+              <label className="text-sm">
+                <span className="mb-1 block font-medium text-ink">Phone numbers without a country code</span>
+                <select
+                  value={countryCode}
+                  onChange={(e) => setCountryCode(e.target.value)}
+                  className={cn(adminInput, "select-chevron py-2", !countryCode && "text-muted-foreground")}
+                >
+                  <option value="">Leave as they are</option>
+                  {COUNTRY_CODES.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
+                <span className="mt-1 block text-xs text-muted-foreground">
+                  {countryCode
+                    ? `e.g. 0612345678 becomes ${countryCode}612345678, so WhatsApp works.`
+                    : "WhatsApp needs the country code, so pick one if your file has local numbers."}
+                </span>
+              </label>
             </div>
           </Panel>
 

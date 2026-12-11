@@ -112,6 +112,53 @@ const pretty = (s: string) => {
   return t ? t[0].toUpperCase() + t.slice(1) : t;
 };
 
+/** Meta's answers: "thesis_|data_analysis_" → "Thesis, Data analysis". */
+const prettyAnswer = (s: string) =>
+  s
+    .split("|")
+    .map(pretty)
+    .filter(Boolean)
+    .join(", ");
+
+/** Country codes offered for numbers typed without one (e.g. "0612345678" in France). */
+export const COUNTRY_CODES = [
+  { code: "+33", label: "France (+33)" },
+  { code: "+44", label: "United Kingdom (+44)" },
+  { code: "+32", label: "Belgium (+32)" },
+  { code: "+41", label: "Switzerland (+41)" },
+  { code: "+352", label: "Luxembourg (+352)" },
+  { code: "+49", label: "Germany (+49)" },
+  { code: "+43", label: "Austria (+43)" },
+  { code: "+31", label: "Netherlands (+31)" },
+  { code: "+34", label: "Spain (+34)" },
+  { code: "+39", label: "Italy (+39)" },
+  { code: "+351", label: "Portugal (+351)" },
+  { code: "+353", label: "Ireland (+353)" },
+  { code: "+1", label: "USA / Canada (+1)" },
+];
+
+const cleanRaw = (v: string) => v.replace(/^p:/i, "").trim();
+
+/** The country code most numbers in the file use, to fill in for those without one. */
+export function guessCountryCode(phones: string[]): string {
+  const counts = new Map<string, number>();
+  const byLength = [...COUNTRY_CODES].sort((a, b) => b.code.length - a.code.length);
+  for (const p of phones) {
+    const s = cleanRaw(p).replace(/^00/, "+").replace(/[\s.()-]/g, "");
+    const c = s.startsWith("+") ? byLength.find((x) => s.startsWith(x.code)) : undefined;
+    if (c) counts.set(c.code, (counts.get(c.code) ?? 0) + 1);
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
+}
+
+/** "0612345678" with +33 → "+33612345678"; numbers with a country code are left alone. */
+export function withCountryCode(phone: string, code: string): string {
+  const s = cleanRaw(phone);
+  if (!code || !/^0[1-9]/.test(s.replace(/[\s.()-]/g, ""))) return s;
+  const digits = s.replace(/\D/g, "");
+  return code + (code === "+39" ? digits : digits.slice(1));
+}
+
 export type ParsedLead = {
   name: string;
   email: string;
@@ -126,7 +173,7 @@ export type ParsedLead = {
 };
 
 /** Turn the file's rows into leads using the mapping; other columns become answers. */
-export function toLeads(rows: string[][], mapping: Mapping): ParsedLead[] {
+export function toLeads(rows: string[][], mapping: Mapping, countryCode = ""): ParsedLead[] {
   const [headers, ...data] = rows;
   if (!headers) return [];
   const mapped = new Set(Object.values(mapping).filter((v): v is number => v !== undefined));
@@ -136,11 +183,11 @@ export function toLeads(rows: string[][], mapping: Mapping): ParsedLead[] {
     const answers = headers
       .map((h, i) => ({ h, i }))
       .filter(({ h, i }) => !mapped.has(i) && !SKIP.has(norm(h)) && (r[i] ?? "").trim())
-      .map(({ h, i }) => ({ q: pretty(h), a: pretty(r[i]) }));
+      .map(({ h, i }) => ({ q: pretty(h), a: prettyAnswer(r[i]) }));
     return {
       name,
       email: get(r, "email"),
-      phone: get(r, "phone"),
+      phone: withCountryCode(get(r, "phone"), countryCode),
       campaign: get(r, "campaign"),
       adName: get(r, "adName"),
       formName: get(r, "formName"),

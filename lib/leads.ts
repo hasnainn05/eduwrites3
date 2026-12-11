@@ -79,6 +79,9 @@ export const normPhone = (v: unknown) => {
   const plus = s.startsWith("+") || s.startsWith("00");
   s = s.replace(/^00/, "").replace(/\D/g, "");
   if (s.length < 7) return "";
+  // "+33 0612…" → "+33612…": the leading 0 of a national number isn't dialled
+  // after these country codes (WhatsApp links fail with it).
+  if (plus) s = s.replace(/^(33|44|32|31|41|43|49|353)0(?=\d{8})/, "$1");
   return (plus ? "+" : "") + s;
 };
 const clip = (v: unknown, max = 200) => String(v ?? "").trim().slice(0, max);

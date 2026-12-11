@@ -132,6 +132,7 @@ export const POST = handle(async (req: Request) => {
       academicLevel,
       language: text(fd, "language", 60),
       subject: text(fd, "subject", 120),
+      subjectDetail: text(fd, "subjectDetail", 150),
       paperType: text(fd, "paperType", 120),
       references,
       citationStyle,

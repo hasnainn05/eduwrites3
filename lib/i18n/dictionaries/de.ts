@@ -677,7 +677,27 @@ const de: Dict = {
       "Supply Chain & Logistics": "Lieferkette und Logistik",
       "Urban Planning": "Stadtplanung",
       "Veterinary Science": "Veterinärmedizin",
-      "Other": "Sonstiges"
+      "Other": "Sonstiges",
+      "Business, Management & Economics": "Wirtschaft, Management und Volkswirtschaft",
+      "Computer Science & Information Technology": "Informatik und Informationstechnologie",
+      "Engineering & Technology": "Ingenieurwesen und Technik",
+      "Medicine & Healthcare": "Medizin und Gesundheitswesen",
+      "Psychology & Behavioural Sciences": "Psychologie und Verhaltenswissenschaften",
+      "Law & Legal Studies": "Recht und Rechtswissenschaften",
+      "Education & Teaching": "Bildung und Lehramt",
+      "Social Sciences": "Sozialwissenschaften",
+      "Natural Sciences": "Naturwissenschaften",
+      "Environmental & Agricultural Sciences": "Umwelt- und Agrarwissenschaften",
+      "Arts, Humanities & Literature": "Kunst, Geisteswissenschaften und Literatur",
+      "Media, Communication & Journalism": "Medien, Kommunikation und Journalismus",
+      "Architecture, Design & Planning": "Architektur, Design und Planung",
+      "Finance, Banking & Accounting": "Finanzen, Bankwesen und Rechnungswesen",
+      "Hospitality, Tourism & Events": "Hotellerie, Tourismus und Events",
+      "Agriculture, Food & Veterinary Studies": "Landwirtschaft, Lebensmittel und Veterinärmedizin",
+      "Sports & Physical Education": "Sport und Sportpädagogik",
+      "Mathematics, Statistics & Research Methods": "Mathematik, Statistik und Forschungsmethoden",
+      "Public Administration & Government": "Öffentliche Verwaltung und Regierung",
+      "Other & Interdisciplinary Studies": "Sonstiges und interdisziplinäre Studien"
     }
   },
   "about": {
@@ -1026,8 +1046,8 @@ const de: Dict = {
     "payBank": "Banküberweisung",
     "payBankHint": "Überweisen Sie auf unser Konto und laden Sie den Beleg hoch. Die Arbeit beginnt nach unserer Bestätigung, meist innerhalb eines Werktags.",
     "placeOrderBank": "Bestellung aufgeben",
-    "subjectOther": "Ihr Fach",
-    "subjectOtherPlaceholder": "z. B. Meeresbiologie",
+    "subjectOther": "Genaues Fachgebiet oder Forschungsbereich",
+    "subjectOtherPlaceholder": "Optional, z. B. Meeresbiologie, Strafrecht, maschinelles Lernen",
     "errSubjectOther": "Bitte geben Sie Ihr Fach ein."
   },
   "legal": {

@@ -468,6 +468,7 @@ export default function AdminOrderDetail() {
       ["Service", order.orderType === "editing" ? "Editing & Proofreading" : "Writing"],
       ["Type of paper", order.paperType || "—"],
       ["Subject", order.subject || "—"],
+      ["Specific field", order.subjectDetail || "—"],
       ["Academic level", levelLabel(order.academicLevel)],
       ["Language", LANGUAGES.find((l) => l.value === order.language)?.label ?? order.language ?? "English"],
       ["Length", order.wordCount ? `${order.wordCount.toLocaleString("en-US")} words (~${pages} pages)` : "—"],
@@ -624,7 +625,8 @@ export default function AdminOrderDetail() {
             <Badge tone={STATUS_META[status].tone}>{STATUS_META[status].label}</Badge>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            Order {orderNo(order._id)} · {order.subject} · {levelLabel(order.academicLevel)}
+            Order {orderNo(order._id)} · {order.subject}
+            {order.subjectDetail ? ` (${order.subjectDetail})` : ""} · {levelLabel(order.academicLevel)}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

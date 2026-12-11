@@ -676,7 +676,27 @@ const en = {
       "Supply Chain & Logistics": "Supply Chain & Logistics",
       "Urban Planning": "Urban Planning",
       "Veterinary Science": "Veterinary Science",
-      "Other": "Other"
+      "Other": "Other",
+      "Business, Management & Economics": "Business, Management & Economics",
+      "Computer Science & Information Technology": "Computer Science & Information Technology",
+      "Engineering & Technology": "Engineering & Technology",
+      "Medicine & Healthcare": "Medicine & Healthcare",
+      "Psychology & Behavioural Sciences": "Psychology & Behavioural Sciences",
+      "Law & Legal Studies": "Law & Legal Studies",
+      "Education & Teaching": "Education & Teaching",
+      "Social Sciences": "Social Sciences",
+      "Natural Sciences": "Natural Sciences",
+      "Environmental & Agricultural Sciences": "Environmental & Agricultural Sciences",
+      "Arts, Humanities & Literature": "Arts, Humanities & Literature",
+      "Media, Communication & Journalism": "Media, Communication & Journalism",
+      "Architecture, Design & Planning": "Architecture, Design & Planning",
+      "Finance, Banking & Accounting": "Finance, Banking & Accounting",
+      "Hospitality, Tourism & Events": "Hospitality, Tourism & Events",
+      "Agriculture, Food & Veterinary Studies": "Agriculture, Food & Veterinary Studies",
+      "Sports & Physical Education": "Sports & Physical Education",
+      "Mathematics, Statistics & Research Methods": "Mathematics, Statistics & Research Methods",
+      "Public Administration & Government": "Public Administration & Government",
+      "Other & Interdisciplinary Studies": "Other & Interdisciplinary Studies"
     }
   },
   "about": {
@@ -1025,8 +1045,8 @@ const en = {
     "payBank": "Bank transfer",
     "payBankHint": "Transfer to our bank account, then upload your receipt. Work starts once we've confirmed it, usually within one working day.",
     "placeOrderBank": "Place order",
-    "subjectOther": "Your subject",
-    "subjectOtherPlaceholder": "e.g. Marine Biology",
+    "subjectOther": "Specific field or research area",
+    "subjectOtherPlaceholder": "Optional, e.g. Marine Biology, Criminal Law, Machine Learning",
     "errSubjectOther": "Please type your subject."
   },
   "legal": {

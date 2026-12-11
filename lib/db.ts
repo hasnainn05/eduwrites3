@@ -182,6 +182,8 @@ const MIGRATIONS: string[][] = [
   // 11 — bank transfers: the student's chosen way to pay, and when they sent
   // the transfer receipt (receipts are order_files of kind "receipt")
   [`ALTER TABLE orders ADD COLUMN payment_choice TEXT`, `ALTER TABLE orders ADD COLUMN receipt_at TEXT`],
+  // 12 — the student's specific field or research area within the subject
+  [`ALTER TABLE orders ADD COLUMN subject_detail TEXT`],
 ];
 
 let ready: Promise<void> | null = null;

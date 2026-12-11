@@ -62,6 +62,7 @@ interface Order {
   deliverables?: FileRef[];
   deliveries?: Delivery[];
   revisions?: Revision[];
+  subjectDetail?: string;
   paymentChoice?: "card" | "bank_transfer";
   receiptAt?: string;
   payment?: { paidAt: string; amount: number; currency: string; method: string };
@@ -492,7 +493,7 @@ function OrderCard({
   const p = t.profile;
   const title = paperFromLabel(t.options, order.paperType) || order.service || p.order;
   const meta = [
-    order.subject ? subjectLabel(t.options, order.subject) : null,
+    order.subject ? subjectLabel(t.options, order.subject) + (order.subjectDetail ? ` (${order.subjectDetail})` : "") : null,
     levelLabel(t.options, order.academicLevel),
     order.wordCount ? fill(t.calculator.words, { n: order.wordCount.toLocaleString(lang) }) : null,
   ].filter(Boolean);

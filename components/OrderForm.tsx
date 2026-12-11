@@ -28,6 +28,7 @@ import {
   POPULAR_PAPER_TYPES,
   POPULAR_SUBJECTS,
   SUBJECTS,
+  OTHER_SUBJECT,
   WRITER_TIERS,
   calculatePrice,
   deadlineFactorForHours,
@@ -63,7 +64,7 @@ type Draft = {
   type: OrderType;
   paper: string;
   subject: string;
-  /** The student's own subject when they pick "Other". */
+  /** Optional: the student's specific field or research area. */
   subjectOther: string;
   level: string;
   language: string;
@@ -230,9 +231,9 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   // Subjects sorted by name in the page's language, "Other" last.
   const sortedSubjects = useMemo(
     () =>
-      SUBJECTS.filter((s) => s !== "Other")
+      SUBJECTS.filter((s) => s !== OTHER_SUBJECT)
         .sort((a, b) => opt.subjectLabel(t.options, a).localeCompare(opt.subjectLabel(t.options, b), lang))
-        .concat("Other"),
+        .concat(OTHER_SUBJECT),
     [t.options, lang],
   );
   const paperType = findPaperType(form.type, form.paper);
@@ -310,7 +311,6 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     const e: Record<string, string> = {};
     if (s === 0) {
       if (!form.subject) e.subject = o.errSubject;
-      else if (form.subject === "Other" && form.subjectOther.trim().length < 2) e.subjectOther = o.errSubjectOther;
       if (!form.deadlineAt || hoursLeft < 12) e.deadlineAt = o.errDeadline;
     }
     if (s === 1) {
@@ -382,8 +382,8 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     fd.append("paperType", paperType.label);
     fd.append("academicLevel", form.level);
     fd.append("language", form.language);
-    // "Other": send what the student typed as the subject.
-    fd.append("subject", form.subject === "Other" ? form.subjectOther.trim().slice(0, 100) || "Other" : form.subject);
+    fd.append("subject", form.subject);
+    if (form.subjectOther.trim()) fd.append("subjectDetail", form.subjectOther.trim().slice(0, 150));
     fd.append("wordCount", String(words));
     fd.append("deadline", new Date(form.deadlineAt).toISOString());
     fd.append("budget", String(price));
@@ -673,7 +673,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   <div className="flex flex-wrap gap-1.5">
                     {POPULAR_SUBJECTS.map((s) => (
                       <Chip key={s} active={form.subject === s} onClick={() => update("subject", s)}>
-                        {opt.subjectLabel(t.options, s).split(" & ")[0]}
+                        {opt.subjectLabel(t.options, s).split(/,| &| et | und | y | e | en /)[0]}
                       </Chip>
                     ))}
                   </div>
@@ -695,7 +695,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   ))}
                 </select>
                 {fieldError("subject")}
-                {form.subject === "Other" && (
+                {form.subject && (
                   <div className="mt-3">
                     <label htmlFor="order-subject-other" className="text-sm font-medium text-ink">
                       {o.subjectOther}
@@ -703,8 +703,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                     <input
                       id="order-subject-other"
                       type="text"
-                      maxLength={100}
-                      autoFocus
+                      maxLength={150}
                       value={form.subjectOther}
                       onChange={(e) => update("subjectOther", e.target.value)}
                       placeholder={o.subjectOtherPlaceholder}
@@ -1190,9 +1189,8 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               <p className="font-medium text-ink">{shown.paper}</p>
               {form.subject && (
                 <p>
-                  {form.subject === "Other" && form.subjectOther.trim()
-                    ? form.subjectOther.trim()
-                    : opt.subjectLabel(t.options, form.subject)}
+                  {opt.subjectLabel(t.options, form.subject)}
+                  {form.subjectOther.trim() ? ` (${form.subjectOther.trim()})` : ""}
                 </p>
               )}
               <p>

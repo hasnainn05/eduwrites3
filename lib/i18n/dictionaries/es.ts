@@ -677,7 +677,27 @@ const es: Dict = {
       "Supply Chain & Logistics": "Cadena de suministro y logística",
       "Urban Planning": "Urbanismo",
       "Veterinary Science": "Ciencias veterinarias",
-      "Other": "Otra"
+      "Other": "Otra",
+      "Business, Management & Economics": "Empresa, gestión y economía",
+      "Computer Science & Information Technology": "Informática y tecnologías de la información",
+      "Engineering & Technology": "Ingeniería y tecnología",
+      "Medicine & Healthcare": "Medicina y salud",
+      "Psychology & Behavioural Sciences": "Psicología y ciencias del comportamiento",
+      "Law & Legal Studies": "Derecho y estudios jurídicos",
+      "Education & Teaching": "Educación y docencia",
+      "Social Sciences": "Ciencias sociales",
+      "Natural Sciences": "Ciencias naturales",
+      "Environmental & Agricultural Sciences": "Ciencias ambientales y agrarias",
+      "Arts, Humanities & Literature": "Artes, humanidades y literatura",
+      "Media, Communication & Journalism": "Medios, comunicación y periodismo",
+      "Architecture, Design & Planning": "Arquitectura, diseño y urbanismo",
+      "Finance, Banking & Accounting": "Finanzas, banca y contabilidad",
+      "Hospitality, Tourism & Events": "Hostelería, turismo y eventos",
+      "Agriculture, Food & Veterinary Studies": "Agricultura, alimentación y veterinaria",
+      "Sports & Physical Education": "Deporte y educación física",
+      "Mathematics, Statistics & Research Methods": "Matemáticas, estadística y métodos de investigación",
+      "Public Administration & Government": "Administración pública y gobierno",
+      "Other & Interdisciplinary Studies": "Otros y estudios interdisciplinarios"
     }
   },
   "about": {
@@ -1026,8 +1046,8 @@ const es: Dict = {
     "payBank": "Transferencia bancaria",
     "payBankHint": "Transfiere a nuestra cuenta y sube el comprobante. El trabajo empieza cuando lo confirmemos, normalmente en un día hábil.",
     "placeOrderBank": "Realizar pedido",
-    "subjectOther": "Tu materia",
-    "subjectOtherPlaceholder": "p. ej. Biología marina",
+    "subjectOther": "Campo específico o área de investigación",
+    "subjectOtherPlaceholder": "Opcional, p. ej. biología marina, derecho penal, aprendizaje automático",
     "errSubjectOther": "Escribe tu materia."
   },
   "legal": {

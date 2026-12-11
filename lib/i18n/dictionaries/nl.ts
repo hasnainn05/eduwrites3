@@ -677,7 +677,27 @@ const nl: Dict = {
       "Supply Chain & Logistics": "Supply chain en logistiek",
       "Urban Planning": "Stedenbouw en planologie",
       "Veterinary Science": "Diergeneeskunde",
-      "Other": "Overig"
+      "Other": "Overig",
+      "Business, Management & Economics": "Bedrijfskunde, management en economie",
+      "Computer Science & Information Technology": "Informatica en informatietechnologie",
+      "Engineering & Technology": "Techniek en technologie",
+      "Medicine & Healthcare": "Geneeskunde en gezondheidszorg",
+      "Psychology & Behavioural Sciences": "Psychologie en gedragswetenschappen",
+      "Law & Legal Studies": "Rechten en juridische studies",
+      "Education & Teaching": "Onderwijs en lesgeven",
+      "Social Sciences": "Sociale wetenschappen",
+      "Natural Sciences": "Natuurwetenschappen",
+      "Environmental & Agricultural Sciences": "Milieu- en landbouwwetenschappen",
+      "Arts, Humanities & Literature": "Kunst, geesteswetenschappen en literatuur",
+      "Media, Communication & Journalism": "Media, communicatie en journalistiek",
+      "Architecture, Design & Planning": "Architectuur, design en planologie",
+      "Finance, Banking & Accounting": "Financiën, bankwezen en accountancy",
+      "Hospitality, Tourism & Events": "Horeca, toerisme en evenementen",
+      "Agriculture, Food & Veterinary Studies": "Landbouw, voeding en diergeneeskunde",
+      "Sports & Physical Education": "Sport en lichamelijke opvoeding",
+      "Mathematics, Statistics & Research Methods": "Wiskunde, statistiek en onderzoeksmethoden",
+      "Public Administration & Government": "Openbaar bestuur en overheid",
+      "Other & Interdisciplinary Studies": "Overig en interdisciplinaire studies"
     }
   },
   "about": {
@@ -1026,8 +1046,8 @@ const nl: Dict = {
     "payBank": "Bankoverschrijving",
     "payBankHint": "Maak het bedrag over naar onze rekening en upload je bewijs. Het werk start na onze bevestiging, meestal binnen één werkdag.",
     "placeOrderBank": "Bestelling plaatsen",
-    "subjectOther": "Jouw vakgebied",
-    "subjectOtherPlaceholder": "bijv. Mariene biologie",
+    "subjectOther": "Specifiek vakgebied of onderzoeksgebied",
+    "subjectOtherPlaceholder": "Optioneel, bijv. mariene biologie, strafrecht, machine learning",
     "errSubjectOther": "Vul je vakgebied in."
   },
   "legal": {

@@ -27,6 +27,8 @@ export interface AdminOrder {
   academicLevel?: string;
   language?: string;
   subject?: string;
+  /** The student's specific field or research area (optional). */
+  subjectDetail?: string;
   wordCount?: number;
   references?: number;
   citationStyle?: string;

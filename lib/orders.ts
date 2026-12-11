@@ -53,6 +53,7 @@ type OrderRow = {
   academic_level: string | null;
   language: string | null;
   subject: string | null;
+  subject_detail?: string | null;
   paper_type: string | null;
   references_count: number | null;
   citation_style: string | null;
@@ -140,6 +141,8 @@ function orderOut(o: OrderRow, files: FileRow[], revisions: RevisionRow[] = [], 
     academicLevel: o.academic_level ?? undefined,
     language: o.language ?? undefined,
     subject: o.subject ?? undefined,
+    /** The student's specific field or research area (optional). */
+    subjectDetail: o.subject_detail ?? undefined,
     paperType: o.paper_type ?? undefined,
     references: o.references_count ?? undefined,
     citationStyle: o.citation_style ?? undefined,
@@ -263,6 +266,7 @@ export type NewOrder = {
   academicLevel?: string;
   language?: string;
   subject?: string;
+  subjectDetail?: string;
   paperType?: string;
   references: number;
   citationStyle?: string;
@@ -281,8 +285,8 @@ export async function createOrder(o: NewOrder) {
     .prepare(
       `INSERT INTO orders (id, user_id, full_name, email, whatsapp, service, package_type, word_count, deadline, budget,
         academic_level, language, subject, paper_type, references_count, citation_style, writer_tier, description,
-        status, created_at, updated_at, client_ref, order_type, currency, locale, payment_choice)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        status, created_at, updated_at, client_ref, order_type, currency, locale, payment_choice, subject_detail)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
       id,
@@ -311,6 +315,7 @@ export async function createOrder(o: NewOrder) {
       o.currency,
       o.locale,
       o.paymentChoice ?? null,
+      o.subjectDetail ?? null,
     )
     .run();
   return id;

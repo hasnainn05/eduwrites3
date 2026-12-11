@@ -677,7 +677,27 @@ const fr: Dict = {
       "Supply Chain & Logistics": "Chaîne d'approvisionnement et logistique",
       "Urban Planning": "Urbanisme",
       "Veterinary Science": "Sciences vétérinaires",
-      "Other": "Autre"
+      "Other": "Autre",
+      "Business, Management & Economics": "Commerce, management et économie",
+      "Computer Science & Information Technology": "Informatique et technologies de l'information",
+      "Engineering & Technology": "Ingénierie et technologie",
+      "Medicine & Healthcare": "Médecine et santé",
+      "Psychology & Behavioural Sciences": "Psychologie et sciences du comportement",
+      "Law & Legal Studies": "Droit et études juridiques",
+      "Education & Teaching": "Éducation et enseignement",
+      "Social Sciences": "Sciences sociales",
+      "Natural Sciences": "Sciences naturelles",
+      "Environmental & Agricultural Sciences": "Sciences de l'environnement et agronomie",
+      "Arts, Humanities & Literature": "Arts, lettres et sciences humaines",
+      "Media, Communication & Journalism": "Médias, communication et journalisme",
+      "Architecture, Design & Planning": "Architecture, design et urbanisme",
+      "Finance, Banking & Accounting": "Finance, banque et comptabilité",
+      "Hospitality, Tourism & Events": "Hôtellerie, tourisme et événementiel",
+      "Agriculture, Food & Veterinary Studies": "Agriculture, alimentation et sciences vétérinaires",
+      "Sports & Physical Education": "Sport et éducation physique",
+      "Mathematics, Statistics & Research Methods": "Mathématiques, statistiques et méthodes de recherche",
+      "Public Administration & Government": "Administration publique et gouvernement",
+      "Other & Interdisciplinary Studies": "Autres et études interdisciplinaires"
     }
   },
   "about": {
@@ -1026,8 +1046,8 @@ const fr: Dict = {
     "payBank": "Virement bancaire",
     "payBankHint": "Virez le montant sur notre compte, puis téléversez votre reçu. Le travail commence une fois le paiement confirmé, généralement sous un jour ouvré.",
     "placeOrderBank": "Passer la commande",
-    "subjectOther": "Votre matière",
-    "subjectOtherPlaceholder": "p. ex. Biologie marine",
+    "subjectOther": "Domaine précis ou sujet de recherche",
+    "subjectOtherPlaceholder": "Facultatif, p. ex. biologie marine, droit pénal, apprentissage automatique",
     "errSubjectOther": "Veuillez saisir votre matière."
   },
   "legal": {

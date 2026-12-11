@@ -10,13 +10,13 @@ import {
   CheckCircle2,
   ChevronRight,
   Eye,
+  Hourglass,
+  ListOrdered,
   Globe,
-  Percent,
   UserPlus,
   Clock,
   Contact,
   Loader2,
-  ShoppingBag,
   Wallet,
   XCircle,
 } from "lucide-react";
@@ -213,11 +213,11 @@ function Tile({
         </p>
         {delta}
       </div>
-      <p className="mt-3 text-[28px] font-bold leading-none tracking-tight text-[var(--ov-text)] tabular-nums sm:text-[34px]">{value}</p>
-      {sub && <p className="mt-2.5 text-xs leading-snug text-[var(--ov-muted)]">{sub}</p>}
+      <p className="mt-2 text-[24px] font-bold leading-none tracking-tight text-[var(--ov-text)] tabular-nums sm:text-[28px]">{value}</p>
+      {sub && <p className="mt-2 truncate text-xs text-[var(--ov-muted)]">{sub}</p>}
     </>
   );
-  const cls = "block min-w-0 rounded-[20px] border border-[var(--ov-border)] p-4 transition-transform sm:p-5";
+  const cls = "block min-w-0 rounded-[16px] border border-[var(--ov-border)] p-3.5 transition-transform sm:p-4";
   const style = { background: `linear-gradient(var(--ov-${tint}-bg), var(--ov-${tint}-bg)), var(--ov-card)` };
   return href ? (
     <Link href={href} className={cn(cls, "hover:-translate-y-0.5")} style={style}>
@@ -246,12 +246,12 @@ function Card({
 }) {
   return (
     <section
-      className={cn("min-w-0 rounded-[20px] border border-[var(--ov-border)] bg-[var(--ov-card)]", className)}
+      className={cn("min-w-0 rounded-[16px] border border-[var(--ov-border)] bg-[var(--ov-card)]", className)}
       style={{ boxShadow: "var(--ov-shadow)" }}
     >
-      <div className="flex flex-wrap items-start justify-between gap-3 px-5 pb-3 pt-5">
+      <div className="flex flex-wrap items-start justify-between gap-2 px-4 pb-2.5 pt-3.5 sm:px-5">
         <div className="min-w-0">
-          <h2 className="text-[15px] font-semibold text-[var(--ov-text)]">{title}</h2>
+          <h2 className="text-sm font-semibold text-[var(--ov-text)]">{title}</h2>
           {sub && <p className="mt-0.5 text-xs text-[var(--ov-muted)]">{sub}</p>}
         </div>
         {action}
@@ -342,6 +342,7 @@ export default function AdminDashboard() {
     const active = orders.filter(isActive);
     const open = orders.filter(isOpen);
     return {
+      pendingNow: orders.filter((o) => o.status === "pending").length,
       compare: w.compare,
       orders: cur.length,
       ordersPrev: prev ? prev.length : null,
@@ -370,7 +371,7 @@ export default function AdminDashboard() {
         status: s,
         count: cur.filter((o) => o.status === s).length,
       })),
-      recent: [...cur].sort((a, b) => created(b) - created(a)).slice(0, 8),
+      recent: [...cur].sort((a, b) => created(b) - created(a)).slice(0, 6),
       queue: [...open].sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime()).slice(0, 5),
     };
   }, [orders, period, metric, now, traffic]);
@@ -402,21 +403,15 @@ export default function AdminDashboard() {
   const pct = (a: number, b: number) => (b ? `${(a / b) * 100 < 10 ? ((a / b) * 100).toFixed(1) : Math.round((a / b) * 100)}%` : "—");
   const accent = dark ? "#818cf8" : "#4f46e5";
 
-  const funnel = [
-    { label: "Visits", value: hasVisits ? m.visits : null, tint: "violet" as Tint },
-    { label: "Accounts", value: m.signups, tint: "green" as Tint },
-    { label: "Ordered", value: m.signupsOrdered, tint: "indigo" as Tint },
-  ];
-
   return (
-    <div className="mx-auto w-full max-w-[1440px] space-y-4 p-4 text-[var(--ov-text)] sm:space-y-5 sm:p-6 lg:p-8">
+    <div className="mx-auto w-full max-w-[1440px] space-y-3 p-4 text-[var(--ov-text)] sm:space-y-4 sm:p-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="text-[13px] font-medium text-[var(--ov-muted)]">
             {new Date(now).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}
           </p>
-          <h1 className="mt-1 text-[28px] font-bold tracking-tight sm:text-[34px]">
+          <h1 className="mt-0.5 text-2xl font-bold tracking-tight sm:text-[28px]">
             {greeting}
             {firstName ? `, ${firstName}` : ""}
           </h1>
@@ -429,7 +424,7 @@ export default function AdminDashboard() {
               aria-selected={period === p.id}
               onClick={() => setPeriod(p.id)}
               className={cn(
-                "whitespace-nowrap rounded-full border px-1 py-2 text-xs font-semibold transition-colors sm:px-4 sm:text-[13px]",
+                "whitespace-nowrap rounded-full border px-1 py-1.5 text-xs font-semibold transition-colors sm:px-3.5 sm:text-[13px]",
                 period === p.id
                   ? "border-transparent bg-[var(--ov-btn)] text-white shadow-sm"
                   : "border-[var(--ov-border)] bg-[var(--ov-card)] text-[var(--ov-muted)] hover:text-[var(--ov-text)]",
@@ -456,9 +451,9 @@ export default function AdminDashboard() {
                 <Link
                   key={x.text}
                   href={x.href}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--ov-border)] bg-[var(--ov-card)] py-1.5 pl-1.5 pr-3 text-[13px] text-[var(--ov-text-2)] hover:text-[var(--ov-text)]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--ov-border)] bg-[var(--ov-card)] py-1 pl-1 pr-3 text-[13px] text-[var(--ov-text-2)] hover:text-[var(--ov-text)]"
                 >
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full text-white" style={{ background: x.c }}>
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full text-white" style={{ background: x.c }}>
                     <x.icon size={13} />
                   </span>
                   <strong className="font-semibold text-[var(--ov-text)]">{x.n}</strong> {x.text}
@@ -469,63 +464,39 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* Bento: revenue hero + four tiles */}
-      <div className="ew-stagger grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {/* Bento: revenue hero + order tiles */}
+      <div className="ew-stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
         <section
-          className="relative col-span-2 flex min-h-[220px] flex-col overflow-hidden rounded-[22px] p-5 text-white sm:p-6 lg:row-span-2"
+          className="relative col-span-2 flex min-h-[190px] flex-col overflow-hidden rounded-[18px] p-4 text-white sm:p-5 lg:row-span-2"
           style={{ background: "linear-gradient(145deg, var(--ov-hero-from), var(--ov-hero-to))" }}
         >
-          <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#8b5cf6]/30 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#8b5cf6]/30 blur-3xl" />
           <div className="relative flex items-center justify-between gap-3">
-            <p className="flex items-center gap-2 text-sm text-white/70">
-              <Wallet size={15} aria-hidden /> Revenue {periodLabel}
+            <p className="flex items-center gap-2 text-[13px] text-white/70">
+              <Wallet size={14} aria-hidden /> Revenue {periodLabel}
             </p>
             <Delta now={m.revenue} prev={m.revenuePrev} label={m.compare} onDark />
           </div>
-          <p className="relative mt-3 text-[44px] font-bold leading-none tracking-tight tabular-nums sm:text-[56px]">
+          <p className="relative mt-2 text-[34px] font-bold leading-none tracking-tight tabular-nums sm:text-[42px]">
             {whole}
             <span className="text-white/40">{cents}</span>
           </p>
-          <p className="relative mt-3 text-[13px] text-white/60">
+          <p className="relative mt-2 text-xs text-white/60">
             {m.revenuePrev ? `${formatMoney(m.revenuePrev)} in the previous period · ` : ""}Avg. order {formatMoney(m.avg)}
           </p>
-          <div className="relative -mx-5 -mb-5 mt-auto pt-4 sm:-mx-6 sm:-mb-6">
-            <Sparkline values={m.series.revenue.map((d) => d.value)} color="#a5b4fc" fill={0.35} className="block h-20 w-full sm:h-36" />
+          <div className="relative -mx-4 -mb-4 mt-auto pt-3 sm:-mx-5 sm:-mb-5">
+            <Sparkline values={m.series.revenue.map((d) => d.value)} color="#a5b4fc" fill={0.35} className="block h-16 w-full sm:h-24" />
           </div>
         </section>
 
         <Tile
           tint="indigo"
-          icon={ShoppingBag}
-          label="Orders"
+          icon={ListOrdered}
+          label="All orders"
           value={m.orders.toLocaleString("en-GB")}
           delta={<Delta now={m.orders} prev={m.ordersPrev} label={m.compare} />}
-          sub={`${m.completed} completed · ${m.cancelled} cancelled`}
+          sub={`${m.cancelled} cancelled ${periodLabel}`}
           href="/admin/orders"
-        />
-        <Tile
-          tint="violet"
-          icon={Globe}
-          label="Website visits"
-          value={hasVisits ? m.visits.toLocaleString("en-GB") : "—"}
-          delta={hasVisits ? <Delta now={m.visits} prev={m.visitsPrev} label={m.compare} /> : undefined}
-          sub={
-            hasVisits
-              ? `${m.views.toLocaleString("en-GB")} page views${m.visits ? ` · ${(m.views / m.visits).toFixed(1)} per visit` : ""}`
-              : traffic?.visitsError === "not_configured"
-                ? "Not connected yet"
-                : traffic
-                  ? "Couldn't load from Cloudflare"
-                  : "Loading…"
-          }
-        />
-        <Tile
-          tint="green"
-          icon={UserPlus}
-          label="New accounts"
-          value={traffic ? m.signups.toLocaleString("en-GB") : "—"}
-          delta={<Delta now={m.signups} prev={m.signupsPrev} label={m.compare} />}
-          sub={`${m.signupsVerified} verified · ${m.signupsOrdered} ordered`}
         />
         <Tile
           tint="cyan"
@@ -535,10 +506,27 @@ export default function AdminDashboard() {
           sub={m.dueToday ? `${m.dueToday} due within 24h` : "None due within 24h"}
           href="/admin/orders?status=active"
         />
+        <Tile
+          tint="violet"
+          icon={Hourglass}
+          label="Pending"
+          value={m.pendingNow}
+          sub={m.pendingNow ? "Waiting to start" : "Nothing waiting"}
+          href="/admin/orders?status=pending"
+        />
+        <Tile
+          tint="green"
+          icon={CheckCircle2}
+          label="Completed"
+          value={m.completed}
+          delta={<Delta now={m.completed} prev={m.completedPrev} label={m.compare} />}
+          sub={periodLabel[0].toUpperCase() + periodLabel.slice(1)}
+          href="/admin/orders?status=completed"
+        />
       </div>
 
-      {/* Chart + funnel/status */}
-      <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-2">
+      {/* Chart + website */}
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 xl:grid-cols-2">
         <Card
           title={`${METRICS.find((x) => x.id === metric)!.label} ${period === "year" || period === "all" ? "per month" : "per day"}`}
           sub={`${metric === "revenue" ? formatMoney(chartTotal) : chartFormat(chartTotal)} ${periodLabel}`}
@@ -549,7 +537,7 @@ export default function AdminDashboard() {
                   key={k.id}
                   onClick={() => setMetric(k.id)}
                   className={cn(
-                    "rounded-full px-2.5 py-1.5 transition-colors sm:px-3",
+                    "rounded-full px-2.5 py-1 transition-colors sm:px-3",
                     metric === k.id ? "bg-[var(--ov-btn)] text-white" : "text-[var(--ov-muted)] hover:text-[var(--ov-text)]",
                   )}
                 >
@@ -559,9 +547,9 @@ export default function AdminDashboard() {
             </div>
           }
         >
-          <div className="px-2 pb-3 sm:px-3">
+          <div className="px-2 pb-2 sm:px-3">
             {metric === "visits" && !hasVisits ? (
-              <p className="flex h-[260px] items-center justify-center px-6 text-center text-sm text-[var(--ov-muted)]">
+              <p className="flex h-[200px] items-center justify-center px-6 text-center text-sm text-[var(--ov-muted)]">
                 Website visits appear here once Cloudflare Web Analytics is connected.
               </p>
             ) : (
@@ -572,67 +560,67 @@ export default function AdminDashboard() {
                 ariaLabel={`${METRICS.find((x) => x.id === metric)!.label} ${periodLabel}`}
                 color={accent}
                 dark={dark}
+                height={236}
               />
             )}
           </div>
         </Card>
 
-        <Card title="From visit to order" sub={`New visitors who signed up and ordered, ${periodLabel}`}>
-          <div className="px-5 pb-5">
-            <div className="grid grid-cols-3 gap-2 sm:gap-3">
-              {funnel.map((f, i) => (
-                <div
-                  key={f.label}
-                  className="relative min-w-0 rounded-2xl p-3 sm:p-4"
-                  style={{ background: `var(--ov-${f.tint}-bg)` }}
-                >
-                  <p className="text-xs font-medium" style={{ color: `var(--ov-${f.tint}-fg)` }}>
-                    {f.label}
+        <Card
+          title="Website"
+          sub={`Visitors and sign-ups ${periodLabel}`}
+          action={
+            !hasVisits && traffic?.visitsError === "not_configured" ? (
+              <span className="rounded-full bg-[var(--ov-card-2)] px-2.5 py-1 text-[11px] font-medium text-[var(--ov-muted)]">Visits not connected</span>
+            ) : undefined
+          }
+        >
+          <div className="px-4 pb-4 sm:px-5">
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { label: "Visits", value: hasVisits ? m.visits : null, prev: m.visitsPrev, tint: "violet" as Tint, icon: Globe },
+                { label: "Page views", value: hasVisits ? m.views : null, prev: null, tint: "indigo" as Tint, icon: Eye },
+                { label: "New accounts", value: traffic ? m.signups : null, prev: m.signupsPrev, tint: "green" as Tint, icon: UserPlus },
+              ].map((f) => (
+                <div key={f.label} className="min-w-0 rounded-xl p-3" style={{ background: `var(--ov-${f.tint}-bg)` }}>
+                  <p className="flex items-center gap-1.5 truncate text-[11px] font-medium sm:text-xs" style={{ color: `var(--ov-${f.tint}-fg)` }}>
+                    <f.icon size={12} aria-hidden className="shrink-0" /> {f.label}
                   </p>
-                  <p className="mt-1 text-xl font-bold tabular-nums sm:text-[26px]">{f.value === null ? "—" : f.value.toLocaleString("en-GB")}</p>
-                  {i < funnel.length - 1 && (
-                    <span className="absolute -right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-[var(--ov-text)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--ov-card)] tabular-nums sm:-right-4 sm:px-2 sm:text-[11px]">
-                      {f.value === null || funnel[i + 1].value === null ? "—" : pct(funnel[i + 1].value!, f.value)}
-                    </span>
-                  )}
+                  <p className="mt-1 text-lg font-bold tabular-nums sm:text-[22px]">{f.value === null ? "—" : f.value.toLocaleString("en-GB")}</p>
+                  {f.value !== null && f.prev ? (
+                    <div className="mt-1">
+                      <Delta now={f.value} prev={f.prev} label={m.compare} />
+                    </div>
+                  ) : null}
                 </div>
               ))}
             </div>
-            <div className="mt-6 flex items-baseline justify-between">
-              <h3 className="text-sm font-semibold">Orders by status</h3>
-              <span className="text-xs text-[var(--ov-muted)]">
-                {statusTotal} {periodLabel}
-              </span>
-            </div>
-            <div className="mt-3 flex h-3 gap-[3px] overflow-hidden rounded-full bg-[var(--ov-track)]">
-              {m.byStatus
-                .filter((s) => s.count > 0)
-                .map((s) => (
-                  <span key={s.status} className={STATUS_COLOR[s.status]} style={{ width: `${(s.count / (statusTotal || 1)) * 100}%` }} />
-                ))}
-            </div>
-            <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-1 sm:grid-cols-3">
-              {m.byStatus.map((s) => (
-                <li key={s.status}>
-                  <Link
-                    href={`/admin/orders?status=${s.status === "in-progress" ? "active" : s.status}`}
-                    className="flex items-center justify-between gap-2 rounded-md py-1.5 text-[13px] text-[var(--ov-text-2)] hover:text-[var(--ov-text)]"
-                  >
-                    <span className="flex min-w-0 items-center gap-2">
-                      <span className={cn("h-2.5 w-2.5 shrink-0 rounded-[4px]", STATUS_COLOR[s.status])} />
-                      <span className="truncate">{STATUS_META[s.status].label}</span>
-                    </span>
-                    <span className="font-semibold text-[var(--ov-text)] tabular-nums">{s.count}</span>
-                  </Link>
-                </li>
+            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-xl border border-[var(--ov-border)] bg-[var(--ov-card-2)] p-3 sm:grid-cols-4">
+              {[
+                { k: "Pages per visit", v: hasVisits && m.visits ? (m.views / m.visits).toFixed(1) : "—" },
+                { k: "Sign-up rate", v: hasVisits ? pct(m.signups, m.visits) : "—" },
+                { k: "Verified email", v: pct(m.signupsVerified, m.signups) },
+                { k: "Accounts that ordered", v: pct(m.signupsOrdered, m.signups) },
+              ].map((x) => (
+                <div key={x.k} className="min-w-0">
+                  <dt className="truncate text-[11px] text-[var(--ov-muted)]">{x.k}</dt>
+                  <dd className="mt-0.5 text-[15px] font-semibold tabular-nums">{x.v}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
+            {hasVisits && m.series.visits.some((d) => d.value > 0) && (
+              <div className="mt-3">
+                <p className="text-[11px] text-[var(--ov-muted)]">Visits {period === "year" || period === "all" ? "per month" : "per day"}</p>
+                <Sparkline values={m.series.visits.map((d) => d.value)} color={accent} fill={0.18} className="mt-1 block h-12 w-full" />
+              </div>
+            )}
+            <p className="mt-2 text-[11px] text-[var(--ov-faint)]">{traffic?.total ?? 0} student accounts in total</p>
           </div>
         </Card>
       </div>
 
       {/* Recent orders + deadlines */}
-      <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 xl:grid-cols-3">
         <Card
           className="overflow-hidden xl:col-span-2"
           title="Recent orders"
@@ -643,18 +631,42 @@ export default function AdminDashboard() {
             </Link>
           }
         >
+          {/* Orders by status, compact */}
+          <div className="px-4 pb-2 sm:px-5">
+            <div className="flex h-2 gap-[3px] overflow-hidden rounded-full bg-[var(--ov-track)]">
+              {m.byStatus
+                .filter((x) => x.count > 0)
+                .map((x) => (
+                  <span key={x.status} className={STATUS_COLOR[x.status]} style={{ width: `${(x.count / (statusTotal || 1)) * 100}%` }} />
+                ))}
+            </div>
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              {m.byStatus.map((x) => (
+                <li key={x.status}>
+                  <Link
+                    href={`/admin/orders?status=${x.status === "in-progress" ? "active" : x.status}`}
+                    className="flex items-center gap-1.5 text-xs text-[var(--ov-muted)] hover:text-[var(--ov-text)]"
+                  >
+                    <span className={cn("h-2 w-2 rounded-[3px]", STATUS_COLOR[x.status])} />
+                    {STATUS_META[x.status].label}
+                    <span className="font-semibold text-[var(--ov-text)] tabular-nums">{x.count}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
           {m.recent.length === 0 ? (
             <p className="px-5 py-12 text-center text-sm text-[var(--ov-muted)]">No orders in this period.</p>
           ) : (
-            <ul className="px-2 pb-2">
+            <ul className="border-t border-[var(--ov-border)] px-2 py-1.5">
               {m.recent.map((o) => (
                 <li key={o._id}>
-                  <Link href={`/admin/orders/${o._id}`} className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[var(--ov-card-2)]">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--ov-accent-soft)] text-sm font-bold text-[var(--ov-accent)]">
+                  <Link href={`/admin/orders/${o._id}`} className="flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-[var(--ov-card-2)] sm:px-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ov-accent-soft)] text-xs font-bold text-[var(--ov-accent)]">
                       {(o.fullName || "?").trim()[0]?.toUpperCase()}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold">{o.paperType || o.service || "Order"}</span>
+                      <span className="block truncate text-[13px] font-semibold">{o.paperType || o.service || "Order"}</span>
                       <span className="block truncate text-xs text-[var(--ov-muted)]">
                         {o.fullName} · {orderNo(o._id)} · {new Date(o.createdAt ?? 0).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
                       </span>
@@ -671,12 +683,12 @@ export default function AdminDashboard() {
         </Card>
 
         <section
-          className="min-w-0 overflow-hidden rounded-[20px] p-5 text-white"
+          className="min-w-0 overflow-hidden rounded-[16px] p-4 text-white sm:p-5"
           style={{ background: "linear-gradient(160deg, var(--ov-hero-from), var(--ov-hero-to))" }}
         >
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-[15px] font-semibold">Next deadlines</h2>
+              <h2 className="text-sm font-semibold">Next deadlines</h2>
               <p className="mt-0.5 text-xs text-white/55">Pending and active orders</p>
             </div>
             <Link href="/admin/orders?status=active" className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-[#c7d2fe] hover:underline">
@@ -692,7 +704,7 @@ export default function AdminDashboard() {
                 const tone = ms < 0 ? "text-rose-300" : ms < 24 * 3_600_000 ? "text-amber-300" : "text-white/60";
                 return (
                   <li key={o._id}>
-                    <Link href={`/admin/orders/${o._id}`} className="flex items-center justify-between gap-3 py-3 hover:opacity-90">
+                    <Link href={`/admin/orders/${o._id}`} className="flex items-center justify-between gap-3 py-2.5 hover:opacity-90">
                       <span className="min-w-0">
                         <span className="block truncate text-[13px] font-semibold">{o.paperType || o.service || "Order"}</span>
                         <span className="block truncate text-xs text-white/45">

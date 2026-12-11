@@ -63,6 +63,8 @@ type Draft = {
   type: OrderType;
   paper: string;
   subject: string;
+  /** The student's own subject when they pick "Other". */
+  subjectOther: string;
   level: string;
   language: string;
   pages: number;
@@ -123,6 +125,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     type: initialType,
     paper: findPaperType(initialType, defaults.paper).value,
     subject: "",
+    subjectOther: "",
     level: LEVELS.some((l) => l.value === defaults.level) ? defaults.level! : "undergraduate",
     language: LANGUAGES.some((l) => l.value === defaults.language) ? defaults.language! : DEFAULT_LANGUAGE,
     pages: Math.min(Math.max(defaults.pages || 1, 1), MAX_PAGES),
@@ -224,6 +227,14 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
 
   const { t, lang, href } = useI18n();
   const o = t.order;
+  // Subjects sorted by name in the page's language, "Other" last.
+  const sortedSubjects = useMemo(
+    () =>
+      SUBJECTS.filter((s) => s !== "Other")
+        .sort((a, b) => opt.subjectLabel(t.options, a).localeCompare(opt.subjectLabel(t.options, b), lang))
+        .concat("Other"),
+    [t.options, lang],
+  );
   const paperType = findPaperType(form.type, form.paper);
   const typeLabel = ORDER_TYPES.find((t) => t.value === form.type)?.label ?? "";
   const hoursLeft = form.deadlineAt
@@ -299,6 +310,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     const e: Record<string, string> = {};
     if (s === 0) {
       if (!form.subject) e.subject = o.errSubject;
+      else if (form.subject === "Other" && form.subjectOther.trim().length < 2) e.subjectOther = o.errSubjectOther;
       if (!form.deadlineAt || hoursLeft < 12) e.deadlineAt = o.errDeadline;
     }
     if (s === 1) {
@@ -370,7 +382,8 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     fd.append("paperType", paperType.label);
     fd.append("academicLevel", form.level);
     fd.append("language", form.language);
-    fd.append("subject", form.subject);
+    // "Other": send what the student typed as the subject.
+    fd.append("subject", form.subject === "Other" ? form.subjectOther.trim().slice(0, 100) || "Other" : form.subject);
     fd.append("wordCount", String(words));
     fd.append("deadline", new Date(form.deadlineAt).toISOString());
     fd.append("budget", String(price));
@@ -675,13 +688,32 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   <option value="" disabled>
                     {o.selectSubject}
                   </option>
-                  {SUBJECTS.map((s) => (
+                  {sortedSubjects.map((s) => (
                     <option key={s} value={s} className="text-foreground">
                       {opt.subjectLabel(t.options, s)}
                     </option>
                   ))}
                 </select>
                 {fieldError("subject")}
+                {form.subject === "Other" && (
+                  <div className="mt-3">
+                    <label htmlFor="order-subject-other" className="text-sm font-medium text-ink">
+                      {o.subjectOther}
+                    </label>
+                    <input
+                      id="order-subject-other"
+                      type="text"
+                      maxLength={100}
+                      autoFocus
+                      value={form.subjectOther}
+                      onChange={(e) => update("subjectOther", e.target.value)}
+                      placeholder={o.subjectOtherPlaceholder}
+                      aria-invalid={Boolean(errors.subjectOther)}
+                      className={cn(inputClass, "mt-1.5")}
+                    />
+                    {fieldError("subjectOther")}
+                  </div>
+                )}
               </div>
 
               <div>
@@ -1156,7 +1188,13 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
             <div className="space-y-1.5 text-sm text-muted-foreground">
               <p>{shown.type}</p>
               <p className="font-medium text-ink">{shown.paper}</p>
-              {form.subject && <p>{opt.subjectLabel(t.options, form.subject)}</p>}
+              {form.subject && (
+                <p>
+                  {form.subject === "Other" && form.subjectOther.trim()
+                    ? form.subjectOther.trim()
+                    : opt.subjectLabel(t.options, form.subject)}
+                </p>
+              )}
               <p>
                 {shown.level} · {shown.pages} ({shown.words})
               </p>

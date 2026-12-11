@@ -284,7 +284,7 @@ export function RevisionForm<T>({ orderId, onDone }: { orderId: string; onDone: 
           type="submit"
           disabled={busy}
           className={cn(
-            "inline-flex items-center justify-center gap-1.5 rounded-md bg-[#ff6d1b] px-4 py-2 text-sm font-semibold text-white hover:bg-[#f05f0e] disabled:opacity-60",
+            "inline-flex items-center justify-center gap-1.5 rounded-md bg-gradient-to-r from-[#5b21b6] to-[#7c3aed] px-4 py-2 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-60",
           )}
         >
           <Send size={14} aria-hidden /> {busy ? p.sending : p.sendRevision}

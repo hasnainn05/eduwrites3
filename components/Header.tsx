@@ -277,7 +277,7 @@ export default function Header() {
               <Link
                 href={href("/order")}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-md bg-[#ff6d1b] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[#f05f0e]"
+                className="rounded-md bg-gradient-to-r from-[#5b21b6] to-[#7c3aed] px-4 py-3 text-center text-sm font-semibold text-white hover:brightness-110"
               >
                 {t.nav.orderNow}
               </Link>

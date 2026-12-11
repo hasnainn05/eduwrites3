@@ -1149,7 +1149,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                 <button
                   type="button"
                   onClick={next}
-                  className="inline-flex items-center gap-1.5 rounded-md px-6 py-3 text-sm font-semibold transition-colors bg-[#ff6d1b] text-white hover:bg-[#f05f0e]"
+                  className="inline-flex items-center gap-1.5 rounded-md px-6 py-3 text-sm font-semibold transition-colors bg-gradient-to-r from-[#5b21b6] to-[#7c3aed] text-white hover:brightness-110"
                 >
                   {o.nextStep} <ArrowRight size={16} aria-hidden />
                 </button>
@@ -1158,7 +1158,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                   type="button"
                   onClick={submit}
                   disabled={submitting || redirecting || !pricesReady}
-                  className="inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors bg-[#ff6d1b] text-white hover:bg-[#f05f0e] disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors bg-gradient-to-r from-[#5b21b6] to-[#7c3aed] text-white hover:brightness-110 disabled:opacity-60"
                 >
                   {(submitting || redirecting) && (
                     <span

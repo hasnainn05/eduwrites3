@@ -22,7 +22,7 @@ export default function NotFound() {
           </Link>
           <Link
             href={href("/order")}
-            className="inline-flex items-center justify-center rounded-md bg-[#ff6d1b] px-6 py-3 text-sm font-semibold text-white hover:bg-[#f05f0e]"
+            className="inline-flex items-center justify-center rounded-md bg-gradient-to-r from-[#5b21b6] to-[#7c3aed] px-6 py-3 text-sm font-semibold text-white hover:brightness-110"
           >
             {n.order}
           </Link>

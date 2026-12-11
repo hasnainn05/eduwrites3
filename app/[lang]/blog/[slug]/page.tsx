@@ -95,7 +95,7 @@ export default async function BlogPost({ params }: Props) {
             <p className="mt-2 text-sm leading-relaxed text-white/75">{fill(b.ctaText, { service: service.name })}</p>
             <Link
               href={href(`/services/${meta.service}`)}
-              className="mt-5 flex items-center justify-center gap-2 rounded-md bg-[#ff6d1b] px-4 py-3 text-sm font-semibold text-white hover:bg-[#f05f0e]"
+              className="mt-5 flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#5b21b6] to-[#7c3aed] px-4 py-3 text-sm font-semibold text-white hover:brightness-110"
             >
               {b.ctaButton} <ArrowRight size={15} aria-hidden />
             </Link>

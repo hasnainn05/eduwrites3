@@ -66,7 +66,7 @@ export default async function SiteLayout({ children, params }: Props & { childre
         <SchemaScript schema={organizationSchema(lang, getDictionary(lang).meta.homeDescription)} />
         <SchemaScript schema={websiteSchema(lang)} />
       </head>
-      <body className={`${inter.className} overflow-x-hidden`} suppressHydrationWarning>
+      <body className={`${inter.className} site overflow-x-hidden`} suppressHydrationWarning>
         <ToastContainer />
         <StaleReload />
         <I18nProvider lang={lang} dict={getDictionary(lang)}>

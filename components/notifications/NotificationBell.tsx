@@ -63,7 +63,7 @@ export default function NotificationBell() {
       >
         <Bell size={18} aria-hidden />
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] sm:right-0.5 sm:top-0.5 items-center justify-center rounded-full bg-[#ff6d1b] px-1 text-[11px] font-bold leading-none text-white">
+          <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] sm:right-0.5 sm:top-0.5 items-center justify-center rounded-full bg-[#7c3aed] px-1 text-[11px] font-bold leading-none text-white">
             {unread > 9 ? "9+" : unread}
           </span>
         )}

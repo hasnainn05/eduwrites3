@@ -351,7 +351,7 @@ export default function LandingPage({
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -bottom-48 -left-32 h-[26rem] w-[26rem] rounded-full bg-[#ff6d1b]/10 blur-3xl"
+          className="pointer-events-none absolute -bottom-48 -left-32 h-[26rem] w-[26rem] rounded-full bg-[#a78bfa]/20 blur-3xl"
         />
 
         <div className={`${container} relative`}>
@@ -385,7 +385,7 @@ export default function LandingPage({
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="relative h-14 w-14 shrink-0">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-gold to-[#ff6d1b] font-serif text-lg font-medium text-ink transition-transform duration-300 group-hover:scale-105">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#f7d796] to-[#a78bfa] font-serif text-lg font-medium text-ink transition-transform duration-300 group-hover:scale-105">
                       {initials}
                     </span>
                     <BadgeCheck
@@ -398,7 +398,7 @@ export default function LandingPage({
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <h3 className="font-serif text-xl font-medium">{w.name}</h3>
                       <p className="flex items-center gap-1.5 text-sm text-white/70 tabular-nums">
-                        <Star size={14} className="fill-[#ff6d1b] text-[#ff6d1b]" aria-hidden />
+                        <Star size={14} className="fill-[#f0b544] text-[#f0b544]" aria-hidden />
                         <span className="font-semibold text-white">{w.rating.toFixed(1)}</span>
                         <span aria-hidden>·</span>
                         {fill(h.ordersCount, { n: w.orders.toLocaleString(lang) })}

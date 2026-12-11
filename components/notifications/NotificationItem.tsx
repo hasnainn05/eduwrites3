@@ -63,7 +63,7 @@ export default function NotificationItem({
         <span className="block text-sm leading-snug text-ink">{text}</span>
         <span className="mt-1 block text-xs text-muted-foreground">{timeAgo(n.createdAt, lang)}</span>
       </span>
-      {highlight && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#ff6d1b]" aria-label={nt.new} />}
+      {highlight && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#7c3aed]" aria-label={nt.new} />}
     </Link>
   );
 }

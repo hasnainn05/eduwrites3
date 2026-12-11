@@ -334,7 +334,7 @@ function PaymentPanel({
       type="button"
       onClick={payCard}
       disabled={busy !== null}
-      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#ff6d1b] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#f05f0e] disabled:opacity-60"
+      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#5b21b6] to-[#7c3aed] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-60"
     >
       {busy === "card" && <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden />}
       {busy === "card" ? p.openingPayment : `${p.payNow} · ${amount}`}

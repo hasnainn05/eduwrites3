@@ -12,6 +12,7 @@ import { useI18n } from "@/components/i18n/I18n";
 import { fill } from "@/lib/i18n/format";
 import * as opt from "@/lib/i18n/options";
 import PagesInput from "@/components/PagesInput";
+import ListSelect from "@/components/ListSelect";
 import { DRAFT_KEY, CHECKOUT_KEY, clearOrderDraft, readCheckout, type SavedCheckout } from "@/lib/orderDraft";
 import {
   CITATION_STYLES,
@@ -678,22 +679,16 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                     ))}
                   </div>
                 </div>
-                <select
+                {/* A small scrollable list (a native select opens as tall as the screen). */}
+                <ListSelect
                   id="order-subject"
-                  className={cn(selectClass, "mt-2", !form.subject && "text-muted-foreground")}
+                  className="mt-2"
                   value={form.subject}
-                  onChange={(e) => update("subject", e.target.value)}
-                  aria-invalid={Boolean(errors.subject)}
-                >
-                  <option value="" disabled>
-                    {o.selectSubject}
-                  </option>
-                  {sortedSubjects.map((s) => (
-                    <option key={s} value={s} className="text-foreground">
-                      {opt.subjectLabel(t.options, s)}
-                    </option>
-                  ))}
-                </select>
+                  placeholder={o.selectSubject}
+                  options={sortedSubjects.map((s) => ({ value: s, label: opt.subjectLabel(t.options, s) }))}
+                  onChange={(v) => update("subject", v)}
+                  invalid={Boolean(errors.subject)}
+                />
                 {fieldError("subject")}
                 {form.subject && (
                   <div className="mt-3">

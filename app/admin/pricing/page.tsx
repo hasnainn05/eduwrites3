@@ -277,7 +277,7 @@ export default function AdminPricing() {
                     </td>
                     <td className="py-2 pr-3 text-ink tabular-nums">{r.freePages} pages</td>
                     <td className="py-2 text-ink">
-                      Next {r.freePages} pages +{r.percent}% each, the next {r.freePages} +{r.percent * 2}%, and so on
+                      Each page above +{r.percent}%
                     </td>
                   </tr>
                 ))}

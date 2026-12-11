@@ -520,7 +520,7 @@ const nl: Dict = {
     "pagesWord": "pagina's",
     "proceed": "Verder",
     "daHint": "Vaste prijs: data-analyse plus {pages} pagina's; elke extra pagina kost extra. Standaardlevertijd: {days} dagen.",
-    "volumeNote": "Pagina’s boven {pages} kosten bij deze deadline tot +{percent}% meer. Een langere deadline verlaagt de prijs."
+    "volumeNote": "Elke pagina boven {pages} kost bij deze deadline +{percent}%. Een langere deadline verlaagt de prijs."
   },
   "options": {
     "orderTypes": {

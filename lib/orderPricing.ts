@@ -126,33 +126,31 @@ export const deadlinePresets = (_dataAnalysis = false) => DEADLINES;
  * Large orders in a short time cost more, on the extra pages only. Each rule
  * covers deadlines of at least `minHours` (12 hours of slack, so a "30 days"
  * order placed a moment later still counts as 30 days): the first
- * `freePages` pages cost the normal price; the next `freePages` pages cost
- * `percent` more each, the next block twice that, and so on. E.g. under 14
- * days: pages 1–50 normal, 51–100 +10%, 101–150 +20%.
- * Writing orders only (editing and data analysis are priced differently).
+ * `freePages` pages cost the normal price; every page above that costs
+ * `percent` more. E.g. under 14 days: pages 1–50 normal, each page from 51
+ * on +20%. Writing orders only (editing and data analysis are priced
+ * differently).
  */
 export const VOLUME_RULES = [
-  { minHours: 720 - 12, freePages: 300, percent: 10 }, // 30 days or more
-  { minHours: 336 - 12, freePages: 100, percent: 5 }, // 14 days or more
-  { minHours: 0, freePages: 50, percent: 10 }, // under 14 days
+  { minHours: 720 - 12, freePages: 300, percent: 20 }, // 30 days or more
+  { minHours: 336 - 12, freePages: 100, percent: 20 }, // 14 days or more
+  { minHours: 0, freePages: 50, percent: 20 }, // under 14 days
 ];
 
 /**
  * The large-order surcharge for this many pages and hours until the
  * deadline: `pages` is what the order costs counted in normal-price pages
- * (extra pages count 1.1, 1.2, …), `topPercent` the highest step reached and
- * `freePages` the pages at the normal price.
+ * (each extra page counts 1.2), `topPercent` the surcharge on extra pages (0
+ * when there are none) and `freePages` the pages at the normal price.
  */
 export function volumeSurcharge(pages: number, hours: number) {
   const rule = VOLUME_RULES.find((r) => hours >= r.minHours) ?? VOLUME_RULES[VOLUME_RULES.length - 1];
-  let weighted = Math.min(pages, rule.freePages);
-  let topPercent = 0;
-  for (let start = rule.freePages, step = 1; start < pages; start += rule.freePages, step++) {
-    const inBlock = Math.min(pages, start + rule.freePages) - start;
-    topPercent = step * rule.percent;
-    weighted += inBlock * (1 + topPercent / 100);
-  }
-  return { pages: weighted, topPercent, freePages: rule.freePages };
+  const extra = Math.max(0, pages - rule.freePages);
+  return {
+    pages: Math.min(pages, rule.freePages) + extra * (1 + rule.percent / 100),
+    topPercent: extra > 0 ? rule.percent : 0,
+    freePages: rule.freePages,
+  };
 }
 
 /** The preset matching data analysis's standard delivery for a length. */

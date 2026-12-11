@@ -602,19 +602,27 @@ export default function Profile() {
   useEffect(() => {
     let alive = true;
     // `quiet`: refresh in the background without the loading skeleton.
-    const load = async (quiet = false) => {
-      if (!quiet) setLoading(1);
+    const load = async (quiet = false, attempt = 0) => {
+      if (!quiet && attempt === 0) setLoading(1);
       try {
         const [meRes, ordersRes] = await Promise.all([
           fetch("/api/auth/me", { credentials: "include", cache: "no-store" }),
           fetch("/api/orders/my", { credentials: "include", cache: "no-store" }),
         ]);
         if (!alive) return;
-        // Not signed in: log in and come back here.
-        if (!meRes.ok || !ordersRes.ok) {
+        // Not signed in (401): log in and come back here. Any other error is
+        // a hiccup: try again shortly instead of sending them to log in.
+        if (meRes.status === 401 || ordersRes.status === 401) {
           if (quiet) return;
           router.replace(`${href("/login")}?next=${encodeURIComponent(href("/profile"))}`);
           return;
+        }
+        if (!meRes.ok || !ordersRes.ok) {
+          if (!quiet && attempt < 4) {
+            setTimeout(() => alive && load(false, attempt + 1), 1500 * (attempt + 1));
+            return;
+          }
+          throw new Error(`Profile load failed (${meRes.status}/${ordersRes.status})`);
         }
         const me = await meRes.json();
         const data = await ordersRes.json();
@@ -623,9 +631,13 @@ export default function Profile() {
         setOrders(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("Failed to load profile", error);
-      } finally {
-        if (!quiet && alive) setLoading(0);
+        // A dropped connection: try again before giving up.
+        if (!quiet && attempt < 4 && !(error instanceof Error && error.message.startsWith("Profile load failed"))) {
+          setTimeout(() => alive && load(false, attempt + 1), 1500 * (attempt + 1));
+          return;
+        }
       }
+      if (!quiet && alive) setLoading(0);
     };
     load();
     // Keep orders up to date: when the tab becomes visible again, when the

@@ -14,15 +14,34 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   const [account, setAccount] = useState<AdminAccount | null>(null);
 
   // Only admins get in; everyone else is sent to log in and brought back.
+  // A server hiccup or dropped connection is retried rather than treated as
+  // signed out, so a brief error never throws an admin out of the panel.
   useEffect(() => {
+    let alive = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const toLogin = () => router.replace(`/login?next=${encodeURIComponent(window.location.pathname)}`);
-    fetch("/api/admin/account", { credentials: "include", cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
+    const retry = (attempt: number) => {
+      if (attempt < 5) timer = setTimeout(() => load(attempt + 1), 1500 * (attempt + 1));
+      else toLogin();
+    };
+    const load = async (attempt: number) => {
+      try {
+        const res = await fetch("/api/admin/account", { credentials: "include", cache: "no-store" });
+        if (!alive) return;
+        if (res.status === 401 || res.status === 403) return toLogin();
+        if (!res.ok) return retry(attempt);
+        const data = await res.json();
         if (data?.role === "admin" || data?.role === "super_admin") setAccount(data);
         else toLogin();
-      })
-      .catch(toLogin);
+      } catch {
+        if (alive) retry(attempt);
+      }
+    };
+    load(0);
+    return () => {
+      alive = false;
+      if (timer) clearTimeout(timer);
+    };
   }, [router]);
 
   if (!account) {

@@ -52,7 +52,8 @@ types/               minimal Cloudflare binding types
 - Deadlines: 14 days is the default; 30 days is offered for every order.
   Large writing orders in a short time cost more on the extra pages only
   (`VOLUME_RULES` in `lib/orderPricing.ts`): each page above the limit costs
-  +10%; the limit is 50 pages under 14 days, 100 for 14 days, 300 for 30 days.
+  +10%; the limit is 50 pages under 14 days, 100 for 14 days, 300 for 30 days,
+  and from 30 days it grows by 10 pages per day (600 at 60 days, 900 at 90).
 - CRM (Admin → Leads, `lib/leads.ts`): leads come from uploaded lead files
   (Meta's CSV export, read in the browser by `lib/leadFile.ts`) or are added by
   hand; duplicates (same Meta lead id, email or phone) are skipped. Each lead

@@ -16,6 +16,7 @@ import {
   type OrderType,
   type PriceTable,
   VOLUME_RULES,
+  PAGES_PER_DAY_LONG,
 } from "@/lib/orderPricing";
 import { usePrices } from "@/lib/pricingClient";
 
@@ -275,7 +276,14 @@ export default function AdminPricing() {
                     <td className="py-2 pr-3 text-ink">
                       {i === 0 ? "30 days or more" : i === 1 ? "14 to 29 days" : "Under 14 days"}
                     </td>
-                    <td className="py-2 pr-3 text-ink tabular-nums">{r.freePages} pages</td>
+                    <td className="py-2 pr-3 text-ink tabular-nums">
+                      {r.freePages} pages
+                      {i === 0 && (
+                        <span className="block text-xs text-muted-foreground">
+                          +{PAGES_PER_DAY_LONG} per day after that (600 at 60 days, 900 at 90)
+                        </span>
+                      )}
+                    </td>
                     <td className="py-2 text-ink">
                       Each page above +{r.percent}%
                     </td>

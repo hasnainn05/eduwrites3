@@ -132,6 +132,8 @@ export const deadlinePresets = (_dataAnalysis = false) => DEADLINES;
  * differently).
  */
 export const VOLUME_RULES = [
+  // 30 days or more: 300 pages, plus 10 more for every day beyond (see
+  // PAGES_PER_DAY_LONG): 600 at 60 days, 900 at 90 days…
   { minHours: 720 - 12, freePages: 300, percent: 10 }, // 30 days or more
   { minHours: 336 - 12, freePages: 100, percent: 10 }, // 14 days or more
   { minHours: 0, freePages: 50, percent: 10 }, // under 14 days
@@ -143,13 +145,19 @@ export const VOLUME_RULES = [
  * (each extra page counts 1.1), `topPercent` the surcharge on extra pages (0
  * when there are none) and `freePages` the pages at the normal price.
  */
+/** For deadlines of 30 days or more, normal-price pages per day until the deadline. */
+export const PAGES_PER_DAY_LONG = 10;
+
 export function volumeSurcharge(pages: number, hours: number) {
   const rule = VOLUME_RULES.find((r) => hours >= r.minHours) ?? VOLUME_RULES[VOLUME_RULES.length - 1];
-  const extra = Math.max(0, pages - rule.freePages);
+  // Longer deadlines allow more pages at the normal price (300 per month).
+  const freePages =
+    rule === VOLUME_RULES[0] ? Math.max(rule.freePages, Math.floor((hours + 12) / 24) * PAGES_PER_DAY_LONG) : rule.freePages;
+  const extra = Math.max(0, pages - freePages);
   return {
-    pages: Math.min(pages, rule.freePages) + extra * (1 + rule.percent / 100),
+    pages: Math.min(pages, freePages) + extra * (1 + rule.percent / 100),
     topPercent: extra > 0 ? rule.percent : 0,
-    freePages: rule.freePages,
+    freePages,
   };
 }
 

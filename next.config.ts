@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
       { source: "/services/research-proofreading", destination: "/services/research", permanent: true },
+      // Admin Settings became Account; bank details moved to Payments.
+      { source: "/admin/settings", destination: "/admin/account", permanent: true },
     ];
   },
 };

@@ -5,12 +5,15 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { ADMIN_NAV, isNavActive } from "@/components/admin/nav";
 
-// Bottom bar on phones: Dashboard + the main order views. Cancelled orders
-// and Settings are in the ⋮ menu.
+// Bottom bar on phones: Dashboard + the main order views. Everything else
+// (other order lists, Writers, Pricing, Payments, Account) is in the ⋮ menu.
 const items = ADMIN_NAV.filter(
   (i) =>
     ![
-      "/admin/settings",
+      "/admin/account",
+      "/admin/payments",
+      "/admin/orders?status=delivered",
+      "/admin/orders?status=revision",
       "/admin/orders?status=cancelled",
       "/admin/pricing",
       "/admin/writers",

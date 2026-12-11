@@ -51,7 +51,7 @@ mode have separate keys and webhook secrets: switch both together.
 
 ### Bank transfer
 
-Admin → Settings → Payments: switch on "Offer bank transfer" and paste the
+Admin → Payments: switch on "Offer bank transfer" and paste the
 GBP and EUR account details (e.g. from Wise). £ orders (UK) and $ orders pay
 into the GBP account ($ shown converted to £ at the day's rate, from public
 ECB rates via frankfurter.app, cached 12 hours); € orders pay into the EUR

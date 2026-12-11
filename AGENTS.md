@@ -44,7 +44,7 @@ types/               minimal Cloudflare binding types
   must match the order's amount and currency); only then do the order emails
   go out. Without `STRIPE_SECRET_KEY` orders are placed straight away, as before.
   Bank transfer (`lib/bankTransfer.ts`): account details live in the
-  `settings` table (Admin → Settings → Payments); the student uploads a receipt
+  `settings` table (Admin → Payments); the student uploads a receipt
   (order_files kind "receipt"), the order goes to "pending", and the team
   confirms the payment, which starts it. A paid order (card, confirmed
   transfer, or "Mark as paid") goes straight to "in-progress" (Active); the

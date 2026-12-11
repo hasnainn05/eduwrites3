@@ -52,7 +52,7 @@ types/               minimal Cloudflare binding types
 - Deadlines: 14 days is the default; 30 days is offered for every order.
   Large writing orders in a short time cost more on the extra pages only
   (`VOLUME_RULES` in `lib/orderPricing.ts`): each page above the limit costs
-  +20%; the limit is 50 pages under 14 days, 100 for 14 days, 300 for 30 days.
+  +10%; the limit is 50 pages under 14 days, 100 for 14 days, 300 for 30 days.
 - Currencies: the same price number in £ (UK, `lib/currency.ts`), € (rest of
   Europe) or $ (elsewhere). Bank transfers go to the GBP account (£ and $
   orders, $ converted with `lib/fx.ts`) or the EUR account (€ orders).

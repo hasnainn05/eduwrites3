@@ -128,19 +128,19 @@ export const deadlinePresets = (_dataAnalysis = false) => DEADLINES;
  * order placed a moment later still counts as 30 days): the first
  * `freePages` pages cost the normal price; every page above that costs
  * `percent` more. E.g. under 14 days: pages 1–50 normal, each page from 51
- * on +20%. Writing orders only (editing and data analysis are priced
+ * on +10%. Writing orders only (editing and data analysis are priced
  * differently).
  */
 export const VOLUME_RULES = [
-  { minHours: 720 - 12, freePages: 300, percent: 20 }, // 30 days or more
-  { minHours: 336 - 12, freePages: 100, percent: 20 }, // 14 days or more
-  { minHours: 0, freePages: 50, percent: 20 }, // under 14 days
+  { minHours: 720 - 12, freePages: 300, percent: 10 }, // 30 days or more
+  { minHours: 336 - 12, freePages: 100, percent: 10 }, // 14 days or more
+  { minHours: 0, freePages: 50, percent: 10 }, // under 14 days
 ];
 
 /**
  * The large-order surcharge for this many pages and hours until the
  * deadline: `pages` is what the order costs counted in normal-price pages
- * (each extra page counts 1.2), `topPercent` the surcharge on extra pages (0
+ * (each extra page counts 1.1), `topPercent` the surcharge on extra pages (0
  * when there are none) and `freePages` the pages at the normal price.
  */
 export function volumeSurcharge(pages: number, hours: number) {

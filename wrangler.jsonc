@@ -28,6 +28,10 @@
     "APP_URL": "https://eduwrites.com",
     "EMAIL_FROM": "EduWrites <no-reply@eduwrites.com>",
     // Google sign-in client (public; the secret is in the dashboard)
-    "GOOGLE_CLIENT_ID": "442840092694-bl8np6daimosrtmt6d4ngk0mvhvifljo.apps.googleusercontent.com"
+    "GOOGLE_CLIENT_ID": "442840092694-bl8np6daimosrtmt6d4ngk0mvhvifljo.apps.googleusercontent.com",
+    // Cloudflare Web Analytics for the admin Overview (not secret: the site tag
+    // is in the page's analytics script). The token is CF_ANALYTICS_TOKEN.
+    "CF_ACCOUNT_ID": "8bac596c25cb7bafa0a51c004737fec8",
+    "CF_WEB_ANALYTICS_SITE_TAG": "3702d8baceb143e1a074d6f1692020a9"
   }
 }

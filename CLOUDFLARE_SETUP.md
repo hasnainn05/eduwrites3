@@ -28,6 +28,7 @@ Set these in **Workers & Pages → eduwrites → Settings → Variables and Secr
 | `STRIPE_SECRET_KEY` | Secret | Stripe → Developers → API keys: `sk_test_…` to test, `sk_live_…` to take real payments. Without it, orders are placed without payment. |
 | `STRIPE_WEBHOOK_SECRET` | Secret | `whsec_…` of the Stripe webhook below |
 | `RESEND_WEBHOOK_SECRET` | Secret | `whsec_…` of the Resend receiving webhook below (Admin → Inbox) |
+| `CF_ANALYTICS_TOKEN` | Secret | Cloudflare API token with Account → **Account Analytics: Read**, for website visits on Admin → Overview |
 | `CRM_REPLY_TO` | Variable | Optional. The business inbox (default `info@eduwrites.com`); admin emails are sent from it |
 
 `GOOGLE_CLIENT_ID` is public and set in `wrangler.jsonc`.

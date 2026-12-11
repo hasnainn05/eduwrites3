@@ -26,10 +26,13 @@ function niceMax(v: number) {
 export default function BarChart({
   data,
   format,
+  axisFormat,
   ariaLabel,
 }: {
   data: BarDatum[];
   format: (v: number) => string;
+  /** Shorter labels for the axis (default: format). */
+  axisFormat?: (v: number) => string;
   ariaLabel: string;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -56,7 +59,7 @@ export default function BarChart({
   const y = (v: number) => PAD.top + plotH - (v / max) * plotH;
   // Show at most ~12 x labels.
   const every = Math.max(1, Math.ceil(data.length / 12));
-  const tickFmt = (v: number) => (max >= 10_000 ? `${Math.round(v / 1000)}K` : format(v).replace(/\.00$/, ""));
+  const tickFmt = (v: number) => (max >= 10_000 ? `${Math.round(v / 1000)}K` : (axisFormat ?? format)(v).replace(/\.00$/, ""));
 
   const h = hover !== null ? data[hover] : null;
   const hx = hover !== null ? PAD.left + band * hover + band / 2 : 0;

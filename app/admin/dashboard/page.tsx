@@ -9,6 +9,10 @@ import {
   BellRing,
   CheckCircle2,
   ChevronRight,
+  Eye,
+  Globe,
+  Percent,
+  UserPlus,
   Clock,
   Contact,
   Loader2,
@@ -34,7 +38,20 @@ import {
 } from "@/lib/adminOrders";
 
 type Period = "month" | "30d" | "year" | "all";
-type Metric = "revenue" | "orders";
+type Metric = "revenue" | "orders" | "visits" | "signups";
+const METRICS: { id: Metric; label: string }[] = [
+  { id: "revenue", label: "Revenue" },
+  { id: "orders", label: "Orders" },
+  { id: "visits", label: "Visits" },
+  { id: "signups", label: "Sign-ups" },
+];
+
+type Traffic = {
+  signups: { at: string; verified: boolean; ordered: boolean }[];
+  total: number;
+  visits: { at: string; visits: number; views: number }[] | null;
+  visitsError?: string;
+};
 
 const PERIODS: { id: Period; label: string }[] = [
   { id: "month", label: "This month" },
@@ -217,16 +234,49 @@ export default function AdminDashboard() {
     });
   }, [activity]);
 
+  // Website visits (Cloudflare Web Analytics) and new accounts for the period.
+  const [traffic, setTraffic] = useState<Traffic | null>(null);
+  const trafficFrom = useMemo(() => {
+    const w = periodWindow(period, Date.now(), orders);
+    const from = period === "all" ? 0 : Math.min(w.start, w.prevStart);
+    return from ? new Date(from).toISOString() : "";
+  }, [period, orders]);
+  useEffect(() => {
+    fetch(`/api/admin/traffic${trafficFrom ? `?from=${encodeURIComponent(trafficFrom)}` : ""}`, {
+      credentials: "include",
+      cache: "no-store",
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((t) => t && setTraffic(t))
+      .catch(() => {});
+  }, [trafficFrom, activity]);
+
   const m = useMemo(() => {
     const w = periodWindow(period, now, orders);
     const inRange = (o: AdminOrder, a: number, b: number) => created(o) >= a && created(o) < b;
     const cur = orders.filter((o) => inRange(o, w.start, w.end));
     const prev = period === "all" ? null : orders.filter((o) => inRange(o, w.prevStart, w.prevEnd));
     const revenue = (list: AdminOrder[]) => list.filter(isPaid).reduce((s, o) => s + paidAmount(o), 0);
+    const t = (iso: string) => new Date(iso).getTime();
+    const signups = traffic?.signups ?? [];
+    const hours = traffic?.visits ?? [];
+    const signupsIn = (a: number, b: number) => signups.filter((x) => t(x.at) >= a && t(x.at) < b);
+    const visitsIn = (a: number, b: number) =>
+      hours.filter((h) => t(h.at) >= a && t(h.at) < b).reduce((acc, h) => ({ visits: acc.visits + h.visits, views: acc.views + h.views }), { visits: 0, views: 0 });
     const chart: BarDatum[] = w.buckets.map((b) => {
       const list = orders.filter((o) => inRange(o, b.start, b.end));
-      return { label: b.label, title: b.title, value: metric === "revenue" ? revenue(list) : list.length };
+      const value =
+        metric === "revenue"
+          ? revenue(list)
+          : metric === "orders"
+            ? list.length
+            : metric === "visits"
+              ? visitsIn(b.start, b.end).visits
+              : signupsIn(b.start, b.end).length;
+      return { label: b.label, title: b.title, value };
     });
+    const su = signupsIn(w.start, w.end);
+    const vis = visitsIn(w.start, w.end);
     const active = orders.filter(isActive);
     const open = orders.filter(isOpen);
     return {
@@ -246,6 +296,13 @@ export default function AdminDashboard() {
         return ms < 24 * 3_600_000;
       }).length,
       chart,
+      visits: vis.visits,
+      views: vis.views,
+      visitsPrev: prev ? visitsIn(w.prevStart, w.prevEnd).visits : null,
+      signups: su.length,
+      signupsPrev: prev ? signupsIn(w.prevStart, w.prevEnd).length : null,
+      signupsOrdered: su.filter((x) => x.ordered).length,
+      signupsVerified: su.filter((x) => x.verified).length,
       byStatus: (Object.keys(STATUS_META) as OrderStatus[]).filter((s) => s !== "unpaid").map((s) => ({
         status: s,
         count: cur.filter((o) => o.status === s).length,
@@ -253,7 +310,7 @@ export default function AdminDashboard() {
       recent: [...cur].sort((a, b) => created(b) - created(a)).slice(0, 7),
       queue: [...open].sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime()).slice(0, 5),
     };
-  }, [orders, period, metric, now]);
+  }, [orders, period, metric, now, traffic]);
 
   if (loading) {
     return (
@@ -352,27 +409,61 @@ export default function AdminDashboard() {
         </Kpi>
       </div>
 
+      {/* Website: visits and new accounts */}
+      <div className="ew-stagger grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <Kpi label="Website visits" value={traffic?.visits ? m.visits.toLocaleString("en-GB") : "—"} icon={Globe}>
+          {traffic?.visits ? (
+            <Delta now={m.visits} prev={m.visitsPrev} label={m.compare} />
+          ) : (
+            <p className="mt-2 text-xs text-muted-foreground">
+              {traffic?.visitsError === "not_configured" ? "Not connected yet (see Cloudflare setup)" : traffic ? "Couldn't load from Cloudflare" : "Loading…"}
+            </p>
+          )}
+          {period === "all" && traffic?.visits && <p className="mt-2 text-xs text-muted-foreground">Last 6 months</p>}
+        </Kpi>
+        <Kpi label="Page views" value={traffic?.visits ? m.views.toLocaleString("en-GB") : "—"} icon={Eye}>
+          <p className="mt-2 text-xs text-muted-foreground">
+            {traffic?.visits && m.visits ? `${(m.views / m.visits).toFixed(1)} pages per visit` : "In this period"}
+          </p>
+        </Kpi>
+        <Kpi label="New accounts" value={traffic ? m.signups : "—"} icon={UserPlus}>
+          <Delta now={m.signups} prev={m.signupsPrev} label={m.compare} />
+          <p className="mt-2 text-xs text-muted-foreground">
+            {m.signupsVerified} verified · {m.signupsOrdered} ordered{period === "all" ? "" : ` · ${traffic?.total ?? 0} in total`}
+          </p>
+        </Kpi>
+        <Kpi
+          label="Sign-up rate"
+          value={traffic?.visits && m.visits ? `${((m.signups / m.visits) * 100).toFixed(1)}%` : "—"}
+          icon={Percent}
+        >
+          <p className="mt-2 text-xs text-muted-foreground">
+            New accounts per visit{m.signups ? ` · ${Math.round((m.signupsOrdered / m.signups) * 100)}% of them ordered` : ""}
+          </p>
+        </Kpi>
+      </div>
+
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         {/* Chart */}
         <Panel className="min-w-0 xl:col-span-2">
           <div className="flex flex-wrap items-start justify-between gap-3 px-5 pt-5">
             <div>
-              <h2 className="font-semibold text-ink">{metric === "revenue" ? "Revenue" : "Orders"}</h2>
+              <h2 className="font-semibold text-ink">{METRICS.find((x) => x.id === metric)!.label}</h2>
               <p className="text-xs text-muted-foreground">
                 {period === "year" || period === "all" ? "Per month" : "Per day"} · {periodLabel}
               </p>
             </div>
             <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold">
-              {(["revenue", "orders"] as Metric[]).map((k) => (
+              {METRICS.map((k) => (
                 <button
-                  key={k}
-                  onClick={() => setMetric(k)}
+                  key={k.id}
+                  onClick={() => setMetric(k.id)}
                   className={cn(
-                    "rounded-md px-3 py-1.5 capitalize transition-colors",
-                    metric === k ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900",
+                    "rounded-md px-2.5 py-1.5 transition-colors sm:px-3",
+                    metric === k.id ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900",
                   )}
                 >
-                  {k}
+                  {k.label}
                 </button>
               ))}
             </div>
@@ -380,8 +471,16 @@ export default function AdminDashboard() {
           <div className="px-3 pb-3 pt-2">
             <BarChart
               data={m.chart}
-              format={metric === "revenue" ? formatMoney : (v) => `${v} ${v === 1 ? "order" : "orders"}`}
-              ariaLabel={`${metric === "revenue" ? "Revenue" : "Orders"} ${periodLabel}`}
+              format={
+                metric === "revenue"
+                  ? formatMoney
+                  : (v) =>
+                      `${v.toLocaleString("en-GB")} ${
+                        metric === "orders" ? (v === 1 ? "order" : "orders") : metric === "visits" ? (v === 1 ? "visit" : "visits") : v === 1 ? "sign-up" : "sign-ups"
+                      }`
+              }
+              axisFormat={metric === "revenue" ? undefined : (v) => v.toLocaleString("en-GB")}
+              ariaLabel={`${METRICS.find((x) => x.id === metric)!.label} ${periodLabel}`}
             />
           </div>
         </Panel>

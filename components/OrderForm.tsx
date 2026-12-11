@@ -30,6 +30,7 @@ import {
   POPULAR_SUBJECTS,
   SUBJECTS,
   OTHER_SUBJECT,
+  DEFAULT_DEADLINE,
   WRITER_TIERS,
   calculatePrice,
   deadlineFactorForHours,
@@ -120,7 +121,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   const topRef = useRef<HTMLDivElement>(null);
 
   const initialType: OrderType = defaults.type === "editing" ? "editing" : "writing";
-  const initialPreset = DEADLINES.find((d) => d.value === defaults.deadline)?.value ?? "7d";
+  const initialPreset = DEADLINES.find((d) => d.value === defaults.deadline)?.value ?? DEFAULT_DEADLINE.value;
 
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<Draft>({
@@ -199,7 +200,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
       if (defaults.deadlineAt && new Date(defaults.deadlineAt).getTime() > Date.now()) {
         next.deadlineAt = defaults.deadlineAt;
       } else if (!next.deadlineAt || new Date(next.deadlineAt).getTime() < Date.now()) {
-        const preset = DEADLINES.find((d) => d.value === next.deadlinePreset) ?? DEADLINES[1];
+        const preset = DEADLINES.find((d) => d.value === next.deadlinePreset) ?? DEFAULT_DEADLINE;
         next.deadlineAt = hoursFromNow(preset.hours);
       }
       return next;
@@ -241,7 +242,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   const typeLabel = ORDER_TYPES.find((t) => t.value === form.type)?.label ?? "";
   const hoursLeft = form.deadlineAt
     ? (new Date(form.deadlineAt).getTime() - Date.now()) / 3600_000
-    : DEADLINES[1].hours;
+    : DEFAULT_DEADLINE.hours;
   const deadlineFactor = deadlineFactorForHours(Math.max(hoursLeft, 0));
   const dataAnalysis = form.type === "writing" && isDataAnalysisPaper(form.paper);
   const standardDays = dataAnalysisDays(form.pages * (form.singleSpaced ? 2 : 1));
@@ -263,7 +264,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   const [payMethod, setPayMethod] = useState<"card" | "bank">("card");
   const method: "card" | "bank" | null =
     payments.card && payments.bank ? payMethod : payments.card ? "card" : payments.bank ? "bank" : null;
-  const { full, price } = useMemo(
+  const { full, price, volumePercent } = useMemo(
     () =>
       calculatePrice({
         type: form.type,
@@ -1229,6 +1230,11 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                 {money(price)}
               </span>
             </div>
+            {volumePercent > 0 && (
+              <p className="mt-2 rounded-md bg-amber-50 px-2.5 py-1.5 text-xs leading-relaxed text-amber-900 ring-1 ring-inset ring-amber-200">
+                {fill(t.calculator.volumeNote, { percent: volumePercent })}
+              </p>
+            )}
             <p className="mt-2 text-xs text-muted-foreground">
               {o.secureNote}
             </p>

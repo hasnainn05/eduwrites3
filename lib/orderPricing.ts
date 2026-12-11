@@ -108,6 +108,7 @@ export const LEVELS = [
 
 // Deadlines from slowest to fastest. `hours` is used to set the due date.
 export const DEADLINES = [
+  { value: "30d", label: "30 days", hours: 720, factor: 1 },
   { value: "14d", label: "14 days", hours: 336, factor: 1 },
   { value: "7d", label: "7 days", hours: 168, factor: 1.1 },
   { value: "3d", label: "3 days", hours: 72, factor: 1.25 },
@@ -115,11 +116,32 @@ export const DEADLINES = [
   { value: "24h", label: "24 hours", hours: 24, factor: 1.6 },
 ];
 
-/** Offered for data analysis only: its standard time for more than 50 pages. */
-export const LONG_DEADLINE = { value: "30d", label: "30 days", hours: 720, factor: 1 };
+/** The deadline new orders start with. */
+export const DEFAULT_DEADLINE = DEADLINES.find((d) => d.value === "14d")!;
 
-/** The deadline presets to offer (data analysis adds 30 days). */
-export const deadlinePresets = (dataAnalysis: boolean) => (dataAnalysis ? [LONG_DEADLINE, ...DEADLINES] : DEADLINES);
+/** The deadline presets to offer (the same for every order now). */
+export const deadlinePresets = (_dataAnalysis = false) => DEADLINES;
+
+/**
+ * Large orders in a short time cost more. Each rule covers deadlines of at
+ * least `minHours` (12 hours of slack, so a "30 days" order placed a moment
+ * later still counts as 30 days): up to `freePages` pages cost the normal
+ * price; each further block of `freePages` pages (or part of one) adds
+ * `percent`. E.g. under 14 days: 51–100 pages +10%, 101–150 +20%.
+ * Writing orders only (editing and data analysis are priced differently).
+ */
+export const VOLUME_RULES = [
+  { minHours: 720 - 12, freePages: 300, percent: 10 }, // 30 days or more
+  { minHours: 336 - 12, freePages: 100, percent: 5 }, // 14 days or more
+  { minHours: 0, freePages: 50, percent: 10 }, // under 14 days
+];
+
+/** The large-order surcharge in percent for this many pages and hours until the deadline. */
+export function volumeSurcharge(pages: number, hours: number) {
+  const rule = VOLUME_RULES.find((r) => hours >= r.minHours) ?? VOLUME_RULES[VOLUME_RULES.length - 1];
+  const over = pages - rule.freePages;
+  return over > 0 ? Math.ceil(over / rule.freePages) * rule.percent : 0;
+}
 
 /** The preset matching data analysis's standard delivery for a length. */
 export const dataAnalysisPreset = (pages: number) => `${dataAnalysisDays(pages)}d`;
@@ -331,12 +353,14 @@ export function calculatePrice({
     const rush = dataAnalysisRushFactor(hours ?? dataAnalysisDays(effectivePages) * 24, effectivePages, da.maxRush);
     const full = Math.round((da.base + extra) * rush * wFactor * 100) / 100;
     const price = FIRST_ORDER_DISCOUNT > 0 ? Math.round(full * (1 - FIRST_ORDER_DISCOUNT) * 100) / 100 : full;
-    return { full, price };
+    return { full, price, volumePercent: 0 };
   }
   const perPage = table[type]?.[level] ?? DEFAULT_PRICES[type][level] ?? DEFAULT_PRICES[type].undergraduate;
-  const full = Math.round(perPage * effectivePages * deadlineFactor * wFactor * 100) / 100;
+  // Large writing orders in a short time: see VOLUME_RULES.
+  const volumePercent = type === "writing" && hours !== undefined ? volumeSurcharge(effectivePages, hours) : 0;
+  const full = Math.round(perPage * effectivePages * deadlineFactor * (1 + volumePercent / 100) * wFactor * 100) / 100;
   const discounted = FIRST_ORDER_DISCOUNT > 0 ? Math.round(full * (1 - FIRST_ORDER_DISCOUNT) * 100) / 100 : full;
-  return { full, price: discounted };
+  return { full, price: discounted, volumePercent };
 }
 
 /** "$48.00", "€48.00" or "£48.00" (the same number; only the currency sign changes). */

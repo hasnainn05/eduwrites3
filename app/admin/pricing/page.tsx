@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
-import { BarChart3, Info, Loader2, RotateCcw, Save } from "lucide-react";
+import { BarChart3, Info, Layers, Loader2, RotateCcw, Save } from "lucide-react";
 import { Panel } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
 import {
@@ -15,6 +15,7 @@ import {
   normalizePrices,
   type OrderType,
   type PriceTable,
+  VOLUME_RULES,
 } from "@/lib/orderPricing";
 import { usePrices } from "@/lib/pricingClient";
 
@@ -244,6 +245,44 @@ export default function AdminPricing() {
             )}
           </span>
           <span>Prices in US dollars</span>
+        </div>
+      </Panel>
+
+      {/* Large orders in a short time cost more (writing orders). */}
+      <Panel className="p-5">
+        <div className="flex items-start gap-3">
+          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+            <Layers size={18} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="font-semibold text-ink">Large orders</h2>
+            <p className="text-sm text-muted-foreground">
+              Writing orders with many pages for their deadline cost a little more. Added on top of the price above;
+              students see a note suggesting a longer deadline. Default deadline for new orders: 14 days.
+            </p>
+            <table className="mt-3 w-full text-sm">
+              <thead>
+                <tr className="text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <th className="py-1.5 pr-3 font-semibold">Deadline</th>
+                  <th className="py-1.5 pr-3 font-semibold">Normal price up to</th>
+                  <th className="py-1.5 font-semibold">Above that</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {VOLUME_RULES.map((r, i) => (
+                  <tr key={r.minHours}>
+                    <td className="py-2 pr-3 text-ink">
+                      {i === 0 ? "30 days or more" : i === 1 ? "14 to 29 days" : "Under 14 days"}
+                    </td>
+                    <td className="py-2 pr-3 text-ink tabular-nums">{r.freePages} pages</td>
+                    <td className="py-2 text-ink">
+                      +{r.percent}% for each extra {r.freePages} pages (or part)
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </Panel>
 

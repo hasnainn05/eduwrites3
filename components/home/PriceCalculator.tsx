@@ -47,19 +47,19 @@ export default function PriceCalculator({
   const [singleSpaced, setSingleSpaced] = useState(false);
   const [level, setLevel] = useState("undergraduate");
   const [language, setLanguage] = useState(DEFAULT_LANGUAGE);
-  // Pick any future date from the calendar. Defaults to 7 days out; set on
+  // Pick any future date from the calendar. Defaults to 14 days out; set on
   // mount so server and client first render the same (no hydration mismatch).
   const [dueDate, setDueDate] = useState("");
   const [minDate, setMinDate] = useState("");
 
   useEffect(() => {
     const now = Date.now();
-    setDueDate(toDateInput(new Date(now + 7 * 86_400_000)));
+    setDueDate(toDateInput(new Date(now + 14 * 86_400_000)));
     setMinDate(toDateInput(new Date(now + 86_400_000)));
   }, []);
 
   const hours = useMemo(
-    () => (dueDate ? Math.max((new Date(`${dueDate}T23:59`).getTime() - Date.now()) / 3_600_000, 1) : 168),
+    () => (dueDate ? Math.max((new Date(`${dueDate}T23:59`).getTime() - Date.now()) / 3_600_000, 1) : 336),
     [dueDate],
   );
   const deadlineFactor = deadlineFactorForHours(hours);
@@ -75,7 +75,7 @@ export default function PriceCalculator({
   }, [dataAnalysis, dateTouched, standardDays]);
 
   const { prices, ready, money } = usePrices();
-  const { full, price } = useMemo(
+  const { full, price, volumePercent } = useMemo(
     () => calculatePrice({ type, level, pages, singleSpaced, deadlineFactor, prices, dataAnalysis, hours }),
     [type, level, pages, singleSpaced, deadlineFactor, prices, dataAnalysis, hours],
   );
@@ -310,6 +310,11 @@ export default function PriceCalculator({
                         price: money(price / pages),
                       })}
                 </p>
+                {volumePercent > 0 && (
+                  <p className="mt-1 text-xs leading-relaxed text-amber-800">
+                    {fill(c.volumeNote, { percent: volumePercent })}
+                  </p>
+                )}
               </>
             ) : (
               <div aria-hidden>

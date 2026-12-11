@@ -518,7 +518,8 @@ const en = {
     "page": "page",
     "pagesWord": "pages",
     "proceed": "Proceed",
-    "daHint": "Fixed price: data analysis plus {pages} pages; each extra page costs extra. Standard delivery: {days} days."
+    "daHint": "Fixed price: data analysis plus {pages} pages; each extra page costs extra. Standard delivery: {days} days.",
+    "volumeNote": "Includes +{percent}% for a large order in this time. A longer deadline lowers the price."
   },
   "options": {
     "orderTypes": {

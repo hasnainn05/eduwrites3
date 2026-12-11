@@ -519,7 +519,8 @@ const it: Dict = {
     "page": "pagina",
     "pagesWord": "pagine",
     "proceed": "Continua",
-    "daHint": "Prezzo fisso: analisi dei dati e {pages} pagine; ogni pagina in più ha un costo aggiuntivo. Consegna standard: {days} giorni."
+    "daHint": "Prezzo fisso: analisi dei dati e {pages} pagine; ogni pagina in più ha un costo aggiuntivo. Consegna standard: {days} giorni.",
+    "volumeNote": "Include +{percent}% per un ordine grande in questo tempo. Una scadenza più lunga abbassa il prezzo."
   },
   "options": {
     "orderTypes": {

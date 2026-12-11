@@ -17,7 +17,8 @@ const en = {
     "termsDescription": "EduWrites Terms of Service: ordering and prices, delivery, free revisions, our 100% human-written guarantee and cancellation refunds.",
     "privacyTitle": "Privacy Policy | EduWrites",
     "privacyDescription": "EduWrites Privacy Policy: what personal data we collect, why, who we share it with, the one cookie we use and your rights. We never sell your data.",
-    "notFoundTitle": "Page not found | EduWrites"
+    "notFoundTitle": "Page not found | EduWrites",
+    "unsubscribeTitle": "Unsubscribe"
   },
   "nav": {
     "services": "Services",
@@ -1139,7 +1140,9 @@ const en = {
     "paymentConfirmedIntro": "We've confirmed your bank transfer for order {no}. Our team is now working on it.",
     "receiptRejectedSubject": "We couldn't confirm the payment for order {no}",
     "receiptRejectedIntro": "We couldn't find your bank transfer for order {no} in our account.",
-    "receiptRejectedAction": "Please check the transfer and upload the correct receipt from your profile, or pay by card."
+    "receiptRejectedAction": "Please check the transfer and upload the correct receipt from your profile, or pay by card.",
+    "campaignFooter": "You're receiving this email because you contacted EduWrites or have an account with us.",
+    "unsubscribe": "Unsubscribe"
   },
   "servicePage": {
     "eyebrow": "About this service",
@@ -1515,6 +1518,14 @@ const en = {
     "title": "Something went wrong",
     "text": "This page hit an error. Reload it to try again; nothing you saved is lost.",
     "reload": "Reload page"
+  },
+  "unsubscribe": {
+    "title": "Unsubscribe",
+    "intro": "Stop receiving news and offers from EduWrites at {email}?",
+    "button": "Unsubscribe",
+    "doneTitle": "You're unsubscribed",
+    "done": "We won't send news or offers to {email} again. You'll still receive emails about your orders and your account.",
+    "invalid": "This unsubscribe link is incomplete. Reply to any of our emails and we'll take you off the list."
   }
 };
 

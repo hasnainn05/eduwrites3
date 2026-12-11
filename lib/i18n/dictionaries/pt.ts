@@ -18,7 +18,8 @@ const pt: Dict = {
     "termsDescription": "Termos de serviço da EduWrites: pedidos e preços, entrega, revisões gratuitas, garantia de texto 100% humano e reembolsos por cancelamento.",
     "privacyTitle": "Política de privacidade | EduWrites",
     "privacyDescription": "Política de privacidade da EduWrites: quais dados coletamos, por quê, com quem, o único cookie que usamos e seus direitos. Nunca vendemos seus dados.",
-    "notFoundTitle": "Página não encontrada | EduWrites"
+    "notFoundTitle": "Página não encontrada | EduWrites",
+    "unsubscribeTitle": "Cancelar subscrição"
   },
   "nav": {
     "services": "Serviços",
@@ -1140,7 +1141,9 @@ const pt: Dict = {
     "paymentConfirmedIntro": "Confirmamos sua transferência do pedido {no}. Nossa equipe já está trabalhando nele.",
     "receiptRejectedSubject": "Não conseguimos confirmar o pagamento do pedido {no}",
     "receiptRejectedIntro": "Não encontramos sua transferência do pedido {no} na nossa conta.",
-    "receiptRejectedAction": "Verifique a transferência e envie o comprovante correto pelo seu perfil, ou pague com cartão."
+    "receiptRejectedAction": "Verifique a transferência e envie o comprovante correto pelo seu perfil, ou pague com cartão.",
+    "campaignFooter": "Está a receber este email porque contactou a EduWrites ou tem uma conta connosco.",
+    "unsubscribe": "Cancelar subscrição"
   },
   "servicePage": {
     "eyebrow": "Sobre este serviço",
@@ -1516,6 +1519,14 @@ const pt: Dict = {
     "title": "Algo deu errado",
     "text": "Esta página teve um erro. Recarregue para tentar de novo; nada do que você salvou é perdido.",
     "reload": "Recarregar página"
+  },
+  "unsubscribe": {
+    "title": "Cancelar subscrição",
+    "intro": "Deixar de receber novidades e ofertas da EduWrites em {email}?",
+    "button": "Cancelar subscrição",
+    "doneTitle": "Subscrição cancelada",
+    "done": "Não voltaremos a enviar novidades ou ofertas para {email}. Continuará a receber os emails sobre as suas encomendas e a sua conta.",
+    "invalid": "Este link para cancelar a subscrição está incompleto. Responda a qualquer um dos nossos emails e retiramo-lo da lista."
   }
 };
 

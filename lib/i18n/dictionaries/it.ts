@@ -18,7 +18,8 @@ const it: Dict = {
     "termsDescription": "Termini di servizio di EduWrites: ordini e prezzi, consegna, revisioni gratuite, garanzia 100% scritto da persone e rimborsi per annullamento.",
     "privacyTitle": "Informativa sulla privacy | EduWrites",
     "privacyDescription": "Informativa sulla privacy di EduWrites: quali dati raccogliamo, perché, con chi, l'unico cookie che usiamo e i tuoi diritti. Non vendiamo i tuoi dati.",
-    "notFoundTitle": "Pagina non trovata | EduWrites"
+    "notFoundTitle": "Pagina non trovata | EduWrites",
+    "unsubscribeTitle": "Annulla iscrizione"
   },
   "nav": {
     "services": "Servizi",
@@ -1140,7 +1141,9 @@ const it: Dict = {
     "paymentConfirmedIntro": "Abbiamo confermato il tuo bonifico per l'ordine {no}. Il nostro team ci sta lavorando.",
     "receiptRejectedSubject": "Non abbiamo potuto confermare il pagamento dell'ordine {no}",
     "receiptRejectedIntro": "Non abbiamo trovato il tuo bonifico per l'ordine {no} sul nostro conto.",
-    "receiptRejectedAction": "Controlla il bonifico e carica la ricevuta corretta dal tuo profilo, oppure paga con carta."
+    "receiptRejectedAction": "Controlla il bonifico e carica la ricevuta corretta dal tuo profilo, oppure paga con carta.",
+    "campaignFooter": "Ricevi questa email perché hai contattato EduWrites o hai un account con noi.",
+    "unsubscribe": "Annulla iscrizione"
   },
   "servicePage": {
     "eyebrow": "Informazioni sul servizio",
@@ -1516,6 +1519,14 @@ const it: Dict = {
     "title": "Qualcosa è andato storto",
     "text": "Questa pagina ha avuto un errore. Ricaricala per riprovare; nulla di ciò che hai salvato va perso.",
     "reload": "Ricarica la pagina"
+  },
+  "unsubscribe": {
+    "title": "Annulla iscrizione",
+    "intro": "Non ricevere più novità e offerte da EduWrites all'indirizzo {email}?",
+    "button": "Annulla iscrizione",
+    "doneTitle": "Iscrizione annullata",
+    "done": "Non invieremo più novità o offerte a {email}. Continuerai a ricevere le email sui tuoi ordini e sul tuo account.",
+    "invalid": "Questo link per annullare l'iscrizione è incompleto. Rispondi a una delle nostre email e ti toglieremo dalla lista."
   }
 };
 

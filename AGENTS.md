@@ -59,6 +59,13 @@ types/               minimal Cloudflare binding types
   has a status, a follow-up date and a timeline (notes, emails sent from the
   CRM with Reply-To `CRM_REPLY_TO` or info@eduwrites.com, WhatsApp, status
   changes). An order with the same email or phone marks the lead Ordered.
+- Admin email (`lib/mail.ts`): Inbox (Admin → Inbox) holds emails to
+  info@eduwrites.com (Hostinger forwards a copy to Resend receiving, whose
+  webhook `/api/mail/inbound` saves it; attachments copied to R2) and all
+  emails sent from the admin panel (from info@, through Resend), grouped by
+  the other person's address and linked to their lead. Campaigns (Admin →
+  Campaigns) send one email to leads/students/a list in batches of 50, each
+  with an unsubscribe link; unsubscribed addresses never get campaigns.
 - Currencies: the same price number in £ (UK, `lib/currency.ts`), € (rest of
   Europe) or $ (elsewhere). Bank transfers go to the GBP account (£ and $
   orders, $ converted with `lib/fx.ts`) or the EUR account (€ orders).

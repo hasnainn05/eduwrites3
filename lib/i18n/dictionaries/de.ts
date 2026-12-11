@@ -18,7 +18,8 @@ const de: Dict = {
     "termsDescription": "Nutzungsbedingungen von EduWrites: Bestellung und Preise, Lieferung, kostenlose Überarbeitungen, 100 % menschlich geschrieben und Erstattungen.",
     "privacyTitle": "Datenschutzerklärung | EduWrites",
     "privacyDescription": "Datenschutzerklärung von EduWrites: welche Daten wir erheben, warum, an wen sie gehen, unser einziges Cookie und Ihre Rechte. Kein Datenverkauf.",
-    "notFoundTitle": "Seite nicht gefunden | EduWrites"
+    "notFoundTitle": "Seite nicht gefunden | EduWrites",
+    "unsubscribeTitle": "Abmelden"
   },
   "nav": {
     "services": "Leistungen",
@@ -1140,7 +1141,9 @@ const de: Dict = {
     "paymentConfirmedIntro": "Wir haben Ihre Überweisung für Bestellung {no} bestätigt. Unser Team arbeitet jetzt daran.",
     "receiptRejectedSubject": "Wir konnten die Zahlung für Bestellung {no} nicht bestätigen",
     "receiptRejectedIntro": "Wir haben Ihre Überweisung für Bestellung {no} auf unserem Konto nicht gefunden.",
-    "receiptRejectedAction": "Bitte prüfen Sie die Überweisung und laden Sie in Ihrem Profil den richtigen Beleg hoch, oder bezahlen Sie per Karte."
+    "receiptRejectedAction": "Bitte prüfen Sie die Überweisung und laden Sie in Ihrem Profil den richtigen Beleg hoch, oder bezahlen Sie per Karte.",
+    "campaignFooter": "Sie erhalten diese E-Mail, weil Sie EduWrites kontaktiert haben oder ein Konto bei uns haben.",
+    "unsubscribe": "Abmelden"
   },
   "servicePage": {
     "eyebrow": "Über diese Leistung",
@@ -1516,6 +1519,14 @@ const de: Dict = {
     "title": "Etwas ist schiefgelaufen",
     "text": "Auf dieser Seite ist ein Fehler aufgetreten. Laden Sie sie neu, um es erneut zu versuchen; Gespeichertes geht nicht verloren.",
     "reload": "Seite neu laden"
+  },
+  "unsubscribe": {
+    "title": "Abmelden",
+    "intro": "Keine Neuigkeiten und Angebote von EduWrites mehr an {email} erhalten?",
+    "button": "Abmelden",
+    "doneTitle": "Sie sind abgemeldet",
+    "done": "Wir senden keine Neuigkeiten oder Angebote mehr an {email}. E-Mails zu Ihren Bestellungen und Ihrem Konto erhalten Sie weiterhin.",
+    "invalid": "Dieser Abmeldelink ist unvollständig. Antworten Sie auf eine unserer E-Mails, und wir nehmen Sie von der Liste."
   }
 };
 

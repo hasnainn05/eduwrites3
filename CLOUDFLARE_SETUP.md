@@ -27,6 +27,8 @@ Set these in **Workers & Pages → eduwrites → Settings → Variables and Secr
 | `SUPER_ADMIN_EMAIL` | Secret | The owner's email. That account becomes super admin once its email is verified. |
 | `STRIPE_SECRET_KEY` | Secret | Stripe → Developers → API keys: `sk_test_…` to test, `sk_live_…` to take real payments. Without it, orders are placed without payment. |
 | `STRIPE_WEBHOOK_SECRET` | Secret | `whsec_…` of the Stripe webhook below |
+| `RESEND_WEBHOOK_SECRET` | Secret | `whsec_…` of the Resend receiving webhook below (Admin → Inbox) |
+| `CRM_REPLY_TO` | Variable | Optional. The business inbox (default `info@eduwrites.com`); admin emails are sent from it |
 
 `GOOGLE_CLIENT_ID` is public and set in `wrangler.jsonc`.
 
@@ -48,6 +50,28 @@ Webhook (Stripe → Developers → Webhooks → Add endpoint), in test and in li
 
 Test card: `4242 4242 4242 4242`, any future date, any CVC. Test and live
 mode have separate keys and webhook secrets: switch both together.
+
+### Admin email (Inbox and Campaigns)
+
+Emails written in the admin panel (Inbox, Leads, Campaigns) are sent through
+Resend from info@eduwrites.com, so replies come back to that mailbox
+(at Hostinger). To see those replies, and all other mail to info@, in
+Admin → Inbox:
+
+1. Resend → Receiving: note the receiving address (or add a receiving
+   subdomain such as `inbox.eduwrites.com` with the MX record Resend shows;
+   the root domain's MX stays at Hostinger).
+2. Hostinger → Emails → info@eduwrites.com → Forwarding: forward a copy of
+   every email to that receiving address (keep a copy in the mailbox).
+3. Resend → Webhooks → Add: URL `<APP_URL>/api/mail/inbound`, event
+   `email.received`; copy its signing secret into `RESEND_WEBHOOK_SECRET`.
+4. `RESEND_API_KEY` must have **Full access** (a "Sending access" key can't
+   read received emails).
+
+Campaign emails carry an unsubscribe link (`/unsubscribe`, also one-click in
+mail apps); unsubscribed addresses are left out of later campaigns. Resend's
+plan limits apply; a campaign that hits the daily limit pauses and can be
+continued.
 
 ### Bank transfer
 

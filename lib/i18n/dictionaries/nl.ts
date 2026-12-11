@@ -18,7 +18,8 @@ const nl: Dict = {
     "termsDescription": "Servicevoorwaarden van EduWrites: bestellen en prijzen, levering, gratis revisies, 100% door mensen geschreven en terugbetaling bij annulering.",
     "privacyTitle": "Privacybeleid | EduWrites",
     "privacyDescription": "Privacybeleid van EduWrites: welke gegevens we verzamelen, waarom, met wie, de ene cookie die we gebruiken en je rechten. We verkopen nooit gegevens.",
-    "notFoundTitle": "Pagina niet gevonden | EduWrites"
+    "notFoundTitle": "Pagina niet gevonden | EduWrites",
+    "unsubscribeTitle": "Afmelden"
   },
   "nav": {
     "services": "Diensten",
@@ -1140,7 +1141,9 @@ const nl: Dict = {
     "paymentConfirmedIntro": "We hebben je overschrijving voor bestelling {no} bevestigd. Ons team gaat er nu mee aan de slag.",
     "receiptRejectedSubject": "We konden de betaling voor bestelling {no} niet bevestigen",
     "receiptRejectedIntro": "We hebben je overschrijving voor bestelling {no} niet op onze rekening gevonden.",
-    "receiptRejectedAction": "Controleer de overschrijving en upload het juiste bewijs vanuit je profiel, of betaal met je kaart."
+    "receiptRejectedAction": "Controleer de overschrijving en upload het juiste bewijs vanuit je profiel, of betaal met je kaart.",
+    "campaignFooter": "Je ontvangt deze e-mail omdat je contact hebt opgenomen met EduWrites of een account bij ons hebt.",
+    "unsubscribe": "Afmelden"
   },
   "servicePage": {
     "eyebrow": "Over deze dienst",
@@ -1516,6 +1519,14 @@ const nl: Dict = {
     "title": "Er ging iets mis",
     "text": "Er trad een fout op op deze pagina. Laad hem opnieuw om het nog eens te proberen; niets wat je hebt opgeslagen gaat verloren.",
     "reload": "Pagina opnieuw laden"
+  },
+  "unsubscribe": {
+    "title": "Afmelden",
+    "intro": "Geen nieuws en aanbiedingen van EduWrites meer ontvangen op {email}?",
+    "button": "Afmelden",
+    "doneTitle": "Je bent afgemeld",
+    "done": "We sturen geen nieuws of aanbiedingen meer naar {email}. E-mails over je bestellingen en je account blijf je ontvangen.",
+    "invalid": "Deze afmeldlink is onvolledig. Beantwoord een van onze e-mails en we halen je van de lijst."
   }
 };
 

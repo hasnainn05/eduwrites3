@@ -18,7 +18,8 @@ const fr: Dict = {
     "termsDescription": "Conditions d'utilisation d'EduWrites : commandes et prix, livraison, révisions gratuites, garantie 100 % humain et remboursements en cas d'annulation.",
     "privacyTitle": "Politique de confidentialité | EduWrites",
     "privacyDescription": "Politique de confidentialité d'EduWrites : données collectées, pourquoi, avec qui, le seul cookie utilisé et vos droits. Nous ne vendons jamais vos données.",
-    "notFoundTitle": "Page introuvable | EduWrites"
+    "notFoundTitle": "Page introuvable | EduWrites",
+    "unsubscribeTitle": "Se désabonner"
   },
   "nav": {
     "services": "Services",
@@ -1140,7 +1141,9 @@ const fr: Dict = {
     "paymentConfirmedIntro": "Nous avons confirmé votre virement pour la commande {no}. Notre équipe y travaille maintenant.",
     "receiptRejectedSubject": "Nous n'avons pas pu confirmer le paiement de la commande {no}",
     "receiptRejectedIntro": "Nous n'avons pas trouvé votre virement pour la commande {no} sur notre compte.",
-    "receiptRejectedAction": "Vérifiez le virement et téléversez le bon reçu depuis votre profil, ou payez par carte."
+    "receiptRejectedAction": "Vérifiez le virement et téléversez le bon reçu depuis votre profil, ou payez par carte.",
+    "campaignFooter": "Vous recevez cet e-mail parce que vous avez contacté EduWrites ou que vous avez un compte chez nous.",
+    "unsubscribe": "Se désabonner"
   },
   "servicePage": {
     "eyebrow": "À propos de ce service",
@@ -1516,6 +1519,14 @@ const fr: Dict = {
     "title": "Un problème est survenu",
     "text": "Cette page a rencontré une erreur. Rechargez-la pour réessayer ; rien de ce que vous avez enregistré n'est perdu.",
     "reload": "Recharger la page"
+  },
+  "unsubscribe": {
+    "title": "Se désabonner",
+    "intro": "Ne plus recevoir les actualités et offres d'EduWrites à l'adresse {email} ?",
+    "button": "Se désabonner",
+    "doneTitle": "Vous êtes désabonné(e)",
+    "done": "Nous n'enverrons plus d'actualités ni d'offres à {email}. Vous recevrez toujours les e-mails concernant vos commandes et votre compte.",
+    "invalid": "Ce lien de désabonnement est incomplet. Répondez à l'un de nos e-mails et nous vous retirerons de la liste."
   }
 };
 

@@ -10,6 +10,7 @@ type OrderCounts = {
   unpaid: number;
   newLeads: number;
   followUpsDue: number;
+  unreadMail: number;
   revision: number;
   delivered: number;
   completed: number;

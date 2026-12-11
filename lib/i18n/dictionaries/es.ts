@@ -18,7 +18,8 @@ const es: Dict = {
     "termsDescription": "Términos del servicio de EduWrites: pedidos y precios, entrega, revisiones gratuitas, garantía de texto 100 % humano y reembolsos por cancelación.",
     "privacyTitle": "Política de privacidad | EduWrites",
     "privacyDescription": "Política de privacidad de EduWrites: qué datos recopilamos, por qué, con quién, la única cookie que usamos y tus derechos. Nunca vendemos tus datos.",
-    "notFoundTitle": "Página no encontrada | EduWrites"
+    "notFoundTitle": "Página no encontrada | EduWrites",
+    "unsubscribeTitle": "Darse de baja"
   },
   "nav": {
     "services": "Servicios",
@@ -1140,7 +1141,9 @@ const es: Dict = {
     "paymentConfirmedIntro": "Hemos confirmado tu transferencia del pedido {no}. Nuestro equipo ya está trabajando en él.",
     "receiptRejectedSubject": "No pudimos confirmar el pago del pedido {no}",
     "receiptRejectedIntro": "No encontramos tu transferencia del pedido {no} en nuestra cuenta.",
-    "receiptRejectedAction": "Comprueba la transferencia y sube el comprobante correcto desde tu perfil, o paga con tarjeta."
+    "receiptRejectedAction": "Comprueba la transferencia y sube el comprobante correcto desde tu perfil, o paga con tarjeta.",
+    "campaignFooter": "Recibes este correo porque contactaste con EduWrites o tienes una cuenta con nosotros.",
+    "unsubscribe": "Darse de baja"
   },
   "servicePage": {
     "eyebrow": "Sobre este servicio",
@@ -1516,6 +1519,14 @@ const es: Dict = {
     "title": "Algo salió mal",
     "text": "Esta página tuvo un error. Recárgala para intentarlo de nuevo; no se pierde nada de lo que guardaste.",
     "reload": "Recargar página"
+  },
+  "unsubscribe": {
+    "title": "Darse de baja",
+    "intro": "¿Dejar de recibir novedades y ofertas de EduWrites en {email}?",
+    "button": "Darme de baja",
+    "doneTitle": "Te has dado de baja",
+    "done": "No volveremos a enviar novedades ni ofertas a {email}. Seguirás recibiendo los correos sobre tus pedidos y tu cuenta.",
+    "invalid": "Este enlace para darse de baja está incompleto. Responde a cualquiera de nuestros correos y te quitaremos de la lista."
   }
 };
 

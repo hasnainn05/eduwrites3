@@ -221,6 +221,62 @@ const MIGRATIONS: string[][] = [
     )`,
     `CREATE INDEX IF NOT EXISTS lead_activities_lead ON lead_activities(lead_id, created_at)`,
   ],
+  // 14: admin email: the inbox (emails received at info@ and sent from the
+  // admin panel), email campaigns and unsubscribes.
+  [
+    `CREATE TABLE IF NOT EXISTS mail_messages (
+      id TEXT PRIMARY KEY,
+      direction TEXT NOT NULL,
+      contact_email TEXT NOT NULL,
+      contact_name TEXT,
+      from_email TEXT NOT NULL,
+      to_email TEXT NOT NULL,
+      subject TEXT,
+      text TEXT,
+      html TEXT,
+      message_id TEXT,
+      in_reply_to TEXT,
+      provider_id TEXT,
+      attachments TEXT,
+      read_at TEXT,
+      by_email TEXT,
+      campaign_id TEXT,
+      created_at TEXT NOT NULL
+    )`,
+    `CREATE INDEX IF NOT EXISTS mail_contact ON mail_messages(contact_email, created_at)`,
+    `CREATE INDEX IF NOT EXISTS mail_created ON mail_messages(created_at)`,
+    `CREATE UNIQUE INDEX IF NOT EXISTS mail_provider ON mail_messages(provider_id)`,
+    `CREATE TABLE IF NOT EXISTS mail_campaigns (
+      id TEXT PRIMARY KEY,
+      subject TEXT NOT NULL,
+      body TEXT NOT NULL,
+      language TEXT NOT NULL DEFAULT 'en',
+      audience TEXT NOT NULL,
+      total INTEGER NOT NULL DEFAULT 0,
+      sent INTEGER NOT NULL DEFAULT 0,
+      failed INTEGER NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'sending',
+      created_by TEXT,
+      created_at TEXT NOT NULL,
+      finished_at TEXT
+    )`,
+    `CREATE TABLE IF NOT EXISTS mail_campaign_recipients (
+      campaign_id TEXT NOT NULL,
+      email TEXT NOT NULL,
+      name TEXT,
+      locale TEXT,
+      lead_id TEXT,
+      status TEXT NOT NULL DEFAULT 'pending',
+      error TEXT,
+      sent_at TEXT,
+      PRIMARY KEY (campaign_id, email)
+    )`,
+    `CREATE INDEX IF NOT EXISTS mail_recipients_status ON mail_campaign_recipients(campaign_id, status)`,
+    `CREATE TABLE IF NOT EXISTS mail_unsubscribes (
+      email TEXT PRIMARY KEY,
+      created_at TEXT NOT NULL
+    )`,
+  ],
 ];
 
 let ready: Promise<void> | null = null;

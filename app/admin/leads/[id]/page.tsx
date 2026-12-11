@@ -10,6 +10,7 @@ import {
   CalendarClock,
   CheckCircle2,
   ClipboardList,
+  Inbox,
   Loader2,
   Mail,
   MessageSquareText,
@@ -213,6 +214,14 @@ export default function LeadPage() {
               <Mail size={15} /> Email
             </button>
           )}
+          {lead.email && (
+            <Link
+              href={`/admin/inbox?c=${encodeURIComponent(lead.email)}`}
+              className="inline-flex items-center gap-2 rounded-md border border-border bg-white px-4 py-2.5 text-sm font-semibold text-ink hover:bg-secondary"
+            >
+              <Inbox size={15} /> Emails
+            </Link>
+          )}
           {lead.phone && (
             <a
               href={`tel:${lead.phone}`}
@@ -290,8 +299,8 @@ export default function LeadPage() {
                 }
               >
                 <p className="mb-3 text-xs text-muted-foreground">
-                  To <strong className="text-ink">{lead.email}</strong>, from your EduWrites address. Replies come to your
-                  inbox.
+                  To <strong className="text-ink">{lead.email}</strong>, from info@eduwrites.com. Replies appear in the
+                  Inbox.
                 </p>
                 <input
                   aria-label="Subject"

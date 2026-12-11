@@ -23,7 +23,10 @@ export const GET = handle(async () => {
         (SELECT COUNT(*) FROM order_files) AS files,
         (SELECT MAX(uploaded_at) FROM order_files) AS uploaded,
         (SELECT COUNT(*) FROM leads) AS leads,
-        (SELECT MAX(updated_at) FROM leads) AS leads_updated`,
+        (SELECT MAX(updated_at) FROM leads) AS leads_updated,
+        (SELECT COUNT(*) FROM mail_messages) AS mail,
+        (SELECT COUNT(*) FROM mail_messages WHERE read_at IS NULL AND direction = 'in') AS mail_unread,
+        (SELECT COUNT(*) FROM mail_campaigns) AS campaigns`,
     ),
     // A new order is announced once it is placed: paid, or placed without payment.
     db.prepare(
@@ -40,7 +43,7 @@ export const GET = handle(async () => {
   const r = revision.results[0] as { order_id: string; created_at: string } | undefined;
   return NextResponse.json(
     {
-      stamp: [s.n, s.live, s.updated, s.deleted, s.files, s.uploaded, s.leads, s.leads_updated].join("|"),
+      stamp: [s.n, s.live, s.updated, s.deleted, s.files, s.uploaded, s.leads, s.leads_updated, s.mail, s.mail_unread, s.campaigns].join("|"),
       lastOrder: o ? { id: o.id, at: o.created_at } : null,
       lastRevision: r ? { orderId: r.order_id, at: r.created_at } : null,
     },

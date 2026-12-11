@@ -354,27 +354,21 @@ html.admin-dark .Toastify__toast { background: #121831; color: #e6e9f5; }
 /* Website theme: deep purple + gold (the admin panel is not affected). */
 /* ------------------------------------------------------------------ */
 .site {
-  --background: 250 60% 99%;
-  --foreground: 250 30% 14%;
-  --card: 0 0% 100%;
-  --card-foreground: 250 30% 14%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 250 30% 14%;
+  /* Backgrounds, borders and body text as before; only the brand colour (ink) is purple. */
   --primary: 249 56% 20%;
   --primary-foreground: 0 0% 100%;
   --ink-soft: 256 50% 34%;
-  --secondary: 252 75% 97%;
   --secondary-foreground: 249 56% 20%;
-  --muted: 252 75% 97%;
-  --muted-foreground: 250 12% 42%;
-  --border: 252 38% 91%;
-  --input: 252 28% 85%;
   --ring: 262 83% 58%;
-  background-color: hsl(var(--background));
 }
-/* Dark bands (writers, final call to action, footer, sign-in panel) get the hero's purple. */
+/* Buttons in the brand colour get the purple gradient… */
 .site .bg-ink {
-  background-image: linear-gradient(115deg, #160f3a 0%, #22185a 45%, #3a2a8f 80%, #5b45c9 100%);
+  background-image: linear-gradient(115deg, #22185a 0%, #3a2a8f 60%, #5b45c9 100%);
+}
+/* …while the dark bands (writers, call to action, footer, sign-in panel) keep the original navy. */
+.site :is(section, footer, aside).bg-ink {
+  background-image: none;
+  background-color: hsl(220 59% 18%);
 }
 .site .hover\:bg-ink-soft:hover {
   background-image: linear-gradient(115deg, #22185a, #4c3bb0);

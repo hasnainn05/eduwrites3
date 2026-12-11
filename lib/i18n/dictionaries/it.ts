@@ -66,7 +66,7 @@ const it: Dict = {
   "home": {
     "eyebrow": "Scrittura accademica per ogni materia e livello",
     "title": "Servizi di scrittura accademica *per ogni materia e livello.*",
-    "intro": "Saggi, tesi di laurea e di dottorato scritti da esperti con laurea magistrale o dottorato, senza plagio e puntuali.",
+    "intro": "EduWrites è un servizio di scrittura accademica che offre saggi, elaborati, articoli di ricerca, tesi di laurea e tesi di dottorato, scritti da zero da esperti con laurea magistrale o dottorato, citati in qualsiasi stile, senza plagio e consegnati in tempo.",
     "humanTitle": "100% scritto da persone. Garantito.",
     "humanText": "Nessun contenuto generato dall'IA: ogni lavoro è scritto da un vero esperto.",
     "startOrder": "Inizia il tuo ordine",

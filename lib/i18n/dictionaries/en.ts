@@ -65,7 +65,7 @@ const en = {
   "home": {
     "eyebrow": "Academic writing services for every subject and level",
     "title": "Academic writing services *for every subject and level.*",
-    "intro": "Essays, research papers, theses and dissertations by master's and PhD experts — plagiarism-free and on time.",
+    "intro": "EduWrites is an academic writing service offering essays, assignments, research papers, theses and dissertations — written from scratch by master's- and PhD-qualified experts, cited in any style, plagiarism-free and delivered on time.",
     "humanTitle": "100% Human-Written. Guaranteed.",
     "humanText": "No AI-generated content — every paper is written by a real expert.",
     "startOrder": "Start your order",

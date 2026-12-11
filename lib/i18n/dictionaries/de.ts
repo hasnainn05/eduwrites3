@@ -66,7 +66,7 @@ const de: Dict = {
   "home": {
     "eyebrow": "Akademischer Schreibservice für jedes Fach und jedes Niveau",
     "title": "Akademischer Schreibservice *für jedes Fach und jedes Niveau.*",
-    "intro": "Essays, Hausarbeiten und Abschlussarbeiten von Experten mit Master- oder Doktortitel – plagiatfrei und pünktlich.",
+    "intro": "EduWrites ist ein akademischer Schreibservice für Essays, Hausarbeiten, Forschungsarbeiten, Abschlussarbeiten und Dissertationen – von Grund auf verfasst von Experten mit Master- oder Doktortitel, in jedem Zitierstil, plagiatfrei und pünktlich geliefert.",
     "humanTitle": "100 % von Menschen geschrieben. Garantiert.",
     "humanText": "Keine KI-generierten Inhalte – jede Arbeit wird von einem echten Experten geschrieben.",
     "startOrder": "Bestellung starten",

@@ -247,6 +247,8 @@
   --ov-violet-fg: #6d28d9;
   --ov-green-bg: #ddf7ec;
   --ov-green-fg: #047857;
+  --ov-rose-bg: #ffe9ee;
+  --ov-rose-fg: #be123c;
   --ov-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 html.admin-dark {
@@ -275,6 +277,8 @@ html.admin-dark {
   --ov-violet-fg: #c4b5fd;
   --ov-green-bg: rgba(52, 211, 153, 0.1);
   --ov-green-fg: #6ee7b7;
+  --ov-rose-bg: rgba(251, 113, 133, 0.1);
+  --ov-rose-fg: #fda4af;
   --ov-shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset;
 }
 html.admin-dark .admin-surface {

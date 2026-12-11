@@ -184,7 +184,7 @@ function Delta({ now, prev, label, onDark }: { now: number; prev: number | null;
   );
 }
 
-type Tint = "indigo" | "violet" | "green" | "cyan";
+type Tint = "indigo" | "violet" | "green" | "cyan" | "rose";
 
 /** A coloured bento tile: label, big number, one line of context. */
 function Tile({
@@ -207,17 +207,17 @@ function Tile({
   const inner = (
     <>
       <div className="flex items-center justify-between gap-2">
-        <p className="flex min-w-0 items-center gap-2 text-[13px] font-medium" style={{ color: `var(--ov-${tint}-fg)` }}>
-          <Icon size={15} aria-hidden className="shrink-0" />
+        <p className="flex min-w-0 items-center gap-1.5 text-xs font-medium" style={{ color: `var(--ov-${tint}-fg)` }}>
+          <Icon size={13} aria-hidden className="shrink-0" />
           <span className="truncate">{label}</span>
         </p>
         {delta}
       </div>
-      <p className="mt-2 text-[24px] font-bold leading-none tracking-tight text-[var(--ov-text)] tabular-nums sm:text-[28px]">{value}</p>
-      {sub && <p className="mt-2 truncate text-xs text-[var(--ov-muted)]">{sub}</p>}
+      <p className="mt-1.5 text-[20px] font-bold leading-none tracking-tight text-[var(--ov-text)] tabular-nums sm:text-[24px]">{value}</p>
+      {sub && <p className="mt-1.5 truncate text-[11px] text-[var(--ov-muted)]">{sub}</p>}
     </>
   );
-  const cls = "block min-w-0 rounded-[16px] border border-[var(--ov-border)] p-3.5 transition-transform sm:p-4";
+  const cls = "block min-w-0 rounded-[14px] border border-[var(--ov-border)] p-3 transition-transform sm:px-3.5";
   const style = { background: `linear-gradient(var(--ov-${tint}-bg), var(--ov-${tint}-bg)), var(--ov-card)` };
   return href ? (
     <Link href={href} className={cn(cls, "hover:-translate-y-0.5")} style={style}>
@@ -371,7 +371,7 @@ export default function AdminDashboard() {
         status: s,
         count: cur.filter((o) => o.status === s).length,
       })),
-      recent: [...cur].sort((a, b) => created(b) - created(a)).slice(0, 6),
+      recent: [...cur].sort((a, b) => created(b) - created(a)).slice(0, 7),
       queue: [...open].sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime()).slice(0, 5),
     };
   }, [orders, period, metric, now, traffic]);
@@ -464,30 +464,61 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* Bento: revenue hero + order tiles */}
+      {/* Bento: revenue (70%) + completed (30%), then four order tiles */}
       <div className="ew-stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <section
-          className="relative col-span-2 flex min-h-[190px] flex-col overflow-hidden rounded-[18px] p-4 text-white sm:p-5 lg:row-span-2"
-          style={{ background: "linear-gradient(145deg, var(--ov-hero-from), var(--ov-hero-to))" }}
-        >
-          <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#8b5cf6]/30 blur-3xl" />
-          <div className="relative flex items-center justify-between gap-3">
-            <p className="flex items-center gap-2 text-[13px] text-white/70">
-              <Wallet size={14} aria-hidden /> Revenue {periodLabel}
+        <div className="col-span-2 flex gap-3 lg:row-span-2">
+          <section
+            className="relative flex min-h-[176px] min-w-0 flex-[7] flex-col overflow-hidden rounded-[16px] p-4 text-white"
+            style={{ background: "linear-gradient(145deg, var(--ov-hero-from), var(--ov-hero-to))" }}
+          >
+            <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-[#8b5cf6]/30 blur-3xl" />
+            <div className="relative flex items-center justify-between gap-2">
+              <p className="flex items-center gap-1.5 truncate text-xs text-white/70">
+                <Wallet size={13} aria-hidden /> Revenue {periodLabel}
+              </p>
+              <Delta now={m.revenue} prev={m.revenuePrev} label={m.compare} onDark />
+            </div>
+            <p className="relative mt-2 text-[28px] font-bold leading-none tracking-tight tabular-nums sm:text-[34px]">
+              {whole}
+              <span className="text-white/40">{cents}</span>
             </p>
-            <Delta now={m.revenue} prev={m.revenuePrev} label={m.compare} onDark />
-          </div>
-          <p className="relative mt-2 text-[34px] font-bold leading-none tracking-tight tabular-nums sm:text-[42px]">
-            {whole}
-            <span className="text-white/40">{cents}</span>
-          </p>
-          <p className="relative mt-2 text-xs text-white/60">
-            {m.revenuePrev ? `${formatMoney(m.revenuePrev)} in the previous period · ` : ""}Avg. order {formatMoney(m.avg)}
-          </p>
-          <div className="relative -mx-4 -mb-4 mt-auto pt-3 sm:-mx-5 sm:-mb-5">
-            <Sparkline values={m.series.revenue.map((d) => d.value)} color="#a5b4fc" fill={0.35} className="block h-16 w-full sm:h-24" />
-          </div>
-        </section>
+            <p className="relative mt-1.5 truncate text-[11px] text-white/60 sm:text-xs">
+              {m.revenuePrev ? `${formatMoney(m.revenuePrev)} previous period · ` : ""}Avg. order {formatMoney(m.avg)}
+            </p>
+            <div className="relative -mx-4 -mb-4 mt-auto pt-2">
+              <Sparkline values={m.series.revenue.map((d) => d.value)} color="#a5b4fc" fill={0.35} className="block h-14 w-full sm:h-20" />
+            </div>
+          </section>
+
+          {/* Completed: tall card beside revenue */}
+          <Link
+            href="/admin/orders?status=completed"
+            className="flex min-w-0 flex-[3] flex-col rounded-[16px] border border-[var(--ov-border)] p-3.5 transition-transform hover:-translate-y-0.5"
+            style={{ background: "linear-gradient(var(--ov-green-bg), var(--ov-green-bg)), var(--ov-card)" }}
+          >
+            <p className="flex items-center gap-1.5 text-xs font-medium" style={{ color: "var(--ov-green-fg)" }}>
+              <CheckCircle2 size={13} aria-hidden className="shrink-0" />
+              <span className="truncate">Completed</span>
+            </p>
+            <p className="mt-2 text-[26px] font-bold leading-none tracking-tight tabular-nums sm:text-[30px]">{m.completed}</p>
+            <p className="mt-1.5 text-[11px] text-[var(--ov-muted)]">{periodLabel[0].toUpperCase() + periodLabel.slice(1)}</p>
+            <div className="mt-1.5">
+              <Delta now={m.completed} prev={m.completedPrev} label={m.compare} />
+            </div>
+            <div className="mt-auto pt-3">
+              <div className="flex items-end justify-between text-[11px] text-[var(--ov-muted)]">
+                <span>of orders</span>
+                <span className="font-semibold text-[var(--ov-text)] tabular-nums">{pct(m.completed, m.orders)}</span>
+              </div>
+              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[var(--ov-track)]">
+                <div
+                  className="h-full rounded-full bg-emerald-500"
+                  style={{ width: `${m.orders ? Math.min(100, (m.completed / m.orders) * 100) : 0}%` }}
+                />
+              </div>
+            </div>
+          </Link>
+        </div>
 
         <Tile
           tint="indigo"
@@ -495,7 +526,7 @@ export default function AdminDashboard() {
           label="All orders"
           value={m.orders.toLocaleString("en-GB")}
           delta={<Delta now={m.orders} prev={m.ordersPrev} label={m.compare} />}
-          sub={`${m.cancelled} cancelled ${periodLabel}`}
+          sub={periodLabel[0].toUpperCase() + periodLabel.slice(1)}
           href="/admin/orders"
         />
         <Tile
@@ -503,7 +534,7 @@ export default function AdminDashboard() {
           icon={Clock}
           label="Active now"
           value={m.active}
-          sub={m.dueToday ? `${m.dueToday} due within 24h` : "None due within 24h"}
+          sub={m.dueToday ? `${m.dueToday} due within 24h` : "None due in 24h"}
           href="/admin/orders?status=active"
         />
         <Tile
@@ -515,13 +546,12 @@ export default function AdminDashboard() {
           href="/admin/orders?status=pending"
         />
         <Tile
-          tint="green"
-          icon={CheckCircle2}
-          label="Completed"
-          value={m.completed}
-          delta={<Delta now={m.completed} prev={m.completedPrev} label={m.compare} />}
-          sub={periodLabel[0].toUpperCase() + periodLabel.slice(1)}
-          href="/admin/orders?status=completed"
+          tint="rose"
+          icon={XCircle}
+          label="Cancelled"
+          value={m.cancelled}
+          sub={m.orders ? `${pct(m.cancelled, m.orders)} of orders` : periodLabel[0].toUpperCase() + periodLabel.slice(1)}
+          href="/admin/orders?status=cancelled"
         />
       </div>
 
@@ -656,29 +686,43 @@ export default function AdminDashboard() {
             </ul>
           </div>
           {m.recent.length === 0 ? (
-            <p className="px-5 py-12 text-center text-sm text-[var(--ov-muted)]">No orders in this period.</p>
+            <p className="px-5 py-10 text-center text-sm text-[var(--ov-muted)]">No orders in this period.</p>
           ) : (
-            <ul className="border-t border-[var(--ov-border)] px-2 py-1.5">
-              {m.recent.map((o) => (
-                <li key={o._id}>
-                  <Link href={`/admin/orders/${o._id}`} className="flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-[var(--ov-card-2)] sm:px-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ov-accent-soft)] text-xs font-bold text-[var(--ov-accent)]">
-                      {(o.fullName || "?").trim()[0]?.toUpperCase()}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13px] font-semibold">{o.paperType || o.service || "Order"}</span>
-                      <span className="block truncate text-xs text-[var(--ov-muted)]">
-                        {o.fullName} · {orderNo(o._id)} · {new Date(o.createdAt ?? 0).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
-                      </span>
-                    </span>
-                    <span className="hidden sm:block">
-                      <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
-                    </span>
-                    <span className="w-20 text-right text-sm font-bold tabular-nums">{formatMoney(o.budget || 0, o.currency)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="overflow-x-auto border-t border-[var(--ov-border)]">
+              <table className="w-full min-w-[560px] text-[13px]">
+                <thead>
+                  <tr className="text-left text-[11px] uppercase tracking-wide text-[var(--ov-faint)]">
+                    <th className="px-4 py-2 font-semibold sm:px-5">Order</th>
+                    <th className="px-3 py-2 font-semibold">Customer</th>
+                    <th className="px-3 py-2 font-semibold">Placed</th>
+                    <th className="px-3 py-2 font-semibold">Status</th>
+                    <th className="px-4 py-2 text-right font-semibold sm:px-5">Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {m.recent.map((o) => (
+                    <tr key={o._id} className="border-t border-[var(--ov-border)] transition-colors hover:bg-[var(--ov-card-2)]">
+                      <td className="max-w-[16rem] px-4 py-2 sm:px-5">
+                        <Link href={`/admin/orders/${o._id}`} className="block truncate font-semibold hover:text-[var(--ov-accent)]">
+                          {o.paperType || o.service || "Order"}
+                        </Link>
+                        <p className="text-[11px] text-[var(--ov-muted)]">{orderNo(o._id)}</p>
+                      </td>
+                      <td className="max-w-[10rem] truncate px-3 py-2 text-[var(--ov-text-2)]">{o.fullName}</td>
+                      <td className="whitespace-nowrap px-3 py-2 text-[var(--ov-muted)]">
+                        {new Date(o.createdAt ?? 0).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+                      </td>
+                      <td className="px-3 py-2">
+                        <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-2 text-right font-semibold tabular-nums sm:px-5">
+                        {formatMoney(o.budget || 0, o.currency)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </Card>
 

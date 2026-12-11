@@ -46,7 +46,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
 
   if (!account) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-[#f6f8fb]">
+      <div className="fixed inset-0 flex items-center justify-center bg-[var(--adm-bg)]">
         <div
           className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-[#3d5afe]"
           aria-label="Loading"
@@ -59,15 +59,17 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     <AdminAccountProvider value={{ account, setAccount }}>
       <AdminActivityProvider>
       {/* Fixed, full-screen app shell; only the content area scrolls. */}
-      <div className="fixed inset-0 flex bg-[#f6f8fb]">
-        <aside className="hidden w-64 flex-shrink-0 overflow-hidden bg-[#0b1020] md:block">
+      <div className="fixed inset-0 flex bg-[var(--adm-bg)]">
+        <aside className="hidden w-64 flex-shrink-0 overflow-hidden border-r border-[var(--adm-side-border)] bg-[var(--adm-side)] md:block">
           <AdminSidebar />
         </aside>
-        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <div className="admin-surface flex min-w-0 flex-1 flex-col overflow-hidden">
           <AdminTopbar />
-          <main className="flex-1 overflow-y-auto bg-[#f6f8fb] pb-20 md:pb-6">{children}</main>
+          <main className="flex-1 overflow-y-auto bg-[var(--adm-bg)] pb-20 md:pb-6">{children}</main>
         </div>
-        <AdminMobileNav />
+        <div className="admin-surface">
+          <AdminMobileNav />
+        </div>
       </div>
       </AdminActivityProvider>
     </AdminAccountProvider>

@@ -215,3 +215,133 @@
     transform: scale(0.98);
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Admin panel themes: light (default) and dark (html.admin-dark).      */
+/* Pages use plain utilities; in dark mode they are remapped below,    */
+/* only inside the admin content area (.admin-surface).                */
+/* ------------------------------------------------------------------ */
+:root {
+  --adm-bg: #f5f6fa;
+  --adm-side: #0b1022;
+  --adm-side-border: transparent;
+  /* Overview tokens (light: clean white + indigo) */
+  --ov-card: #ffffff;
+  --ov-card-2: #f8f9fc;
+  --ov-border: #e9ecf3;
+  --ov-text: #0f172a;
+  --ov-text-2: #334155;
+  --ov-muted: #64748b;
+  --ov-faint: #94a3b8;
+  --ov-track: #eef0f6;
+  --ov-accent: #4f46e5;
+  --ov-accent-soft: #eef2ff;
+  --ov-btn: #4f46e5;
+  --ov-hero-from: #0b1022;
+  --ov-hero-to: #1e1b4b;
+  --ov-indigo-bg: #e8ebff;
+  --ov-indigo-fg: #3730a3;
+  --ov-cyan-bg: #dff7fb;
+  --ov-cyan-fg: #0e7490;
+  --ov-violet-bg: #f0ebff;
+  --ov-violet-fg: #6d28d9;
+  --ov-green-bg: #ddf7ec;
+  --ov-green-fg: #047857;
+  --ov-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+html.admin-dark {
+  --adm-bg: #0a0e1c;
+  --adm-side: #0b1022;
+  --adm-side-border: #1c2238;
+  /* Overview tokens (dark: midnight navy + indigo/violet glow) */
+  --ov-card: #121831;
+  --ov-card-2: #0e1328;
+  --ov-border: #232a45;
+  --ov-text: #f1f3fb;
+  --ov-text-2: #c3c8e0;
+  --ov-muted: #8b93b5;
+  --ov-faint: #5d6588;
+  --ov-track: #1c2238;
+  --ov-accent: #818cf8;
+  --ov-accent-soft: rgba(99, 102, 241, 0.16);
+  --ov-btn: #6366f1;
+  --ov-hero-from: #1e1b4b;
+  --ov-hero-to: #312e81;
+  --ov-indigo-bg: rgba(99, 102, 241, 0.14);
+  --ov-indigo-fg: #a5b4fc;
+  --ov-cyan-bg: rgba(34, 211, 238, 0.1);
+  --ov-cyan-fg: #67e8f9;
+  --ov-violet-bg: rgba(167, 139, 250, 0.12);
+  --ov-violet-fg: #c4b5fd;
+  --ov-green-bg: rgba(52, 211, 153, 0.1);
+  --ov-green-fg: #6ee7b7;
+  --ov-shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset;
+}
+html.admin-dark .admin-surface {
+  --background: 229 47% 8%;
+  --foreground: 229 45% 93%;
+  --card: 229 46% 13%;
+  --card-foreground: 229 45% 93%;
+  --popover: 229 46% 13%;
+  --popover-foreground: 229 45% 93%;
+  --primary: 229 60% 96%;
+  --primary-foreground: 229 47% 8%;
+  --secondary: 229 35% 17%;
+  --secondary-foreground: 229 45% 93%;
+  --muted: 229 35% 17%;
+  --muted-foreground: 229 22% 63%;
+  --border: 229 33% 20%;
+  --input: 229 28% 26%;
+  --ring: 239 84% 67%;
+  --gold-soft: 40 50% 18%;
+  color: #e6e9f5;
+}
+html.admin-dark .admin-surface .bg-white,
+html.admin-dark .admin-surface .hover\:bg-white:hover { background-color: #121831; }
+html.admin-dark .admin-surface :is(input, textarea, select).bg-white { background-color: #0d1226; }
+html.admin-dark .admin-surface .bg-slate-50,
+html.admin-dark .admin-surface .focus\:bg-white:focus { background-color: #0e1328; }
+html.admin-dark .admin-surface .bg-slate-100,
+html.admin-dark .admin-surface .bg-slate-200 { background-color: #1a2036; }
+html.admin-dark .admin-surface .hover\:bg-slate-50:hover,
+html.admin-dark .admin-surface .hover\:bg-slate-100:hover { background-color: #1a2036; }
+html.admin-dark .admin-surface .text-slate-900,
+html.admin-dark .admin-surface .text-slate-800,
+html.admin-dark .admin-surface .hover\:text-slate-900:hover { color: #f1f3fb; }
+html.admin-dark .admin-surface .text-slate-700,
+html.admin-dark .admin-surface .text-slate-600 { color: #c3c8e0; }
+html.admin-dark .admin-surface .text-slate-500 { color: #8b93b5; }
+html.admin-dark .admin-surface .text-slate-400 { color: #6b7399; }
+html.admin-dark .admin-surface :is(.border-slate-100, .border-slate-200, .border-slate-300, .border-slate-200\/80),
+html.admin-dark .admin-surface :is(.divide-slate-100, .divide-slate-200) > :not([hidden]) ~ :not([hidden]) { border-color: #232a45; }
+html.admin-dark .admin-surface .bg-slate-900 { background-color: #6366f1; }
+html.admin-dark .admin-surface .hover\:bg-slate-800:hover { background-color: #4f46e5; }
+html.admin-dark .admin-surface .border-slate-900 { border-color: #818cf8; }
+html.admin-dark .admin-surface :is(.bg-\[\#eceeff\], .bg-\[\#eef0ff\], .bg-\[\#f5f6ff\], .bg-indigo-50) { background-color: rgba(99, 102, 241, 0.16); }
+html.admin-dark .admin-surface :is(.border-\[\#d9ddff\]) { border-color: rgba(129, 140, 248, 0.35); }
+html.admin-dark .admin-surface .text-\[\#3d5afe\] { color: #8b9cff; }
+html.admin-dark .admin-surface .bg-amber-50 { background-color: rgba(245, 158, 11, 0.12); }
+html.admin-dark .admin-surface .hover\:bg-amber-100:hover { background-color: rgba(245, 158, 11, 0.2); }
+html.admin-dark .admin-surface :is(.bg-red-50, .hover\:bg-red-50:hover) { background-color: rgba(244, 63, 94, 0.12); }
+html.admin-dark .admin-surface :is(.bg-emerald-50, .bg-green-50) { background-color: rgba(52, 211, 153, 0.12); }
+html.admin-dark .admin-surface :is(.bg-sky-50, .hover\:bg-sky-100:hover) { background-color: rgba(56, 189, 248, 0.12); }
+html.admin-dark .admin-surface :is(.bg-orange-50, .hover\:bg-orange-100:hover) { background-color: rgba(251, 146, 60, 0.12); }
+html.admin-dark .admin-surface :is(.bg-blue-50) { background-color: rgba(96, 165, 250, 0.12); }
+html.admin-dark .admin-surface :is(.bg-violet-50) { background-color: rgba(167, 139, 250, 0.14); }
+html.admin-dark .admin-surface :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900) { color: #fbbf24; }
+html.admin-dark .admin-surface :is(.text-red-600, .text-red-700) { color: #fb7185; }
+html.admin-dark .admin-surface :is(.text-emerald-600, .text-emerald-700, .text-green-700) { color: #34d399; }
+html.admin-dark .admin-surface :is(.text-sky-700, .text-sky-900) { color: #7dd3fc; }
+html.admin-dark .admin-surface :is(.text-orange-700, .text-orange-900) { color: #fdba74; }
+html.admin-dark .admin-surface :is(.text-blue-700) { color: #93c5fd; }
+html.admin-dark .admin-surface :is(.text-violet-600, .text-violet-700) { color: #c4b5fd; }
+html.admin-dark .admin-surface :is(.ring-amber-200, .ring-amber-300, .border-amber-200, .border-amber-300) { --tw-ring-color: rgba(245, 158, 11, 0.3); border-color: rgba(245, 158, 11, 0.3); }
+html.admin-dark .admin-surface :is(.ring-red-200, .border-red-200, .border-red-300) { --tw-ring-color: rgba(244, 63, 94, 0.3); border-color: rgba(244, 63, 94, 0.3); }
+html.admin-dark .admin-surface :is(.ring-emerald-200) { --tw-ring-color: rgba(52, 211, 153, 0.3); }
+html.admin-dark .admin-surface :is(.ring-sky-200, .border-sky-200) { --tw-ring-color: rgba(56, 189, 248, 0.3); border-color: rgba(56, 189, 248, 0.3); }
+html.admin-dark .admin-surface :is(.ring-orange-200, .border-orange-200) { --tw-ring-color: rgba(251, 146, 60, 0.3); border-color: rgba(251, 146, 60, 0.3); }
+html.admin-dark .admin-surface :is(.ring-blue-200, .ring-violet-200, .ring-indigo-200, .ring-slate-300) { --tw-ring-color: rgba(129, 140, 248, 0.3); }
+html.admin-dark .admin-surface .select-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b93b5' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+html.admin-dark .Toastify__toast { background: #121831; color: #e6e9f5; }

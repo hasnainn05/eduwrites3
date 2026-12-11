@@ -28,8 +28,16 @@ export default function BarChart({
   format,
   axisFormat,
   ariaLabel,
+  color = COLOR,
+  dark = false,
+  height = HEIGHT,
 }: {
   data: BarDatum[];
+  /** Bar colour (default indigo). */
+  color?: string;
+  /** Dark surface: dimmer grid and labels. */
+  dark?: boolean;
+  height?: number;
   format: (v: number) => string;
   /** Shorter labels for the axis (default: format). */
   axisFormat?: (v: number) => string;
@@ -53,7 +61,8 @@ export default function BarChart({
   }, [data]);
 
   const plotW = width - PAD.left - PAD.right;
-  const plotH = HEIGHT - PAD.top - PAD.bottom;
+  const HEIGHT_ = height;
+  const plotH = HEIGHT_ - PAD.top - PAD.bottom;
   const band = plotW / Math.max(1, data.length);
   const barW = Math.max(3, Math.min(24, band - 2)); // <=24px, 2px air between bars
   const y = (v: number) => PAD.top + plotH - (v / max) * plotH;
@@ -66,17 +75,17 @@ export default function BarChart({
 
   return (
     <div ref={wrapRef} className="relative w-full">
-      <svg width={width} height={HEIGHT} role="img" aria-label={ariaLabel} className="block">
+      <svg width={width} height={HEIGHT_} role="img" aria-label={ariaLabel} className="block">
         {/* Grid + y ticks */}
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} stroke="#e8ebf2" strokeWidth={1} />
+            <line x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} stroke={dark ? "#1f2640" : "#eef0f5"} strokeWidth={1} strokeDasharray={t === 0 ? undefined : "3 4"} />
             <text
               x={PAD.left - 8}
               y={y(t)}
               textAnchor="end"
               dominantBaseline="middle"
-              className="fill-slate-400 text-[11px] tabular-nums"
+              className="text-[11px] tabular-nums" fill={dark ? "#5d6588" : "#94a3b8"}
             >
               {tickFmt(t)}
             </text>
@@ -95,7 +104,7 @@ export default function BarChart({
               : `M${x},${top + r} Q${x},${top} ${x + r},${top} L${x + barW - r},${top} Q${x + barW},${top} ${x + barW},${top + r} L${x + barW},${PAD.top + plotH} L${x},${PAD.top + plotH} Z`;
           return (
             <g key={i}>
-              {path && <path d={path} fill={COLOR} opacity={hover === null || hover === i ? 1 : 0.45} />}
+              {path && <path d={path} fill={color} opacity={hover === null ? 0.85 : hover === i ? 1 : 0.35} />}
               {/* Hit target: the whole band, taller than the mark */}
               <rect
                 x={PAD.left + band * i}
@@ -110,9 +119,10 @@ export default function BarChart({
               {i % every === 0 && (
                 <text
                   x={PAD.left + band * i + band / 2}
-                  y={HEIGHT - 8}
+                  y={HEIGHT_ - 8}
                   textAnchor="middle"
-                  className="fill-slate-400 text-[11px]"
+                  className="text-[11px]"
+                  fill={dark ? "#5d6588" : "#94a3b8"}
                 >
                   {d.label}
                 </text>
@@ -127,17 +137,17 @@ export default function BarChart({
           x2={width - PAD.right}
           y1={PAD.top + plotH}
           y2={PAD.top + plotH}
-          stroke="#cfd5e2"
+          stroke={dark ? "#2a3250" : "#dfe3ec"}
           strokeWidth={1}
         />
       </svg>
 
       {h && (
         <div
-          className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-lg bg-[#0b1020] px-3 py-2 text-xs text-white shadow-lg"
+          className={`pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-lg px-3 py-2 text-xs shadow-lg ${dark ? "bg-white text-slate-900" : "bg-[#0b1020] text-white"}`}
           style={{ left: Math.min(Math.max(hx, 60), width - 60), top: y(h.value) - 8 }}
         >
-          <p className="text-slate-300">{h.title}</p>
+          <p className={dark ? "text-slate-500" : "text-slate-300"}>{h.title}</p>
           <p className="mt-0.5 text-sm font-semibold tabular-nums">{format(h.value)}</p>
         </div>
       )}

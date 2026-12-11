@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { Eye, EyeOff, KeyRound, Loader2, ShieldCheck, Trash2, UserPlus, UserRound } from "lucide-react";
+import { Check, Eye, EyeOff, KeyRound, Loader2, Monitor, Moon, Palette, ShieldCheck, Sun, Trash2, UserPlus, UserRound } from "lucide-react";
+import { useAdminTheme, type AdminTheme } from "@/components/admin/adminTheme";
 import { Badge, Panel, adminInput, adminLabel } from "@/components/admin/ui";
 import { Card, btn, call } from "@/components/admin/settingsUi";
 import { cn, getAvatar } from "@/lib/utils";
@@ -15,6 +16,65 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "account", label: "My account" },
   { id: "admins", label: "Admin users" },
 ];
+
+const THEMES: { id: AdminTheme; label: string; icon: typeof Sun; hint: string }[] = [
+  { id: "light", label: "Light", icon: Sun, hint: "White and indigo" },
+  { id: "dark", label: "Dark", icon: Moon, hint: "Midnight navy" },
+  { id: "system", label: "System", icon: Monitor, hint: "Follow this device" },
+];
+
+/** Light / dark theme for the admin panel, remembered on this device. */
+function AppearanceCard() {
+  const { theme, setTheme } = useAdminTheme();
+  return (
+    <Card icon={Palette} title="Appearance" description="Choose how the admin panel looks on this device.">
+      <div className="grid grid-cols-3 gap-3">
+        {THEMES.map((t) => {
+          const on = theme === t.id;
+          return (
+            <button
+              key={t.id}
+              onClick={() => setTheme(t.id)}
+              aria-pressed={on}
+              className={cn(
+                "group relative overflow-hidden rounded-xl border p-2 text-left transition-colors",
+                on ? "border-[#3d5afe] ring-2 ring-[#3d5afe]/25" : "border-border hover:border-slate-300",
+              )}
+            >
+              <span
+                aria-hidden
+                className={cn(
+                  "block h-16 overflow-hidden rounded-lg border",
+                  t.id === "dark"
+                    ? "border-[#232a45] bg-[#0a0e1c]"
+                    : t.id === "light"
+                      ? "border-[#e9ecf3] bg-[#f5f6fa]"
+                      : "border-[#e9ecf3] bg-[linear-gradient(110deg,#f5f6fa_50%,#0a0e1c_50%)]",
+                )}
+              >
+                <span className="flex h-full gap-1.5 p-1.5">
+                  <span className="w-3 rounded bg-[#0b1022]" />
+                  <span className="flex flex-1 flex-col gap-1.5">
+                    <span className={cn("h-5 rounded", t.id === "dark" ? "bg-[#1e1b4b]" : "bg-[#0b1022]")} />
+                    <span className="flex flex-1 gap-1.5">
+                      <span className={cn("flex-1 rounded", t.id === "dark" ? "bg-[#121831]" : "bg-white")} />
+                      <span className={cn("flex-1 rounded", t.id === "dark" ? "bg-[rgba(99,102,241,0.25)]" : "bg-[#eef2ff]")} />
+                    </span>
+                  </span>
+                </span>
+              </span>
+              <span className="mt-2 flex items-center gap-1.5 px-1 text-sm font-semibold text-ink">
+                <t.icon size={14} /> {t.label}
+                {on && <Check size={14} className="ml-auto text-[#3d5afe]" />}
+              </span>
+              <span className="block px-1 pb-0.5 text-xs text-muted-foreground">{t.hint}</span>
+            </button>
+          );
+        })}
+      </div>
+    </Card>
+  );
+}
 
 const roleLabel = (r: string) => (r === "super_admin" ? "Super admin" : "Admin");
 
@@ -265,6 +325,8 @@ export default function AdminAccountPage() {
               </button>
             </div>
           </Card>
+
+          <AppearanceCard />
 
           {/* Password */}
           <Card

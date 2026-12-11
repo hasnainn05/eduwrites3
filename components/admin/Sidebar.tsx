@@ -26,11 +26,11 @@ function NavLink({
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={`relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-        active ? "bg-white/[0.08] text-white" : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-200"
+        active ? "bg-gradient-to-r from-[#6366f1]/30 to-[#6366f1]/[0.06] text-white" : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-200"
       }`}
     >
-      {active && <span className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-slate-300" aria-hidden />}
-      <Icon size={18} className={active ? "text-white" : "text-slate-500"} />
+      {active && <span className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-[#818cf8]" aria-hidden />}
+      <Icon size={18} className={active ? "text-[#a5b4fc]" : "text-slate-500"} />
       <span className="flex-1">{short && item.short ? item.short : item.label}</span>
       {count !== undefined && (
         <span
@@ -91,7 +91,7 @@ function NavGroup({
         onClick={toggle}
         aria-expanded={open}
         className={`relative flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-          here && !open ? "bg-white/[0.08] text-white" : "text-slate-300 hover:bg-white/[0.04] hover:text-slate-100"
+          here && !open ? "bg-gradient-to-r from-[#6366f1]/30 to-[#6366f1]/[0.06] text-white" : "text-slate-300 hover:bg-white/[0.04] hover:text-slate-100"
         }`}
       >
         <Icon size={18} className={here ? "text-white" : "text-slate-500"} />
@@ -168,7 +168,7 @@ function SidebarFooter() {
 
 export function AdminSidebar() {
   return (
-    <div className="flex h-full w-full flex-col bg-[#0b1020] text-slate-300">
+    <div className="flex h-full w-full flex-col bg-[var(--adm-side)] text-slate-300">
       {/* Logo */}
       <div className="flex flex-shrink-0 items-center gap-2.5 px-5 py-5">
         <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-white">

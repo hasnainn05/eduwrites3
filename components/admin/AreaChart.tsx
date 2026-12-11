@@ -150,7 +150,7 @@ export default function AreaChart({
 }
 
 /** A tiny trend line for a stat tile (decorative: the number beside it carries the value). */
-export function Sparkline({ values, className }: { values: number[]; className?: string }) {
+export function Sparkline({ values, className, color = COLOR, fill = 0.16 }: { values: number[]; className?: string; color?: string; fill?: number }) {
   const gid = useId().replace(/:/g, "");
   const W = 120;
   const H = 36;
@@ -162,12 +162,12 @@ export function Sparkline({ values, className }: { values: number[]; className?:
     <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className={className} aria-hidden>
       <defs>
         <linearGradient id={`s${gid}`} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor={COLOR} stopOpacity={0.16} />
-          <stop offset="100%" stopColor={COLOR} stopOpacity={0} />
+          <stop offset="0%" stopColor={color} stopOpacity={fill} />
+          <stop offset="100%" stopColor={color} stopOpacity={0} />
         </linearGradient>
       </defs>
       <path d={`${line} L${W},${H} L0,${H} Z`} fill={`url(#s${gid})`} />
-      <path d={line} fill="none" stroke={COLOR} strokeWidth={1.75} vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+      <path d={line} fill="none" stroke={color} strokeWidth={2.25} vectorEffect="non-scaling-stroke" strokeLinecap="round" />
     </svg>
   );
 }

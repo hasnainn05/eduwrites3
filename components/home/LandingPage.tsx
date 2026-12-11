@@ -1,8 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, BadgeCheck, Check, ChevronRight, PenLine, Plus, ShieldCheck, Star } from "lucide-react";
-import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { whatsappUrl } from "@/lib/whatsapp";
 import AcademicArt from "@/components/home/AcademicArt";
 import PriceCalculator from "@/components/home/PriceCalculator";
 import ReviewsGrid from "@/components/home/ReviewsGrid";
@@ -129,23 +127,7 @@ export default function LandingPage({
               </span>
               <strong className="text-base font-bold text-ink sm:text-[17px]">{h.humanTitle}</strong>
             </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href={href(calculator ? `/order?type=${calculator.type}&paper=${calculator.paper}` : "/order")}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f7d796] to-[#e7b05a] px-7 py-3.5 text-[15px] font-bold text-[#1f1650] shadow-[0_10px_30px_-10px_rgba(231,176,90,0.7)] transition hover:brightness-105"
-              >
-                {h.startOrder} <ArrowRight size={16} aria-hidden />
-              </Link>
-              <a
-                href={whatsappUrl(h.whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-ink px-6 py-3.5 text-[15px] font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
-              >
-                <WhatsAppIcon size={16} /> {h.whatsappCta}
-              </a>
-            </div>
-            <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4 sm:gap-x-0">
+            <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 sm:gap-x-0">
               {h.stats.map((s) => (
                 <div key={s.label} className="sm:border-l sm:border-border sm:px-8 sm:first:border-0 sm:first:pl-0">
                   <dt className="sr-only">{s.label}</dt>

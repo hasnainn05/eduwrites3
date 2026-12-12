@@ -4,7 +4,12 @@
 //   node scripts/indexnow.mjs prepare   before deploy: compare the new build with the live site
 //   node scripts/indexnow.mjs submit    after deploy: send the changed addresses
 // It never fails the deploy: problems are logged and skipped.
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+//
+// "prepare" also sets each page's <lastmod> in the sitemap: today for pages
+// whose text changed, the date already published for the others, so search
+// engines can trust the dates (Next.js would otherwise stamp every page with
+// the build time on every deploy).
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const SITE = "https://eduwrites.com";
@@ -49,6 +54,53 @@ async function prepare() {
   }
   writeFileSync(LIST, JSON.stringify(changed));
   console.log(`[indexnow] ${changed.length} of ${urls.length} pages new or changed`);
+  await fixLastmod(new Set(changed)).catch((err) => console.log("[sitemap] lastmod left as built:", err?.message ?? err));
+}
+
+/** The live sitemap's <lastmod> per address. */
+async function liveLastmods() {
+  const res = await fetch(`${SITE}/sitemap.xml`, { headers: { "User-Agent": UA } });
+  if (!res.ok) return new Map();
+  const xml = await res.text();
+  return new Map([...xml.matchAll(/<url>[\s\S]*?<loc>([^<]+)<\/loc>[\s\S]*?<lastmod>([^<]+)<\/lastmod>[\s\S]*?<\/url>/g)].map((m) => [m[1], m[2]]));
+}
+
+/** Rewrite one sitemap's <lastmod>s: changed pages now, others as published. */
+function rewrite(xml, changed, live, now) {
+  return xml.replace(/<url>([\s\S]*?)<\/url>/g, (block, inner) => {
+    const loc = inner.match(/<loc>([^<]+)<\/loc>/)?.[1];
+    if (!loc) return block;
+    const date = changed.has(loc) || !live.has(loc) ? null : live.get(loc);
+    if (date === null && !changed.has(loc)) return block; // new to the sitemap: keep the built date
+    return block.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${date ?? now}</lastmod>`);
+  });
+}
+
+/** Every built copy of the sitemap (Next.js output and the files OpenNext deploys). */
+function sitemapFiles(dir, out = []) {
+  if (!existsSync(dir)) return out;
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) sitemapFiles(p, out);
+    else if (name === "sitemap.xml.cache" || name === "sitemap.xml.body") out.push(p);
+  }
+  return out;
+}
+
+async function fixLastmod(changed) {
+  const live = await liveLastmods();
+  const now = new Date().toISOString();
+  const files = [...sitemapFiles(APP), ...sitemapFiles(".open-next")];
+  for (const file of files) {
+    const raw = readFileSync(file, "utf8");
+    if (file.endsWith(".cache")) {
+      const entry = JSON.parse(raw);
+      entry.body = rewrite(entry.body, changed, live, now);
+      writeFileSync(file, JSON.stringify(entry));
+    } else writeFileSync(file, rewrite(raw, changed, live, now));
+  }
+  const kept = [...live.keys()].filter((u) => !changed.has(u)).length;
+  console.log(`[sitemap] lastmod: ${changed.size} set to now, ${kept} kept as published (${files.length} files)`);
 }
 
 async function submit() {

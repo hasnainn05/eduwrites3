@@ -62,12 +62,12 @@ export default async function SiteLayout({ children, params }: Props & { childre
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} className={`${inter.variable} ${newsreader.variable} overflow-x-hidden`}>
+    <html lang={lang} className={`${inter.variable} ${newsreader.variable} overflow-x-clip`}>
       <head>
         <SchemaScript schema={organizationSchema(lang, getDictionary(lang).meta.homeDescription)} />
         <SchemaScript schema={websiteSchema(lang)} />
       </head>
-      <body className={`${inter.className} site overflow-x-hidden`} suppressHydrationWarning>
+      <body className={`${inter.className} site overflow-x-clip`} suppressHydrationWarning>
         <ToastContainer />
         <StaleReload />
         <I18nProvider lang={lang} dict={clientDict(getDictionary(lang))}>

@@ -1050,7 +1050,8 @@ const pt: Dict = {
     "placeOrderBank": "Fazer pedido",
     "subjectOther": "Área específica ou de pesquisa",
     "subjectOtherPlaceholder": "Opcional, ex.: biologia marinha, direito penal, aprendizado de máquina",
-    "errSubjectOther": "Digite sua área de estudo."
+    "errSubjectOther": "Digite sua área de estudo.",
+    "fixFields": "Preencha os campos marcados em vermelho acima."
   },
   "legal": {
     "englishOnly": "Esta página é exibida em inglês, que é a versão oficial e juridicamente vinculativa.",

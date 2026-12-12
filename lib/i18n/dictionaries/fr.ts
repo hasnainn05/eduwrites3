@@ -1050,7 +1050,8 @@ const fr: Dict = {
     "placeOrderBank": "Passer la commande",
     "subjectOther": "Domaine précis ou sujet de recherche",
     "subjectOtherPlaceholder": "Facultatif, p. ex. biologie marine, droit pénal, apprentissage automatique",
-    "errSubjectOther": "Veuillez saisir votre matière."
+    "errSubjectOther": "Veuillez saisir votre matière.",
+    "fixFields": "Veuillez compléter les champs indiqués en rouge ci-dessus."
   },
   "legal": {
     "englishOnly": "Cette page est affichée en anglais, qui est la version officielle et juridiquement contraignante.",

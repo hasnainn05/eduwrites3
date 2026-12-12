@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
-import { ArrowLeft, ArrowRight, Check, FileText, Minus, Plus, Upload, X } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Check, FileText, Minus, Plus, Upload, X } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
 import LoginModal from "@/components/LoginModal";
 import { usePrices } from "@/lib/pricingClient";
@@ -164,6 +164,8 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
   }, []);
   const [submitted, setSubmitted] = useState<{ id: string } | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // "Complete the highlighted fields" next to the button after a failed try.
+  const [fixHint, setFixHint] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const [payAfterLogin, setPayAfterLogin] = useState(false);
   const checkoutRef = useRef<string | null>(null);
@@ -323,10 +325,27 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
       if (!agreed) e.agreed = o.errTerms;
     }
     setErrors(e);
-    return Object.keys(e).length === 0;
+    const keys = Object.keys(e);
+    setFixHint(keys.length > 0);
+    // The button is at the bottom: bring the first problem into view.
+    if (keys.length) {
+      requestAnimationFrame(() => {
+        const first = keys
+          .map((k) => document.getElementById(`order-error-${k}`))
+          .filter((el): el is HTMLElement => Boolean(el))
+          .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
+        const block = first?.parentElement;
+        if (!block) return;
+        block.scrollIntoView({ behavior: "smooth", block: "center" });
+        const field = block.querySelector<HTMLElement>("input, textarea, select, button[aria-haspopup]");
+        field?.focus({ preventScroll: true });
+      });
+    }
+    return keys.length === 0;
   };
 
   const goTo = (s: number) => {
+    setFixHint(false);
     setStep(s);
     topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -505,7 +524,11 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     : "";
 
   const fieldError = (key: string) =>
-    errors[key] ? <p className="mt-1.5 text-xs font-medium text-destructive">{errors[key]}</p> : null;
+    errors[key] ? (
+      <p id={`order-error-${key}`} className="mt-1.5 text-xs font-medium text-destructive">
+        {errors[key]}
+      </p>
+    ) : null;
 
   if (submitted) {
     return (
@@ -608,7 +631,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                 <div
                   role="tablist"
                   aria-label={o.typeOfOrder}
-                  className="mt-2 inline-flex rounded-md border border-border bg-secondary p-1"
+                  className="mt-2 grid w-full grid-cols-2 gap-1 rounded-md border border-border bg-secondary p-1 sm:inline-grid sm:w-auto"
                 >
                   {opt.orderTypes(t.options).map((ot) => (
                     <button
@@ -618,7 +641,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                       aria-selected={form.type === ot.value}
                       onClick={() => switchType(ot.value)}
                       className={cn(
-                        "rounded px-5 py-2 text-sm font-semibold transition-colors",
+                        "rounded px-3 py-2 text-center text-sm font-semibold leading-tight transition-colors [overflow-wrap:normal] [word-break:keep-all] sm:px-5",
                         form.type === ot.value ? "bg-ink text-white shadow" : "text-muted-foreground hover:text-ink",
                       )}
                     >
@@ -1120,6 +1143,14 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
           )}
 
           {/* Price and navigation */}
+          {fixHint && Object.keys(errors).length > 0 && (
+            <p
+              role="alert"
+              className="mt-6 flex items-center gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700"
+            >
+              <AlertCircle size={16} className="shrink-0" aria-hidden /> {o.fixFields}
+            </p>
+          )}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
             <div>
               <p className="text-xs uppercase tracking-wide text-muted-foreground">{o.estimatedTotal}</p>

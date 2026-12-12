@@ -1050,7 +1050,8 @@ const nl: Dict = {
     "placeOrderBank": "Bestelling plaatsen",
     "subjectOther": "Specifiek vakgebied of onderzoeksgebied",
     "subjectOtherPlaceholder": "Optioneel, bijv. mariene biologie, strafrecht, machine learning",
-    "errSubjectOther": "Vul je vakgebied in."
+    "errSubjectOther": "Vul je vakgebied in.",
+    "fixFields": "Vul de rood gemarkeerde velden hierboven in."
   },
   "legal": {
     "englishOnly": "Deze pagina wordt in het Engels getoond; de Engelse versie is de officiële, juridisch bindende versie.",

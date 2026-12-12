@@ -1050,7 +1050,8 @@ const it: Dict = {
     "placeOrderBank": "Invia l'ordine",
     "subjectOther": "Ambito specifico o area di ricerca",
     "subjectOtherPlaceholder": "Facoltativo, es. biologia marina, diritto penale, machine learning",
-    "errSubjectOther": "Scrivi la tua materia."
+    "errSubjectOther": "Scrivi la tua materia.",
+    "fixFields": "Completa i campi evidenziati in rosso qui sopra."
   },
   "legal": {
     "englishOnly": "Questa pagina è mostrata in inglese, che è la versione ufficiale e legalmente vincolante.",

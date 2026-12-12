@@ -1050,7 +1050,8 @@ const de: Dict = {
     "placeOrderBank": "Bestellung aufgeben",
     "subjectOther": "Genaues Fachgebiet oder Forschungsbereich",
     "subjectOtherPlaceholder": "Optional, z. B. Meeresbiologie, Strafrecht, maschinelles Lernen",
-    "errSubjectOther": "Bitte geben Sie Ihr Fach ein."
+    "errSubjectOther": "Bitte geben Sie Ihr Fach ein.",
+    "fixFields": "Bitte füllen Sie die oben rot markierten Felder aus."
   },
   "legal": {
     "englishOnly": "Diese Seite wird auf Englisch angezeigt; die englische Fassung ist die offizielle, rechtsverbindliche Version.",

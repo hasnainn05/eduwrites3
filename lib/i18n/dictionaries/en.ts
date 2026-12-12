@@ -1049,7 +1049,8 @@ const en = {
     "placeOrderBank": "Place order",
     "subjectOther": "Specific field or research area",
     "subjectOtherPlaceholder": "Optional, e.g. Marine Biology, Criminal Law, Machine Learning",
-    "errSubjectOther": "Please type your subject."
+    "errSubjectOther": "Please type your subject.",
+    "fixFields": "Please complete the fields marked in red above."
   },
   "legal": {
     "englishOnly": "This page is shown in English, which is the official, legally binding version.",

@@ -17,7 +17,7 @@ const fr: Dict = {
     "termsTitle": "Conditions d'utilisation | EduWrites",
     "termsDescription": "Conditions d'utilisation d'EduWrites : commandes et prix, livraison, révisions gratuites, garantie 100 % humain et remboursements en cas d'annulation.",
     "privacyTitle": "Politique de confidentialité | EduWrites",
-    "privacyDescription": "Politique de confidentialité d'EduWrites : données collectées, pourquoi, avec qui, le seul cookie utilisé et vos droits. Nous ne vendons jamais vos données.",
+    "privacyDescription": "Politique de confidentialité d'EduWrites : données collectées, pourquoi, avec qui, les cookies utilisés et vos droits. Nous ne vendons jamais vos données.",
     "notFoundTitle": "Page introuvable | EduWrites",
     "unsubscribeTitle": "Se désabonner"
   },
@@ -1528,6 +1528,13 @@ const fr: Dict = {
     "doneTitle": "Vous êtes désabonné(e)",
     "done": "Nous n'enverrons plus d'actualités ni d'offres à {email}. Vous recevrez toujours les e-mails concernant vos commandes et votre compte.",
     "invalid": "Ce lien de désabonnement est incomplet. Répondez à l'un de nos e-mails et nous vous retirerons de la liste."
+  },
+  "cookies": {
+    "text": "Nous utilisons des cookies pour mesurer nos publicités et améliorer le site. Vous pouvez les accepter ou les refuser.",
+    "accept": "Accepter",
+    "refuse": "Refuser",
+    "privacy": "Politique de confidentialité",
+    "settings": "Paramètres des cookies"
   }
 };
 

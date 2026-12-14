@@ -277,6 +277,8 @@ const MIGRATIONS: string[][] = [
       created_at TEXT NOT NULL
     )`,
   ],
+  // 15: Meta ad measurement for an order (browser cookies, only with consent).
+  [`ALTER TABLE orders ADD COLUMN ad_tracking TEXT`],
 ];
 
 let ready: Promise<void> | null = null;

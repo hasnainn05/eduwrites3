@@ -17,7 +17,7 @@ const nl: Dict = {
     "termsTitle": "Servicevoorwaarden | EduWrites",
     "termsDescription": "Servicevoorwaarden van EduWrites: bestellen en prijzen, levering, gratis revisies, 100% door mensen geschreven en terugbetaling bij annulering.",
     "privacyTitle": "Privacybeleid | EduWrites",
-    "privacyDescription": "Privacybeleid van EduWrites: welke gegevens we verzamelen, waarom, met wie, de ene cookie die we gebruiken en je rechten. We verkopen nooit gegevens.",
+    "privacyDescription": "Privacybeleid van EduWrites: welke gegevens we verzamelen, waarom, met wie, de cookies die we gebruiken en je rechten. We verkopen nooit gegevens.",
     "notFoundTitle": "Pagina niet gevonden | EduWrites",
     "unsubscribeTitle": "Afmelden"
   },
@@ -1528,6 +1528,13 @@ const nl: Dict = {
     "doneTitle": "Je bent afgemeld",
     "done": "We sturen geen nieuws of aanbiedingen meer naar {email}. E-mails over je bestellingen en je account blijf je ontvangen.",
     "invalid": "Deze afmeldlink is onvolledig. Beantwoord een van onze e-mails en we halen je van de lijst."
+  },
+  "cookies": {
+    "text": "We gebruiken cookies om onze advertenties te meten en de website te verbeteren. U kunt ze accepteren of weigeren.",
+    "accept": "Accepteren",
+    "refuse": "Weigeren",
+    "privacy": "Privacybeleid",
+    "settings": "Cookie-instellingen"
   }
 };
 

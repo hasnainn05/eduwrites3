@@ -17,7 +17,7 @@ const it: Dict = {
     "termsTitle": "Termini di servizio | EduWrites",
     "termsDescription": "Termini di servizio di EduWrites: ordini e prezzi, consegna, revisioni gratuite, garanzia 100% scritto da persone e rimborsi per annullamento.",
     "privacyTitle": "Informativa sulla privacy | EduWrites",
-    "privacyDescription": "Informativa sulla privacy di EduWrites: quali dati raccogliamo, perché, con chi, l'unico cookie che usiamo e i tuoi diritti. Non vendiamo i tuoi dati.",
+    "privacyDescription": "Informativa sulla privacy di EduWrites: quali dati raccogliamo, perché, con chi, i cookie che usiamo e i tuoi diritti. Non vendiamo i tuoi dati.",
     "notFoundTitle": "Pagina non trovata | EduWrites",
     "unsubscribeTitle": "Annulla iscrizione"
   },
@@ -1528,6 +1528,13 @@ const it: Dict = {
     "doneTitle": "Iscrizione annullata",
     "done": "Non invieremo più novità o offerte a {email}. Continuerai a ricevere le email sui tuoi ordini e sul tuo account.",
     "invalid": "Questo link per annullare l'iscrizione è incompleto. Rispondi a una delle nostre email e ti toglieremo dalla lista."
+  },
+  "cookies": {
+    "text": "Utilizziamo i cookie per misurare i nostri annunci e migliorare il sito. Puoi accettarli o rifiutarli.",
+    "accept": "Accetta",
+    "refuse": "Rifiuta",
+    "privacy": "Informativa sulla privacy",
+    "settings": "Impostazioni cookie"
   }
 };
 

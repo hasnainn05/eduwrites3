@@ -1,3 +1,4 @@
+import { saveAdTracking } from "@/lib/metaCapi";
 import { NextResponse } from "next/server";
 import { getUserFromToken, handle, unauthorized } from "@/lib/auth";
 import { getPrices } from "@/lib/pricingStore";
@@ -149,7 +150,10 @@ export const POST = handle(async (req: Request) => {
     throw err;
   }
   // Files go to storage side by side rather than one after another.
-  await Promise.all((uploads as File[]).map((file) => addOrderFile(id, "attachment", file)));
+  await Promise.all([
+    ...(uploads as File[]).map((file) => addOrderFile(id, "attachment", file)),
+    saveAdTracking(id, fd, req),
+  ]);
 
   const order = await getOrder(id);
   // CRM: if this person is a lead (same email or phone), mark it Ordered.

@@ -16,7 +16,7 @@ const en = {
     "termsTitle": "Terms of Service | EduWrites",
     "termsDescription": "EduWrites Terms of Service: ordering and prices, delivery, free revisions, our 100% human-written guarantee and cancellation refunds.",
     "privacyTitle": "Privacy Policy | EduWrites",
-    "privacyDescription": "EduWrites Privacy Policy: what personal data we collect, why, who we share it with, the one cookie we use and your rights. We never sell your data.",
+    "privacyDescription": "EduWrites Privacy Policy: what personal data we collect, why, who we share it with, the cookies we use and your rights. We never sell your data.",
     "notFoundTitle": "Page not found | EduWrites",
     "unsubscribeTitle": "Unsubscribe"
   },
@@ -1527,6 +1527,13 @@ const en = {
     "doneTitle": "You're unsubscribed",
     "done": "We won't send news or offers to {email} again. You'll still receive emails about your orders and your account.",
     "invalid": "This unsubscribe link is incomplete. Reply to any of our emails and we'll take you off the list."
+  },
+  "cookies": {
+    "text": "We use cookies to measure our ads and improve the website. You can accept or refuse them.",
+    "accept": "Accept",
+    "refuse": "Refuse",
+    "privacy": "Privacy policy",
+    "settings": "Cookie settings"
   }
 };
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { openCookieSettings } from "@/components/CookieConsent";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -116,7 +117,7 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} EduWrites. {f.rights}
           </p>
-          <ul className="flex gap-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legal.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="hover:text-white">
@@ -124,6 +125,11 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <button type="button" onClick={openCookieSettings} className="hover:text-white">
+                {t.cookies.settings}
+              </button>
+            </li>
           </ul>
         </div>
       </div>

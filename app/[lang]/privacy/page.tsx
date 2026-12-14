@@ -2,7 +2,7 @@ import Link from "next/link";
 import LegalPage, { LegalList, type LegalSection } from "@/components/LegalPage";
 import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
-const UPDATED = "6 December 2026";
+const UPDATED = "14 December 2026";
 
 const sections: LegalSection[] = [
   {
@@ -105,6 +105,7 @@ const sections: LegalSection[] = [
             "the writer or editor working on your order (the brief and files only, as above);",
             "service providers that run our website for us — website hosting, our database, secure file storage, Google sign-in and our payment provider — who may use it only to provide their service to us;",
             "WhatsApp (Meta), when you choose to message us there, under WhatsApp's own privacy policy; and",
+            "Meta, for measuring our ads, only if you accept cookies (see Cookies below);",
             "authorities, if the law requires it.",
           ]}
         />
@@ -119,11 +120,20 @@ const sections: LegalSection[] = [
     id: "cookies",
     title: "Cookies",
     body: (
-      <p>
-        We use one essential cookie to keep you signed in. It is needed for your account and orders to work, so it
-        cannot be switched off. We may also store your unsent order details in your browser so you don&apos;t lose them
-        while you log in. We do not use advertising or tracking cookies.
-      </p>
+      <>
+        <p>
+          We use one essential cookie to keep you signed in. It is needed for your account and orders to work, so it
+          cannot be switched off. We may also store your unsent order details and your cookie choice in your browser.
+        </p>
+        <p>
+          With your consent only, we use the Meta Pixel (by Meta Platforms Ireland) to measure how our Facebook and
+          Instagram ads perform. It sets Meta cookies and tells Meta which pages you visit and when you sign up or pay
+          for an order. When you pay for an order placed with this consent, we also send Meta the purchase amount
+          and a scrambled (hashed) copy of your email address, so the purchase is counted once. If you refuse, none of
+          this happens. You can change your choice at any time with &quot;Cookie settings&quot; at the bottom of every
+          page.
+        </p>
+      </>
     ),
   },
   {

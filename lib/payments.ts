@@ -2,6 +2,7 @@
 // confirming a payment (from the student's return, the webhook, or the team
 // marking it paid), and what happens once an order is paid.
 import { afterResponse } from "@/lib/db";
+import { reportPurchase } from "@/lib/metaCapi";
 import { localePath, isLocale } from "@/lib/i18n/config";
 import { sendNewOrderEmails, sendPaymentConfirmedEmail } from "@/lib/orderEmails";
 import { getCheckoutInfo, getOrder, markOrderPaid, setCheckoutSession, type OrderOut } from "@/lib/orders";
@@ -46,6 +47,8 @@ export async function checkoutUrlFor(order: OrderOut, origin: string, fresh = fa
 
 /** Things that happen once, when an order becomes paid. */
 async function onPaid(order: OrderOut, before?: OrderOut) {
+  // Ads: report the purchase to Meta (only for orders placed with cookie consent).
+  await afterResponse(reportPurchase(order));
   // A bank transfer already placed the order (emails went out with the
   // receipt): just tell the student the payment is confirmed.
   if (before?.status === "pending" && before.paymentChoice === "bank_transfer") {

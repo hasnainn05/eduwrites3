@@ -90,6 +90,13 @@ types/               minimal Cloudflare binding types
   language (`content/blog/<lang>.ts`, ids in `lib/blog/types.ts`); the build
   fails if one is missing. Internal links in articles use unprefixed paths
   ("/blog/<slug>", "/services/<slug>") and are localized when rendered.
+- Ads: Meta Pixel (`lib/metaPixel.ts`, dataset id is public) loads only after
+  the visitor accepts the cookie banner (`components/CookieConsent.tsx`;
+  "Cookie settings" in the footer reopens it). Events: PageView,
+  CompleteRegistration, InitiateCheckout, Purchase. With consent the order
+  keeps the Meta cookies (`orders.ad_tracking`) and `lib/metaCapi.ts` reports
+  the paid order from the server (needs `META_CAPI_TOKEN`), same event id as
+  the browser so it counts once.
 - Speed: `cf-worker.js` (wrangler `main`) wraps the OpenNext worker and keeps
   finished website pages (prerendered, shared-cacheable HTML only) in
   Cloudflare's cache per data centre, keyed by the deployed version. Website

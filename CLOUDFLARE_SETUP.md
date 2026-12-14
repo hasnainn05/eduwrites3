@@ -29,6 +29,8 @@ Set these in **Workers & Pages → eduwrites → Settings → Variables and Secr
 | `STRIPE_WEBHOOK_SECRET` | Secret | `whsec_…` of the Stripe webhook below |
 | `RESEND_WEBHOOK_SECRET` | Secret | `whsec_…` of the Resend receiving webhook below (Admin → Inbox) |
 | `CF_ANALYTICS_TOKEN` | Secret | Cloudflare API token with Account → **Account Analytics: Read**, for website visits on Admin → Overview |
+| `META_CAPI_TOKEN` | Secret | Optional. Meta Conversions API access token (Events Manager → the EduWrites dataset → Settings → Conversions API → Generate access token). Paid orders placed with cookie consent are then reported to Meta from the server |
+| `META_TEST_EVENT_CODE` | Text | Optional, for testing only: Events Manager's test code, so server events show under Test events. Remove after testing |
 | `CRM_REPLY_TO` | Variable | Optional. The business inbox (default `info@eduwrites.com`); admin emails are sent from it |
 
 `GOOGLE_CLIENT_ID` is public and set in `wrangler.jsonc`.

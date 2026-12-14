@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/metaPixel";
 import { useEffect, useState } from "react";
 import { ArrowRight, MailCheck } from "lucide-react";
 import type { TUser } from "@/context/UserContext";
@@ -76,6 +77,7 @@ export default function VerifyEmailForm({
         if (data?.expired) setCode("");
         return;
       }
+      track("CompleteRegistration");
       onVerified(data.user);
     } catch {
       setError(t.common.tryAgain);

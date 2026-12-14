@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { PricingProvider } from "@/lib/pricingClient";
 import { usePathname } from "next/navigation";
+import CookieConsent from "@/components/CookieConsent";
 import ScrollReveal from "@/components/ScrollReveal";
 import { splitLocale } from "@/lib/i18n/config";
 
@@ -29,6 +30,7 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
         <Footer />
         <WhatsAppFloat />
         <ScrollReveal />
+        <CookieConsent />
       </div>
     </PricingProvider>
   );

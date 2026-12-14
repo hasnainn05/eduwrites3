@@ -1,5 +1,6 @@
 "use client";
 
+import { adCookies, track } from "@/lib/metaPixel";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
@@ -428,6 +429,13 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
       /* storage unavailable: retries in this page still reuse the id */
     }
     fd.append("clientRef", checkoutRef.current);
+    // Ad measurement (only with cookie consent): lets the server report the purchase to Meta.
+    const ad = adCookies();
+    if (ad) {
+      fd.append("adConsent", "1");
+      if (ad.fbp) fd.append("fbp", ad.fbp);
+      if (ad.fbc) fd.append("fbc", ad.fbc);
+    }
 
     try {
       setSubmitting(true);
@@ -454,6 +462,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         throw new Error(data?.message || o.submitFailed);
       }
       const order = await res.json().catch(() => ({}));
+      if (order?._id) track("InitiateCheckout", { value: order.budget, currency: order.currency, content_name: paperType.label }, `checkout-${order._id}`);
       // Going to Stripe: keep the draft and checkout so Back returns here with
       // the same order. Any other outcome: the order is placed; start fresh.
       if (!order?.checkoutUrl) {

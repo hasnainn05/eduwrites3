@@ -17,7 +17,7 @@ const de: Dict = {
     "termsTitle": "Nutzungsbedingungen | EduWrites",
     "termsDescription": "Nutzungsbedingungen von EduWrites: Bestellung und Preise, Lieferung, kostenlose Überarbeitungen, 100 % menschlich geschrieben und Erstattungen.",
     "privacyTitle": "Datenschutzerklärung | EduWrites",
-    "privacyDescription": "Datenschutzerklärung von EduWrites: welche Daten wir erheben, warum, an wen sie gehen, unser einziges Cookie und Ihre Rechte. Kein Datenverkauf.",
+    "privacyDescription": "Datenschutzerklärung von EduWrites: welche Daten wir erheben, warum, an wen sie gehen, unsere Cookies und Ihre Rechte. Kein Datenverkauf.",
     "notFoundTitle": "Seite nicht gefunden | EduWrites",
     "unsubscribeTitle": "Abmelden"
   },
@@ -1528,6 +1528,13 @@ const de: Dict = {
     "doneTitle": "Sie sind abgemeldet",
     "done": "Wir senden keine Neuigkeiten oder Angebote mehr an {email}. E-Mails zu Ihren Bestellungen und Ihrem Konto erhalten Sie weiterhin.",
     "invalid": "Dieser Abmeldelink ist unvollständig. Antworten Sie auf eine unserer E-Mails, und wir nehmen Sie von der Liste."
+  },
+  "cookies": {
+    "text": "Wir verwenden Cookies, um unsere Werbung zu messen und die Website zu verbessern. Sie können sie akzeptieren oder ablehnen.",
+    "accept": "Akzeptieren",
+    "refuse": "Ablehnen",
+    "privacy": "Datenschutzerklärung",
+    "settings": "Cookie-Einstellungen"
   }
 };
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/metaPixel";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -694,7 +695,11 @@ export default function Profile() {
         if (!o?._id) return;
         setOrders((list) => list.map((x) => (x._id === o._id ? { ...x, ...o } : x)));
         if (o.status === "unpaid") toast.info(p.paymentProcessing);
-        else toast.success(p.paymentReceived);
+        else {
+          toast.success(p.paymentReceived);
+          // Same event id as the server's report, so Meta counts it once.
+          track("Purchase", { value: o.budget, currency: o.currency }, `purchase-${o._id}`);
+        }
       })
       .catch(() => toast.info(p.paymentProcessing));
   }, [loading, p]);

@@ -12,7 +12,7 @@ import { afterResponse } from "@/lib/db";
 import { currencyForRequest } from "@/lib/currency";
 import { apiText, requestLang } from "@/lib/i18n/server";
 import { fill } from "@/lib/i18n/format";
-import { MAX_PAGES, WORDS_PER_PAGE, calculatePrice, deadlineFactorForHours, wordsFor, type OrderType } from "@/lib/orderPricing";
+import { PAPER_TYPES, MAX_PAGES, WORDS_PER_PAGE, calculatePrice, deadlineFactorForHours, wordsFor, type OrderType } from "@/lib/orderPricing";
 
 const text = (fd: FormData, key: string, max = 200) => {
   const v = fd.get(key);
@@ -113,6 +113,8 @@ export const POST = handle(async (req: Request) => {
     // Data analysis is a package price (see lib/orderPricing.ts).
     dataAnalysis: text(fd, "serviceType", 60) === "data-analysis",
     hours: hoursLeft,
+    // The paper type is stored by its English label (see OrderForm).
+    paper: PAPER_TYPES.writing.find((t) => t.label === text(fd, "paperType", 120))?.value,
   });
 
   let id: string;

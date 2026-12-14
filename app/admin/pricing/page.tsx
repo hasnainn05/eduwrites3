@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
-import { BarChart3, Info, Layers, Loader2, RotateCcw, Save } from "lucide-react";
+import { BarChart3, BookOpen, Info, Layers, Loader2, RotateCcw, Save } from "lucide-react";
 import { Panel } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
 import {
@@ -26,7 +26,7 @@ const TYPES: { id: OrderType; label: string; hint: string }[] = [
 ];
 
 type DataDraft = { base: string; extraPerPage: string; maxRush: string };
-type Draft = Record<OrderType, Record<string, string>> & { dataAnalysis: DataDraft };
+type Draft = Record<OrderType, Record<string, string>> & { dataAnalysis: DataDraft; publication: string };
 const toDraft = (p: PriceTable): Draft => ({
   writing: Object.fromEntries(LEVELS.map((l) => [l.value, p.writing[l.value].toFixed(2)])),
   editing: Object.fromEntries(LEVELS.map((l) => [l.value, p.editing[l.value].toFixed(2)])),
@@ -36,6 +36,7 @@ const toDraft = (p: PriceTable): Draft => ({
     // Shown as a percentage: 0.5 → "50".
     maxRush: String(Math.round(p.dataAnalysis.maxRush * 100)),
   },
+  publication: p.publication.toFixed(2),
 });
 const fromDataDraft = (d: DataDraft) => ({
   base: Number(d.base),
@@ -84,6 +85,9 @@ export default function AdminPricing() {
     if (!da.base || !(Number(da.base) > 0)) e["da.base"] = "Enter a price above 0";
     if (da.extraPerPage === "" || !(Number(da.extraPerPage) >= 0)) e["da.extraPerPage"] = "Enter 0 or more";
     if (da.maxRush === "" || !(Number(da.maxRush) >= 0) || Number(da.maxRush) > 500) e["da.maxRush"] = "Between 0 and 500";
+    const pub = Number(draft.publication);
+    if (!draft.publication || !(pub > 0)) e.publication = "Enter a price above 0";
+    else if (pub > 1000) e.publication = "Max $1,000";
     return e;
   }, [draft]);
 
@@ -92,6 +96,7 @@ export default function AdminPricing() {
       !!draft &&
       !!saved &&
       (TYPES.some((t) => LEVELS.some((l) => Number(draft[t.id][l.value]) !== saved[t.id][l.value])) ||
+        Number(draft.publication) !== saved.publication ||
         (Object.keys(fromDataDraft(draft.dataAnalysis)) as (keyof DataDraft)[]).some(
           (k) => Math.abs(fromDataDraft(draft.dataAnalysis)[k] - saved.dataAnalysis[k]) > 1e-9,
         )),
@@ -117,6 +122,7 @@ export default function AdminPricing() {
       writing: Object.fromEntries(LEVELS.map((l) => [l.value, Number(draft.writing[l.value])])),
       editing: Object.fromEntries(LEVELS.map((l) => [l.value, Number(draft.editing[l.value])])),
       dataAnalysis: fromDataDraft(draft.dataAnalysis),
+      publication: Number(draft.publication),
     });
     setSaving(true);
     try {
@@ -291,6 +297,46 @@ export default function AdminPricing() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      </Panel>
+
+      {/* Research paper for publication: its own price per page */}
+      <Panel className="p-5">
+        <div className="flex items-start gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+            <BookOpen size={18} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="font-semibold text-ink">Research paper for publication</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Writing orders for a research paper for publication use this price per page at every academic level,
+              instead of the table above. Deadline, writer preference and large-order rules apply as usual. Editing
+              orders use the normal editing price.
+            </p>
+            <div className="mt-4 max-w-[14rem]">
+              <label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground" htmlFor="pub-price">
+                Price per page
+              </label>
+              <div
+                className={cn(
+                  "mt-1.5 flex items-center rounded-md border bg-white focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/15",
+                  errors.publication ? "border-red-300" : Number(draft.publication) !== saved.publication ? "border-amber-300" : "border-input",
+                )}
+              >
+                <span className="pl-3 text-muted-foreground">$</span>
+                <input
+                  id="pub-price"
+                  inputMode="decimal"
+                  value={draft.publication}
+                  onChange={(e) => setDraft((d) => (d ? { ...d, publication: e.target.value.replace(/[^\d.]/g, "") } : d))}
+                  className="w-full rounded-md bg-transparent px-2 py-2.5 text-sm font-semibold text-ink tabular-nums focus:outline-none"
+                />
+              </div>
+              <p className={cn("mt-1 text-xs", errors.publication ? "text-red-600" : "text-muted-foreground")}>
+                {errors.publication ?? `7-day deadline: ${formatMoney(Number(draft.publication) * sevenDay || 0)}`}
+              </p>
+            </div>
           </div>
         </div>
       </Panel>

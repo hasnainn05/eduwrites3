@@ -279,8 +279,9 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         prices,
         dataAnalysis,
         hours: Math.max(hoursLeft, 0),
+        paper: form.paper,
       }),
-    [form.type, form.level, form.pages, form.singleSpaced, deadlineFactor, form.writerTier, prices, dataAnalysis, hoursLeft],
+    [form.type, form.level, form.pages, form.singleSpaced, deadlineFactor, form.writerTier, prices, dataAnalysis, hoursLeft, form.paper],
   );
   // English labels go to the team (admin panel, order notes); the student sees translations.
   const tierLabel = WRITER_TIERS.find((w) => w.value === form.writerTier)?.label ?? "";

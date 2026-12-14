@@ -309,7 +309,15 @@ export function dataAnalysisRushFactor(hours: number, pages: number, maxRush: nu
 /** Price per double-spaced page (275 words) at a 14-day deadline, by order
  *  type and academic level, plus the data analysis package. Editable in
  *  Admin > Pricing; these are the defaults used until prices are saved. */
-export type PriceTable = Record<OrderType, Record<string, number>> & { dataAnalysis: DataAnalysisPrices };
+export type PriceTable = Record<OrderType, Record<string, number>> & {
+  dataAnalysis: DataAnalysisPrices;
+  /** Writing a research paper for publication: one price per page for every level. */
+  publication: number;
+};
+
+/** The paper type with its own price per page (PriceTable.publication). */
+export const PUBLICATION_PAPER = "research-publication";
+export const DEFAULT_PUBLICATION_PRICE = 20;
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -317,12 +325,15 @@ export const DEFAULT_PRICES: PriceTable = {
   writing: Object.fromEntries(LEVELS.map((l) => [l.value, round2(BASE_PRICE_PER_PAGE.writing * l.factor)])),
   editing: Object.fromEntries(LEVELS.map((l) => [l.value, round2(BASE_PRICE_PER_PAGE.editing * l.factor)])),
   dataAnalysis: DEFAULT_DATA_ANALYSIS,
+  publication: DEFAULT_PUBLICATION_PRICE,
 };
 
 /** Fill any missing or invalid cells from the defaults. */
 export function normalizePrices(input: unknown): PriceTable {
   const src = (input && typeof input === "object" ? input : {}) as Record<string, Record<string, unknown>>;
-  const out = { writing: {}, editing: {}, dataAnalysis: { ...DEFAULT_DATA_ANALYSIS } } as PriceTable;
+  const out = { writing: {}, editing: {}, dataAnalysis: { ...DEFAULT_DATA_ANALYSIS }, publication: DEFAULT_PUBLICATION_PRICE } as PriceTable;
+  const pub = Number((input as Record<string, unknown> | null)?.publication);
+  if (Number.isFinite(pub) && pub > 0) out.publication = round2(pub);
   for (const type of ["writing", "editing"] as OrderType[]) {
     for (const l of LEVELS) {
       const v = Number(src?.[type]?.[l.value]);
@@ -347,7 +358,10 @@ export function calculatePrice({
   prices,
   dataAnalysis = false,
   hours,
+  paper,
 }: {
+  /** Paper type value (research papers for publication have their own price). */
+  paper?: string | null;
   type: OrderType;
   level: string;
   pages: number;
@@ -373,7 +387,10 @@ export function calculatePrice({
     const price = FIRST_ORDER_DISCOUNT > 0 ? Math.round(full * (1 - FIRST_ORDER_DISCOUNT) * 100) / 100 : full;
     return { full, price, volumePercent: 0, volumeFreePages: 0 };
   }
-  const perPage = table[type]?.[level] ?? DEFAULT_PRICES[type][level] ?? DEFAULT_PRICES[type].undergraduate;
+  const perPage =
+    type === "writing" && paper === PUBLICATION_PAPER
+      ? table.publication ?? DEFAULT_PUBLICATION_PRICE
+      : table[type]?.[level] ?? DEFAULT_PRICES[type][level] ?? DEFAULT_PRICES[type].undergraduate;
   // Large writing orders in a short time: the extra pages cost more (VOLUME_RULES).
   const volume =
     type === "writing" && hours !== undefined

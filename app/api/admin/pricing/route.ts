@@ -18,7 +18,9 @@ const dataAnalysis = z.object({
   extraPerPage: z.coerce.number().min(0, "The extra page price can't be negative.").max(1000),
   maxRush: z.coerce.number().min(0, "The rush increase can't be negative.").max(5, "The rush increase can be at most 500%."),
 });
-const schema = z.object({ prices: z.object({ writing: row, editing: row, dataAnalysis: dataAnalysis.optional() }) });
+const schema = z.object({
+  prices: z.object({ writing: row, editing: row, dataAnalysis: dataAnalysis.optional(), publication: price.optional() }),
+});
 
 export const PUT = handle(async (req: Request) => {
   const admin = await requireAdmin();
@@ -34,6 +36,7 @@ export const PUT = handle(async (req: Request) => {
     writing: Object.fromEntries(Object.entries(parsed.data.prices.writing).map(([k, v]) => [k, round(v)])),
     editing: Object.fromEntries(Object.entries(parsed.data.prices.editing).map(([k, v]) => [k, round(v)])),
     dataAnalysis: { base: round(da.base), extraPerPage: round(da.extraPerPage), maxRush: Math.round(da.maxRush * 1000) / 1000 },
+    publication: round(parsed.data.prices.publication ?? current.publication),
   };
   return NextResponse.json(await savePrices(prices as never, admin.email));
 });

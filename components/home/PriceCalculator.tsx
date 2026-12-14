@@ -76,8 +76,8 @@ export default function PriceCalculator({
 
   const { prices, ready, money } = usePrices();
   const { full, price, volumePercent, volumeFreePages } = useMemo(
-    () => calculatePrice({ type, level, pages, singleSpaced, deadlineFactor, prices, dataAnalysis, hours }),
-    [type, level, pages, singleSpaced, deadlineFactor, prices, dataAnalysis, hours],
+    () => calculatePrice({ type, level, pages, singleSpaced, deadlineFactor, prices, dataAnalysis, hours, paper }),
+    [type, level, pages, singleSpaced, deadlineFactor, prices, dataAnalysis, hours, paper],
   );
 
   const switchType = (next: OrderType) => {

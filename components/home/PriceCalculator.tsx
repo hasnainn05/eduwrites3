@@ -17,6 +17,11 @@ import {
   isDataAnalysisPaper,
   wordsFor,
   type OrderType,
+  DEFAULT_SPACING,
+  LINE_SPACINGS,
+  spacingFactor,
+  spacingHint,
+  type LineSpacing,
 } from "@/lib/orderPricing";
 import { useI18n } from "@/components/i18n/I18n";
 import { fill } from "@/lib/i18n/format";
@@ -44,7 +49,7 @@ export default function PriceCalculator({
     PAPER_TYPES[defaultType].some((p) => p.value === defaultPaper) ? defaultPaper! : PAPER_TYPES[defaultType][0].value,
   );
   const [pages, setPages] = useState(1);
-  const [singleSpaced, setSingleSpaced] = useState(false);
+  const [spacing, setSpacing] = useState<LineSpacing>(DEFAULT_SPACING);
   const [level, setLevel] = useState("undergraduate");
   const [language, setLanguage] = useState(DEFAULT_LANGUAGE);
   // Pick any future date from the calendar. Defaults to 14 days out; set on
@@ -67,7 +72,7 @@ export default function PriceCalculator({
   // Data analysis: package price; the deadline follows the length (30 pages →
   // 7 days, 50 → 14, more → 30) until the student picks a date themselves.
   const dataAnalysis = type === "writing" && isDataAnalysisPaper(paper);
-  const effectivePages = pages * (singleSpaced ? 2 : 1);
+  const effectivePages = pages * spacingFactor(spacing);
   const standardDays = dataAnalysisDays(effectivePages);
   const [dateTouched, setDateTouched] = useState(false);
   useEffect(() => {
@@ -76,8 +81,8 @@ export default function PriceCalculator({
 
   const { prices, ready, money } = usePrices();
   const { full, price, volumePercent, volumeFreePages } = useMemo(
-    () => calculatePrice({ type, level, pages, singleSpaced, deadlineFactor, prices, dataAnalysis, hours, paper }),
-    [type, level, pages, singleSpaced, deadlineFactor, prices, dataAnalysis, hours, paper],
+    () => calculatePrice({ type, level, pages, spacing, deadlineFactor, prices, dataAnalysis, hours, paper }),
+    [type, level, pages, spacing, deadlineFactor, prices, dataAnalysis, hours, paper],
   );
 
   const switchType = (next: OrderType) => {
@@ -95,7 +100,7 @@ export default function PriceCalculator({
     level,
     language,
     ...(dueDate ? { due: `${dueDate}T23:59` } : {}),
-    ...(singleSpaced ? { spacing: "single" } : {}),
+    ...(spacing !== DEFAULT_SPACING ? { spacing } : {}),
   }).toString()}`;
 
   const clampPages = (n: number) => Math.min(MAX_PAGES, Math.max(1, Math.round(n) || 1));
@@ -192,7 +197,7 @@ export default function PriceCalculator({
                   </button>
                 </div>
                 <span className="whitespace-nowrap text-sm font-semibold text-ink tabular-nums">
-                  = {fill(c.words, { n: wordsFor(pages, singleSpaced).toLocaleString(lang) })}
+                  = {fill(c.words, { n: wordsFor(pages, spacing).toLocaleString(lang) })}
                 </span>
               </div>
             </div>
@@ -202,31 +207,24 @@ export default function PriceCalculator({
               <div
                 role="radiogroup"
                 aria-label={c.spacing}
-                className="relative grid grid-cols-2 rounded-full bg-secondary p-1 text-xs font-semibold"
+                className="relative grid grid-cols-3 rounded-full bg-secondary p-1 text-xs font-semibold"
               >
                 <span
                   aria-hidden
-                  className={cn(
-                    "absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#5b21b6] shadow transition-transform duration-200",
-                    singleSpaced && "translate-x-full",
-                  )}
+                  className="absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-full bg-[#5b21b6] shadow transition-transform duration-200"
+                  style={{ transform: `translateX(${LINE_SPACINGS.findIndex((s) => s.value === spacing) * 100}%)` }}
                 />
-                {(
-                  [
-                    [false, c.double, c.doubleHint],
-                    [true, c.single, c.singleHint],
-                  ] as const
-                ).map(([value, label, hint]) => (
+                {LINE_SPACINGS.map(({ value, label }) => (
                   <button
-                    key={label}
+                    key={value}
                     type="button"
                     role="radio"
-                    aria-checked={singleSpaced === value}
-                    title={hint}
-                    onClick={() => setSingleSpaced(value)}
+                    aria-checked={spacing === value}
+                    title={spacingHint(c, value)}
+                    onClick={() => setSpacing(value)}
                     className={cn(
-                      "relative z-10 rounded-full px-3 py-1.5 transition-colors",
-                      singleSpaced === value ? "text-white" : "text-muted-foreground hover:text-ink",
+                      "relative z-10 rounded-full px-3 py-1.5 tabular-nums transition-colors",
+                      spacing === value ? "text-white" : "text-muted-foreground hover:text-ink",
                     )}
                   >
                     {label}
@@ -304,7 +302,7 @@ export default function PriceCalculator({
                 <p className="mt-1 text-xs text-muted-foreground tabular-nums">
                   {dataAnalysis
                     ? fill(c.daHint, { pages: DATA_ANALYSIS_INCLUDED_PAGES, days: standardDays })
-                    : fill(singleSpaced ? c.perPageSingle : c.perPageDouble, {
+                    : fill(spacing === "single" ? c.perPageSingle : spacing === "onehalf" ? c.perPageOneHalf : c.perPageDouble, {
                         n: pages,
                         pages: pages === 1 ? c.page : c.pagesWord,
                         price: money(price / pages),

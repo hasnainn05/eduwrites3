@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import OrderForm, { type OrderFormDefaults } from "@/components/OrderForm";
 import { getService } from "@/lib/services";
+import { asSpacing } from "@/lib/orderPricing";
 
 export function OrderClient() {
   const params = useSearchParams();
@@ -17,7 +18,7 @@ export function OrderClient() {
   defaults.deadlineAt = params.get("due") ?? undefined;
   const pages = Number(params.get("pages"));
   if (pages > 0) defaults.pages = pages;
-  defaults.singleSpaced = params.get("spacing") === "single";
+  defaults.spacing = asSpacing(params.get("spacing"));
 
   // Older links use ?service=<slug>, e.g. "thesis" or "thesis-proofreading".
   const service = getService(params.get("service") ?? "");

@@ -42,6 +42,11 @@ import {
   findPaperType,
   wordsFor,
   type OrderType,
+  LINE_SPACINGS,
+  asSpacing,
+  spacingFactor,
+  spacingHint,
+  type LineSpacing,
 } from "@/lib/orderPricing";
 
 export interface OrderFormDefaults {
@@ -53,7 +58,7 @@ export interface OrderFormDefaults {
   deadline?: string;
   /** A concrete due date/time (datetime-local string) from the calculator. */
   deadlineAt?: string;
-  singleSpaced?: boolean;
+  spacing?: LineSpacing;
 }
 
 const STEP_COUNT = 3;
@@ -72,7 +77,7 @@ type Draft = {
   level: string;
   language: string;
   pages: number;
-  singleSpaced: boolean;
+  spacing: LineSpacing;
   deadlinePreset: string;
   deadlineAt: string; // value for <input type="datetime-local">
   topic: string;
@@ -133,7 +138,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     level: LEVELS.some((l) => l.value === defaults.level) ? defaults.level! : "undergraduate",
     language: LANGUAGES.some((l) => l.value === defaults.language) ? defaults.language! : DEFAULT_LANGUAGE,
     pages: Math.min(Math.max(defaults.pages || 1, 1), MAX_PAGES),
-    singleSpaced: Boolean(defaults.singleSpaced),
+    spacing: asSpacing(defaults.spacing),
     deadlinePreset: initialPreset,
     deadlineAt: "",
     topic: "",
@@ -199,6 +204,9 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     if (restored && readCheckout()) setStep(STEP_COUNT - 1);
     setForm((f) => {
       const next = { ...f, ...(restored || {}) };
+      // Drafts saved before 1.5 spacing existed have singleSpaced instead.
+      const old = restored as { singleSpaced?: boolean; spacing?: string } | null;
+      next.spacing = asSpacing(old?.spacing ?? (old?.singleSpaced ? "single" : next.spacing));
       // A calendar date passed from the price calculator wins.
       if (defaults.deadlineAt && new Date(defaults.deadlineAt).getTime() > Date.now()) {
         next.deadlineAt = defaults.deadlineAt;
@@ -248,18 +256,18 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     : DEFAULT_DEADLINE.hours;
   const deadlineFactor = deadlineFactorForHours(Math.max(hoursLeft, 0));
   const dataAnalysis = form.type === "writing" && isDataAnalysisPaper(form.paper);
-  const standardDays = dataAnalysisDays(form.pages * (form.singleSpaced ? 2 : 1));
+  const standardDays = dataAnalysisDays(form.pages * spacingFactor(form.spacing));
   // Data analysis: the deadline follows the length (standard delivery time)
   // until the student picks a deadline themselves.
   useEffect(() => {
     if (!dataAnalysis || deadlineTouched) return;
-    const preset = dataAnalysisPreset(form.pages * (form.singleSpaced ? 2 : 1));
+    const preset = dataAnalysisPreset(form.pages * spacingFactor(form.spacing));
     setForm((f) =>
       f.deadlinePreset === preset && f.deadlineAt ? f : { ...f, deadlinePreset: preset, deadlineAt: hoursFromNow(standardDays * 24) },
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataAnalysis, deadlineTouched, standardDays]);
-  const words = wordsFor(form.pages, form.singleSpaced);
+  const words = wordsFor(form.pages, form.spacing);
   const pagesLabel = `${form.pages} ${form.pages === 1 ? "page" : "pages"}`;
 
   const { prices, ready: pricesReady, money, payments } = usePrices();
@@ -273,7 +281,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         type: form.type,
         level: form.level,
         pages: form.pages,
-        singleSpaced: form.singleSpaced,
+        spacing: form.spacing,
         deadlineFactor,
         writerTier: form.writerTier,
         prices,
@@ -281,7 +289,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         hours: Math.max(hoursLeft, 0),
         paper: form.paper,
       }),
-    [form.type, form.level, form.pages, form.singleSpaced, deadlineFactor, form.writerTier, prices, dataAnalysis, hoursLeft, form.paper],
+    [form.type, form.level, form.pages, form.spacing, deadlineFactor, form.writerTier, prices, dataAnalysis, hoursLeft, form.paper],
   );
   // English labels go to the team (admin panel, order notes); the student sees translations.
   const tierLabel = WRITER_TIERS.find((w) => w.value === form.writerTier)?.label ?? "";
@@ -385,8 +393,8 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
       `Topic: ${form.topic.trim()}`,
       `Order type: ${typeLabel}`,
       `Length: ${pagesLabel} (${words.toLocaleString("en-US")} words, ${
-        form.singleSpaced ? "single" : "double"
-      }-spaced)`,
+        form.spacing === "single" ? "single (1.0)" : form.spacing === "onehalf" ? "1.5" : "double (2.0)"
+      } line spacing)`,
       `References: ${referencesText}`,
       `Citation style: ${citationLabel}`,
       `Writer tier: ${tierLabel}`,
@@ -413,7 +421,9 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
     fd.append("references", String(form.references));
     fd.append("citationStyle", form.citationStyle);
     fd.append("writerTier", form.writerTier);
-    fd.append("singleSpaced", String(form.singleSpaced));
+    fd.append("spacing", form.spacing);
+    // For a page loaded before 1.5 spacing existed (the server reads either).
+    fd.append("singleSpaced", String(form.spacing === "single"));
     fd.append("orderType", form.type);
     fd.append("description", description);
     for (const f of files) fd.append("attachment", f);
@@ -813,21 +823,18 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                     = {shown.words}
                   </span>
                   <div className="flex items-center gap-2 text-sm" role="radiogroup" aria-label={t.calculator.spacing}>
-                    {(
-                      [
-                        [false, o.doubleSpaced],
-                        [true, o.singleSpaced],
-                      ] as const
-                    ).map(([value, label]) => (
+                    <span className="text-muted-foreground">{t.calculator.spacing}</span>
+                    {LINE_SPACINGS.map(({ value, label }) => (
                       <button
-                        key={label}
+                        key={value}
                         type="button"
                         role="radio"
-                        aria-checked={form.singleSpaced === value}
-                        onClick={() => update("singleSpaced", value)}
+                        aria-checked={form.spacing === value}
+                        title={spacingHint(t.calculator, value)}
+                        onClick={() => update("spacing", value)}
                         className={cn(
-                          "rounded-full border px-3 py-1.5 transition-colors",
-                          form.singleSpaced === value
+                          "rounded-full border px-3 py-1.5 tabular-nums transition-colors",
+                          form.spacing === value
                             ? "border-ink bg-ink text-white"
                             : "border-border text-muted-foreground hover:border-ink hover:text-ink",
                         )}

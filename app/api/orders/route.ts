@@ -12,7 +12,7 @@ import { afterResponse } from "@/lib/db";
 import { currencyForRequest } from "@/lib/currency";
 import { apiText, requestLang } from "@/lib/i18n/server";
 import { fill } from "@/lib/i18n/format";
-import { PAPER_TYPES, MAX_PAGES, WORDS_PER_PAGE, calculatePrice, deadlineFactorForHours, wordsFor, type OrderType } from "@/lib/orderPricing";
+import { PAPER_TYPES, asSpacing, spacingFactor, MAX_PAGES, WORDS_PER_PAGE, calculatePrice, deadlineFactorForHours, wordsFor, type OrderType } from "@/lib/orderPricing";
 
 const text = (fd: FormData, key: string, max = 200) => {
   const v = fd.get(key);
@@ -89,8 +89,9 @@ export const POST = handle(async (req: Request) => {
   // Recompute the price on the server; never trust a price from the browser.
   const orderType: OrderType = fd.get("orderType") === "editing" ? "editing" : "writing";
   const academicLevel = text(fd, "academicLevel", 40) ?? "undergraduate";
-  const singleSpaced = fd.get("singleSpaced") === "true";
-  const wordCount = Math.min(Math.max(Math.round(Number(fd.get("wordCount")) || 0), 0), wordsFor(MAX_PAGES, true));
+  // Older pages send singleSpaced=true|false instead of spacing.
+  const spacing = asSpacing(fd.get("spacing") ?? (fd.get("singleSpaced") === "true" ? "single" : "double"));
+  const wordCount = Math.min(Math.max(Math.round(Number(fd.get("wordCount")) || 0), 0), wordsFor(MAX_PAGES, "single"));
   const writerTier = text(fd, "writerTier", 20) ?? "standard";
   const references = Math.min(Math.max(Math.round(Number(fd.get("references")) || 0), 0), 500);
   const citationStyle = text(fd, "citationStyle", 40) ?? "any";
@@ -100,13 +101,13 @@ export const POST = handle(async (req: Request) => {
     return NextResponse.json({ message: m.deadlinePast }, { status: 400 });
   }
   const hoursLeft = Math.max((deadlineDate.getTime() - Date.now()) / 3_600_000, 1);
-  const perPageWords = WORDS_PER_PAGE * (singleSpaced ? 2 : 1);
+  const perPageWords = WORDS_PER_PAGE * spacingFactor(spacing);
   const pages = Math.max(1, Math.round(wordCount / perPageWords) || 1);
   const { price } = calculatePrice({
     type: orderType,
     level: academicLevel,
     pages,
-    singleSpaced,
+    spacing,
     deadlineFactor: deadlineFactorForHours(hoursLeft),
     writerTier,
     prices,

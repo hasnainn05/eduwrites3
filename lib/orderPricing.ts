@@ -265,8 +265,27 @@ function writerFactor(tier: string | null | undefined) {
 /** A sanity limit, not a business rule: high enough for any real order. */
 export const MAX_PAGES = 10_000;
 
-export function wordsFor(pages: number, singleSpaced = false) {
-  return pages * WORDS_PER_PAGE * (singleSpaced ? 2 : 1);
+/**
+ * Line spacing. A page is priced by how much text it holds: double (2.0) is
+ * the base page (275 words), 1.5 holds 1.5 times as much and single (1.0)
+ * twice as much, so they cost that much more per page.
+ */
+export type LineSpacing = "single" | "onehalf" | "double";
+export const LINE_SPACINGS: { value: LineSpacing; label: string; factor: number }[] = [
+  { value: "single", label: "1.0", factor: 2 },
+  { value: "onehalf", label: "1.5", factor: 1.5 },
+  { value: "double", label: "2.0", factor: 1 },
+];
+export const DEFAULT_SPACING: LineSpacing = "double";
+export const asSpacing = (v: unknown): LineSpacing =>
+  v === "single" || v === "onehalf" || v === "double" ? v : DEFAULT_SPACING;
+/** The translated hint for a spacing (calculator dictionary section). */
+export const spacingHint = (c: { singleHint: string; onehalfHint: string; doubleHint: string }, s: LineSpacing) =>
+  s === "single" ? c.singleHint : s === "onehalf" ? c.onehalfHint : c.doubleHint;
+export const spacingFactor = (s: LineSpacing | undefined) => LINE_SPACINGS.find((x) => x.value === s)?.factor ?? 1;
+
+export function wordsFor(pages: number, spacing: LineSpacing = DEFAULT_SPACING) {
+  return Math.round(pages * WORDS_PER_PAGE * spacingFactor(spacing));
 }
 
 /** Pick the urgency multiplier for a deadline given in hours from now. */
@@ -352,7 +371,7 @@ export function calculatePrice({
   type,
   level,
   pages,
-  singleSpaced = false,
+  spacing = DEFAULT_SPACING,
   deadlineFactor,
   writerTier,
   prices,
@@ -365,7 +384,7 @@ export function calculatePrice({
   type: OrderType;
   level: string;
   pages: number;
-  singleSpaced?: boolean;
+  spacing?: LineSpacing;
   deadlineFactor: number;
   /** Writer tier value; adds a premium for Premium / Top 10. */
   writerTier?: string;
@@ -377,7 +396,7 @@ export function calculatePrice({
   hours?: number;
 }) {
   const table = prices ?? DEFAULT_PRICES;
-  const effectivePages = pages * (singleSpaced ? 2 : 1);
+  const effectivePages = pages * spacingFactor(spacing);
   const wFactor = writerFactor(writerTier ?? DEFAULT_WRITER_TIER);
   if (dataAnalysis && type === "writing") {
     const da = table.dataAnalysis ?? DEFAULT_DATA_ANALYSIS;

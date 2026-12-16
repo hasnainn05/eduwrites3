@@ -67,7 +67,7 @@ DNS change or forwarding is needed. Settings:
 
 | `IMAP_PASSWORD` | Secret | The info@eduwrites.com mailbox password |
 | `IMAP_USER` | Variable | Optional, default `info@eduwrites.com` |
-| `IMAP_HOST` / `IMAP_PORT` | Variable | Optional, default `imap.hostinger.com` / `993` |
+| `IMAP_HOST` / `IMAP_PORT` | Variable | Optional, default `imap.hostinger.com`; tries `993` (TLS), then `143` (STARTTLS) |
 
 The first check imports the last 14 days. Don't turn on Cloudflare Email
 Routing for `eduwrites.com`: it would replace the Hostinger MX records.

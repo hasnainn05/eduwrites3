@@ -31,12 +31,33 @@ function withTimeout(promise, what) {
 
 /** A minimal IMAP client: enough for LOGIN, SELECT, UID SEARCH and UID FETCH. */
 class Imap {
-  constructor(host, port, tls) {
-    this.sock = connect({ hostname: host, port }, { secureTransport: tls ? "on" : "off", allowHalfOpen: false });
-    this.reader = this.sock.readable.getReader();
-    this.writer = this.sock.writable.getWriter();
+  /** mode: "on" (TLS from the start, port 993), "starttls" (port 143) or "off" (tests). */
+  constructor(host, port, mode) {
+    this.sock = connect({ hostname: host, port }, { secureTransport: mode, allowHalfOpen: false });
+    this.mode = mode;
+    this.attach();
     this.buf = new Uint8Array(0);
     this.n = 0;
+  }
+
+  attach() {
+    this.reader = this.sock.readable.getReader();
+    this.writer = this.sock.writable.getWriter();
+  }
+
+  /** Wait for the connection (and greeting); on port 143, switch to TLS first. */
+  async open() {
+    const info = await withTimeout(this.sock.opened, "connect");
+    this.remote = info?.remoteAddress || "";
+    await this.greeting();
+    if (this.mode === "starttls") {
+      await this.command("STARTTLS");
+      this.reader.releaseLock();
+      this.writer.releaseLock();
+      this.sock = this.sock.startTls();
+      this.attach();
+      this.buf = new Uint8Array(0);
+    }
   }
 
   async more() {
@@ -145,11 +166,12 @@ export async function syncMailbox(env, deliver) {
   const state = await readState(db);
   const started = new Date().toISOString();
   const user = env.IMAP_USER || "info@eduwrites.com";
-  const client = new Imap(env.IMAP_HOST || "imap.hostinger.com", Number(env.IMAP_PORT || 993), env.IMAP_TLS !== "off");
+  const host = env.IMAP_HOST || "imap.hostinger.com";
+  let client;
   let saved = 0;
   let step = "connecting to the mail server";
   try {
-    await client.greeting();
+    client = await openClient(env, host);
     step = "logging in";
     await client.command(`LOGIN ${quote(user)} ${quote(password)}`);
     step = "opening the inbox";
@@ -197,8 +219,39 @@ export async function syncMailbox(env, deliver) {
     await writeState(db, { ...state, lastCheck: started, error, user }).catch(() => {});
     return { ok: false, saved, error };
   } finally {
-    await client.close();
+    await client?.close();
   }
+}
+
+/**
+ * Connect: TLS on 993 first; if that fails, STARTTLS on 143. IMAP_TLS=off
+ * (local tests) uses a plain connection to IMAP_PORT.
+ */
+async function openClient(env, host) {
+  if (env.IMAP_TLS === "off") {
+    const c = new Imap(host, Number(env.IMAP_PORT || 143), "off");
+    await c.open();
+    return c;
+  }
+  const tries = env.IMAP_PORT
+    ? [[Number(env.IMAP_PORT), Number(env.IMAP_PORT) === 143 ? "starttls" : "on"]]
+    : [[993, "on"], [143, "starttls"]];
+  const errors = [];
+  for (const [port, mode] of tries) {
+    const c = new Imap(host, port, mode);
+    try {
+      await c.open();
+      return c;
+    } catch (e) {
+      errors.push(`port ${port}${c.remote ? ` (${c.remote})` : ""}: ${String(e?.message || e).slice(0, 120)}`);
+      try {
+        await c.sock.close();
+      } catch {
+        /* already closed */
+      }
+    }
+  }
+  throw new Error(`Couldn't connect to ${host}: ${errors.join("; ")}`);
 }
 
 /** The mailbox check's last outcome, for the admin Inbox. */

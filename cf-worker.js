@@ -38,7 +38,32 @@ function storable(response) {
   return /s-maxage=\d+/.test(cc) && !/private|no-store/.test(cc);
 }
 
+// Cloudflare Email Routing (Email Workers): an email for the inbox subdomain
+// (info@eduwrites.com forwards a copy there) is handed to the app's
+// /api/mail/inbound-email inside this Worker, signed so the route knows it
+// came from here. The original stays in the Hostinger mailbox either way.
+async function receiveEmail(message, env, ctx) {
+  const raw = await new Response(message.raw).arrayBuffer();
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.JWT_SECRET || ""), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = [...new Uint8Array(await crypto.subtle.sign("HMAC", key, raw))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const base = (env.APP_URL || "https://eduwrites.com").replace(/\/$/, "");
+  const res = await openNext.fetch(
+    new Request(`${base}/api/mail/inbound-email`, {
+      method: "POST",
+      body: raw,
+      headers: { "content-type": "message/rfc822", "x-inbound-signature": sig, "x-envelope-from": message.from, "x-envelope-to": message.to },
+    }),
+    env,
+    ctx,
+  );
+  if (!res.ok) console.error(`Inbound email from ${message.from} not saved: ${res.status} ${(await res.text()).slice(0, 300)}`);
+}
+
 export default {
+  async email(message, env, ctx) {
+    await receiveEmail(message, env, ctx);
+  },
+
   async fetch(request, env, ctx) {
     if (!cacheable(request)) return openNext.fetch(request, env, ctx);
     const cache = caches.default;

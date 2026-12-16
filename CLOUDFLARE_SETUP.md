@@ -59,17 +59,24 @@ mode have separate keys and webhook secrets: switch both together.
 Emails written in the admin panel (Inbox, Leads, Campaigns) are sent through
 Resend from info@eduwrites.com, so replies come back to that mailbox
 (at Hostinger). To see those replies, and all other mail to info@, in
-Admin → Inbox:
+Admin → Inbox receives email through **Cloudflare Email Routing** (free),
+on a subdomain only, so the Hostinger mailbox for info@eduwrites.com (MX
+records on the main domain) keeps working:
 
-1. Resend → Receiving: note the receiving address (or add a receiving
-   subdomain such as `inbox.eduwrites.com` with the MX record Resend shows;
-   the root domain's MX stays at Hostinger).
-2. Hostinger → Emails → info@eduwrites.com → Forwarding: forward a copy of
-   every email to that receiving address (keep a copy in the mailbox).
-3. Resend → Webhooks → Add: URL `<APP_URL>/api/mail/inbound`, event
-   `email.received`; copy its signing secret into `RESEND_WEBHOOK_SECRET`.
-4. `RESEND_API_KEY` must have **Full access** (a "Sending access" key can't
-   read received emails).
+1. Cloudflare → eduwrites.com → Email → Email Routing: add the subdomain
+   `in.eduwrites.com` (Settings → Subdomains). Cloudflare adds its MX and
+   SPF records for `in.eduwrites.com` only. Never remove the Hostinger MX
+   records of `eduwrites.com`.
+2. Email Routing → Routing rules → Create address: `info@in.eduwrites.com`,
+   action **Send to a Worker** → `eduwrites`.
+3. Hostinger → Emails → info@eduwrites.com → Forwarding: forward a copy of
+   every email to `info@in.eduwrites.com` (keep a copy in the mailbox).
+
+The Worker's `email` handler (cf-worker.js) passes each message to
+`/api/mail/inbound-email`, signed with `JWT_SECRET`; it is parsed with
+postal-mime and saved with its attachments (R2). (The older Resend receiving
+webhook, `/api/mail/inbound` with `RESEND_WEBHOOK_SECRET`, still works if
+ever needed.)
 
 Campaign emails carry an unsubscribe link (`/unsubscribe`, also one-click in
 mail apps); unsubscribed addresses are left out of later campaigns. Resend's

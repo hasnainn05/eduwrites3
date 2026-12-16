@@ -643,13 +643,44 @@ export async function receiveEmail(emailId: string) {
     }
   }
 
-  let html = e.html || null;
+  return storeInbound({
+    id,
+    sender,
+    to: (e.to ?? []).join(", "),
+    subject: e.subject || "",
+    text: e.text || "",
+    html: e.html || null,
+    messageId: e.message_id || header("message-id") || null,
+    inReplyTo: header("in-reply-to") || null,
+    providerId: emailId,
+    attachments: stored,
+    date: e.created_at,
+  });
+}
+
+/** Save a received email (from any source) in the inbox and on the matching lead. */
+async function storeInbound(m: {
+  id: string;
+  sender: { name: string; email: string };
+  to: string;
+  subject: string;
+  text: string;
+  html: string | null;
+  messageId: string | null;
+  inReplyTo: string | null;
+  providerId: string;
+  attachments: MailAttachment[];
+  date?: string | null;
+}) {
+  const db = await getDB();
+  let html = m.html;
   if (html && html.length > 200_000) {
-    const key = `mail/${id}/body.html`;
+    const key = `mail/${m.id}/body.html`;
     await (await getFiles()).put(key, html, { httpMetadata: { contentType: "text/html; charset=utf-8" } });
     html = `r2:${key}`;
   }
-  const text = (e.text || (e.html ? htmlToText(e.html) : "")).slice(0, 100_000);
+  const text = (m.text || (m.html ? htmlToText(m.html) : "")).slice(0, 100_000);
+  const when = m.date && !Number.isNaN(Date.parse(m.date)) ? new Date(m.date).toISOString() : nowIso();
 
   await db
     .prepare(
@@ -658,23 +689,76 @@ export async function receiveEmail(emailId: string) {
        ON CONFLICT(provider_id) DO NOTHING`,
     )
     .bind(
-      id,
-      sender.email,
-      sender.name || null,
-      sender.email,
-      (e.to ?? []).join(", ").slice(0, 500),
-      (e.subject || "").slice(0, 500),
+      m.id,
+      m.sender.email,
+      m.sender.name || null,
+      m.sender.email,
+      m.to.slice(0, 500),
+      m.subject.slice(0, 500),
       text,
       html,
-      e.message_id || header("message-id") || null,
-      header("in-reply-to") || null,
-      emailId,
-      stored.length ? JSON.stringify(stored) : null,
-      Number.isNaN(Date.parse(e.created_at)) ? nowIso() : new Date(e.created_at).toISOString(),
+      m.messageId,
+      m.inReplyTo,
+      m.providerId,
+      m.attachments.length ? JSON.stringify(m.attachments) : null,
+      when,
     )
     .run();
-  await logOnLead(sender.email, `Email received: ${e.subject || "(no subject)"}\n\n${text.slice(0, 2000)}`, null, false);
+  await logOnLead(m.sender.email, `Email received: ${m.subject || "(no subject)"}\n\n${text.slice(0, 2000)}`, null, false);
   return "saved";
+}
+
+/**
+ * An email received by Cloudflare Email Routing (cf-worker.js passes the raw
+ * message here): info@eduwrites.com (Hostinger) forwards a copy to an address
+ * on the receiving subdomain. Parsed with postal-mime; attachments go to R2.
+ */
+export async function receiveRawEmail(raw: ArrayBuffer, envelope: { from?: string; to?: string }) {
+  const { default: PostalMime } = await import("postal-mime");
+  const e = await PostalMime.parse(raw);
+  const db = await getDB();
+  // The same email twice (a retry): keep one. Its Message-ID identifies it.
+  const providerId = `cf:${(e.messageId || "").trim() || crypto.randomUUID()}`.slice(0, 500);
+  if (await db.prepare(`SELECT 1 FROM mail_messages WHERE provider_id = ?`).bind(providerId).first()) return "duplicate";
+
+  const addr = (a?: { name?: string; address?: string } | null) => ({
+    name: (a?.name || "").trim(),
+    email: (a?.address || "").trim().toLowerCase(),
+  });
+  let sender = addr(e.from);
+  // If the forwarder rewrote From to our own address, the person is in Reply-To.
+  const own = INBOX_ADDRESS().split("@")[1];
+  if ((!sender.email || sender.email.endsWith(`@${own}`)) && e.replyTo?.[0]) sender = addr(e.replyTo[0]);
+  if (!sender.email && envelope.from) sender = { name: "", email: envelope.from.toLowerCase() };
+  if (!sender.email) return "no-sender";
+
+  const id = newId();
+  const stored: MailAttachment[] = [];
+  const bucket = await getFiles();
+  for (const a of (e.attachments ?? []).filter((x) => x.disposition !== "inline").slice(0, 20)) {
+    const content = typeof a.content === "string" ? new TextEncoder().encode(a.content) : new Uint8Array(a.content);
+    if (content.byteLength > 25 * 1024 * 1024) continue;
+    const name = a.filename || "attachment";
+    const key = `mail/${id}/${stored.length}-${name.replace(/[^\w.\- ]+/g, "_").slice(0, 120)}`;
+    await bucket.put(key, content.buffer.slice(content.byteOffset, content.byteOffset + content.byteLength) as ArrayBuffer, {
+      httpMetadata: { contentType: a.mimeType || "application/octet-stream" },
+    });
+    stored.push({ name, key, size: content.byteLength, type: a.mimeType || "application/octet-stream" });
+  }
+  const header = (k: string) => e.headers?.find((h) => h.key.toLowerCase() === k)?.value;
+  return storeInbound({
+    id,
+    sender,
+    to: (e.to ?? []).map((t) => t.address).filter(Boolean).join(", ") || envelope.to || "",
+    subject: e.subject || "",
+    text: e.text || "",
+    html: e.html || null,
+    messageId: e.messageId || null,
+    inReplyTo: e.inReplyTo || header("in-reply-to") || null,
+    providerId,
+    attachments: stored,
+    date: e.date || null,
+  });
 }
 
 function htmlToText(html: string) {

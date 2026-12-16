@@ -19,6 +19,7 @@ import {
   Megaphone,
   Paperclip,
   PenSquare,
+  RefreshCw,
   Reply,
   Trash2,
   UserRound,
@@ -305,6 +306,75 @@ function ConversationView({
   );
 }
 
+type MailboxStatus = { configured: boolean; user: string; lastCheck: string | null; lastOk: string | null; error: string | null };
+
+const ago = (iso: string) => {
+  const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : mailDate(iso);
+};
+
+/** The Hostinger mailbox connection (imap-sync.js): last check and "Check now". */
+function MailboxBar({ onChecked }: { onChecked: () => void }) {
+  const [s, setS] = useState<MailboxStatus | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    leadApi<MailboxStatus>("/api/admin/mail/check").then(setS).catch(() => {});
+  }, []);
+  if (!s) return null;
+  const check = async () => {
+    setBusy(true);
+    try {
+      const r = await leadApi<MailboxStatus & { result: { ok: boolean; saved?: number; error?: string } }>("/api/admin/mail/check", {
+        method: "POST",
+      });
+      setS(r);
+      if (r.result?.ok) {
+        toast.success(r.result.saved ? `${r.result.saved} new email${r.result.saved === 1 ? "" : "s"}` : "No new emails");
+        onChecked();
+      } else toast.error(r.result?.error || r.error || "Couldn't check the mailbox");
+    } catch (e: any) {
+      toast.error(e?.message || "Couldn't check the mailbox");
+    }
+    setBusy(false);
+  };
+  return (
+    <div
+      className={cn(
+        "flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-3.5 py-2.5 text-sm ring-1 ring-inset",
+        !s.configured || s.error ? "bg-amber-50 text-amber-900 ring-amber-200" : "bg-secondary/60 text-muted-foreground ring-border",
+      )}
+    >
+      <span className="min-w-0 flex-1">
+        {!s.configured ? (
+          <>
+            <strong>{s.user}</strong> isn&apos;t connected yet: add the mailbox password as the secret <code>IMAP_PASSWORD</code> in
+            Cloudflare.
+          </>
+        ) : s.error ? (
+          <>
+            Couldn&apos;t read <strong>{s.user}</strong>: {s.error}
+            {s.lastOk ? ` (last success ${ago(s.lastOk)})` : ""}
+          </>
+        ) : (
+          <>
+            Connected to <strong className="text-ink">{s.user}</strong>
+            {s.lastCheck ? ` · checked ${ago(s.lastCheck)}` : " · first check in a few minutes"} · new emails arrive every 5 minutes
+          </>
+        )}
+      </span>
+      {s.configured && (
+        <button
+          onClick={check}
+          disabled={busy}
+          className="inline-flex items-center gap-1.5 font-semibold text-[#3d5afe] hover:underline disabled:opacity-50"
+        >
+          <RefreshCw size={14} className={busy ? "animate-spin" : ""} /> Check now
+        </button>
+      )}
+    </div>
+  );
+}
+
 function InboxPage() {
   const router = useRouter();
   const params = useSearchParams();
@@ -371,6 +441,8 @@ function InboxPage() {
           <PenSquare size={15} /> New email
         </button>
       </div>
+
+      <MailboxBar onChecked={load} />
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
         <Panel className={cn("self-start overflow-hidden", showDetail && "hidden lg:block")}>
@@ -456,7 +528,7 @@ function InboxPage() {
                     ? "Emails you send that haven't had a reply show here."
                     : box === "junk"
                       ? "Open a conversation and press the shield button to move a sender here. Their future emails will land here too."
-                      : "Emails to info@eduwrites.com will appear here once forwarding is set up."
+                      : "Emails to info@eduwrites.com appear here once the mailbox is connected."
               }
             />
           ) : (

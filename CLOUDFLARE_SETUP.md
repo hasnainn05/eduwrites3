@@ -59,24 +59,20 @@ mode have separate keys and webhook secrets: switch both together.
 Emails written in the admin panel (Inbox, Leads, Campaigns) are sent through
 Resend from info@eduwrites.com, so replies come back to that mailbox
 (at Hostinger). To see those replies, and all other mail to info@, in
-Admin → Inbox receives email through **Cloudflare Email Routing** (free),
-on a subdomain only, so the Hostinger mailbox for info@eduwrites.com (MX
-records on the main domain) keeps working:
+Admin → Inbox reads the Hostinger mailbox directly (IMAP, `imap-sync.js`):
+every 5 minutes (cron in wrangler.jsonc) and on "Check now", the Worker
+logs in to info@eduwrites.com at imap.hostinger.com:993, copies new emails
+(with attachments) into the inbox and leaves them unread in Hostinger. No
+DNS change or forwarding is needed. Settings:
 
-1. Cloudflare → eduwrites.com → Email → Email Routing: add the subdomain
-   `in.eduwrites.com` (Settings → Subdomains). Cloudflare adds its MX and
-   SPF records for `in.eduwrites.com` only. Never remove the Hostinger MX
-   records of `eduwrites.com`.
-2. Email Routing → Routing rules → Create address: `info@in.eduwrites.com`,
-   action **Send to a Worker** → `eduwrites`.
-3. Hostinger → Emails → info@eduwrites.com → Forwarding: forward a copy of
-   every email to `info@in.eduwrites.com` (keep a copy in the mailbox).
+| `IMAP_PASSWORD` | Secret | The info@eduwrites.com mailbox password |
+| `IMAP_USER` | Variable | Optional, default `info@eduwrites.com` |
+| `IMAP_HOST` / `IMAP_PORT` | Variable | Optional, default `imap.hostinger.com` / `993` |
 
-The Worker's `email` handler (cf-worker.js) passes each message to
-`/api/mail/inbound-email`, signed with `JWT_SECRET`; it is parsed with
-postal-mime and saved with its attachments (R2). (The older Resend receiving
-webhook, `/api/mail/inbound` with `RESEND_WEBHOOK_SECRET`, still works if
-ever needed.)
+The first check imports the last 14 days. Don't turn on Cloudflare Email
+Routing for `eduwrites.com`: it would replace the Hostinger MX records.
+(The Worker also accepts Email Routing messages and the older Resend
+receiving webhook, if one is ever needed.)
 
 Campaign emails carry an unsubscribe link (`/unsubscribe`, also one-click in
 mail apps); unsubscribed addresses are left out of later campaigns. Resend's

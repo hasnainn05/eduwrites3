@@ -11,6 +11,8 @@
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "eduwrites" }],
   "images": { "binding": "IMAGES" },
   "observability": { "enabled": true },
+  // Admin → Inbox: check the Hostinger mailbox for new emails (imap-sync.js).
+  "triggers": { "crons": ["*/5 * * * *"] },
 
   // Users, orders, writers and prices. No database_id: Wrangler creates the
   // database on the first deploy and fills in the id. Tables are created by

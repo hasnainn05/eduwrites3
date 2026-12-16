@@ -73,10 +73,10 @@ types/               minimal Cloudflare binding types
   student). Emailing an open lead with no pending follow-up schedules one
   in 24 hours.
 - Admin email (`lib/mail.ts`): Inbox (Admin → Inbox) holds emails to
-  info@eduwrites.com (Hostinger forwards a copy to info@in.eduwrites.com;
-  Cloudflare Email Routing hands it to the Worker's `email` handler in
-  cf-worker.js, which passes it signed to `/api/mail/inbound-email`;
-  attachments copied to R2) and all
+  info@eduwrites.com (the Worker reads the Hostinger mailbox over IMAP every
+  5 minutes, `imap-sync.js` + cron, needs `IMAP_PASSWORD`; each message goes
+  signed to `/api/mail/inbound-email`; attachments copied to R2; mail stays
+  unread in Hostinger) and all
   emails sent from the admin panel (from info@, through Resend), grouped by
   the other person's address and linked to their lead. Campaigns (Admin →
   Campaigns) send one email to leads/students/a list in batches of 50, each

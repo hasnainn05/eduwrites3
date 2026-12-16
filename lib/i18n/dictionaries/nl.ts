@@ -47,7 +47,7 @@ const nl: Dict = {
     "close": "Sluiten",
     "cancel": "Annuleren",
     "saving": "Opslaan…",
-    "whatsappHelp": "Neem contact op via WhatsApp voor live chat",
+    "whatsappHelp": "Hallo EduWrites! Ik wil graag hulp bij mijn opdracht. Kunnen jullie me een prijsopgave sturen?",
     "whatsappQuestion": "Hallo EduWrites, ik heb een vraag.",
     "whatsappOrder": "Hallo EduWrites, ik heb een vraag over mijn bestelling.",
     "liveChat": "Live chat",

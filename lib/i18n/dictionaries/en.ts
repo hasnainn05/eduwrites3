@@ -46,7 +46,7 @@ const en = {
     "close": "Close",
     "cancel": "Cancel",
     "saving": "Saving…",
-    "whatsappHelp": "Contact us on WhatsApp for live chat",
+    "whatsappHelp": "Hi EduWrites! I'd like help with my paper. Could you send me a price?",
     "whatsappQuestion": "Hi EduWrites, I have a question.",
     "whatsappOrder": "Hi EduWrites, I have a question about my order.",
     "liveChat": "Contact for live chat",

@@ -47,7 +47,7 @@ const de: Dict = {
     "close": "Schließen",
     "cancel": "Abbrechen",
     "saving": "Speichern…",
-    "whatsappHelp": "Kontaktieren Sie uns per WhatsApp für den Live-Chat",
+    "whatsappHelp": "Hallo EduWrites! Ich hätte gern Unterstützung bei meiner Arbeit. Können Sie mir ein Angebot schicken?",
     "whatsappQuestion": "Hallo EduWrites, ich habe eine Frage.",
     "whatsappOrder": "Hallo EduWrites, ich habe eine Frage zu meiner Bestellung.",
     "liveChat": "Live-Chat",

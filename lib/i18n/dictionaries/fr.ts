@@ -47,7 +47,7 @@ const fr: Dict = {
     "close": "Fermer",
     "cancel": "Annuler",
     "saving": "Enregistrement…",
-    "whatsappHelp": "Contactez-nous sur WhatsApp pour discuter en direct",
+    "whatsappHelp": "Bonjour EduWrites ! J'aimerais de l'aide pour mon travail. Pouvez-vous m'envoyer un devis ?",
     "whatsappQuestion": "Bonjour EduWrites, j'ai une question.",
     "whatsappOrder": "Bonjour EduWrites, j'ai une question sur ma commande.",
     "liveChat": "Discuter en direct",

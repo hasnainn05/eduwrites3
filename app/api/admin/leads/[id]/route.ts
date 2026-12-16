@@ -1,3 +1,4 @@
+import { dealSchema } from "@/lib/deal";
 import { NextRequest, NextResponse } from "next/server";
 import { forbidden, handle, isSuperAdmin, requireAdmin } from "@/lib/auth";
 import { LEAD_STATUSES, deleteLead, getLead, updateLead, type LeadStatus } from "@/lib/leads";
@@ -18,9 +19,12 @@ export const PATCH = handle(async (req: NextRequest, { params }: Ctx) => {
   if (b.status !== undefined && !LEAD_STATUSES.includes(b.status as LeadStatus)) {
     return NextResponse.json({ message: "Invalid status" }, { status: 400 });
   }
+  const deal = dealSchema.optional().safeParse(b.deal);
+  if (!deal.success) return NextResponse.json({message:"Check the project details, quote and deadline."},{status:400});
   const lead = await updateLead(
     (await params).id,
     {
+      deal: deal.data,
       status: b.status as LeadStatus | undefined,
       followUpAt: b.followUpAt === undefined ? undefined : b.followUpAt ? String(b.followUpAt) : null,
       name: b.name === undefined ? undefined : String(b.name),

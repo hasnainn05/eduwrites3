@@ -4,6 +4,10 @@
 export type LeadStatus = "new" | "contacted" | "interested" | "follow_up" | "ordered" | "not_interested";
 
 export interface Lead {
+  deal?: import("./deal").Deal;
+  paid?: number;
+  paidCurrency?: string;
+  repliedAt?: string;
   _id: string;
   name: string;
   email: string;

@@ -1,5 +1,8 @@
 "use client";
 
+import MarketChoices from "@/components/admin/MarketChoices";
+import { importMarket } from "@/lib/leadMarkets";
+
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { toast } from "react-toastify";
@@ -26,6 +29,8 @@ export default function ImportLeads() {
   const [fileName, setFileName] = useState("");
   const [rows, setRows] = useState<string[][]>([]);
   const [mapping, setMapping] = useState<Mapping>({});
+  const [country,setCountry]=useState("");
+  const [language,setLanguage]=useState("");
   const [countryCode, setCountryCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ added: number; duplicates: number; invalid: number } | null>(null);
@@ -43,6 +48,7 @@ export default function ImportLeads() {
         toast.error("This file has no leads in it (a header row and at least one lead are needed).");
         return;
       }
+      setCountry(""); setLanguage("");
       setFileName(file.name);
       setRows(table);
       const m = guessMapping(table[0]);
@@ -60,7 +66,7 @@ export default function ImportLeads() {
       for (let i = 0; i < usable.length; i += CHUNK) {
         const r = await leadApi<{ added: number; duplicates: number; invalid: number }>("/api/admin/leads/import", {
           method: "POST",
-          body: JSON.stringify({ rows: usable.slice(i, i + CHUNK) }),
+          body: JSON.stringify({ rows: usable.slice(i, i + CHUNK).map(row=>importMarket(row,country,language)) }),
         });
         total.added += r.added;
         total.duplicates += r.duplicates;
@@ -114,6 +120,15 @@ export default function ImportLeads() {
 
       {rows.length > 1 && !result && (
         <>
+          <Panel className="p-5">
+            <MarketChoices/>
+            <h2 className="font-semibold text-ink">Country and language defaults</h2>
+            <p className="text-sm text-muted-foreground">Only fills missing answers. Leave blank for files with several countries.</p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <label className="text-sm">Country<input list="crm-countries" maxLength={80} className={adminInput} value={country} onChange={e=>setCountry(e.target.value)} placeholder="e.g. Canada"/></label>
+              <label className="text-sm">Language<input list="crm-languages" maxLength={80} className={adminInput} value={language} onChange={e=>setLanguage(e.target.value)} placeholder="e.g. French"/></label>
+            </div>
+          </Panel>
           <Panel className="p-5">
             <h2 className="font-semibold text-ink">Columns</h2>
             <p className="text-sm text-muted-foreground">

@@ -279,6 +279,8 @@ const MIGRATIONS: string[][] = [
   ],
   // 15: Meta ad measurement for an order (browser cookies, only with consent).
   [`ALTER TABLE orders ADD COLUMN ad_tracking TEXT`],
+  // 16: CRM project details and quote for a lead (JSON, see lib/deal.ts).
+  [`ALTER TABLE leads ADD COLUMN deal TEXT`],
 ];
 
 let ready: Promise<void> | null = null;

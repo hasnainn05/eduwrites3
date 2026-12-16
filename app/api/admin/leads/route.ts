@@ -22,7 +22,11 @@ export const POST = handle(async (req: Request) => {
         email: String(b.email ?? ""),
         phone: String(b.phone ?? ""),
         campaign: String(b.campaign ?? ""),
-        answers: b.note ? [{ q: "Note", a: String(b.note) }] : [],
+        answers: [
+          {q:"Country",a:String(b.country ?? "").slice(0,80)},
+          {q:"Language",a:String(b.language ?? "").slice(0,80)},
+          {q:"Note",a:String(b.note ?? "")},
+        ].filter(x=>x.a.trim()),
         source: "manual",
       },
       admin.email,

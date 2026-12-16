@@ -65,6 +65,13 @@ types/               minimal Cloudflare binding types
   has a status, a follow-up date and a timeline (notes, emails sent from the
   CRM with Reply-To `CRM_REPLY_TO` or info@eduwrites.com, WhatsApp, status
   changes). An order with the same email or phone marks the lead Ordered.
+  Leads are grouped by country and language (`lib/leadMarkets.ts`: profile
+  country, then form answer or import default, then a market tag like [FR]
+  or "France Leads" in the form/campaign name). Each lead can hold project
+  details and a quote (`leads.deal`, `lib/deal.ts`); "Create unpaid order"
+  turns the quote into an unpaid order and links it (nothing is sent to the
+  student). Emailing an open lead with no pending follow-up schedules one
+  in 24 hours.
 - Admin email (`lib/mail.ts`): Inbox (Admin → Inbox) holds emails to
   info@eduwrites.com (Hostinger forwards a copy to Resend receiving, whose
   webhook `/api/mail/inbound` saves it; attachments copied to R2) and all

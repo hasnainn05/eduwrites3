@@ -8,7 +8,13 @@ export type LeadStatus = (typeof LEAD_STATUSES)[number];
 export const ACTIVITY_TYPES = ["created", "note", "status", "email", "whatsapp", "follow_up", "order", "edit"] as const;
 export type ActivityType = (typeof ACTIVITY_TYPES)[number];
 
+import type { Deal } from "./deal";
+
 type LeadRow = {
+  deal?: string;
+  received?: number;
+  unit?: string;
+  replied?: string;
   id: string;
   name: string | null;
   email: string | null;
@@ -33,6 +39,10 @@ type ActivityRow = { id: string; lead_id: string; type: ActivityType; text: stri
 
 const leadOut = (l: LeadRow) => ({
   _id: l.id,
+  deal: l.deal ? JSON.parse(l.deal) as Deal : undefined,
+  paid: l.received ?? undefined,
+  paidCurrency: l.unit ?? undefined,
+  repliedAt: l.replied ?? undefined,
   name: l.name ?? "",
   email: l.email ?? "",
   phone: l.phone ?? "",
@@ -197,16 +207,20 @@ export async function importLeads(rows: LeadInput[], by?: string) {
   return { added, duplicates, invalid };
 }
 
+const leadQuery = `SELECT l.*, o.amount_paid AS received, COALESCE(o.paid_currency,o.currency) AS unit,
+  (SELECT MAX(created_at) FROM mail_messages m WHERE m.contact_email=l.email AND m.direction='in') AS replied
+  FROM leads l LEFT JOIN orders o ON l.order_id=o.id AND o.deleted_at IS NULL AND o.paid_at IS NOT NULL`;
+
 export async function listLeads() {
   const db = await getDB();
-  const { results } = await db.prepare(`SELECT * FROM leads ORDER BY lead_at DESC LIMIT 5000`).all<LeadRow>();
+  const { results } = await db.prepare(`${leadQuery} ORDER BY l.lead_at DESC LIMIT 5000`).all<LeadRow>();
   return results.map(leadOut);
 }
 
 export async function getLead(id: string) {
   const db = await getDB();
   const [l, a] = await db.batch([
-    db.prepare(`SELECT * FROM leads WHERE id = ?`).bind(id),
+    db.prepare(`${leadQuery} WHERE l.id = ?`).bind(id),
     db.prepare(`SELECT * FROM lead_activities WHERE lead_id = ? ORDER BY created_at DESC`).bind(id),
   ]);
   const row = l.results[0] as LeadRow | undefined;
@@ -226,7 +240,7 @@ export const STATUS_LABEL: Record<LeadStatus, string> = {
 /** Change status, follow-up date or contact details; each change goes on the timeline. */
 export async function updateLead(
   id: string,
-  patch: { status?: LeadStatus; followUpAt?: string | null; name?: string; email?: string; phone?: string },
+  patch: { deal?: Deal; status?: LeadStatus; followUpAt?: string | null; name?: string; email?: string; phone?: string },
   by?: string,
 ) {
   const before = await getLead(id);
@@ -234,6 +248,11 @@ export async function updateLead(
   const sets: string[] = [];
   const vals: unknown[] = [];
   const log: [ActivityType, string][] = [];
+  if (patch.deal && JSON.stringify(before.deal) !== JSON.stringify(patch.deal)) {
+    sets.push("deal = ?");
+    vals.push(JSON.stringify(patch.deal));
+    log.push(["edit", "Project details updated · " + patch.deal.currency + " " + patch.deal.quote.toFixed(2)]);
+  }
   if (patch.status && patch.status !== before.status) {
     sets.push("status = ?");
     vals.push(patch.status);

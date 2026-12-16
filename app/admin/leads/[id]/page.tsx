@@ -1,5 +1,8 @@
 "use client";
 
+import MarketChoices from "@/components/admin/MarketChoices";
+import { marketOf, countryName, languageName } from "@/lib/leadMarkets";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -71,6 +74,58 @@ function Card({ title, children, action }: { title: string; children: React.Reac
       <div className="p-5">{children}</div>
     </Panel>
   );
+}
+
+import type { Deal } from "@/lib/deal";
+
+function Project({lead,busy,save,convert,draft}:{
+  lead:Lead; busy:boolean; save:(deal:Deal)=>void; convert:()=>void;
+  draft:(mail:{subject:string;body:string})=>void;
+}) {
+  const answer = (pattern:RegExp)=>lead.answers.find(a=>pattern.test(a.q))?.a || "";
+  const initial:Deal = lead.deal ?? {
+    ...marketOf(lead), owner:"",
+    level:answer(/niveau|academic level/i), service:answer(/service|type de travail/i), kind:"editing",
+    words:0, deadline:"", quote:0,currency:"EUR",
+  };
+  const [form,setForm]=useState(initial);
+  const changed=JSON.stringify(form)!==JSON.stringify(lead.deal);
+  const french=languageName(form.language)==="French";
+  const name=lead.name?.split(" ")[0]||"";
+  const price=form.currency+" "+form.quote.toFixed(2);
+  const follow=lead.lastContactAt && !lead.orderId && !["ordered","not_interested"].includes(lead.status) &&
+    (!lead.repliedAt || lead.repliedAt<lead.lastContactAt) && Date.now()-Date.parse(lead.lastContactAt)>=86400000;
+  const field=(k:keyof Deal,label:string,items?:string[],type="text")=><label className="block text-xs font-medium text-ink">{label}
+    {items?<select className={cn(adminInput,"mt-1")} value={form[k]} onChange={e=>setForm({...form,[k]:e.target.value})}>
+      {items.map(x=><option key={x}>{x}</option>)}</select>:
+    <input list={k==="country"?"crm-countries":k==="language"?"crm-languages":undefined} className={cn(adminInput,"mt-1")} type={type} min={type==="number"?0:undefined} step={k==="quote"?"0.01":undefined}
+      value={form[k] || ""} onChange={e=>setForm({...form,[k]:type==="number"?Number(e.target.value):e.target.value})}/>}
+  </label>;
+  const button="rounded-md border border-border px-3 py-2 text-sm font-semibold text-ink disabled:opacity-50";
+  return <Card title="Project & quotation">
+    <MarketChoices/>
+    <form className="space-y-4" onSubmit={e=>{e.preventDefault();save({...form,country:countryName(form.country),language:languageName(form.language)})}}>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {field("service","Service")}{field("level","Academic level")}{field("kind","Order type",["editing","writing"])}
+        {field("country","Country")}{field("language","Language")}{field("owner","Assigned to")}
+        {field("words","Word count",undefined,"number")}{field("deadline","Deadline (UTC)",undefined,"date")}
+        {field("currency","Currency",["EUR","USD","GBP"])}{field("quote","Quoted amount",undefined,"number")}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <button disabled={busy||!changed} className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">Save project</button>
+        {lead.email && <button type="button" className={button} disabled={!form.quote || !form.service || busy}
+          onClick={()=>draft(french?{subject:"Votre devis EduWrites",body:"Bonjour "+name+",\n\nVoici notre devis pour "+form.service+" : "+price+". Pouvez-vous confirmer votre délai et les documents à relire ?\n\nEduWrites"}:
+          {subject:"Your EduWrites quote",body:"Hi "+name+",\n\nOur quote for "+form.service+" is "+price+". Could you confirm your deadline and the files you would like us to review?\n\nEduWrites"})}>Draft quote · {french?"FR":"EN"}</button>}
+        {!lead.orderId && <button type="button" className={button} disabled={busy||changed||lead.status==="not_interested"}
+          onClick={()=>{if(window.confirm("Create an unpaid order for "+price+"? Nothing is sent to the student."))convert()}}>Create unpaid order</button>}
+      </div>
+      {!lead.orderId && <p className="text-xs text-muted-foreground">Save a service, word count, deadline and quote first. The order is created unpaid; nothing is sent to the student.</p>}
+      {lead.repliedAt && <p className="text-sm text-teal-700">Latest reply · {leadDate(lead.repliedAt)}</p>}
+      {follow && lead.email && <button type="button" className={button} onClick={()=>draft(french?
+        {subject:"Votre demande EduWrites",body:"Bonjour "+name+",\n\nAvez-vous des questions concernant votre demande ?\n\nEduWrites"}:
+        {subject:"Your EduWrites enquiry",body:"Hi "+name+",\n\nDo you have any questions about your project?\n\nEduWrites"})}>No reply in 24 hours · Draft follow-up ({french?"FR":"EN"})</button>}
+    </form>
+  </Card>;
 }
 
 export default function LeadPage() {
@@ -270,6 +325,14 @@ export default function LeadPage() {
             )}
           </Card>
 
+          <Project key={lead._id+JSON.stringify(lead.deal)} lead={lead} busy={busy!==null}
+            save={deal=>void act("project","/api/admin/leads/"+id,{deal},"PATCH","Project saved")}
+            convert={()=>void act("convert","/api/admin/leads/"+id+"/convert",{},"POST","Unpaid order linked")}
+            draft={draft=>{
+              if ((mail.body || mail.subject) && !window.confirm("Replace the current email draft?")) return;
+              setMail(draft);
+              composer.current?.scrollIntoView({behavior:"smooth",block:"center"});
+            }}/>
           {/* Email */}
           {lead.email && (
             <div ref={composer}>

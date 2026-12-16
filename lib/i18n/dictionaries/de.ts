@@ -523,7 +523,8 @@ const de: Dict = {
     "pagesWord": "Seiten",
     "proceed": "Weiter",
     "daHint": "Festpreis: Datenanalyse plus {pages} Seiten; jede weitere Seite kostet extra. Standardlieferzeit: {days} Tage.",
-    "volumeNote": "Jede Seite über {pages} kostet bei dieser Frist +{percent} %. Eine längere Frist senkt den Preis."
+    "volumeNote": "Jede Seite über {pages} kostet bei dieser Frist +{percent} %. Eine längere Frist senkt den Preis.",
+    "seeAllPrices": "Alle Preise ansehen"
   },
   "options": {
     "orderTypes": {
@@ -1537,6 +1538,69 @@ const de: Dict = {
     "refuse": "Ablehnen",
     "privacy": "Datenschutzerklärung",
     "settings": "Cookie-Einstellungen"
+  },
+  "pricingPage": {
+    "metaTitle": "Preise pro Seite: Hausarbeit, Bachelorarbeit & mehr | EduWrites",
+    "metaDescription": "Was EduWrites kostet: Preis pro Seite nach Niveau, Frist und Autor, mit Rechenbeispielen. Überarbeitungen, Formatierung und Plagiatsprüfung inklusive.",
+    "eyebrow": "Preise",
+    "title": "Klare Preise, *pro Seite.*",
+    "intro": "Sie zahlen pro Seite mit 275 Wörtern bei doppeltem Zeilenabstand. Der Preis hängt von der Art des Auftrags und Ihrem Studienniveau ab; eine kürzere Frist oder ein besser bewerteter Autor kostet etwas mehr. Formatierung, Literaturangaben, Plagiatsprüfung und Überarbeitungen sind immer inklusive.",
+    "currencyNote": "Preise in {currency}. Besucher im Vereinigten Königreich sehen Pfund, in Europa Euro und anderswo US-Dollar; der Betrag ist derselbe.",
+    "tableTitle": "Preis pro Seite bei 14 Tagen Frist",
+    "levelCol": "Studienniveau",
+    "perPage": "{price} pro Seite",
+    "specialTitle": "Festpreise",
+    "publication": "{paper}: {price} pro Seite auf jedem Niveau.",
+    "dataAnalysis": "Datenanalyse: {price} für die Analyse und bis zu {pages} Seiten Text, danach {extra} für jede weitere Seite.",
+    "factorsTitle": "Was den Preis verändert",
+    "deadlineTitle": "Frist",
+    "deadlineText": "14 und 30 Tage kosten den Grundpreis. Eine kürzere Frist kostet zusätzlich:",
+    "writerTitle": "Autor",
+    "writerText": "Der beste verfügbare Experte kostet den Grundpreis. Sie können wählen:",
+    "spacingTitle": "Zeilenabstand",
+    "spacingText": "Die Preise gelten für doppelten Zeilenabstand (2,0, etwa 275 Wörter pro Seite). 1,5-facher Abstand zählt als 1,5 Seiten, einfacher Abstand (1,0) als 2 Seiten.",
+    "volumeTitle": "Große Aufträge",
+    "volumeText": "Jede Seite über {a} Seiten (Frist unter 14 Tagen), {b} Seiten (14 Tage) oder {c} Seiten (30 Tage) kostet 10 % mehr. Ab 30 Tagen steigt die Grenze um 10 Seiten pro Tag, sodass lange Projekte mit langer Frist den normalen Preis zahlen.",
+    "examplesTitle": "Beispiele",
+    "examples": [
+      "Hausarbeit mit 5 Seiten, Bachelor, 14 Tage",
+      "Literaturübersicht mit 20 Seiten, Master, 7 Tage",
+      "Masterarbeit mit 60 Seiten, 30 Tage"
+    ],
+    "includedTitle": "Immer ohne Aufpreis enthalten",
+    "included": [
+      "Plagiatsprüfung vor der Lieferung",
+      "Formatierung nach Ihrer Zitierweise",
+      "Literaturverzeichnis",
+      "Unbegrenzte Überarbeitungen im Rahmen Ihrer Vorgaben",
+      "Support rund um die Uhr per WhatsApp und E-Mail"
+    ],
+    "faqTitle": "Fragen zu den Preisen",
+    "faqs": [
+      {
+        "question": "Was kostet eine Hausarbeit?",
+        "answer": "Das Schreiben beginnt bei {min} pro Seite (Schule, 14 Tage Frist). Im Bachelor kostet eine Seite {ug}, eine Hausarbeit mit 5 Seiten und 14 Tagen Frist also {ex1}."
+      },
+      {
+        "question": "Was kostet eine Bachelor- oder Masterarbeit?",
+        "answer": "Abschlussarbeiten werden wie andere Arbeiten pro Seite berechnet: {ma} pro Seite im Master und {phd} bei einer Promotion mit 14 Tagen Frist. Eine Masterarbeit mit 60 Seiten und 30 Tagen Frist kostet zum Beispiel {ex3}. Sie können auch einzelne Kapitel bestellen."
+      },
+      {
+        "question": "Warum kostet eine kürzere Frist mehr?",
+        "answer": "Bei einer kurzen Frist muss Ihr Autor andere Arbeiten zurückstellen und schneller schreiben: 7 Tage kosten 10 % mehr, 24 Stunden 60 %. Ab 14 Tagen zahlen Sie den Grundpreis."
+      },
+      {
+        "question": "Gibt es versteckte Kosten?",
+        "answer": "Nein. Der Preis im Rechner ist der Preis, den Sie zahlen. Formatierung, Literaturverzeichnis, Plagiatsprüfung und Überarbeitungen im Rahmen Ihrer Vorgaben sind inklusive."
+      },
+      {
+        "question": "Wie kann ich bezahlen?",
+        "answer": "Mit Karte über den sicheren Checkout von Stripe oder per Banküberweisung. Die Arbeit beginnt, sobald die Zahlung bestätigt ist."
+      }
+    ],
+    "ctaTitle": "Ihren genauen Preis in Sekunden",
+    "ctaText": "Wählen Sie im Rechner die Art der Arbeit, die Seitenzahl und Ihre Frist.",
+    "cta": "Preis berechnen"
   }
 };
 

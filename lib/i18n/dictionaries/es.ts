@@ -523,7 +523,8 @@ const es: Dict = {
     "pagesWord": "páginas",
     "proceed": "Continuar",
     "daHint": "Precio fijo: análisis de datos y {pages} páginas; cada página adicional se cobra aparte. Plazo estándar: {days} días.",
-    "volumeNote": "Cada página por encima de {pages} cuesta un +{percent} % con este plazo. Un plazo más largo baja el precio."
+    "volumeNote": "Cada página por encima de {pages} cuesta un +{percent} % con este plazo. Un plazo más largo baja el precio.",
+    "seeAllPrices": "Ver todos los precios"
   },
   "options": {
     "orderTypes": {
@@ -705,7 +706,7 @@ const es: Dict = {
     }
   },
   "about": {
-    "metaTitle": "Sobre nosotros | EduWrites - Redactores académicos profesionales",
+    "metaTitle": "Sobre nosotros | EduWrites, redactores académicos",
     "metaDescription": "Conoce la misión de EduWrites: un servicio profesional de redacción académica. Más de 50 000 estudiantes confían en nosotros, con un 98 % de satisfacción.",
     "eyebrow": "Sobre EduWrites",
     "title": "Ayuda académica, dirigida por *académicos.*",
@@ -1537,6 +1538,69 @@ const es: Dict = {
     "refuse": "Rechazar",
     "privacy": "Política de privacidad",
     "settings": "Configuración de cookies"
+  },
+  "pricingPage": {
+    "metaTitle": "Precios por página: ensayos, TFG, TFM y tesis | EduWrites",
+    "metaDescription": "Cuánto cuesta EduWrites: precio por página según nivel, plazo y redactor, con ejemplos. Revisiones, formato y control de plagio incluidos.",
+    "eyebrow": "Precios",
+    "title": "Precios claros, *por página.*",
+    "intro": "Pagas por página de 275 palabras a doble espacio. El precio depende del tipo de pedido y de tu nivel académico; un plazo más corto o un redactor mejor valorado cuesta algo más. El formato, las referencias, el control de plagio y las revisiones siempre están incluidos.",
+    "currencyNote": "Precios en {currency}. Quienes visitan desde el Reino Unido ven libras, en Europa euros y en el resto del mundo dólares; la cifra es la misma.",
+    "tableTitle": "Precio por página con un plazo de 14 días",
+    "levelCol": "Nivel académico",
+    "perPage": "{price} por página",
+    "specialTitle": "Precios fijos",
+    "publication": "{paper}: {price} por página en cualquier nivel.",
+    "dataAnalysis": "Análisis de datos: {price} por el análisis y hasta {pages} páginas de redacción; después, {extra} por cada página adicional.",
+    "factorsTitle": "Qué cambia el precio",
+    "deadlineTitle": "Plazo",
+    "deadlineText": "14 y 30 días cuestan el precio base. Un plazo más corto añade:",
+    "writerTitle": "Redactor",
+    "writerText": "El mejor experto disponible cuesta el precio base. Puedes pedir:",
+    "spacingTitle": "Interlineado",
+    "spacingText": "Los precios son para interlineado doble (2,0, unas 275 palabras por página). El interlineado 1,5 cuenta como 1,5 páginas y el sencillo (1,0) como 2 páginas.",
+    "volumeTitle": "Pedidos grandes",
+    "volumeText": "Cada página por encima de {a} páginas (plazo de menos de 14 días), {b} páginas (14 días) o {c} páginas (30 días) cuesta un 10 % más. A partir de 30 días el límite sube 10 páginas por día, así que los proyectos largos con plazos largos pagan el precio normal.",
+    "examplesTitle": "Ejemplos",
+    "examples": [
+      "Ensayo de 5 páginas, grado, 14 días",
+      "Revisión de literatura de 20 páginas, máster, 7 días",
+      "TFM de 60 páginas, 30 días"
+    ],
+    "includedTitle": "Siempre incluido sin coste extra",
+    "included": [
+      "Control de plagio antes de la entrega",
+      "Formato según tu norma de citas",
+      "Bibliografía",
+      "Revisiones ilimitadas dentro de tus instrucciones",
+      "Atención 24/7 por WhatsApp y correo"
+    ],
+    "faqTitle": "Preguntas sobre precios",
+    "faqs": [
+      {
+        "question": "¿Cuánto cuesta un ensayo?",
+        "answer": "La redacción empieza en {min} por página (bachillerato, plazo de 14 días). En grado, una página cuesta {ug}, así que un ensayo de 5 páginas con 14 días de plazo cuesta {ex1}."
+      },
+      {
+        "question": "¿Cuánto cuesta un TFG, un TFM o una tesis?",
+        "answer": "Se cobran por página como los demás trabajos: {ma} por página en máster y {phd} en doctorado con un plazo de 14 días. Por ejemplo, un TFM de 60 páginas con 30 días de plazo cuesta {ex3}. También puedes encargar un capítulo cada vez."
+      },
+      {
+        "question": "¿Por qué un plazo más corto cuesta más?",
+        "answer": "Con un plazo corto, tu redactor tiene que dejar otros trabajos y escribir más rápido: 7 días suman un 10 % y 24 horas un 60 %. Con 14 días o más pagas el precio base."
+      },
+      {
+        "question": "¿Hay costes ocultos?",
+        "answer": "No. El precio de la calculadora es el que pagas. El formato, la bibliografía, el control de plagio y las revisiones dentro de tus instrucciones están incluidos."
+      },
+      {
+        "question": "¿Cómo puedo pagar?",
+        "answer": "Con tarjeta a través del pago seguro de Stripe o por transferencia bancaria. El trabajo empieza en cuanto se confirma el pago."
+      }
+    ],
+    "ctaTitle": "Tu precio exacto en segundos",
+    "ctaText": "Elige el tipo de trabajo, el número de páginas y tu plazo en la calculadora.",
+    "cta": "Calcular mi precio"
   }
 };
 

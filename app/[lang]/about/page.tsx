@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpenCheck, FileSearch, GraduationCap, ShieldCheck, UserCheck } from "lucide-react";
-import { localePath } from "@/lib/i18n/config";
+import { SITE_URL, localePath } from "@/lib/i18n/config";
+import SchemaScript from "@/components/SchemaScript";
+import { aboutPageSchema } from "@/lib/schema";
 import { rich } from "@/lib/i18n/format";
 import { pageLang, pageMetadata, type LangParams } from "@/lib/i18n/page";
 
@@ -18,6 +20,7 @@ export default async function About({ params }: LangParams) {
   const href = (p: string) => localePath(lang, p);
   return (
     <>
+      <SchemaScript schema={aboutPageSchema(lang, a.metaTitle, a.metaDescription, SITE_URL + href("/about"))} />
       {/* Hero */}
       <section className="border-b border-border bg-secondary/60">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-16 pt-9 sm:px-6 md:pb-24 md:pt-14 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:px-8">

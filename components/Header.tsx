@@ -30,6 +30,7 @@ export default function Header() {
     // languages (German, Portuguese) fit on one line at laptop widths.
     { label: t.nav.howItWorks, href: href("/") + "#how-it-works", wide: true },
     { label: t.nav.reviews, href: href("/") + "#reviews", wide: true },
+    { label: t.footer.pricing, href: href("/pricing") },
     { label: t.nav.blog, href: href("/blog") },
     { label: t.nav.about, href: href("/about") },
     { label: t.nav.contact, href: href("/contact") },

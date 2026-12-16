@@ -313,6 +313,9 @@ export default function PriceCalculator({
                     {fill(c.volumeNote, { percent: volumePercent, pages: volumeFreePages })}
                   </p>
                 )}
+                <Link href={href("/pricing")} className="mt-1 inline-block text-xs font-medium text-[#5b21b6] underline-offset-2 hover:underline">
+                  {c.seeAllPrices} →
+                </Link>
               </>
             ) : (
               <div aria-hidden>

@@ -91,6 +91,10 @@ types/               minimal Cloudflare binding types
   `lib/schema.ts`. Structured data must stay truthful: no invented social
   profiles, addresses or star ratings. `/llms.txt` is built from the English
   dictionary.
+- Pricing page (`app/[lang]/pricing`): rendered for each visit from Admin →
+  Pricing and the visitor's currency (not edge-cached), with price-list and
+  FAQ structured data. `/llms.txt` and `/llms-full.txt` (`lib/llms.ts`) give
+  AI assistants the facts, current prices, services and full guides.
 - Blog: every article exists in all 7 languages with its own slug per
   language (`content/blog/<lang>.ts`, ids in `lib/blog/types.ts`); the build
   fails if one is missing. Internal links in articles use unprefixed paths

@@ -523,7 +523,8 @@ const nl: Dict = {
     "pagesWord": "pagina's",
     "proceed": "Verder",
     "daHint": "Vaste prijs: data-analyse plus {pages} pagina's; elke extra pagina kost extra. Standaardlevertijd: {days} dagen.",
-    "volumeNote": "Elke pagina boven {pages} kost bij deze deadline +{percent}%. Een langere deadline verlaagt de prijs."
+    "volumeNote": "Elke pagina boven {pages} kost bij deze deadline +{percent}%. Een langere deadline verlaagt de prijs.",
+    "seeAllPrices": "Alle prijzen bekijken"
   },
   "options": {
     "orderTypes": {
@@ -1537,6 +1538,69 @@ const nl: Dict = {
     "refuse": "Weigeren",
     "privacy": "Privacybeleid",
     "settings": "Cookie-instellingen"
+  },
+  "pricingPage": {
+    "metaTitle": "Prijzen per pagina: essay, scriptie en meer | EduWrites",
+    "metaDescription": "Wat EduWrites kost: prijs per pagina per niveau, deadline en schrijver, met rekenvoorbeelden. Revisies, opmaak en plagiaatcontrole inbegrepen.",
+    "eyebrow": "Prijzen",
+    "title": "Duidelijke prijzen, *per pagina.*",
+    "intro": "U betaalt per pagina van 275 woorden met dubbele regelafstand. De prijs hangt af van het soort opdracht en uw studieniveau; een kortere deadline of een hoger gewaardeerde schrijver kost iets meer. Opmaak, bronvermelding, plagiaatcontrole en revisies zijn altijd inbegrepen.",
+    "currencyNote": "Prijzen in {currency}. Bezoekers in het Verenigd Koninkrijk zien ponden, in Europa euro's en elders Amerikaanse dollars; het bedrag is hetzelfde.",
+    "tableTitle": "Prijs per pagina bij een deadline van 14 dagen",
+    "levelCol": "Studieniveau",
+    "perPage": "{price} per pagina",
+    "specialTitle": "Vaste prijzen",
+    "publication": "{paper}: {price} per pagina op elk niveau.",
+    "dataAnalysis": "Data-analyse: {price} voor de analyse en tot {pages} pagina's tekst, daarna {extra} per extra pagina.",
+    "factorsTitle": "Wat de prijs verandert",
+    "deadlineTitle": "Deadline",
+    "deadlineText": "14 en 30 dagen kosten de basisprijs. Een kortere deadline kost extra:",
+    "writerTitle": "Schrijver",
+    "writerText": "De best beschikbare expert kost de basisprijs. U kunt kiezen voor:",
+    "spacingTitle": "Regelafstand",
+    "spacingText": "De prijzen gelden voor dubbele regelafstand (2,0, ongeveer 275 woorden per pagina). Regelafstand 1,5 telt als 1,5 pagina en enkele regelafstand (1,0) als 2 pagina's.",
+    "volumeTitle": "Grote opdrachten",
+    "volumeText": "Elke pagina boven {a} pagina's (deadline korter dan 14 dagen), {b} pagina's (14 dagen) of {c} pagina's (30 dagen) kost 10% meer. Vanaf 30 dagen stijgt de grens met 10 pagina's per dag, zodat lange projecten met een lange deadline de normale prijs betalen.",
+    "examplesTitle": "Voorbeelden",
+    "examples": [
+      "Essay van 5 pagina's, bachelor, 14 dagen",
+      "Literatuuroverzicht van 20 pagina's, master, 7 dagen",
+      "Masterscriptie van 60 pagina's, 30 dagen"
+    ],
+    "includedTitle": "Altijd inbegrepen zonder meerprijs",
+    "included": [
+      "Plagiaatcontrole voor de levering",
+      "Opmaak volgens uw citeerstijl",
+      "Literatuurlijst",
+      "Onbeperkte revisies binnen uw opdracht",
+      "Support 24/7 via WhatsApp en e-mail"
+    ],
+    "faqTitle": "Vragen over prijzen",
+    "faqs": [
+      {
+        "question": "Wat kost een essay?",
+        "answer": "Schrijven begint bij {min} per pagina (middelbare school, deadline van 14 dagen). Op bachelorniveau kost een pagina {ug}, dus een essay van 5 pagina's met 14 dagen deadline kost {ex1}."
+      },
+      {
+        "question": "Wat kost een scriptie?",
+        "answer": "Scripties worden per pagina berekend, net als andere opdrachten: {ma} per pagina op masterniveau en {phd} bij een promotie, met een deadline van 14 dagen. Een masterscriptie van 60 pagina's met 30 dagen deadline kost bijvoorbeeld {ex3}. U kunt ook één hoofdstuk tegelijk bestellen."
+      },
+      {
+        "question": "Waarom kost een kortere deadline meer?",
+        "answer": "Bij een korte deadline moet uw schrijver ander werk opzijzetten en sneller schrijven: 7 dagen kost 10% meer en 24 uur 60%. Bij 14 dagen of meer betaalt u de basisprijs."
+      },
+      {
+        "question": "Zijn er verborgen kosten?",
+        "answer": "Nee. De prijs in de calculator is de prijs die u betaalt. Opmaak, literatuurlijst, plagiaatcontrole en revisies binnen uw opdracht zijn inbegrepen."
+      },
+      {
+        "question": "Hoe kan ik betalen?",
+        "answer": "Met een kaart via de beveiligde checkout van Stripe of per bankoverschrijving. Het werk begint zodra de betaling is bevestigd."
+      }
+    ],
+    "ctaTitle": "Uw exacte prijs in een paar seconden",
+    "ctaText": "Kies in de calculator het soort opdracht, het aantal pagina's en uw deadline.",
+    "cta": "Bereken mijn prijs"
   }
 };
 

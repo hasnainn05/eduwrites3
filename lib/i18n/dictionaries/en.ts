@@ -522,7 +522,8 @@ const en = {
     "pagesWord": "pages",
     "proceed": "Proceed",
     "daHint": "Fixed price: data analysis plus {pages} pages; each extra page costs extra. Standard delivery: {days} days.",
-    "volumeNote": "Pages above {pages} cost +{percent}% each for this deadline. A longer deadline lowers the price."
+    "volumeNote": "Pages above {pages} cost +{percent}% each for this deadline. A longer deadline lowers the price.",
+    "seeAllPrices": "See all prices"
   },
   "options": {
     "orderTypes": {
@@ -1536,6 +1537,69 @@ const en = {
     "refuse": "Refuse",
     "privacy": "Privacy policy",
     "settings": "Cookie settings"
+  },
+  "pricingPage": {
+    "metaTitle": "Prices per page: essays, theses, dissertations | EduWrites",
+    "metaDescription": "What EduWrites costs: price per page by academic level, deadline and writer, with worked examples. Revisions, formatting and plagiarism check included.",
+    "eyebrow": "Pricing",
+    "title": "Clear prices, *per page.*",
+    "intro": "You pay per page of 275 words, double-spaced. The price depends on the type of order and your academic level; a shorter deadline or a higher-rated writer adds a little. Formatting, references, a plagiarism check and revisions are always included.",
+    "currencyNote": "Prices in {currency}. Visitors in the UK see pounds, in Europe euros and elsewhere US dollars; the number is the same.",
+    "tableTitle": "Price per page with a 14-day deadline",
+    "levelCol": "Academic level",
+    "perPage": "{price} per page",
+    "specialTitle": "Fixed prices",
+    "publication": "{paper}: {price} per page at every academic level.",
+    "dataAnalysis": "Data analysis: {price} for the analysis and up to {pages} pages of write-up, then {extra} for each extra page.",
+    "factorsTitle": "What changes the price",
+    "deadlineTitle": "Deadline",
+    "deadlineText": "14 and 30 days cost the base price. A faster deadline adds:",
+    "writerTitle": "Writer",
+    "writerText": "The best available expert costs the base price. You can ask for:",
+    "spacingTitle": "Line spacing",
+    "spacingText": "Prices are for double spacing (2.0, about 275 words per page). 1.5 spacing counts as 1.5 pages and single spacing (1.0) as 2 pages.",
+    "volumeTitle": "Large orders",
+    "volumeText": "Each page above {a} pages (deadline under 14 days), {b} pages (14 days) or {c} pages (30 days) costs 10% more. From 30 days the limit grows by 10 pages per day, so long projects with long deadlines pay the normal price.",
+    "examplesTitle": "Examples",
+    "examples": [
+      "5-page undergraduate essay, 14 days",
+      "20-page master's literature review, 7 days",
+      "60-page master's dissertation, 30 days"
+    ],
+    "includedTitle": "Always included at no extra cost",
+    "included": [
+      "Plagiarism check before delivery",
+      "Formatting in your citation style",
+      "Reference list",
+      "Unlimited revisions within your brief",
+      "Support 24/7 on WhatsApp and by email"
+    ],
+    "faqTitle": "Questions about prices",
+    "faqs": [
+      {
+        "question": "How much does an essay cost?",
+        "answer": "Writing starts at {min} per page (high school, 14-day deadline). At undergraduate level a page costs {ug}, so a 5-page essay due in 14 days costs {ex1}."
+      },
+      {
+        "question": "How much does a dissertation or thesis cost?",
+        "answer": "Theses and dissertations are priced per page like other papers: {ma} per page at master's level and {phd} at PhD level with a 14-day deadline. For example, a 60-page master's dissertation due in 30 days costs {ex3}. You can also order one chapter at a time."
+      },
+      {
+        "question": "Why does a shorter deadline cost more?",
+        "answer": "A short deadline means your writer has to set other work aside and write faster, so 7 days adds 10% and 24 hours adds 60%. With 14 days or more you pay the base price."
+      },
+      {
+        "question": "Are there any hidden fees?",
+        "answer": "No. The price in the calculator is the price you pay. Formatting, the reference list, a plagiarism check and revisions within your original brief are included."
+      },
+      {
+        "question": "How can I pay?",
+        "answer": "By card through Stripe's secure checkout, or by bank transfer. Work starts as soon as the payment is confirmed."
+      }
+    ],
+    "ctaTitle": "Get your exact price in seconds",
+    "ctaText": "Choose the type of paper, the number of pages and your deadline in the calculator.",
+    "cta": "Calculate my price"
   }
 };
 

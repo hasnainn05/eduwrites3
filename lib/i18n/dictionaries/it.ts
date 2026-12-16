@@ -523,7 +523,8 @@ const it: Dict = {
     "pagesWord": "pagine",
     "proceed": "Continua",
     "daHint": "Prezzo fisso: analisi dei dati e {pages} pagine; ogni pagina in più ha un costo aggiuntivo. Consegna standard: {days} giorni.",
-    "volumeNote": "Ogni pagina oltre {pages} costa il +{percent}% con questa scadenza. Una scadenza più lunga abbassa il prezzo."
+    "volumeNote": "Ogni pagina oltre {pages} costa il +{percent}% con questa scadenza. Una scadenza più lunga abbassa il prezzo.",
+    "seeAllPrices": "Vedi tutti i prezzi"
   },
   "options": {
     "orderTypes": {
@@ -1537,6 +1538,69 @@ const it: Dict = {
     "refuse": "Rifiuta",
     "privacy": "Informativa sulla privacy",
     "settings": "Impostazioni cookie"
+  },
+  "pricingPage": {
+    "metaTitle": "Prezzi a pagina: saggi, tesine e tesi di laurea | EduWrites",
+    "metaDescription": "Quanto costa EduWrites: prezzo a pagina per livello, scadenza e autore, con esempi. Revisioni, formattazione e controllo antiplagio inclusi.",
+    "eyebrow": "Prezzi",
+    "title": "Prezzi chiari, *a pagina.*",
+    "intro": "Paghi a pagina da 275 parole, con interlinea doppia. Il prezzo dipende dal tipo di ordine e dal tuo livello di studi; una scadenza più breve o un autore più valutato costa un po' di più. Formattazione, bibliografia, controllo antiplagio e revisioni sono sempre inclusi.",
+    "currencyNote": "Prezzi in {currency}. Chi visita dal Regno Unito vede sterline, in Europa euro e altrove dollari USA; l'importo è lo stesso.",
+    "tableTitle": "Prezzo a pagina con scadenza a 14 giorni",
+    "levelCol": "Livello di studi",
+    "perPage": "{price} a pagina",
+    "specialTitle": "Prezzi fissi",
+    "publication": "{paper}: {price} a pagina a ogni livello.",
+    "dataAnalysis": "Analisi dei dati: {price} per l'analisi e fino a {pages} pagine di testo, poi {extra} per ogni pagina in più.",
+    "factorsTitle": "Cosa cambia il prezzo",
+    "deadlineTitle": "Scadenza",
+    "deadlineText": "14 e 30 giorni costano il prezzo base. Una scadenza più breve aggiunge:",
+    "writerTitle": "Autore",
+    "writerText": "Il miglior esperto disponibile costa il prezzo base. Puoi richiedere:",
+    "spacingTitle": "Interlinea",
+    "spacingText": "I prezzi sono per interlinea doppia (2,0, circa 275 parole a pagina). L'interlinea 1,5 conta come 1,5 pagine e quella singola (1,0) come 2 pagine.",
+    "volumeTitle": "Ordini grandi",
+    "volumeText": "Ogni pagina oltre {a} pagine (scadenza sotto i 14 giorni), {b} pagine (14 giorni) o {c} pagine (30 giorni) costa il 10% in più. Da 30 giorni il limite cresce di 10 pagine al giorno, quindi i progetti lunghi con scadenze lunghe pagano il prezzo normale.",
+    "examplesTitle": "Esempi",
+    "examples": [
+      "Saggio di 5 pagine, triennale, 14 giorni",
+      "Revisione della letteratura di 20 pagine, magistrale, 7 giorni",
+      "Tesi magistrale di 60 pagine, 30 giorni"
+    ],
+    "includedTitle": "Sempre incluso senza costi aggiuntivi",
+    "included": [
+      "Controllo antiplagio prima della consegna",
+      "Formattazione secondo il tuo stile di citazione",
+      "Bibliografia",
+      "Revisioni illimitate nei limiti della tua traccia",
+      "Assistenza 24/7 su WhatsApp e via e-mail"
+    ],
+    "faqTitle": "Domande sui prezzi",
+    "faqs": [
+      {
+        "question": "Quanto costa un saggio?",
+        "answer": "La scrittura parte da {min} a pagina (scuola superiore, scadenza a 14 giorni). Per la triennale una pagina costa {ug}, quindi un saggio di 5 pagine in 14 giorni costa {ex1}."
+      },
+      {
+        "question": "Quanto costa una tesi di laurea?",
+        "answer": "Le tesi si pagano a pagina come gli altri lavori: {ma} a pagina per la magistrale e {phd} per il dottorato con scadenza a 14 giorni. Per esempio, una tesi magistrale di 60 pagine in 30 giorni costa {ex3}. Puoi anche ordinare un capitolo alla volta."
+      },
+      {
+        "question": "Perché una scadenza più breve costa di più?",
+        "answer": "Con una scadenza breve il tuo autore deve mettere da parte altri lavori e scrivere più in fretta: 7 giorni aggiungono il 10% e 24 ore il 60%. Con 14 giorni o più paghi il prezzo base."
+      },
+      {
+        "question": "Ci sono costi nascosti?",
+        "answer": "No. Il prezzo del calcolatore è quello che paghi. Formattazione, bibliografia, controllo antiplagio e revisioni nei limiti della tua traccia sono inclusi."
+      },
+      {
+        "question": "Come posso pagare?",
+        "answer": "Con carta tramite il checkout sicuro di Stripe o con bonifico bancario. Il lavoro inizia appena il pagamento è confermato."
+      }
+    ],
+    "ctaTitle": "Il tuo prezzo esatto in pochi secondi",
+    "ctaText": "Scegli nel calcolatore il tipo di lavoro, il numero di pagine e la scadenza.",
+    "cta": "Calcola il mio prezzo"
   }
 };
 

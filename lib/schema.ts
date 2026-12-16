@@ -106,3 +106,64 @@ export const blogPostingSchema = (
   author: { "@id": ORG_ID },
   publisher: { "@id": ORG_ID },
 });
+
+/** The price list (Pricing page): one offer per row, priced per page. */
+export const priceListSchema = (
+  lang: Locale,
+  name: string,
+  url: string,
+  currency: string,
+  rows: Array<{ name: string; price: number; unit?: string }>,
+) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name,
+  url,
+  inLanguage: LOCALE_TAGS[lang].replace("_", "-"),
+  provider: { "@id": ORG_ID },
+  areaServed: "Worldwide",
+  offers: rows.map((r) => ({
+    "@type": "Offer",
+    name: r.name,
+    priceCurrency: currency,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: r.price,
+      priceCurrency: currency,
+      unitText: r.unit ?? "page",
+    },
+  })),
+});
+
+/** A page about the company (About). */
+export const aboutPageSchema = (lang: Locale, name: string, description: string, url: string) => ({
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name,
+  description,
+  url,
+  inLanguage: LOCALE_TAGS[lang].replace("_", "-"),
+  about: { "@id": ORG_ID },
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+});
+
+/** The blog index: a collection page listing every guide. */
+export const blogIndexSchema = (
+  lang: Locale,
+  name: string,
+  description: string,
+  url: string,
+  posts: Array<{ title: string; url: string }>,
+) => ({
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name,
+  description,
+  url,
+  inLanguage: LOCALE_TAGS[lang].replace("_", "-"),
+  publisher: { "@id": ORG_ID },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: posts.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: p.url, name: p.title })),
+  },
+});

@@ -523,7 +523,8 @@ const fr: Dict = {
     "pagesWord": "pages",
     "proceed": "Continuer",
     "daHint": "Prix fixe : analyse de données et {pages} pages ; chaque page supplémentaire est facturée en plus. Délai standard : {days} jours.",
-    "volumeNote": "Les pages au-delà de {pages} coûtent +{percent} % chacune pour ce délai. Un délai plus long réduit le prix."
+    "volumeNote": "Les pages au-delà de {pages} coûtent +{percent} % chacune pour ce délai. Un délai plus long réduit le prix.",
+    "seeAllPrices": "Voir tous les tarifs"
   },
   "options": {
     "orderTypes": {
@@ -1537,6 +1538,69 @@ const fr: Dict = {
     "refuse": "Refuser",
     "privacy": "Politique de confidentialité",
     "settings": "Paramètres des cookies"
+  },
+  "pricingPage": {
+    "metaTitle": "Tarifs par page : mémoire, thèse, dissertation | EduWrites",
+    "metaDescription": "Combien coûte EduWrites : prix par page selon le niveau, le délai et le rédacteur, avec des exemples. Révisions, mise en forme et contrôle anti-plagiat inclus.",
+    "eyebrow": "Tarifs",
+    "title": "Des prix clairs, *à la page.*",
+    "intro": "Vous payez à la page de 275 mots, en interligne double. Le prix dépend du type de commande et de votre niveau d'études ; un délai plus court ou un rédacteur mieux noté coûte un peu plus. La mise en forme, les références, le contrôle anti-plagiat et les révisions sont toujours inclus.",
+    "currencyNote": "Prix en {currency}. Les visiteurs au Royaume-Uni voient des livres, en Europe des euros et ailleurs des dollars américains ; le montant est le même.",
+    "tableTitle": "Prix par page avec un délai de 14 jours",
+    "levelCol": "Niveau d'études",
+    "perPage": "{price} la page",
+    "specialTitle": "Prix fixes",
+    "publication": "{paper} : {price} la page, à tous les niveaux.",
+    "dataAnalysis": "Analyse de données : {price} pour l'analyse et jusqu'à {pages} pages de rédaction, puis {extra} par page supplémentaire.",
+    "factorsTitle": "Ce qui fait varier le prix",
+    "deadlineTitle": "Délai",
+    "deadlineText": "14 et 30 jours coûtent le prix de base. Un délai plus court ajoute :",
+    "writerTitle": "Rédacteur",
+    "writerText": "Le meilleur expert disponible coûte le prix de base. Vous pouvez demander :",
+    "spacingTitle": "Interligne",
+    "spacingText": "Les prix s'entendent en interligne double (2,0, environ 275 mots par page). L'interligne 1,5 compte pour 1,5 page et l'interligne simple (1,0) pour 2 pages.",
+    "volumeTitle": "Grosses commandes",
+    "volumeText": "Chaque page au-delà de {a} pages (délai de moins de 14 jours), {b} pages (14 jours) ou {c} pages (30 jours) coûte 10 % de plus. À partir de 30 jours, la limite augmente de 10 pages par jour : les longs projets avec un long délai paient le prix normal.",
+    "examplesTitle": "Exemples",
+    "examples": [
+      "Dissertation de 5 pages, licence, 14 jours",
+      "Revue de littérature de 20 pages, master, 7 jours",
+      "Mémoire de master de 60 pages, 30 jours"
+    ],
+    "includedTitle": "Toujours inclus sans frais",
+    "included": [
+      "Contrôle anti-plagiat avant la livraison",
+      "Mise en forme selon votre norme",
+      "Bibliographie",
+      "Révisions illimitées dans le cadre de votre consigne",
+      "Assistance 24 h/24, 7 j/7 sur WhatsApp et par e-mail"
+    ],
+    "faqTitle": "Questions sur les prix",
+    "faqs": [
+      {
+        "question": "Combien coûte une dissertation ?",
+        "answer": "La rédaction commence à {min} la page (lycée, délai de 14 jours). En licence, une page coûte {ug} : une dissertation de 5 pages à rendre dans 14 jours coûte donc {ex1}."
+      },
+      {
+        "question": "Combien coûte un mémoire ou une thèse ?",
+        "answer": "Les mémoires et les thèses sont facturés à la page comme les autres travaux : {ma} la page en master et {phd} en doctorat avec un délai de 14 jours. Par exemple, un mémoire de master de 60 pages à rendre dans 30 jours coûte {ex3}. Vous pouvez aussi commander un chapitre à la fois."
+      },
+      {
+        "question": "Pourquoi un délai plus court coûte-t-il plus cher ?",
+        "answer": "Un délai court oblige votre rédacteur à mettre d'autres travaux de côté et à écrire plus vite : 7 jours ajoutent 10 % et 24 heures 60 %. À partir de 14 jours, vous payez le prix de base."
+      },
+      {
+        "question": "Y a-t-il des frais cachés ?",
+        "answer": "Non. Le prix affiché par le calculateur est le prix que vous payez. La mise en forme, la bibliographie, le contrôle anti-plagiat et les révisions dans le cadre de votre consigne sont inclus."
+      },
+      {
+        "question": "Comment payer ?",
+        "answer": "Par carte via le paiement sécurisé de Stripe, ou par virement bancaire. Le travail commence dès que le paiement est confirmé."
+      }
+    ],
+    "ctaTitle": "Obtenez votre prix exact en quelques secondes",
+    "ctaText": "Choisissez le type de travail, le nombre de pages et votre délai dans le calculateur.",
+    "cta": "Calculer mon prix"
   }
 };
 

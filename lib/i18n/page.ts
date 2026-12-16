@@ -14,6 +14,14 @@ export async function pageLang(params: Promise<{ lang: string }>) {
 }
 
 /** Title, description, canonical address and the same page in every language. */
+/**
+ * Search results cut titles at about 60 characters, so the brand suffix is
+ * dropped when it would not fit (the brand still shows as the site name).
+ */
+export function searchTitle(title: string) {
+  return title.length > 60 && title.endsWith(" | EduWrites") ? title.slice(0, -" | EduWrites".length) : title;
+}
+
 export function pageMetadata(
   lang: Locale,
   path: string,
@@ -23,7 +31,7 @@ export function pageMetadata(
 ): Metadata {
   const url = SITE_URL + localePath(lang, path);
   return {
-    title,
+    title: searchTitle(title),
     description,
     alternates: languageAlternates(lang, opts.paths ?? path),
     // Set in full on every page: Next.js replaces the layout's openGraph rather than merging it.

@@ -523,7 +523,8 @@ const pt: Dict = {
     "pagesWord": "páginas",
     "proceed": "Continuar",
     "daHint": "Preço fixo: análise de dados e {pages} páginas; cada página extra é cobrada à parte. Prazo padrão: {days} dias.",
-    "volumeNote": "Cada página acima de {pages} custa +{percent}% neste prazo. Um prazo maior reduz o preço."
+    "volumeNote": "Cada página acima de {pages} custa +{percent}% neste prazo. Um prazo maior reduz o preço.",
+    "seeAllPrices": "Ver todos os preços"
   },
   "options": {
     "orderTypes": {
@@ -1537,6 +1538,69 @@ const pt: Dict = {
     "refuse": "Recusar",
     "privacy": "Política de privacidade",
     "settings": "Definições de cookies"
+  },
+  "pricingPage": {
+    "metaTitle": "Preços por página: TCC, dissertação e trabalhos | EduWrites",
+    "metaDescription": "Quanto custa a EduWrites: preço por página por nível, prazo e redator, com exemplos. Revisões, formatação e verificação de plágio incluídas.",
+    "eyebrow": "Preços",
+    "title": "Preços claros, *por página.*",
+    "intro": "Você paga por página de 275 palavras, em espaço duplo. O preço depende do tipo de pedido e do seu nível acadêmico; um prazo mais curto ou um redator mais bem avaliado custa um pouco mais. Formatação, referências, verificação de plágio e revisões estão sempre incluídas.",
+    "currencyNote": "Preços em {currency}. Quem visita do Reino Unido vê libras, da Europa euros e de outros lugares dólares; o valor é o mesmo.",
+    "tableTitle": "Preço por página com prazo de 14 dias",
+    "levelCol": "Nível acadêmico",
+    "perPage": "{price} por página",
+    "specialTitle": "Preços fixos",
+    "publication": "{paper}: {price} por página em qualquer nível.",
+    "dataAnalysis": "Análise de dados: {price} pela análise e até {pages} páginas de texto; depois, {extra} por página adicional.",
+    "factorsTitle": "O que muda o preço",
+    "deadlineTitle": "Prazo",
+    "deadlineText": "14 e 30 dias custam o preço base. Um prazo mais curto acrescenta:",
+    "writerTitle": "Redator",
+    "writerText": "O melhor especialista disponível custa o preço base. Você pode pedir:",
+    "spacingTitle": "Espaçamento",
+    "spacingText": "Os preços são para espaço duplo (2,0, cerca de 275 palavras por página). O espaçamento 1,5 conta como 1,5 página e o simples (1,0) como 2 páginas.",
+    "volumeTitle": "Pedidos grandes",
+    "volumeText": "Cada página acima de {a} páginas (prazo menor que 14 dias), {b} páginas (14 dias) ou {c} páginas (30 dias) custa 10% a mais. A partir de 30 dias o limite cresce 10 páginas por dia, então projetos longos com prazos longos pagam o preço normal.",
+    "examplesTitle": "Exemplos",
+    "examples": [
+      "Ensaio de 5 páginas, graduação, 14 dias",
+      "Revisão de literatura de 20 páginas, mestrado, 7 dias",
+      "Dissertação de mestrado de 60 páginas, 30 dias"
+    ],
+    "includedTitle": "Sempre incluído sem custo extra",
+    "included": [
+      "Verificação de plágio antes da entrega",
+      "Formatação na sua norma de citação",
+      "Lista de referências",
+      "Revisões ilimitadas dentro das suas instruções",
+      "Suporte 24/7 no WhatsApp e por e-mail"
+    ],
+    "faqTitle": "Perguntas sobre preços",
+    "faqs": [
+      {
+        "question": "Quanto custa um ensaio?",
+        "answer": "A redação começa em {min} por página (ensino médio, prazo de 14 dias). Na graduação, uma página custa {ug}, então um ensaio de 5 páginas com prazo de 14 dias custa {ex1}."
+      },
+      {
+        "question": "Quanto custa um TCC, uma dissertação ou uma tese?",
+        "answer": "São cobrados por página como os outros trabalhos: {ma} por página no mestrado e {phd} no doutorado com prazo de 14 dias. Por exemplo, uma dissertação de mestrado de 60 páginas com prazo de 30 dias custa {ex3}. Você também pode pedir um capítulo de cada vez."
+      },
+      {
+        "question": "Por que um prazo mais curto custa mais?",
+        "answer": "Com um prazo curto, seu redator precisa deixar outros trabalhos de lado e escrever mais rápido: 7 dias acrescentam 10% e 24 horas, 60%. Com 14 dias ou mais você paga o preço base."
+      },
+      {
+        "question": "Há custos ocultos?",
+        "answer": "Não. O preço da calculadora é o preço que você paga. Formatação, lista de referências, verificação de plágio e revisões dentro das suas instruções estão incluídas."
+      },
+      {
+        "question": "Como posso pagar?",
+        "answer": "Com cartão pelo checkout seguro da Stripe ou por transferência bancária. O trabalho começa assim que o pagamento é confirmado."
+      }
+    ],
+    "ctaTitle": "Seu preço exato em segundos",
+    "ctaText": "Escolha na calculadora o tipo de trabalho, o número de páginas e o prazo.",
+    "cta": "Calcular meu preço"
   }
 };
 

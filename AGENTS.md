@@ -96,8 +96,10 @@ types/               minimal Cloudflare binding types
   FAQ structured data. `/llms.txt` and `/llms-full.txt` (`lib/llms.ts`) give
   AI assistants the facts, current prices, services and full guides.
 - Blog: every article exists in all 7 languages with its own slug per
-  language (`content/blog/<lang>.ts`, ids in `lib/blog/types.ts`); the build
-  fails if one is missing. Internal links in articles use unprefixed paths
+  language (`content/blog/<lang>.ts` and `content/blog/more/<lang>.ts`, ids
+  in `lib/blog/types.ts`), each with key takeaways and FAQs in
+  `content/blog/qa/<lang>.ts`; the build fails if one is missing. Newer
+  articles link to other guides as "/blog/@<id>" (replaced per language). Internal links in articles use unprefixed paths
   ("/blog/<slug>", "/services/<slug>") and are localized when rendered.
 - Ads: Meta Pixel (`lib/metaPixel.ts`, dataset id is public) loads only after
   the visitor accepts the cookie banner (`components/CookieConsent.tsx`;

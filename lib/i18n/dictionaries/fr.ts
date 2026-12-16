@@ -1506,7 +1506,9 @@ const fr: Dict = {
     "ctaTitle": "Besoin d'aide pour votre travail ?",
     "ctaText": "Nos rédacteurs sont titulaires d'un master ou d'un doctorat dans votre domaine. Découvrez notre service « {service} » et obtenez un prix en quelques secondes.",
     "ctaButton": "Voir le service",
-    "moreTitle": "Autres guides"
+    "moreTitle": "Autres guides",
+    "takeaways": "L'essentiel",
+    "faqTitle": "Questions fréquentes"
   },
   "notifications": {
     "title": "Notifications",

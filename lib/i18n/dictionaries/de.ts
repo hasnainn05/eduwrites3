@@ -1506,7 +1506,9 @@ const de: Dict = {
     "ctaTitle": "Brauchen Sie Unterstützung?",
     "ctaText": "Unsere Autoren haben einen Master- oder Doktortitel in Ihrem Fach. Sehen Sie, wie unser Service „{service}“ funktioniert, und erhalten Sie sofort einen Preis.",
     "ctaButton": "Zum Service",
-    "moreTitle": "Weitere Ratgeber"
+    "moreTitle": "Weitere Ratgeber",
+    "takeaways": "Das Wichtigste in Kürze",
+    "faqTitle": "Häufige Fragen"
   },
   "notifications": {
     "title": "Benachrichtigungen",

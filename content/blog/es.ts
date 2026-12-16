@@ -1,6 +1,6 @@
-import type { BlogPost } from "@/lib/blog/types";
+import type { BlogArticle } from "@/lib/blog/types";
 
-const posts: BlogPost[] = [
+const posts: BlogArticle[] = [
   {
     id: "dissertation-structure",
     slug: "estructura-tfg-tfm",

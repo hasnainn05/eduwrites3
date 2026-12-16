@@ -1506,7 +1506,9 @@ const nl: Dict = {
     "ctaTitle": "Hulp nodig bij je werk?",
     "ctaText": "Onze schrijvers hebben een master of PhD in jouw vakgebied. Bekijk hoe onze dienst ‘{service}’ werkt en zie direct je prijs.",
     "ctaButton": "Bekijk de dienst",
-    "moreTitle": "Meer gidsen"
+    "moreTitle": "Meer gidsen",
+    "takeaways": "De belangrijkste punten",
+    "faqTitle": "Veelgestelde vragen"
   },
   "notifications": {
     "title": "Meldingen",

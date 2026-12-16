@@ -86,7 +86,23 @@ export async function llmsText(full: boolean) {
   );
   if (full) {
     lines.push("# Guides in full", "");
-    for (const p of postsFor("en")) lines.push(`## ${p.title}`, "", `Source: ${SITE_URL}${postHref("en", p)}`, "", p.body.trim(), "", "---", "");
+    for (const p of postsFor("en"))
+      lines.push(
+        `## ${p.title}`,
+        "",
+        `Source: ${SITE_URL}${postHref("en", p)}`,
+        "",
+        "Key takeaways:",
+        ...p.takeaways.map((k) => `- ${k}`),
+        "",
+        p.body.trim(),
+        "",
+        "Frequently asked questions:",
+        "",
+        ...p.faqs.flatMap((f) => [`Q: ${f.question}`, `A: ${f.answer}`, ""]),
+        "---",
+        "",
+      );
   }
   return new Response(lines.join("\n"), {
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },

@@ -1505,7 +1505,9 @@ const en = {
     "ctaTitle": "Need a hand with your paper?",
     "ctaText": "Our writers hold master's and PhD degrees in your field. See how our {service} service works and get a price in seconds.",
     "ctaButton": "See the service",
-    "moreTitle": "More guides"
+    "moreTitle": "More guides",
+    "takeaways": "Key takeaways",
+    "faqTitle": "Frequently asked questions"
   },
   "notifications": {
     "title": "Notifications",

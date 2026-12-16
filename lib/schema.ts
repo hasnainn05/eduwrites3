@@ -91,6 +91,7 @@ export const blogPostingSchema = (
   url: string,
   date: string,
   words: number,
+  updated?: string,
 ) => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -100,7 +101,7 @@ export const blogPostingSchema = (
   mainEntityOfPage: url,
   inLanguage: LOCALE_TAGS[lang].replace("_", "-"),
   datePublished: date,
-  dateModified: date,
+  dateModified: updated ?? date,
   wordCount: words,
   image: `${SITE_URL}/og-image.jpg`,
   author: { "@id": ORG_ID },

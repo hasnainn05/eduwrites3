@@ -8,7 +8,7 @@ import { POST_META, getPost, postHref, postPaths, postsFor, readingMinutes } fro
 import { LOCALES, SITE_URL, localePath, type Locale } from "@/lib/i18n/config";
 import { fill } from "@/lib/i18n/format";
 import { pageLang, pageMetadata } from "@/lib/i18n/page";
-import { blogPostingSchema, breadcrumbSchema } from "@/lib/schema";
+import { blogPostingSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { formatDate } from "@/lib/utils";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
@@ -45,7 +45,8 @@ export default async function BlogPost({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
-      <SchemaScript schema={blogPostingSchema(lang, post, url, meta.date, post.body.split(/\s+/).length)} />
+      <SchemaScript schema={blogPostingSchema(lang, post, url, meta.date, post.body.split(/\s+/).length, meta.updated)} />
+      <SchemaScript schema={faqSchema(post.faqs)} />
       <SchemaScript
         schema={breadcrumbSchema([
           { name: t.home.breadcrumbHome, url: SITE_URL + href("/") },
@@ -74,6 +75,20 @@ export default async function BlogPost({ params }: Props) {
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0 max-w-3xl">
+          {/* Short answers first: readers and AI assistants quote these. */}
+          <section aria-labelledby="key-takeaways" className="mb-6 rounded-xl border border-[#5b21b6]/20 bg-[#f6f2fe] p-5 sm:p-6">
+            <h2 id="key-takeaways" className="text-xs font-bold uppercase tracking-[0.14em] text-[#5b21b6]">
+              {b.takeaways}
+            </h2>
+            <ul className="mt-3 space-y-2.5">
+              {post.takeaways.map((item) => (
+                <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-ink">
+                  <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7c3aed]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
           {toc.length > 2 && (
             <nav aria-label={b.contents} className="rounded-xl border border-border bg-secondary/60 p-5">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold">{b.contents}</p>
@@ -87,6 +102,20 @@ export default async function BlogPost({ params }: Props) {
             </nav>
           )}
           <Markdown body={post.body} lang={lang} />
+
+          <section aria-labelledby="article-faq" className="mt-14">
+            <h2 id="article-faq" className="font-serif text-2xl font-medium text-ink sm:text-3xl">
+              {b.faqTitle}
+            </h2>
+            <div className="mt-5 divide-y divide-border rounded-xl border border-border bg-white">
+              {post.faqs.map((f) => (
+                <div key={f.question} className="px-5 py-5">
+                  <h3 className="font-semibold text-ink">{f.question}</h3>
+                  <p className="mt-2 leading-relaxed text-foreground/90">{f.answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">

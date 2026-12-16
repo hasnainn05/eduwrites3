@@ -22,7 +22,7 @@ export default function WhatsAppFloat() {
         {t.common.liveChat}
       </span>
       <span className="relative flex h-12 w-12 items-center sm:h-14 sm:w-14 justify-center rounded-full bg-[#25D366] shadow-lg shadow-[#25D366]/40 transition-transform group-hover:scale-105">
-        <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-25" aria-hidden />
+        <span className="ew-ping absolute inset-0 rounded-full bg-[#25D366] opacity-25" aria-hidden />
         <WhatsAppIcon size={28} className="relative !text-white" />
       </span>
     </a>

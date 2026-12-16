@@ -373,3 +373,31 @@ html.admin-dark .Toastify__toast { background: #121831; color: #e6e9f5; }
 .site .hover\:bg-ink-soft:hover {
   background-image: linear-gradient(115deg, #22185a, #4c3bb0);
 }
+
+/* WhatsApp button pulse: grows to 1.5x (Tailwind's animate-ping is 2x),
+   so it stays inside the screen; Safari lets fixed elements that stick out
+   push the whole page sideways. */
+@keyframes ew-ping {
+  75%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.ew-ping {
+  animation: ew-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ew-ping {
+    animation: none;
+  }
+}
+
+/* Browsers without overflow: clip (older Safari) would otherwise let the
+   website scroll sideways. */
+@supports not (overflow: clip) {
+  html.overflow-x-clip,
+  body.site {
+    overflow-x: hidden;
+  }
+}

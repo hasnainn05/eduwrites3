@@ -8,7 +8,6 @@
 // stored; APIs, the admin panel, files and anything personal never are.
 // The cache key includes the deployed version, so a new deploy starts fresh.
 import openNext from "./.open-next/worker.js";
-import { syncMailbox } from "./imap-sync.js";
 
 export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from "./.open-next/worker.js";
 
@@ -45,8 +44,8 @@ async function hmacHex(secret, data) {
   return [...new Uint8Array(await crypto.subtle.sign("HMAC", key, bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// Received emails (from the Hostinger mailbox check below, or Cloudflare
-// Email Routing if ever set up) are handed to the app's
+// Received emails (Cloudflare Email Routing, if ever set up for a subdomain;
+// the Hostinger mailbox is read by a GitHub job, scripts/mail-sync.mjs) are handed to the app's
 // /api/mail/inbound-email inside this Worker, signed with an HMAC of the raw
 // message (key JWT_SECRET) so the route knows they came from here.
 async function deliverRaw(raw, env, ctx, envelope = {}) {
@@ -69,35 +68,13 @@ async function deliverRaw(raw, env, ctx, envelope = {}) {
   return res.ok;
 }
 
-// "Check now" in Admin → Inbox: the app (after checking the admin login)
-// calls this Worker through its service binding with a short-lived signature.
-async function internalMailSync(request, env, ctx) {
-  const ts = request.headers.get("x-sync-time") || "";
-  const sig = request.headers.get("x-sync-signature") || "";
-  if (!env.JWT_SECRET || Math.abs(Date.now() - Number(ts)) > 60_000 || sig !== (await hmacHex(env.JWT_SECRET, `mail-sync|${ts}`)))
-    return new Response("Forbidden", { status: 403 });
-  const result = await syncMailbox(env, (raw) => deliverRaw(raw, env, ctx));
-  return Response.json(result);
-}
-
 export default {
   async email(message, env, ctx) {
     const raw = await new Response(message.raw).arrayBuffer();
     await deliverRaw(raw, env, ctx, { from: message.from, to: message.to });
   },
 
-  // Every few minutes (wrangler.jsonc "triggers"): copy new emails from the
-  // Hostinger mailbox into Admin → Inbox.
-  // The handler waits for the check: its connection to Hostinger only lives
-  // as long as this event.
-  async scheduled(_event, env, ctx) {
-    const r = await syncMailbox(env, (raw) => deliverRaw(raw, env, ctx));
-    if (!r.ok && r.error) console.error(`Mailbox check failed: ${r.error}`);
-    else if (r.ok) console.log(`Mailbox check: ${r.saved} new email(s)`);
-  },
-
   async fetch(request, env, ctx) {
-    if (request.method === "POST" && new URL(request.url).pathname === "/__internal/mail-sync") return internalMailSync(request, env, ctx);
     if (!cacheable(request)) return openNext.fetch(request, env, ctx);
     const cache = caches.default;
     const key = cacheKey(request, env);

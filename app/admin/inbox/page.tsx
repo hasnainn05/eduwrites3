@@ -313,64 +313,66 @@ const ago = (iso: string) => {
   return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : mailDate(iso);
 };
 
-/** The Hostinger mailbox connection (imap-sync.js): last check and "Check now". */
+/**
+ * The Hostinger mailbox: a GitHub job (scripts/mail-sync.mjs) copies new
+ * emails in every few minutes. Shows its last check and any problem.
+ */
 function MailboxBar({ onChecked }: { onChecked: () => void }) {
   const [s, setS] = useState<MailboxStatus | null>(null);
   const [busy, setBusy] = useState(false);
+  const fetchStatus = useCallback(() => leadApi<MailboxStatus>("/api/admin/mail/check").then(setS), []);
   useEffect(() => {
-    leadApi<MailboxStatus>("/api/admin/mail/check").then(setS).catch(() => {});
-  }, []);
+    fetchStatus().catch(() => {});
+  }, [fetchStatus]);
   if (!s) return null;
-  const check = async () => {
+  const refresh = async () => {
     setBusy(true);
-    try {
-      const r = await leadApi<MailboxStatus & { result: { ok: boolean; saved?: number; error?: string } }>("/api/admin/mail/check", {
-        method: "POST",
-      });
-      setS(r);
-      if (r.result?.ok) {
-        toast.success(r.result.saved ? `${r.result.saved} new email${r.result.saved === 1 ? "" : "s"}` : "No new emails");
-        onChecked();
-      } else toast.error(r.result?.error || r.error || "Couldn't check the mailbox");
-    } catch (e: any) {
-      toast.error(e?.message || "Couldn't check the mailbox");
-    }
+    await Promise.all([fetchStatus(), onChecked()]).catch(() => toast.error("Couldn't refresh"));
     setBusy(false);
   };
+  // GitHub runs the check every 5 minutes, sometimes later; an hour without one means it stopped.
+  const stale = Boolean(s.lastCheck && Date.now() - Date.parse(s.lastCheck) > 60 * 60_000);
+  const warn = !s.configured || !s.lastCheck || s.error || stale;
   return (
     <div
       className={cn(
         "flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-3.5 py-2.5 text-sm ring-1 ring-inset",
-        !s.configured || s.error ? "bg-amber-50 text-amber-900 ring-amber-200" : "bg-secondary/60 text-muted-foreground ring-border",
+        warn ? "bg-amber-50 text-amber-900 ring-amber-200" : "bg-secondary/60 text-muted-foreground ring-border",
       )}
     >
       <span className="min-w-0 flex-1">
         {!s.configured ? (
           <>
-            <strong>{s.user}</strong> isn&apos;t connected yet: add the mailbox password as the secret <code>IMAP_PASSWORD</code> in
-            Cloudflare.
+            <strong>{s.user}</strong> isn&apos;t connected yet: add the secret <code>MAIL_SYNC_SECRET</code> in Cloudflare, and the same
+            value plus <code>IMAP_PASSWORD</code> in GitHub (Settings → Secrets and variables → Actions).
+          </>
+        ) : !s.lastCheck ? (
+          <>
+            Waiting for the first check of <strong>{s.user}</strong> (GitHub Actions, &ldquo;Mailbox check&rdquo;).
           </>
         ) : s.error ? (
           <>
             Couldn&apos;t read <strong>{s.user}</strong>: {s.error}
             {s.lastOk ? ` (last success ${ago(s.lastOk)})` : ""}
           </>
+        ) : stale ? (
+          <>
+            No check of <strong>{s.user}</strong> since {ago(s.lastCheck)}: see &ldquo;Mailbox check&rdquo; in GitHub Actions.
+          </>
         ) : (
           <>
-            Connected to <strong className="text-ink">{s.user}</strong>
-            {s.lastCheck ? ` · checked ${ago(s.lastCheck)}` : " · first check in a few minutes"} · new emails arrive every 5 minutes
+            Connected to <strong className="text-ink">{s.user}</strong> · checked {ago(s.lastCheck)} · new emails arrive within
+            about 5–15 minutes
           </>
         )}
       </span>
-      {s.configured && (
-        <button
-          onClick={check}
-          disabled={busy}
-          className="inline-flex items-center gap-1.5 font-semibold text-[#3d5afe] hover:underline disabled:opacity-50"
-        >
-          <RefreshCw size={14} className={busy ? "animate-spin" : ""} /> Check now
-        </button>
-      )}
+      <button
+        onClick={refresh}
+        disabled={busy}
+        className="inline-flex items-center gap-1.5 font-semibold text-[#3d5afe] hover:underline disabled:opacity-50"
+      >
+        <RefreshCw size={14} className={busy ? "animate-spin" : ""} /> Refresh
+      </button>
     </div>
   );
 }

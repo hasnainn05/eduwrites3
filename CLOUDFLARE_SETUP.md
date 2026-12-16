@@ -59,20 +59,30 @@ mode have separate keys and webhook secrets: switch both together.
 Emails written in the admin panel (Inbox, Leads, Campaigns) are sent through
 Resend from info@eduwrites.com, so replies come back to that mailbox
 (at Hostinger). To see those replies, and all other mail to info@, in
-Admin → Inbox reads the Hostinger mailbox directly (IMAP, `imap-sync.js`):
-every 5 minutes (cron in wrangler.jsonc) and on "Check now", the Worker
-logs in to info@eduwrites.com at imap.hostinger.com:993, copies new emails
-(with attachments) into the inbox and leaves them unread in Hostinger. No
-DNS change or forwarding is needed. Settings:
+Admin → Inbox gets them from the Hostinger mailbox through a GitHub job
+(`.github/workflows/mail-sync.yml`, `scripts/mail-sync.mjs`): every 5 minutes
+(GitHub sometimes starts it a few minutes late) it logs in to
+info@eduwrites.com at imap.hostinger.com:993, sends new emails (with
+attachments) signed to `/api/mail/mailbox-sync`, and leaves them unread in
+Hostinger. The Worker can't do this itself: imap.hostinger.com is on
+Cloudflare's network, and Workers may not open connections to it. No DNS
+change or forwarding is needed. Settings:
 
-| `IMAP_PASSWORD` | Secret | The info@eduwrites.com mailbox password |
-| `IMAP_USER` | Variable | Optional, default `info@eduwrites.com` |
-| `IMAP_HOST` / `IMAP_PORT` | Variable | Optional, default `imap.hostinger.com`; tries `993` (TLS), then `143` (STARTTLS) |
+| Name | Where | What |
+|------|-------|------|
+| `MAIL_SYNC_SECRET` | Cloudflare secret **and** GitHub Actions secret | The same long random value in both places |
+| `IMAP_PASSWORD` | GitHub Actions secret | The info@eduwrites.com mailbox password |
+| `IMAP_USER` / `IMAP_HOST` / `SITE_URL` | GitHub Actions variables | Optional, defaults `info@eduwrites.com` / `imap.hostinger.com` / `https://eduwrites.com` |
+
+GitHub: repository → Settings → Secrets and variables → Actions. "Run
+workflow" on the Actions page ("Mailbox check") checks at once. Job logs are
+public (public repository), so the script prints counts only.
 
 The first check imports the last 14 days. Don't turn on Cloudflare Email
 Routing for `eduwrites.com`: it would replace the Hostinger MX records.
 (The Worker also accepts Email Routing messages and the older Resend
-receiving webhook, if one is ever needed.)
+receiving webhook, if one is ever needed.) Admin → Inbox shows when the last
+check ran, and any problem (for example a changed mailbox password).
 
 Campaign emails carry an unsubscribe link (`/unsubscribe`, also one-click in
 mail apps); unsubscribed addresses are left out of later campaigns. Resend's

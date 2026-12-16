@@ -1,0 +1,37 @@
+# Admin → Inbox: copy new emails from info@eduwrites.com (Hostinger, IMAP)
+# into the admin panel. See scripts/mail-sync.mjs. GitHub may start scheduled
+# runs a few minutes late; "Run workflow" on the Actions page checks at once.
+name: Mailbox check
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mail-sync
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'hasnainn05/eduwrites3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/mail-sync.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/mail-sync.mjs
+        env:
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
+          MAIL_SYNC_SECRET: ${{ secrets.MAIL_SYNC_SECRET }}
+          IMAP_USER: ${{ vars.IMAP_USER }}
+          IMAP_HOST: ${{ vars.IMAP_HOST }}
+          SITE_URL: ${{ vars.SITE_URL }}

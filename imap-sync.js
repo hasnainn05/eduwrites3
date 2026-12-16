@@ -147,14 +147,18 @@ export async function syncMailbox(env, deliver) {
   const user = env.IMAP_USER || "info@eduwrites.com";
   const client = new Imap(env.IMAP_HOST || "imap.hostinger.com", Number(env.IMAP_PORT || 993), env.IMAP_TLS !== "off");
   let saved = 0;
+  let step = "connecting to the mail server";
   try {
     await client.greeting();
+    step = "logging in";
     await client.command(`LOGIN ${quote(user)} ${quote(password)}`);
+    step = "opening the inbox";
     const sel = await client.command("SELECT INBOX");
     const validity = sel.lines.map((l) => l.match(/UIDVALIDITY (\d+)/)?.[1]).find(Boolean) || "";
     // A new UIDVALIDITY means the mailbox was rebuilt: start again by date.
     let last = validity && validity === state.validity ? Number(state.lastUid || 0) : 0;
 
+    step = "looking for new emails";
     const search = last
       ? await client.command(`UID SEARCH UID ${last + 1}:*`)
       : await client.command(`UID SEARCH SINCE ${imapDate(new Date(Date.now() - FIRST_RUN_DAYS * 86400_000))}`);
@@ -167,7 +171,9 @@ export async function syncMailbox(env, deliver) {
       .slice(0, PER_RUN);
 
     for (const uid of uids) {
+      step = `reading email ${uid}`;
       const res = await client.command(`UID FETCH ${uid} (UID BODY.PEEK[])`);
+      step = `saving email ${uid}`;
       const raw = res.literals[0];
       if (raw && !(await deliver(raw))) throw new Error(`Couldn't save email UID ${uid}`);
       if (raw) saved++;
@@ -187,7 +193,7 @@ export async function syncMailbox(env, deliver) {
     });
     return { ok: true, saved, pending: uids.length === PER_RUN };
   } catch (e) {
-    const error = String(e?.message || e).slice(0, 300);
+    const error = `${String(e?.message || e).slice(0, 250)} (while ${step})`;
     await writeState(db, { ...state, lastCheck: started, error, user }).catch(() => {});
     return { ok: false, saved, error };
   } finally {

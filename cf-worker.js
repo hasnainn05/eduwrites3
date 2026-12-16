@@ -88,12 +88,12 @@ export default {
 
   // Every few minutes (wrangler.jsonc "triggers"): copy new emails from the
   // Hostinger mailbox into Admin → Inbox.
+  // The handler waits for the check: its connection to Hostinger only lives
+  // as long as this event.
   async scheduled(_event, env, ctx) {
-    ctx.waitUntil(
-      syncMailbox(env, (raw) => deliverRaw(raw, env, ctx)).then((r) => {
-        if (!r.ok && r.error) console.error(`Mailbox check failed: ${r.error}`);
-      }),
-    );
+    const r = await syncMailbox(env, (raw) => deliverRaw(raw, env, ctx));
+    if (!r.ok && r.error) console.error(`Mailbox check failed: ${r.error}`);
+    else if (r.ok) console.log(`Mailbox check: ${r.saved} new email(s)`);
   },
 
   async fetch(request, env, ctx) {

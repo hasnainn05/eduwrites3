@@ -7,6 +7,9 @@ import { toast } from "react-toastify";
 import {
   ArrowLeft,
   BellOff,
+  FileText,
+  ShieldAlert,
+  ShieldCheck,
   Contact,
   Download,
   Inbox as InboxIcon,
@@ -34,14 +37,17 @@ import {
   reSubject,
   type Conversation,
   type ConversationDetail,
+  type MailDraft,
   type MailMessage,
 } from "@/lib/adminMail";
 
-type Box = "inbox" | "unread" | "sent" | "all";
+type Box = "inbox" | "unread" | "sent" | "drafts" | "junk" | "all";
 const BOXES: { id: Box; label: string }[] = [
   { id: "inbox", label: "Inbox" },
   { id: "unread", label: "Unread" },
   { id: "sent", label: "Sent" },
+  { id: "drafts", label: "Drafts" },
+  { id: "junk", label: "Junk" },
   { id: "all", label: "All" },
 ];
 
@@ -177,6 +183,19 @@ function ConversationView({
       toast.error(e?.message || "Couldn't change this");
     }
   };
+  const toggleJunk = async () => {
+    try {
+      await leadApi(`/api/admin/mail/conversation?email=${encodeURIComponent(email)}`, {
+        method: "PATCH",
+        body: JSON.stringify({ junk: !c.junk }),
+      });
+      toast.success(c.junk ? "Moved back to the inbox" : "Moved to Junk. Their future emails will go there too.");
+      onChanged();
+      onClose();
+    } catch (e: any) {
+      toast.error(e?.message || "Couldn't change this");
+    }
+  };
   const remove = async () => {
     if (!confirm(`Delete every email with ${email}? This can't be undone.`)) return;
     try {
@@ -218,11 +237,24 @@ function ConversationView({
                 <BellOff size={11} /> Unsubscribed from campaigns
               </Badge>
             )}
+            {c.junk && (
+              <Badge tone="cancelled">
+                <ShieldAlert size={11} /> Junk
+              </Badge>
+            )}
           </div>
         </div>
         <div className="flex gap-1">
           <button onClick={markUnread} title="Mark as unread" className="rounded-md p-2 text-muted-foreground hover:bg-secondary hover:text-ink">
             <Mail size={17} />
+          </button>
+          <button
+            onClick={toggleJunk}
+            title={c.junk ? "Not junk: move back to the inbox" : "Junk: move this sender's emails to Junk"}
+            aria-label={c.junk ? "Not junk" : "Junk"}
+            className="rounded-md p-2 text-muted-foreground hover:bg-secondary hover:text-ink"
+          >
+            {c.junk ? <ShieldCheck size={17} /> : <ShieldAlert size={17} />}
           </button>
           <button
             onClick={toggleUnsub}
@@ -281,18 +313,30 @@ function InboxPage() {
   const [query, setQuery] = useState("");
   const [list, setList] = useState<Conversation[] | null>(null);
   const [unread, setUnread] = useState(0);
+  const [draftTotal, setDraftTotal] = useState(0);
+  const [drafts, setDrafts] = useState<MailDraft[] | null>(null);
+  const [draft, setDraft] = useState<MailDraft | undefined>(undefined);
   const [composing, setComposing] = useState(params.get("new") !== null);
   const activity = useAdminActivity();
 
   const load = useCallback(() => {
-    const q = new URLSearchParams({ box: box === "all" ? "" : box, q: query.trim() });
-    return leadApi<{ conversations: Conversation[]; unread: number }>(`/api/admin/mail?${q}`)
-      .then((d) => {
+    const q = new URLSearchParams({ box: box === "all" || box === "drafts" ? "" : box, q: query.trim() });
+    return Promise.all([
+      leadApi<{ conversations: Conversation[]; unread: number; drafts: number }>(`/api/admin/mail?${q}`).then((d) => {
         setList(d.conversations);
         setUnread(d.unread);
-      })
-      .catch(() => toast.error("Couldn't load the inbox. Please refresh."));
+        setDraftTotal(d.drafts);
+      }),
+      box === "drafts" ? leadApi<{ drafts: MailDraft[] }>("/api/admin/mail/drafts").then((d) => setDrafts(d.drafts)) : null,
+    ]).catch(() => toast.error("Couldn't load the inbox. Please refresh."));
   }, [box, query]);
+  const discardDraft = async (id: string) => {
+    if (!confirm("Discard this draft?")) return;
+    await leadApi(`/api/admin/mail/drafts?id=${id}`, { method: "DELETE" }).catch(() => toast.error("Couldn't discard it"));
+    load();
+  };
+  const q = query.trim().toLowerCase();
+  const shownDrafts = (drafts ?? []).filter((d) => !q || [d.to, d.subject, d.body].some((v) => v.toLowerCase().includes(q)));
 
   useEffect(() => {
     const t = setTimeout(load, query ? 250 : 0);
@@ -301,6 +345,7 @@ function InboxPage() {
 
   const open = (email: string) => {
     setComposing(false);
+    setDraft(undefined);
     router.push(`/admin/inbox?c=${encodeURIComponent(email)}`, { scroll: false });
   };
   const close = () => router.push("/admin/inbox", { scroll: false });
@@ -317,6 +362,7 @@ function InboxPage() {
         </div>
         <button
           onClick={() => {
+            setDraft(undefined);
             setComposing(true);
             if (selected) close();
           }}
@@ -329,7 +375,7 @@ function InboxPage() {
       <div className="grid gap-5 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
         <Panel className={cn("self-start overflow-hidden", showDetail && "hidden lg:block")}>
           <div className="space-y-3 border-b border-border p-3">
-            <div className="flex gap-1 overflow-x-auto">
+            <div className="flex flex-wrap gap-1">
               {BOXES.map((b) => (
                 <button
                   key={b.id}
@@ -343,25 +389,74 @@ function InboxPage() {
                   {b.id === "unread" && unread > 0 && (
                     <span className={cn("ml-1.5 text-xs", box === b.id ? "text-white/80" : "text-[#3d5afe]")}>{unread}</span>
                   )}
+                  {b.id === "drafts" && draftTotal > 0 && (
+                    <span className={cn("ml-1.5 text-xs", box === b.id ? "text-white/80" : "text-muted-foreground")}>{draftTotal}</span>
+                  )}
                 </button>
               ))}
             </div>
             <SearchInput value={query} onChange={setQuery} placeholder="Search name, email or subject" />
           </div>
-          {list === null ? (
+          {box === "drafts" ? (
+            drafts === null ? (
+              <div className="flex justify-center py-16">
+                <Loader2 className="animate-spin text-muted-foreground" />
+              </div>
+            ) : shownDrafts.length === 0 ? (
+              <EmptyState
+                icon={FileText}
+                title={query ? "Nothing found" : "No drafts"}
+                description="Emails you start writing are saved here until you send them."
+              />
+            ) : (
+              <ul className="max-h-[70vh] divide-y divide-border overflow-y-auto">
+                {shownDrafts.map((d) => (
+                  <li key={d.id} className="flex items-start gap-2 px-4 py-3 hover:bg-secondary/60">
+                    <button
+                      onClick={() => {
+                        setDraft(d);
+                        setComposing(true);
+                        if (selected) close();
+                      }}
+                      className="min-w-0 flex-1 text-left"
+                    >
+                      <span className="flex items-baseline justify-between gap-2">
+                        <span className="truncate text-sm font-medium text-ink">
+                          <span className="text-red-600">Draft</span> · {d.to || "(no recipient)"}
+                        </span>
+                        <span className="shrink-0 text-xs text-muted-foreground">{mailDate(d.updatedAt)}</span>
+                      </span>
+                      <span className="block truncate text-sm text-ink/80">{d.subject || "(no subject)"}</span>
+                      <span className="block truncate text-xs text-muted-foreground">{d.body.replace(/\s+/g, " ")}</span>
+                    </button>
+                    <button
+                      onClick={() => discardDraft(d.id)}
+                      aria-label="Discard draft"
+                      title="Discard draft"
+                      className="rounded-md p-1.5 text-muted-foreground hover:bg-red-50 hover:text-red-600"
+                    >
+                      <Trash2 size={15} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )
+          ) : list === null ? (
             <div className="flex justify-center py-16">
               <Loader2 className="animate-spin text-muted-foreground" />
             </div>
           ) : list.length === 0 ? (
             <EmptyState
-              icon={box === "sent" ? MailOpen : InboxIcon}
-              title={query ? "Nothing found" : box === "unread" ? "All read" : "No emails yet"}
+              icon={box === "sent" ? MailOpen : box === "junk" ? ShieldAlert : InboxIcon}
+              title={query ? "Nothing found" : box === "unread" ? "All read" : box === "junk" ? "No junk" : "No emails yet"}
               description={
                 query
                   ? "Try another name or address."
                   : box === "sent"
                     ? "Emails you send that haven't had a reply show here."
-                    : "Emails to info@eduwrites.com will appear here once forwarding is set up."
+                    : box === "junk"
+                      ? "Open a conversation and press the shield button to move a sender here. Their future emails will land here too."
+                      : "Emails to info@eduwrites.com will appear here once forwarding is set up."
               }
             />
           ) : (
@@ -403,14 +498,17 @@ function InboxPage() {
           {composing ? (
             <Panel className="p-5">
               <div className="mb-4 flex items-center justify-between">
-                <h2 className="font-semibold text-ink">New email</h2>
+                <h2 className="font-semibold text-ink">{draft ? "Draft" : "New email"}</h2>
                 <button onClick={() => setComposing(false)} aria-label="Close" className="rounded p-1 text-muted-foreground hover:bg-secondary">
                   <X size={18} />
                 </button>
               </div>
               <MailComposer
-                to={params.get("to") ?? undefined}
+                key={draft?.id ?? "new"}
+                to={draft ? undefined : (params.get("to") ?? undefined)}
+                draft={draft}
                 autoFocus
+                onDraftSaved={load}
                 onSent={(to) => {
                   setComposing(false);
                   load();

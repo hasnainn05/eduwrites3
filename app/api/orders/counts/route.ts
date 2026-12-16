@@ -24,7 +24,10 @@ export const GET = handle(async () => {
       .catch(() => null),
     // Inbox: conversations with unread emails.
     db
-      .prepare(`SELECT COUNT(DISTINCT contact_email) AS n FROM mail_messages WHERE direction = 'in' AND read_at IS NULL`)
+      .prepare(
+        `SELECT COUNT(DISTINCT contact_email) AS n FROM mail_messages
+          WHERE direction = 'in' AND read_at IS NULL AND contact_email NOT IN (SELECT email FROM mail_junk)`,
+      )
       .first<{ n: number }>()
       .catch(() => null),
   ]);

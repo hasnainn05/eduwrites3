@@ -281,6 +281,26 @@ const MIGRATIONS: string[][] = [
   [`ALTER TABLE orders ADD COLUMN ad_tracking TEXT`],
   // 16: CRM project details and quote for a lead (JSON, see lib/deal.ts).
   [`ALTER TABLE leads ADD COLUMN deal TEXT`],
+  // 17: inbox drafts (unsent emails) and junk senders (their emails go to Junk).
+  [
+    `CREATE TABLE IF NOT EXISTS mail_drafts (
+      id TEXT PRIMARY KEY,
+      to_email TEXT,
+      to_name TEXT,
+      subject TEXT,
+      body TEXT,
+      in_reply_to TEXT,
+      by_email TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )`,
+    `CREATE INDEX IF NOT EXISTS mail_drafts_updated ON mail_drafts(updated_at)`,
+    `CREATE TABLE IF NOT EXISTS mail_junk (
+      email TEXT PRIMARY KEY,
+      by_email TEXT,
+      created_at TEXT NOT NULL
+    )`,
+  ],
 ];
 
 let ready: Promise<void> | null = null;

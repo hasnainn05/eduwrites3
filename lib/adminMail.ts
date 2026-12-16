@@ -40,6 +40,19 @@ export type ConversationDetail = {
   lead: { id: string; status: string } | null;
   user: { id: string } | null;
   unsubscribed: boolean;
+  junk: boolean;
+};
+
+export type MailDraft = {
+  id: string;
+  to: string;
+  name: string;
+  subject: string;
+  body: string;
+  inReplyTo: string;
+  by: string;
+  createdAt: string;
+  updatedAt: string;
 };
 
 export type Campaign = {

@@ -1,16 +1,18 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import { Loader2, Paperclip, Send, X } from "lucide-react";
 import { adminInput, adminLabel } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
 import { leadApi } from "@/lib/adminLeads";
-import { MAX_ATTACH_BYTES, fileSize, readFiles } from "@/lib/adminMail";
+import { MAX_ATTACH_BYTES, fileSize, readFiles, type MailDraft } from "@/lib/adminMail";
 
 /**
  * Write an email from info@eduwrites.com: a new email (with a To field) or a
- * reply (To fixed). Attachments up to 15 MB in total.
+ * reply (To fixed). Attachments up to 15 MB in total. What you write is
+ * saved as a draft while you type (Inbox → Drafts) and the draft is
+ * discarded once the email is sent; attachments are not kept in drafts.
  */
 export function MailComposer({
   to: fixedTo,
@@ -18,6 +20,8 @@ export function MailComposer({
   subject: initialSubject = "",
   inReplyTo,
   autoFocus,
+  draft,
+  onDraftSaved,
   onSent,
   onCancel,
 }: {
@@ -26,12 +30,48 @@ export function MailComposer({
   subject?: string;
   inReplyTo?: string;
   autoFocus?: boolean;
+  /** Continue a saved draft. */
+  draft?: MailDraft;
+  onDraftSaved?: () => void;
   onSent: (to: string) => void;
   onCancel?: () => void;
 }) {
-  const [to, setTo] = useState(fixedTo ?? "");
-  const [subject, setSubject] = useState(initialSubject);
-  const [body, setBody] = useState("");
+  const [to, setTo] = useState(fixedTo ?? draft?.to ?? "");
+  const [subject, setSubject] = useState(draft?.subject ?? initialSubject);
+  const [body, setBody] = useState(draft?.body ?? "");
+  const draftId = useRef(draft?.id ?? "");
+  // A draft saved from a reply is still sent as a reply.
+  const replyTo = inReplyTo || draft?.inReplyTo || undefined;
+  const toName = name || draft?.name || undefined;
+  const sent = useRef(false);
+  const saved = useRef(JSON.stringify([to, subject, body]));
+  const [savedAt, setSavedAt] = useState<string | null>(draft ? draft.updatedAt : null);
+
+  // Save as a draft a moment after typing stops (only once there's a message).
+  const saveDraft = async () => {
+    const key = JSON.stringify([to, subject, body]);
+    if (sent.current || key === saved.current || !body.trim()) return;
+    try {
+      const d = await leadApi<MailDraft>("/api/admin/mail/drafts", {
+        method: "POST",
+        body: JSON.stringify({ id: draftId.current || undefined, to: to.trim(), name: toName, subject, body, inReplyTo: replyTo }),
+      });
+      draftId.current = d.id;
+      saved.current = key;
+      setSavedAt(d.updatedAt);
+      onDraftSaved?.();
+    } catch {
+      /* try again on the next change */
+    }
+  };
+  const latest = useRef(saveDraft);
+  latest.current = saveDraft;
+  useEffect(() => {
+    const t = setTimeout(() => latest.current(), 1200);
+    return () => clearTimeout(t);
+  }, [to, subject, body]);
+  // Closing the composer keeps what was written.
+  useEffect(() => () => void latest.current(), []);
   const [files, setFiles] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
   const pick = useRef<HTMLInputElement>(null);
@@ -46,14 +86,21 @@ export function MailComposer({
         method: "POST",
         body: JSON.stringify({
           to: to.trim(),
-          name,
+          name: toName,
           subject,
           body,
-          inReplyTo,
+          inReplyTo: replyTo,
           files: uploads.map(({ name, type, content }) => ({ name, type, content })),
         }),
       });
       toast.success("Email sent");
+      sent.current = true;
+      if (draftId.current) {
+        await leadApi(`/api/admin/mail/drafts?id=${draftId.current}`, { method: "DELETE" }).catch(() => {});
+        draftId.current = "";
+        onDraftSaved?.();
+      }
+      saved.current = JSON.stringify([to, subject, ""]);
       setBody("");
       setFiles([]);
       onSent(to.trim().toLowerCase());
@@ -138,7 +185,10 @@ export function MailComposer({
             Cancel
           </button>
         )}
-        <span className="ml-auto text-xs text-muted-foreground">From info@eduwrites.com</span>
+        <span className="ml-auto text-right text-xs text-muted-foreground">
+          {savedAt && <span className="block">Draft saved</span>}
+          From info@eduwrites.com
+        </span>
         <input
           ref={pick}
           type="file"

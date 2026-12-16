@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { forbidden, handle, isSuperAdmin, requireAdmin } from "@/lib/auth";
-import { deleteConversation, getConversation, markRead } from "@/lib/mail";
+import { deleteConversation, getConversation, markRead, setJunk } from "@/lib/mail";
 
 export const dynamic = "force-dynamic";
 
@@ -15,11 +15,15 @@ export const GET = handle(async (req: NextRequest) => {
   return NextResponse.json(await getConversation(email));
 });
 
-/** Mark read / unread. */
+/** Mark read / unread, or junk / not junk ({ junk: true | false }). */
 export const PATCH = handle(async (req: NextRequest) => {
-  if (!(await requireAdmin())) return forbidden();
-  const b = (await req.json().catch(() => ({}))) as { read?: boolean };
-  await markRead(emailOf(req), b.read !== false);
+  const admin = await requireAdmin();
+  if (!admin) return forbidden();
+  const email = emailOf(req);
+  if (!email) return NextResponse.json({ message: "Missing email" }, { status: 400 });
+  const b = (await req.json().catch(() => ({}))) as { read?: boolean; junk?: boolean };
+  if (typeof b.junk === "boolean") await setJunk(email, b.junk, admin.email);
+  else await markRead(email, b.read !== false);
   return NextResponse.json({ ok: true });
 });
 

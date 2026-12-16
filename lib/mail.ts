@@ -234,7 +234,7 @@ export type Conversation = {
  * people we wrote to who haven't replied; campaign-only emails stay out of
  * both (they're under Campaigns).
  */
-export async function listConversations(opts: { box?: "inbox" | "sent" | "unread"; q?: string } = {}) {
+export async function listConversations(opts: { box?: "inbox" | "sent" | "unread" | "junk"; q?: string } = {}) {
   const db = await getDB();
   const q = (opts.q || "").trim().toLowerCase();
   const like = `%${q.replace(/[%_]/g, "")}%`;
@@ -247,6 +247,7 @@ export async function listConversations(opts: { box?: "inbox" | "sent" | "unread
               COUNT(*) AS count
          FROM mail_messages m
         WHERE (m.campaign_id IS NULL OR m.direction = 'in')
+          AND m.contact_email ${opts.box === "junk" ? "IN" : "NOT IN"} (SELECT email FROM mail_junk)
           ${q ? "AND (m.contact_email LIKE ? OR LOWER(COALESCE(m.contact_name,'')) LIKE ? OR LOWER(COALESCE(m.subject,'')) LIKE ?)" : ""}
         GROUP BY m.contact_email
         ${opts.box === "unread" ? "HAVING unread > 0" : opts.box === "sent" ? "HAVING incoming = 0" : opts.box === "inbox" ? "HAVING incoming > 0" : ""}
@@ -302,7 +303,7 @@ export async function listConversations(opts: { box?: "inbox" | "sent" | "unread
 export async function getConversation(email: string) {
   const db = await getDB();
   const e = normEmail(email);
-  const [msgs, lead, user, unsub] = await Promise.all([
+  const [msgs, lead, user, unsub, junk] = await Promise.all([
     db
       .prepare(`SELECT * FROM mail_messages WHERE contact_email = ? ORDER BY created_at ASC LIMIT 500`)
       .bind(e)
@@ -310,6 +311,7 @@ export async function getConversation(email: string) {
     db.prepare(`SELECT id, name, status FROM leads WHERE email = ? LIMIT 1`).bind(e).first<{ id: string; name: string | null; status: string }>(),
     db.prepare(`SELECT id, name FROM users WHERE LOWER(email) = ? LIMIT 1`).bind(e).first<{ id: string; name: string }>(),
     isUnsubscribed(e),
+    isJunk(e),
   ]);
   const messages = (msgs.results ?? []).map(toMessage);
   const name =
@@ -325,7 +327,106 @@ export async function getConversation(email: string) {
     lead: lead ? { id: lead.id, status: lead.status } : null,
     user: user ? { id: user.id } : null,
     unsubscribed: unsub,
+    junk,
   };
+}
+
+// ---------------------------------------------------------------------------
+// Junk: a sender marked as junk has all their emails (now and later) in the
+// Junk folder instead of the inbox, and out of the unread count.
+
+export async function isJunk(email: string) {
+  const db = await getDB();
+  return Boolean(await db.prepare(`SELECT 1 AS x FROM mail_junk WHERE email = ?`).bind(normEmail(email)).first());
+}
+
+export async function setJunk(email: string, junk: boolean, by?: string) {
+  const db = await getDB();
+  const e = normEmail(email);
+  if (junk) {
+    await db.batch([
+      db.prepare(`INSERT INTO mail_junk (email, by_email, created_at) VALUES (?, ?, ?) ON CONFLICT(email) DO NOTHING`).bind(e, by ?? null, nowIso()),
+      db.prepare(`UPDATE mail_messages SET read_at = ? WHERE contact_email = ? AND direction = 'in' AND read_at IS NULL`).bind(nowIso(), e),
+    ]);
+  } else {
+    await db.prepare(`DELETE FROM mail_junk WHERE email = ?`).bind(e).run();
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Drafts: emails written in the admin panel and not sent yet (saved as you
+// type). Attachments are not kept in drafts.
+
+export type DraftRow = {
+  id: string;
+  to_email: string | null;
+  to_name: string | null;
+  subject: string | null;
+  body: string | null;
+  in_reply_to: string | null;
+  by_email: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+const draftOut = (d: DraftRow) => ({
+  id: d.id,
+  to: d.to_email ?? "",
+  name: d.to_name ?? "",
+  subject: d.subject ?? "",
+  body: d.body ?? "",
+  inReplyTo: d.in_reply_to ?? "",
+  by: d.by_email ?? "",
+  createdAt: d.created_at,
+  updatedAt: d.updated_at,
+});
+export type Draft = ReturnType<typeof draftOut>;
+
+export async function listDrafts() {
+  const db = await getDB();
+  const r = await db.prepare(`SELECT * FROM mail_drafts ORDER BY updated_at DESC LIMIT 200`).all<DraftRow>();
+  return (r.results ?? []).map(draftOut);
+}
+
+export async function draftCount() {
+  const db = await getDB();
+  return (await db.prepare(`SELECT COUNT(*) AS n FROM mail_drafts`).first<{ n: number }>())?.n ?? 0;
+}
+
+/** Create a draft (no id) or update one; returns it. */
+export async function saveDraft(
+  d: { id?: string; to?: string; name?: string; subject?: string; body?: string; inReplyTo?: string },
+  by?: string,
+) {
+  const db = await getDB();
+  const now = nowIso();
+  const vals = [
+    (d.to ?? "").trim().toLowerCase().slice(0, 320) || null,
+    (d.name ?? "").trim().slice(0, 200) || null,
+    (d.subject ?? "").slice(0, 300),
+    (d.body ?? "").slice(0, 50_000),
+    (d.inReplyTo ?? "").slice(0, 500) || null,
+  ];
+  if (d.id) {
+    const r = await db
+      .prepare(`UPDATE mail_drafts SET to_email = ?, to_name = ?, subject = ?, body = ?, in_reply_to = ?, updated_at = ? WHERE id = ?`)
+      .bind(...vals, now, d.id)
+      .run();
+    if (r.meta.changes) return draftOut((await db.prepare(`SELECT * FROM mail_drafts WHERE id = ?`).bind(d.id).first<DraftRow>())!);
+  }
+  const id = newId();
+  await db
+    .prepare(
+      `INSERT INTO mail_drafts (id, to_email, to_name, subject, body, in_reply_to, by_email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .bind(id, ...vals, by ?? null, now, now)
+    .run();
+  return draftOut((await db.prepare(`SELECT * FROM mail_drafts WHERE id = ?`).bind(id).first<DraftRow>())!);
+}
+
+export async function deleteDraft(id: string) {
+  const db = await getDB();
+  await db.prepare(`DELETE FROM mail_drafts WHERE id = ?`).bind(id).run();
 }
 
 export async function markRead(email: string, read = true) {
@@ -343,7 +444,10 @@ export async function markRead(email: string, read = true) {
 export async function unreadCount() {
   const db = await getDB();
   const r = await db
-    .prepare(`SELECT COUNT(DISTINCT contact_email) AS n FROM mail_messages WHERE direction = 'in' AND read_at IS NULL`)
+    .prepare(
+      `SELECT COUNT(DISTINCT contact_email) AS n FROM mail_messages
+        WHERE direction = 'in' AND read_at IS NULL AND contact_email NOT IN (SELECT email FROM mail_junk)`,
+    )
     .first<{ n: number }>();
   return r?.n ?? 0;
 }

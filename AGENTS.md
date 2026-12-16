@@ -79,6 +79,10 @@ types/               minimal Cloudflare binding types
   the other person's address and linked to their lead. Campaigns (Admin →
   Campaigns) send one email to leads/students/a list in batches of 50, each
   with an unsubscribe link; unsubscribed addresses never get campaigns.
+  Drafts (`mail_drafts`) are saved while an email is being written and
+  removed once it's sent (no attachments). Junk (`mail_junk`) is per sender:
+  their emails, now and later, show only in the Junk folder and never in
+  the unread counts.
 - Currencies: the same price number in £ (UK, `lib/currency.ts`), € (rest of
   Europe) or $ (elsewhere). Bank transfers go to the GBP account (£ and $
   orders, $ converted with `lib/fx.ts`) or the EUR account (€ orders).

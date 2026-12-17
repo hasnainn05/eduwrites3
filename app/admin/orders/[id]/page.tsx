@@ -463,16 +463,16 @@ export default function AdminOrderDetail() {
 
   const details = useMemo(() => {
     if (!order) return [];
-    // Charged pages: words ÷ 275 (a double-spaced page). The pages the student
-    // asked for, at their line spacing, are in the brief ("Length: 14 pages
-    // (5,775 words, 1.5 line spacing)").
+    // Show what the student chose on the order form: pages and line spacing
+    // (from the brief, "Length: 14 pages (5,775 words, 1.5 line spacing)").
     const pages = order.wordCount ? Math.max(1, Math.round(order.wordCount / wordsFor(1))) : 0;
     const asked = (instructionsOf(order) || "").match(/Length:\s*(\d+)\s*pages?\s*\([\d,]+ words,\s*(?:\w+ \()?([\d.]+)\)? line spacing\)/i);
-    const length = !order.wordCount
-      ? "—"
-      : asked && Number(asked[2]) !== 2
-        ? `${asked[1]} pages at ${asked[2]} line spacing · ${order.wordCount.toLocaleString("en-US")} words (charged as ${pages} pages)`
-        : `${order.wordCount.toLocaleString("en-US")} words (~${pages} pages)`;
+    const words = order.wordCount ? `${order.wordCount.toLocaleString("en-US")} words` : "";
+    const length = asked
+      ? `${asked[1]} page${asked[1] === "1" ? "" : "s"} · ${asked[2]} line spacing${words ? ` (${words})` : ""}`
+      : words
+        ? `${words} (~${pages} pages)`
+        : "—";
     return [
       ["Service", order.orderType === "editing" ? "Editing & Proofreading" : "Writing"],
       ["Type of paper", order.paperType || "—"],

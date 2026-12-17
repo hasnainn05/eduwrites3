@@ -135,7 +135,17 @@ function FileRow({ f, onRemove }: { f: FileRef; onRemove?: () => void }) {
 }
 
 /** Copy text to the clipboard, with a short "Copied" confirmation. */
-function CopyButton({ text, label = "Copy", className }: { text: string; label?: string; className?: string }) {
+function CopyButton({
+  text,
+  label = "Copy",
+  className,
+  iconOnly,
+}: {
+  text: string;
+  label?: string;
+  className?: string;
+  iconOnly?: boolean;
+}) {
   const [done, setDone] = useState(false);
   const copy = async () => {
     try {
@@ -152,6 +162,18 @@ function CopyButton({ text, label = "Copy", className }: { text: string; label?:
     setDone(true);
     setTimeout(() => setDone(false), 1800);
   };
+  if (iconOnly)
+    return (
+      <button
+        type="button"
+        onClick={copy}
+        title={`Copy "${text.length > 60 ? `${text.slice(0, 60)}…` : text}"`}
+        aria-label="Copy"
+        className={cn("shrink-0 rounded p-1 text-muted-foreground hover:bg-secondary hover:text-ink", className)}
+      >
+        {done ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
+      </button>
+    );
   return (
     <button
       type="button"
@@ -466,7 +488,7 @@ export default function AdminOrderDetail() {
     // Show what the student chose on the order form: pages and line spacing
     // (from the brief, "Length: 14 pages (5,775 words, 1.5 line spacing)").
     const pages = order.wordCount ? Math.max(1, Math.round(order.wordCount / wordsFor(1))) : 0;
-    const asked = (instructionsOf(order) || "").match(/Length:\s*(\d+)\s*pages?\s*\([\d,]+ words,\s*(?:\w+ \()?([\d.]+)\)? line spacing\)/i);
+    const asked = (order.description || "").match(/Length:\s*(\d+)\s*pages?\s*\([\d,]+ words,\s*(?:\w+ \()?([\d.]+)\)? line spacing\)/i);
     const words = order.wordCount ? `${order.wordCount.toLocaleString("en-US")} words` : "";
     const length = asked
       ? `${asked[1]} page${asked[1] === "1" ? "" : "s"} · ${asked[2]} line spacing${words ? ` (${words})` : ""}`
@@ -474,6 +496,7 @@ export default function AdminOrderDetail() {
         ? `${words} (~${pages} pages)`
         : "—";
     return [
+      ["Topic", topicOf(order) || "—"],
       ["Service", order.orderType === "editing" ? "Editing & Proofreading" : "Writing"],
       ["Type of paper", order.paperType || "—"],
       ["Subject", order.subject || "—"],
@@ -584,19 +607,16 @@ export default function AdminOrderDetail() {
 
   const instructions = instructionsOf(order);
 
-  // Everything a writer needs, in one block (no student name, email or price).
-  const copyText = [
-    `Order ${orderNo(order._id)}`,
-    `Topic: ${topicOf(order) || "—"}`,
-    ...details.filter(([k]) => k !== "Ordered").map(([k, v]) => `${k}: ${v}`),
-    `Deadline: ${formatDue(order.deadline)}`,
-    "",
-    "Instructions:",
-    instructions || "No instructions given.",
-    ...(order.attachments?.length
-      ? ["", `Files from the student: ${order.attachments.map((f) => f.filename).join(", ")}`]
-      : []),
-  ].join("\n");
+  // Copy texts: field name and value, so they can be pasted to a writer as is
+  // (no student name, email or price).
+  const detailLines = details.filter(([k]) => k !== "Ordered").map(([k, v]) => `${k}: ${v}`);
+  const detailsText = [...detailLines, `Deadline: ${formatDue(order.deadline)}`].join("\n");
+  const instructionsText = `Instructions:\n${instructions || "No instructions given."}`;
+  const filesText = order.attachments?.length
+    ? `Files from the student:\n${order.attachments.map((f) => `- ${f.filename}`).join("\n")}`
+    : "";
+  // Everything a writer needs, in one block.
+  const copyText = [`Order ${orderNo(order._id)}`, detailsText, "", instructionsText, ...(filesText ? ["", filesText] : [])].join("\n");
 
   return (
     <div className="space-y-5 p-4 sm:p-6">
@@ -681,33 +701,30 @@ export default function AdminOrderDetail() {
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         {/* Main column */}
         <div className="min-w-0 space-y-5">
-          <Section title="Brief">
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Topic</p>
-              {topicOf(order) && <CopyButton text={topicOf(order)} />}
-            </div>
-            <p className="mt-1 font-serif text-xl font-medium text-ink">{topicOf(order) || "—"}</p>
-            <div className="mt-5 flex items-center justify-between gap-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Instructions</p>
-              {instructions && <CopyButton text={instructions} />}
-            </div>
-            <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-ink">
-              {instructions || "No instructions given."}
-            </p>
-          </Section>
-
-          <Section title="Order details">
+          <Section title="Order details" action={<CopyButton text={detailsText} />}>
             <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
               {details.map(([k, v]) => (
-                <div key={k} className="border-b border-dashed border-border pb-3">
-                  <dt className="text-xs text-muted-foreground">{k}</dt>
-                  <dd className="mt-0.5 text-sm font-medium text-ink">{v}</dd>
+                <div
+                  key={k}
+                  className={cn("flex items-start justify-between gap-2 border-b border-dashed border-border pb-3", k === "Topic" && "sm:col-span-2")}
+                >
+                  <div className="min-w-0">
+                    <dt className="text-xs text-muted-foreground">{k}</dt>
+                    <dd className={cn("mt-0.5 break-words text-ink", k === "Topic" ? "font-serif text-lg font-medium" : "text-sm font-medium")}>
+                      {v}
+                    </dd>
+                  </div>
+                  {v !== "—" && <CopyButton iconOnly text={`${k}: ${v}`} />}
                 </div>
               ))}
             </dl>
           </Section>
 
-          <Section title="Student's files">
+          <Section title="Instructions" action={instructions ? <CopyButton text={instructionsText} /> : undefined}>
+            <p className="whitespace-pre-wrap text-sm leading-relaxed text-ink">{instructions || "No instructions given."}</p>
+          </Section>
+
+          <Section title="Student's files" action={filesText ? <CopyButton text={filesText} /> : undefined}>
             {order.attachments?.length ? (
               <ul className="space-y-2">
                 {order.attachments.map((f, i) => (

@@ -93,11 +93,23 @@ export function topicOf(o: AdminOrder) {
   return line ? line.replace(/^Topic:\s*/, "").trim() : "";
 }
 
-/** Instructions = description after the blank line the order form inserts. */
+// The order form writes the choices it already stores as fields ("Topic:",
+// "Length:", …) at the top of the description, then a blank line, then the
+// student's own instructions.
+const BRIEF_FIELD = /^(Topic|Order type|Length|References|Citation style|Writer tier):/;
+
+/** The student's own instructions: the description without the order form's field lines. */
 export function instructionsOf(o: AdminOrder) {
-  const d = o.description ?? "";
-  const i = d.indexOf("\n\n");
-  return (i >= 0 ? d.slice(i + 2) : d).trim();
+  const lines = (o.description ?? "").split("\n");
+  const start = lines.findIndex((l) => l.startsWith("Topic:"));
+  if (start < 0) {
+    const d = o.description ?? "";
+    const i = d.indexOf("\n\n");
+    return (i >= 0 ? d.slice(i + 2) : d).trim();
+  }
+  let i = start;
+  while (i < lines.length && (BRIEF_FIELD.test(lines[i]) || !lines[i].trim())) i++;
+  return lines.slice(i).join("\n").trim();
 }
 
 /** "in 2d 4h", "in 5h", "3h overdue". */

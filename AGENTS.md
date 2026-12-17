@@ -86,6 +86,14 @@ types/               minimal Cloudflare binding types
   removed once it's sent (no attachments). Junk (`mail_junk`) is per sender:
   their emails, now and later, show only in the Junk folder and never in
   the unread counts.
+- Revisions after delivery (`lib/revisionWindow.ts`): the student can ask for
+  a free revision for 5 days (under 50 pages), 7 days (50–100) or 14 days
+  (over 100) after the latest delivery (pages = words ÷ 275). The profile and
+  the delivery email show the date. A delivered order past its window is
+  marked completed automatically (checked when order lists load, like the
+  unpaid-order cleanup) and the student gets the completed email. "Delete
+  order" in the admin order page is switched off for now
+  (`DELETE_ORDER_ENABLED`).
 - Reviews (`lib/reviews.ts`, Admin → Reviews): a student can review each
   completed order once (profile, `/api/orders/[id]/review`); it shows on the
   website only after the team ticks "Show on website". The reviews section

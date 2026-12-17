@@ -1,7 +1,8 @@
 // Orders and their files in D1 + R2. API responses keep the shape the pages
 // already use (`_id`, camelCase, attachments/deliverables arrays).
-import { getDB, getFiles, newId, nowIso } from "@/lib/db";
+import { afterResponse, getDB, getFiles, newId, nowIso } from "@/lib/db";
 import { asCurrency, type Currency } from "@/lib/currency";
+import { revisionUntil } from "@/lib/revisionWindow";
 
 /**
  * unpaid → pending → in-progress → delivered ⇄ revision → completed (or cancelled).
@@ -215,6 +216,7 @@ async function withFiles(rows: OrderRow[]) {
 export async function listAllOrders() {
   await purgeExpiredOrders();
   await cancelStaleUnpaid();
+  await autoCompleteDelivered();
   const db = await getDB();
   const { results } = await db
     .prepare(`${SELECT} WHERE o.deleted_at IS NULL ORDER BY o.created_at DESC`)
@@ -234,6 +236,7 @@ export async function listDeletedOrders() {
 
 export async function listOrdersForUser(userId: string) {
   await cancelStaleUnpaid();
+  await autoCompleteDelivered();
   const db = await getDB();
   const { results } = await db
     .prepare(`${SELECT} WHERE o.user_id = ? AND o.deleted_at IS NULL ORDER BY o.created_at DESC`)
@@ -591,6 +594,47 @@ async function cancelStaleUnpaid() {
       .run();
   } catch (err) {
     console.error("Cancelling unpaid orders failed:", err instanceof Error ? err.message : err);
+  }
+}
+
+/**
+ * Delivered orders whose revision window has passed (lib/revisionWindow.ts:
+ * 5, 7 or 14 days after the latest delivery, by size) with no revision
+ * request: mark them completed and tell the student, as when the team does it.
+ */
+async function autoCompleteDelivered() {
+  try {
+    const db = await getDB();
+    const { results } = await db
+      .prepare(
+        `SELECT o.id, o.word_count, o.updated_at,
+                (SELECT MAX(created_at) FROM deliveries d WHERE d.order_id = o.id) AS delivered_at
+           FROM orders o WHERE o.status = 'delivered' AND o.deleted_at IS NULL`,
+      )
+      .all<{ id: string; word_count: number | null; updated_at: string; delivered_at: string | null }>();
+    const now = Date.now();
+    const due = results.filter((r) => {
+      const until = revisionUntil(r.delivered_at ?? r.updated_at, r.word_count ?? 0);
+      return until !== null && Date.parse(until) <= now;
+    });
+    if (!due.length) return;
+    const [{ notifyOrder }, { sendOrderCompletedEmail }] = await Promise.all([
+      import("@/lib/notifications"),
+      import("@/lib/orderEmails"),
+    ]);
+    for (const r of due.slice(0, 25)) {
+      const res = await db
+        .prepare(`UPDATE orders SET status = 'completed', updated_at = ? WHERE id = ? AND status = 'delivered'`)
+        .bind(nowIso(), r.id)
+        .run();
+      if (!res.meta.changes) continue;
+      const order = await getOrder(r.id);
+      if (!order) continue;
+      await notifyOrder(order, "completed");
+      await afterResponse(sendOrderCompletedEmail(order));
+    }
+  } catch (err) {
+    console.error("Completing delivered orders failed:", err instanceof Error ? err.message : err);
   }
 }
 

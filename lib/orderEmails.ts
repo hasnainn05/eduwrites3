@@ -7,6 +7,7 @@ import { getDB } from "@/lib/db";
 import { emailButton, escape, layout, send } from "@/lib/email";
 import { LEVELS, formatMoney } from "@/lib/orderPricing";
 import type { OrderOut } from "@/lib/orders";
+import { lastDeliveryAt, revisionDays, revisionUntil } from "@/lib/revisionWindow";
 import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -165,6 +166,14 @@ export async function sendOrderDeliveredEmail(o: OrderOut) {
   const list = files.length
     ? `<ul style="padding-left:18px">${files.map((f) => `<li>${escape(f.filename)}</li>`).join("")}</ul>`
     : "";
+  // How long the student can ask for a revision (then the order completes by itself).
+  const until = revisionUntil(lastDeliveryAt(o.deliveries) ?? new Date().toISOString(), o.wordCount);
+  const revisionText = until
+    ? fill(e.revisionWindow, {
+        date: new Date(until).toLocaleDateString(lang === "en" ? "en-GB" : lang, { day: "numeric", month: "long", year: "numeric" }),
+        days: revisionDays(o.wordCount),
+      })
+    : e.revisionNote;
   const note = message
     ? `<p style="margin:16px 0 4px;color:#64748b">${escape(e.teamMessage)}</p>
 <p style="white-space:pre-wrap;border-left:4px solid #c9a14a;padding:8px 14px;background:#faf6ec;margin:0 0 16px">${escape(message)}</p>`
@@ -179,11 +188,11 @@ export async function sendOrderDeliveredEmail(o: OrderOut) {
 ${list}
 ${note}
 ${emailButton(profile, e.downloadFiles)}
-<p style="color:#64748b">${escape(e.revisionNote)}</p>
+<p style="color:#64748b">${escape(revisionText)}</p>
 <p style="color:#64748b">${escape(fill(e.questions, { phone: WHATSAPP_DISPLAY }))}</p>`,
         e.footer,
       ),
-      `${fill(e.hi, { name })}\n\n${fill(e.deliveredIntro, { no })}${files.length ? `\n${files.map((f) => f.filename).join(", ")}` : ""}${message ? `\n\n${e.teamMessage}\n${message}` : ""}\n\n${e.downloadFiles}: ${profile}\n\n${e.revisionNote}`,
+      `${fill(e.hi, { name })}\n\n${fill(e.deliveredIntro, { no })}${files.length ? `\n${files.map((f) => f.filename).join(", ")}` : ""}${message ? `\n\n${e.teamMessage}\n${message}` : ""}\n\n${e.downloadFiles}: ${profile}\n\n${revisionText}`,
     ),
   );
 }

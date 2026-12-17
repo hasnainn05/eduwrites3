@@ -43,6 +43,7 @@ import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 import NotificationItem from "@/components/notifications/NotificationItem";
 import { OPEN_ORDER_EVENT, markNotificationsRead, useNotifications } from "@/components/notifications/store";
 import ChangePasswordForm from "@/components/auth/ChangePasswordForm";
+import { lastDeliveryAt, revisionDays, revisionUntil } from "@/lib/revisionWindow";
 import { OrderReview, type OrderReviewData } from "@/components/profile/OrderReview";
 import { Deliveries, RevisionForm, RevisionHistory, type Delivery, type FileRef, type Revision } from "@/components/profile/OrderRevision";
 
@@ -508,6 +509,8 @@ function OrderCard({
   const revisions = order.revisions ?? [];
   const lastRevision = revisions[revisions.length - 1];
   const hasFiles = ["delivered", "revision", "completed"].includes(order.status);
+  // Free revisions until 5, 7 or 14 days after the latest delivery (by size); then it completes by itself.
+  const revisionEnds = revisionUntil(lastDeliveryAt(order.deliveries), order.wordCount);
 
   return (
     <article
@@ -564,6 +567,12 @@ function OrderCard({
         <div className="mt-4 border-t border-dashed border-border pt-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{p.yourFiles}</p>
           <Deliveries deliveries={deliveries} />
+          {order.status === "delivered" && revisionEnds && (
+            <p className="mt-3 flex gap-2 rounded-lg bg-violet-50 px-3 py-2.5 text-sm leading-relaxed text-violet-900 ring-1 ring-inset ring-violet-200">
+              <Clock size={16} className="mt-0.5 shrink-0" aria-hidden />
+              {fill(p.revisionWindow, { date: formatDate(revisionEnds, lang), days: revisionDays(order.wordCount) })}
+            </p>
+          )}
           {order.status === "delivered" && <RevisionForm<Order> orderId={order._id} onDone={onUpdated} />}
           {order.status === "completed" && (
             <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-emerald-700">

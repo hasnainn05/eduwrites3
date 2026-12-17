@@ -1,5 +1,6 @@
 "use client";
 
+import { lastDeliveryAt, revisionDays, revisionUntil } from "@/lib/revisionWindow";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -135,6 +136,10 @@ function FileRow({ f, onRemove }: { f: FileRef; onRemove?: () => void }) {
 }
 
 /** Copy text to the clipboard, with a short "Copied" confirmation. */
+// "Delete order" is switched off for now (the button shows but can't be
+// clicked), so an order isn't deleted by mistake. Set to true to turn it on.
+const DELETE_ORDER_ENABLED = false;
+
 function CopyButton({
   text,
   label = "Copy",
@@ -457,6 +462,7 @@ export default function AdminOrderDetail() {
   };
 
   const removeOrder = async () => {
+    if (!DELETE_ORDER_ENABLED) return;
     if (!order) return;
     const ok = window.confirm(
       `Delete order ${orderNo(order._id)}?\n\nIt moves to "Deleted orders" and is removed for good, with all its files, after 3 days. You can restore it until then.`,
@@ -606,6 +612,7 @@ export default function AdminOrderDetail() {
   };
 
   const instructions = instructionsOf(order);
+  const revisionEnds = revisionUntil(lastDeliveryAt(order.deliveries), order.wordCount);
 
   // Copy texts: field name and value, so they can be pasted to a writer as is
   // (no student name, email or price).
@@ -687,9 +694,10 @@ export default function AdminOrderDetail() {
           ))}
           {canDelete && !order.deletedAt && (
             <button
-              disabled={saving !== null}
+              disabled={saving !== null || !DELETE_ORDER_ENABLED}
               onClick={removeOrder}
-              className="inline-flex items-center gap-2 rounded-md border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50 disabled:opacity-60"
+              title={DELETE_ORDER_ENABLED ? undefined : "Deleting orders is switched off for now, so nothing is deleted by mistake"}
+              className="inline-flex items-center gap-2 rounded-md border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white"
             >
               {saving === "delete" ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={15} />}
               Delete order
@@ -815,6 +823,13 @@ export default function AdminOrderDetail() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Deadline</p>
                 <p className="mt-1 font-serif text-xl font-medium text-ink">{formatDue(order.deadline)}</p>
               </div>
+            )}
+            {status === "delivered" && revisionEnds && (
+              <p className="mt-4 rounded-lg bg-violet-50 px-3 py-2.5 text-sm leading-relaxed text-violet-900 ring-1 ring-inset ring-violet-200">
+                Free revisions until <strong>{formatDue(revisionEnds)}</strong> ({revisionDays(order.wordCount)} days after the
+                latest delivery). With no revision request, the order is marked completed automatically and the student is
+                emailed.
+              </p>
             )}
           </Panel>
 

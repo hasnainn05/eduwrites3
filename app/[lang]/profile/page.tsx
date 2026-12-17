@@ -43,6 +43,7 @@ import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 import NotificationItem from "@/components/notifications/NotificationItem";
 import { OPEN_ORDER_EVENT, markNotificationsRead, useNotifications } from "@/components/notifications/store";
 import ChangePasswordForm from "@/components/auth/ChangePasswordForm";
+import { OrderReview, type OrderReviewData } from "@/components/profile/OrderReview";
 import { Deliveries, RevisionForm, RevisionHistory, type Delivery, type FileRef, type Revision } from "@/components/profile/OrderRevision";
 
 type Status = "unpaid" | "pending" | "in-progress" | "delivered" | "revision" | "completed" | "cancelled";
@@ -67,6 +68,8 @@ interface Order {
   paymentChoice?: "card" | "bank_transfer";
   receiptAt?: string;
   payment?: { paidAt: string; amount: number; currency: string; method: string };
+  /** The student's review (completed orders only). */
+  review?: OrderReviewData;
 }
 
 type TUser = {
@@ -483,9 +486,12 @@ function OrderCard({
   focused,
   onUpdated,
   openBank,
+  userName,
 }: {
   order: Order;
   focused?: boolean;
+  /** The student's name, suggested as the name shown with a review. */
+  userName: string;
   onUpdated: (order: Order) => void;
   /** Just placed with bank transfer: show the account details straight away. */
   openBank?: boolean;
@@ -563,6 +569,14 @@ function OrderCard({
             <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-emerald-700">
               <CheckCircle2 size={15} aria-hidden /> {p.completedNote}
             </p>
+          )}
+          {order.status === "completed" && (
+            <OrderReview
+              orderId={order._id}
+              review={order.review}
+              userName={userName}
+              onDone={(review) => onUpdated({ ...order, review })}
+            />
           )}
         </div>
       )}
@@ -927,6 +941,7 @@ export default function Profile() {
                   focused={o._id === focusId}
                   onUpdated={(updated) => setOrders((cur) => cur.map((x) => (x._id === updated._id ? updated : x)))}
                   openBank={o._id === bankOrderId}
+                  userName={user?.name ?? ""}
                 />
               ))
             ) : (

@@ -9,6 +9,8 @@ import { SERVICES, type Service } from "@/lib/services";
 import { citationStyles, testimonials, writers } from "@/lib/homeContent";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import { fill } from "@/lib/i18n/format";
+import { levels, paperFromLabel } from "@/lib/i18n/options";
+import { PAPER_TYPES } from "@/lib/orderPricing";
 import type { Dict } from "@/lib/i18n/dictionaries/en";
 
 const container = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
@@ -406,7 +408,13 @@ export default function LandingPage({
               </p>
             </div>
           </div>
-          <ReviewsGrid reviews={reviews} starsAria={h.starsAria} moreReviews={h.moreReviews} />
+          <ReviewsGrid
+            reviews={reviews}
+            starsAria={h.starsAria}
+            moreReviews={h.moreReviews}
+            papers={Object.fromEntries(PAPER_TYPES.writing.map((p) => [p.label, paperFromLabel(t.options, p.label)]))}
+            levels={Object.fromEntries(levels(t.options).map((l) => [l.value, l.label]))}
+          />
         </div>
       </section>
 

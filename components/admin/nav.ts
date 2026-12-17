@@ -16,6 +16,7 @@ import {
   Trash2,
   Inbox,
   Megaphone,
+  Star,
 } from "lucide-react";
 
 export type AdminNavItem = {
@@ -25,7 +26,7 @@ export type AdminNavItem = {
   /** For order links: the ?status= value this item shows ("" = all). */
   status?: string;
   /** Badge from the counts endpoint (e.g. new leads). */
-  countKey?: "newLeads" | "unreadMail";
+  countKey?: "newLeads" | "unreadMail" | "newReviews";
   /** Shorter name inside its group (e.g. "Active" under Orders). */
   short?: string;
   /** A group that opens to show these links (e.g. Orders). */
@@ -54,6 +55,7 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
       { label: "Leads", href: "/admin/leads", icon: Contact, countKey: "newLeads" },
       { label: "Inbox", href: "/admin/inbox", icon: Inbox, countKey: "unreadMail" },
       { label: "Campaigns", href: "/admin/campaigns", icon: Megaphone },
+      { label: "Reviews", href: "/admin/reviews", icon: Star, countKey: "newReviews" },
     ],
   },
   {

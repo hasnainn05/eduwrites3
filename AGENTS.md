@@ -86,6 +86,12 @@ types/               minimal Cloudflare binding types
   removed once it's sent (no attachments). Junk (`mail_junk`) is per sender:
   their emails, now and later, show only in the Junk folder and never in
   the unread counts.
+- Reviews (`lib/reviews.ts`, Admin → Reviews): a student can review each
+  completed order once (profile, `/api/orders/[id]/review`); it shows on the
+  website only after the team ticks "Show on website". The reviews section
+  loads published reviews in the browser (`/api/reviews`, pages are cached)
+  and shows them first, newest first, then the example reviews from
+  `lib/homeContent.ts`, 16 in total. Reviews are not in structured data.
 - Currencies: the same price number in £ (UK, `lib/currency.ts`), € (rest of
   Europe) or $ (elsewhere). Bank transfers go to the GBP account (£ and $
   orders, $ converted with `lib/fx.ts`) or the EUR account (€ orders).

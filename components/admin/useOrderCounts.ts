@@ -11,6 +11,7 @@ type OrderCounts = {
   newLeads: number;
   followUpsDue: number;
   unreadMail: number;
+  newReviews: number;
   revision: number;
   delivered: number;
   completed: number;

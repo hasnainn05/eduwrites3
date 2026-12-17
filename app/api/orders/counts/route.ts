@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const GET = handle(async () => {
   if (!(await requireAdmin())) return forbidden();
   const db = await getDB();
-  const [{ results }, leads, mail] = await Promise.all([
+  const [{ results }, leads, mail, reviews] = await Promise.all([
     db
       .prepare(`SELECT status, COUNT(*) AS n FROM orders WHERE deleted_at IS NULL GROUP BY status`)
       .all<{ status: string; n: number }>(),
@@ -30,6 +30,11 @@ export const GET = handle(async () => {
       )
       .first<{ n: number }>()
       .catch(() => null),
+    // Reviews the team hasn't looked at yet.
+    db
+      .prepare(`SELECT COUNT(*) AS n FROM reviews WHERE seen_at IS NULL`)
+      .first<{ n: number }>()
+      .catch(() => null),
   ]);
   const by = Object.fromEntries(results.map((r) => [r.status, r.n])) as Record<string, number>;
   const counts = {
@@ -45,6 +50,7 @@ export const GET = handle(async () => {
     newLeads: leads?.fresh ?? 0,
     followUpsDue: leads?.due ?? 0,
     unreadMail: mail?.n ?? 0,
+    newReviews: reviews?.n ?? 0,
   };
   return NextResponse.json(counts);
 });

@@ -301,6 +301,26 @@ const MIGRATIONS: string[][] = [
       created_at TEXT NOT NULL
     )`,
   ],
+  // 18: student reviews of completed orders (one per order); shown on the
+  // website once the team publishes them (lib/reviews.ts).
+  [
+    `CREATE TABLE IF NOT EXISTS reviews (
+      id TEXT PRIMARY KEY,
+      order_id TEXT NOT NULL UNIQUE,
+      user_id TEXT,
+      name TEXT NOT NULL,
+      rating INTEGER NOT NULL,
+      content TEXT NOT NULL,
+      paper TEXT,
+      level TEXT,
+      published INTEGER NOT NULL DEFAULT 0,
+      published_at TEXT,
+      seen_at TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )`,
+    `CREATE INDEX IF NOT EXISTS reviews_published ON reviews(published, published_at)`,
+  ],
 ];
 
 let ready: Promise<void> | null = null;

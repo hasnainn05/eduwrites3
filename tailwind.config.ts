@@ -7,8 +7,10 @@ const config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", ...defaultTheme.fontFamily.sans],
-        serif: ["var(--font-serif)", "Georgia", ...defaultTheme.fontFamily.serif],
+        // Extra letters (Polish, Turkish, Cyrillic, Arabic) come from the
+        // "EW …" fonts in globals.css; Chinese from the system fonts.
+        sans: ["var(--font-inter)", '"EW Sans Ext"', '"EW Arabic"', ...defaultTheme.fontFamily.sans, '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', '"Noto Sans SC"'],
+        serif: ["var(--font-serif)", '"EW Serif Ext"', '"EW Arabic"', "Georgia", ...defaultTheme.fontFamily.serif, '"Songti SC"', '"SimSun"', '"Noto Serif SC"'],
       },
       colors: {
         background: "hsl(var(--background))",

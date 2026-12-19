@@ -2,7 +2,7 @@
 // prefix (eduwrites.com/about); the others live under their code
 // (eduwrites.com/fr/about). The admin panel is English only.
 
-export const LOCALES = ["en", "fr", "de", "es", "it", "pt", "nl"] as const;
+export const LOCALES = ["en", "fr", "de", "es", "it", "pt", "nl", "ar", "zh", "ru", "tr", "pl", "id", "sv"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 
@@ -17,6 +17,13 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   it: "Italiano",
   pt: "Português",
   nl: "Nederlands",
+  ar: "العربية",
+  zh: "中文",
+  ru: "Русский",
+  tr: "Türkçe",
+  pl: "Polski",
+  id: "Bahasa Indonesia",
+  sv: "Svenska",
 };
 
 /** Open Graph / hreflang region codes. */
@@ -28,7 +35,17 @@ export const LOCALE_TAGS: Record<Locale, string> = {
   it: "it_IT",
   pt: "pt_PT",
   nl: "nl_NL",
+  ar: "ar_SA",
+  zh: "zh_CN",
+  ru: "ru_RU",
+  tr: "tr_TR",
+  pl: "pl_PL",
+  id: "id_ID",
+  sv: "sv_SE",
 };
+
+/** Text direction: Arabic is written right to left. */
+export const localeDir = (lang: Locale): "rtl" | "ltr" => (lang === "ar" ? "rtl" : "ltr");
 
 export const isLocale = (v: unknown): v is Locale => typeof v === "string" && (LOCALES as readonly string[]).includes(v);
 

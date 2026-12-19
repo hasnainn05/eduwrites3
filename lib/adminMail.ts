@@ -113,4 +113,11 @@ export const CAMPAIGN_LANGUAGES = [
   { id: "it", label: "Italian" },
   { id: "pt", label: "Portuguese" },
   { id: "nl", label: "Dutch" },
+  { id: "ar", label: "Arabic" },
+  { id: "zh", label: "Chinese" },
+  { id: "ru", label: "Russian" },
+  { id: "tr", label: "Turkish" },
+  { id: "pl", label: "Polish" },
+  { id: "id", label: "Indonesian" },
+  { id: "sv", label: "Swedish" },
 ];

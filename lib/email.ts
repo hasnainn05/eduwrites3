@@ -66,7 +66,9 @@ export function layout(
   footer = "You received this email because of an action on your EduWrites account.",
   opts: { logo?: string; footerHtml?: string } = {},
 ) {
-  return `<!doctype html><html><body style="margin:0;background:#f5f6f8;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
+  // Arabic emails read right to left.
+  const dir = /[\u0600-\u06FF]/.test(body) ? ' dir="rtl"' : "";
+  return `<!doctype html><html${dir}><body style="margin:0;background:#f5f6f8;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:12px;padding:32px">
 <tr><td style="padding-bottom:24px">

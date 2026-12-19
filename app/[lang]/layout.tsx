@@ -6,7 +6,7 @@ import SchemaScript from "@/components/SchemaScript";
 import UserContextProvider from "@/context/UserContextProvider";
 import { I18nProvider } from "@/components/i18n/I18n";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
-import { LOCALES, LOCALE_TAGS, SITE_URL, isLocale, languageAlternates } from "@/lib/i18n/config";
+import { LOCALES, LOCALE_TAGS, SITE_URL, isLocale, languageAlternates, localeDir } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { clientDict } from "@/lib/i18n/clientDict";
 import { inter, newsreader } from "../fonts";
@@ -62,7 +62,7 @@ export default async function SiteLayout({ children, params }: Props & { childre
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} className={`${inter.variable} ${newsreader.variable} overflow-x-clip`}>
+    <html lang={lang} dir={localeDir(lang)} className={`${inter.variable} ${newsreader.variable} overflow-x-clip`}>
       <head>
         <SchemaScript schema={organizationSchema(lang, getDictionary(lang).meta.homeDescription)} />
         <SchemaScript schema={websiteSchema(lang)} />

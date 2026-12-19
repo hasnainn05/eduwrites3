@@ -32,7 +32,7 @@ const text = (html) =>
 function builtFile(url) {
   const path = new URL(url).pathname.replace(/\/$/, "");
   const lang = path.split("/")[1];
-  const inApp = /^(fr|de|es|it|pt|nl)$/.test(lang) ? path : `/en${path}`;
+  const inApp = /^(fr|de|es|it|pt|nl|ar|zh|ru|tr|pl|id|sv)$/.test(lang) ? path : `/en${path}`;
   return join(APP, `${inApp}.html`);
 }
 

@@ -23,6 +23,20 @@ import esQA from "@/content/blog/qa/es";
 import itQA from "@/content/blog/qa/it";
 import ptQA from "@/content/blog/qa/pt";
 import nlQA from "@/content/blog/qa/nl";
+import ar from "@/content/blog/ar";
+import zh from "@/content/blog/zh";
+import ru from "@/content/blog/ru";
+import tr from "@/content/blog/tr";
+import pl from "@/content/blog/pl";
+import id from "@/content/blog/id";
+import sv from "@/content/blog/sv";
+import arQA from "@/content/blog/qa/ar";
+import zhQA from "@/content/blog/qa/zh";
+import ruQA from "@/content/blog/qa/ru";
+import trQA from "@/content/blog/qa/tr";
+import plQA from "@/content/blog/qa/pl";
+import idQA from "@/content/blog/qa/id";
+import svQA from "@/content/blog/qa/sv";
 
 export { POST_META, type BlogPost, type PostId };
 
@@ -34,8 +48,15 @@ const ARTICLES: Record<Locale, BlogArticle[]> = {
   it: [...it, ...itMore],
   pt: [...pt, ...ptMore],
   nl: [...nl, ...nlMore],
+  ar,
+  zh,
+  ru,
+  tr,
+  pl,
+  id,
+  sv,
 };
-const QA: Record<Locale, Record<PostId, PostQA>> = { en: enQA, fr: frQA, de: deQA, es: esQA, it: itQA, pt: ptQA, nl: nlQA };
+const QA: Record<Locale, Record<PostId, PostQA>> = { en: enQA, fr: frQA, de: deQA, es: esQA, it: itQA, pt: ptQA, nl: nlQA, ar: arQA, zh: zhQA, ru: ruQA, tr: trQA, pl: plQA, id: idQA, sv: svQA };
 const IDS = Object.keys(POST_META) as PostId[];
 
 // Every language must have every article, once, each with its key takeaways

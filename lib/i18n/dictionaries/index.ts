@@ -8,7 +8,14 @@ import es from "./es";
 import it from "./it";
 import pt from "./pt";
 import nl from "./nl";
+import ar from "./ar";
+import zh from "./zh";
+import ru from "./ru";
+import tr from "./tr";
+import pl from "./pl";
+import id from "./id";
+import sv from "./sv";
 
-const DICTS: Record<Locale, Dict> = { en, fr, de, es, it, pt, nl };
+const DICTS: Record<Locale, Dict> = { en, fr, de, es, it, pt, nl, ar, zh, ru, tr, pl, id, sv };
 
 export const getDictionary = (lang: Locale): Dict => DICTS[lang] ?? en;

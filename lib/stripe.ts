@@ -57,7 +57,7 @@ export type CheckoutSession = {
 };
 
 /** Stripe Checkout's page language for the site's languages. */
-const CHECKOUT_LOCALE: Record<string, string> = { en: "en", fr: "fr", de: "de", es: "es", it: "it", pt: "pt-BR", nl: "nl" };
+const CHECKOUT_LOCALE: Record<string, string> = { en: "en", fr: "fr", de: "de", es: "es", it: "it", pt: "pt-BR", nl: "nl", zh: "zh", ru: "ru", tr: "tr", pl: "pl", id: "id", sv: "sv" };
 
 /** Amount in the smallest unit (cents). Prices are rounded to cents already. */
 export const toCents = (amount: number) => Math.round(amount * 100);

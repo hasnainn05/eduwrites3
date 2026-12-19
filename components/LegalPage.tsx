@@ -119,7 +119,7 @@ export default function LegalPage({
 /** Bulleted list styled for legal pages. */
 export function LegalList({ items }: { items: ReactNode[] }) {
   return (
-    <ul className="space-y-2 pl-5 [&>li]:list-disc [&>li]:marker:text-gold">
+    <ul className="space-y-2 ps-5 [&>li]:list-disc [&>li]:marker:text-gold">
       {items.map((it, i) => (
         <li key={i}>{it}</li>
       ))}

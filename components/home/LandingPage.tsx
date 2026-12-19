@@ -122,7 +122,7 @@ export default function LandingPage({
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
             <p
               title={h.humanText}
-              className="mt-5 inline-flex max-w-xl items-center gap-3 rounded-[14px] border-[1.5px] border-[#e7b05a]/60 bg-[#fff8ea] py-2 pl-2 pr-4"
+              className="mt-5 inline-flex max-w-xl items-center gap-3 rounded-[14px] border-[1.5px] border-[#e7b05a]/60 bg-[#fff8ea] py-2 ps-2 pe-4"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#f7d796] to-[#d99a3e] text-[#2a1a55]">
                 <ShieldCheck size={18} aria-hidden />
@@ -131,7 +131,7 @@ export default function LandingPage({
             </p>
             <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 sm:gap-x-0">
               {h.stats.map((s) => (
-                <div key={s.label} className="sm:border-l sm:border-border sm:px-8 sm:first:border-0 sm:first:pl-0">
+                <div key={s.label} className="sm:border-s sm:border-border sm:px-8 sm:first:border-0 sm:first:ps-0">
                   <dt className="sr-only">{s.label}</dt>
                   <dd className="font-serif text-2xl font-medium text-ink tabular-nums">{s.value}</dd>
                   <dd className="text-sm text-muted-foreground">{s.label}</dd>
@@ -141,9 +141,9 @@ export default function LandingPage({
           </div>
           <div
             id="pricing"
-            className="ew-fade-up relative isolate order-2 mx-auto w-full max-w-sm min-w-0 scroll-mt-24 [animation-delay:0.12s] lg:ml-auto lg:mr-0 lg:mt-10"
+            className="ew-fade-up relative isolate order-2 mx-auto w-full max-w-sm min-w-0 scroll-mt-24 [animation-delay:0.12s] lg:ms-auto lg:me-0 lg:mt-10"
           >
-            <AcademicArt className="pointer-events-none absolute -bottom-7 -left-[205px] -z-10 hidden w-[290px] xl:block 2xl:-left-[250px] 2xl:w-[340px] [&>img]:h-auto [&>img]:w-full" />
+            <AcademicArt className="pointer-events-none absolute -bottom-7 -start-[205px] -z-10 hidden w-[290px] xl:block 2xl:-start-[250px] 2xl:w-[340px] [&>img]:h-auto [&>img]:w-full" />
             <PriceCalculator
               key={service?.slug ?? "home"}
               defaultType={calculator?.type}
@@ -324,11 +324,11 @@ export default function LandingPage({
       <section id="writers" className="relative overflow-hidden bg-ink py-16 text-white sm:py-24">
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-gold/10 blur-3xl"
+          className="pointer-events-none absolute -end-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-gold/10 blur-3xl"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -bottom-48 -left-32 h-[26rem] w-[26rem] rounded-full bg-[#a78bfa]/20 blur-3xl"
+          className="pointer-events-none absolute -bottom-48 -start-32 h-[26rem] w-[26rem] rounded-full bg-[#a78bfa]/20 blur-3xl"
         />
 
         <div className={`${container} relative`}>
@@ -367,7 +367,7 @@ export default function LandingPage({
                     </span>
                     <BadgeCheck
                       size={20}
-                      className="absolute -bottom-1 -right-1 fill-white text-ink"
+                      className="absolute -bottom-1 -end-1 fill-white text-ink"
                       aria-label={h.verifiedPhd}
                     />
                   </span>

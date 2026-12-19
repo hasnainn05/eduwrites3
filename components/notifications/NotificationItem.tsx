@@ -54,7 +54,7 @@ export default function NotificationItem({
         onOpen?.();
       }}
       className={cn(
-        "flex gap-3 px-4 py-3 text-left transition-colors hover:bg-secondary",
+        "flex gap-3 px-4 py-3 text-start transition-colors hover:bg-secondary",
         highlight && "bg-gold-soft/40",
       )}
     >

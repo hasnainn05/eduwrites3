@@ -96,7 +96,7 @@ export default async function PricingPage({ params }: LangParams) {
           {p.tableTitle}
         </h2>
         <div className="mt-5 overflow-x-auto rounded-xl border border-border bg-white">
-          <table className="w-full text-left text-sm">
+          <table className="w-full text-start text-sm">
             <thead className="bg-secondary/60">
               <tr>
                 <th scope="col" className="px-3 py-3 font-semibold text-ink sm:px-5">{p.levelCol}</th>

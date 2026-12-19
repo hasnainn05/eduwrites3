@@ -29,11 +29,11 @@ export default function AuthShell({
       <aside className="relative hidden overflow-hidden bg-ink text-white lg:flex lg:flex-col lg:justify-between lg:px-14 lg:py-16 xl:px-20">
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10"
+          className="pointer-events-none absolute -end-24 -top-24 h-80 w-80 rounded-full border border-white/10"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-8 top-16 h-48 w-48 rounded-full border border-gold/30"
+          className="pointer-events-none absolute -end-8 top-16 h-48 w-48 rounded-full border border-gold/30"
         />
 
         <div className="relative">
@@ -60,7 +60,7 @@ export default function AuthShell({
           </ul>
         </div>
 
-        <figure className="relative mt-14 border-l-2 border-gold pl-5">
+        <figure className="relative mt-14 border-s-2 border-gold ps-5">
           <blockquote className="font-serif text-lg italic leading-relaxed text-white/90">
             “{a.shellQuote}”
           </blockquote>

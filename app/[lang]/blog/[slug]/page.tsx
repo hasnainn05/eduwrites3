@@ -92,7 +92,7 @@ export default async function BlogPost({ params }: Props) {
           {toc.length > 2 && (
             <nav aria-label={b.contents} className="rounded-xl border border-border bg-secondary/60 p-5">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold">{b.contents}</p>
-              <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm marker:text-muted-foreground">
+              <ol className="mt-3 list-decimal space-y-1.5 ps-5 text-sm marker:text-muted-foreground">
                 {toc.map((h) => (
                   <li key={h.id}>
                     <a href={`#${h.id}`} className="text-ink hover:underline">{h.text}</a>

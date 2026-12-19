@@ -94,13 +94,13 @@ export default function ChangePasswordForm({
             onChange={(e) => setNext(e.target.value)}
             required
             minLength={6}
-            className={`${input} pr-10`}
+            className={`${input} pe-10`}
           />
           <button
             type="button"
             onClick={() => setShow((s) => !s)}
             aria-label={show ? t.auth.hidePassword : t.auth.showPassword}
-            className="absolute right-1 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
+            className="absolute end-1 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
           >
             {show ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>

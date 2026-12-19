@@ -16,7 +16,7 @@ export default function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t.common.liveChatAria}
-      className="group fixed bottom-5 right-4 z-50 flex flex-col items-end gap-2 md:bottom-6 md:right-6"
+      className="group fixed bottom-5 end-4 z-50 flex flex-col items-end gap-2 md:bottom-6 md:end-6"
     >
       <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold sm:px-3.5 sm:py-2 sm:text-sm text-ink shadow-lg ring-1 ring-black/5 transition-transform group-hover:-translate-y-0.5">
         {t.common.liveChat}

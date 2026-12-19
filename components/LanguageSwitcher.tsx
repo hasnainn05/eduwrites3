@@ -71,7 +71,7 @@ export function LanguageMenu() {
       {open && (
         <ul
           role="menu"
-          className="ew-pop absolute right-0 z-50 mt-2 w-44 overflow-hidden rounded-lg border border-border bg-white py-1 shadow-lg"
+          className="ew-pop absolute end-0 z-50 mt-2 grid w-80 grid-cols-2 overflow-hidden rounded-lg border border-border bg-white p-1 shadow-lg"
         >
           {LOCALES.map((l) => (
             <li key={l}>
@@ -81,7 +81,7 @@ export function LanguageMenu() {
                 lang={l}
                 role="menuitem"
                 onClick={() => remember(l)}
-                className="flex items-center justify-between px-4 py-2 text-sm text-foreground hover:bg-secondary"
+                className="flex items-center justify-between gap-2 rounded-md px-3 py-2 text-sm text-foreground hover:bg-secondary"
               >
                 {LOCALE_NAMES[l]}
                 {l === lang && <Check size={15} className="text-gold" aria-hidden />}

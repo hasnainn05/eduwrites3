@@ -561,7 +561,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
         </span>
         <h1 className="mt-5 font-serif text-3xl font-medium text-ink">{o.receivedTitle}</h1>
         <p className="mt-3 text-muted-foreground">{o.receivedText}</p>
-        <dl className="mt-6 grid gap-2 rounded-md bg-secondary p-5 text-left text-sm">
+        <dl className="mt-6 grid gap-2 rounded-md bg-secondary p-5 text-start text-sm">
           {submitted.id && (
             <div className="flex justify-between gap-3">
               <dt className="text-muted-foreground">{o.orderNumber}</dt>
@@ -1054,7 +1054,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                       aria-checked={selected}
                       onClick={() => update("writerTier", tier.value)}
                       className={cn(
-                        "flex items-start gap-3 rounded-lg border p-4 text-left transition-colors",
+                        "flex items-start gap-3 rounded-lg border p-4 text-start transition-colors",
                         selected ? "border-ink bg-secondary ring-1 ring-ink" : "border-border hover:border-ink",
                       )}
                     >
@@ -1105,7 +1105,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
                           aria-checked={selected}
                           onClick={() => setPayMethod(value)}
                           className={cn(
-                            "flex items-start gap-3 rounded-lg border p-4 text-left transition-colors",
+                            "flex items-start gap-3 rounded-lg border p-4 text-start transition-colors",
                             selected ? "border-ink bg-secondary ring-1 ring-ink" : "border-border hover:border-ink/40",
                           )}
                         >
@@ -1179,7 +1179,7 @@ export default function OrderForm({ defaults = {} }: { defaults?: OrderFormDefau
               >
                 {money(price)}
                 {full !== price && (
-                  <span className="ml-2 text-base text-muted-foreground line-through">{money(full)}</span>
+                  <span className="ms-2 text-base text-muted-foreground line-through">{money(full)}</span>
                 )}
               </p>
             </div>

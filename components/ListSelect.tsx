@@ -118,7 +118,7 @@ export default function ListSelect({
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={onKeyDown}
         className={cn(
-          "flex w-full items-center justify-between gap-2 rounded-md border border-input bg-white px-3.5 py-3 text-left text-sm focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15",
+          "flex w-full items-center justify-between gap-2 rounded-md border border-input bg-white px-3.5 py-3 text-start text-sm focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15",
           !selected && "text-muted-foreground",
           invalid && "border-destructive",
         )}
@@ -132,7 +132,7 @@ export default function ListSelect({
           id={listId}
           role="listbox"
           tabIndex={-1}
-          className="absolute left-0 right-0 z-30 mt-1 max-h-64 overflow-y-auto overscroll-contain rounded-md border border-border bg-white py-1 shadow-lg"
+          className="absolute start-0 end-0 z-30 mt-1 max-h-64 overflow-y-auto overscroll-contain rounded-md border border-border bg-white py-1 shadow-lg"
         >
           {options.map((o, i) => {
             const isSelected = o.value === value;

@@ -95,13 +95,13 @@ export default function ResetPassword() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 minLength={6}
-                className={`${inputClass} pr-11`}
+                className={`${inputClass} pe-11`}
               />
               <button
                 type="button"
                 onClick={() => setShow((s) => !s)}
                 aria-label={show ? a.hidePassword : a.showPassword}
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
+                className="absolute end-1.5 top-1/2 -translate-y-1/2 rounded p-2 text-muted-foreground hover:text-ink"
               >
                 {show ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>

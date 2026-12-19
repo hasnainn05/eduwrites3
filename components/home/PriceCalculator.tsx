@@ -207,11 +207,12 @@ export default function PriceCalculator({
               <div
                 role="radiogroup"
                 aria-label={c.spacing}
+                dir="ltr"
                 className="relative grid grid-cols-3 rounded-full bg-secondary p-1 text-xs font-semibold"
               >
                 <span
                   aria-hidden
-                  className="absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-full bg-[#5b21b6] shadow transition-transform duration-200"
+                  className="absolute inset-y-1 start-1 w-[calc((100%-8px)/3)] rounded-full bg-[#5b21b6] shadow transition-transform duration-200"
                   style={{ transform: `translateX(${LINE_SPACINGS.findIndex((s) => s.value === spacing) * 100}%)` }}
                 />
                 {LINE_SPACINGS.map(({ value, label }) => (

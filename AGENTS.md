@@ -108,7 +108,9 @@ types/               minimal Cloudflare binding types
 - Admin-only APIs call `requireAdmin()`; super-admin-only actions also check
   `isSuperAdmin()`. Every delete (orders, delivered files, writers, admins)
   is super-admin only, on the server and in the admin panel.
-- The website is in 7 languages (en at the root, /fr /de /es /it /pt /nl).
+- The website is in 14 languages (en at the root, /fr /de /es /it /pt /nl
+  /ar /zh /ru /tr /pl /id /sv). Arabic is right to left (`localeDir`): use
+  logical classes (ms-/me-/ps-/pe-/start-/end-/text-start) on website pages.
   Pages live in `app/[lang]`; `middleware.ts` maps unprefixed paths to English.
   New text goes in `lib/i18n/dictionaries/en.ts` and in every other
   dictionary (TypeScript fails if one is missing). The admin panel, the team
@@ -123,8 +125,8 @@ types/               minimal Cloudflare binding types
   Pricing and the visitor's currency (not edge-cached), with price-list and
   FAQ structured data. `/llms.txt` and `/llms-full.txt` (`lib/llms.ts`) give
   AI assistants the facts, current prices, services and full guides.
-- Blog: every article exists in all 7 languages with its own slug per
-  language (`content/blog/<lang>.ts` and `content/blog/more/<lang>.ts`, ids
+- Blog: every article exists in all 14 languages with its own slug per
+  language (`content/blog/<lang>.ts`, plus `content/blog/more/<lang>.ts` for the first 7, ids
   in `lib/blog/types.ts`), each with key takeaways and FAQs in
   `content/blog/qa/<lang>.ts`; the build fails if one is missing. Newer
   articles link to other guides as "/blog/@<id>" (replaced per language). Internal links in articles use unprefixed paths

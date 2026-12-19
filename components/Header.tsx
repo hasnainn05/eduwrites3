@@ -109,7 +109,7 @@ export default function Header() {
                 className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
               />
             </button>
-            <div className="invisible absolute left-0 top-full z-50 translate-y-1 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+            <div className="invisible absolute start-0 top-full z-50 translate-y-1 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
               <div className="w-[480px] whitespace-normal rounded-lg border border-border bg-white p-4 shadow-[0_18px_40px_-12px_rgba(19,37,74,0.25)]">
                 <ul className="grid grid-cols-2 gap-0.5">
                   {SERVICES.map((service) => (
@@ -150,7 +150,7 @@ export default function Header() {
         </nav>
 
         {/* Right side */}
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <div className="hidden sm:block">
             <LanguageMenu />
           </div>
@@ -173,7 +173,7 @@ export default function Header() {
               {userMenuOpen && (
                 <div
                   role="menu"
-                  className="ew-pop absolute right-0 mt-2 w-52 overflow-hidden rounded-lg border border-border bg-white py-1 shadow-lg"
+                  className="ew-pop absolute end-0 mt-2 w-52 overflow-hidden rounded-lg border border-border bg-white py-1 shadow-lg"
                 >
                   <Link
                     href={href("/profile")}
@@ -186,7 +186,7 @@ export default function Header() {
                     type="button"
                     role="menuitem"
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-2 border-t border-border px-4 py-2.5 text-left text-sm text-destructive hover:bg-red-50"
+                    className="flex w-full items-center gap-2 border-t border-border px-4 py-2.5 text-start text-sm text-destructive hover:bg-red-50"
                   >
                     <LogOut size={15} aria-hidden />
                     {loading ? t.nav.signingOut : t.nav.signOut}

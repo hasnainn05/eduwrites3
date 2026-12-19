@@ -471,3 +471,17 @@ html.admin-dark .Toastify__toast { background: #121831; color: #e6e9f5; }
     overflow-x: hidden;
   }
 }
+
+/* Arabic (right to left): arrows point the way the text reads. */
+[dir="rtl"] .lucide-arrow-right,
+[dir="rtl"] .lucide-arrow-left,
+[dir="rtl"] .lucide-chevron-right,
+[dir="rtl"] .lucide-chevron-left {
+  scale: -1 1;
+}
+
+/* Arabic and Chinese have no italic letters: keep emphasis upright. */
+:lang(ar) em, :lang(ar) i, :lang(ar) .italic,
+:lang(zh) em, :lang(zh) i, :lang(zh) .italic {
+  font-style: normal;
+}

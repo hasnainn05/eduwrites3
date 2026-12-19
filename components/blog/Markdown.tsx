@@ -73,7 +73,7 @@ export default function Markdown({ body, lang }: { body: string; lang: Locale })
       while (i < lines.length && /^(- |\d+\. )/.test(lines[i].trim())) items.push(lines[i++].trim().replace(/^(- |\d+\. )/, ""));
       const List = ordered ? "ol" : "ul";
       blocks.push(
-        <List key={k} className={`mt-5 space-y-2 pl-6 leading-relaxed text-foreground/90 ${ordered ? "list-decimal" : "list-disc"} marker:text-gold`}>
+        <List key={k} className={`mt-5 space-y-2 ps-6 leading-relaxed text-foreground/90 ${ordered ? "list-decimal" : "list-disc"} marker:text-gold`}>
           {items.map((it, j) => (
             <li key={j}>{inline(it, lang)}</li>
           ))}
@@ -83,7 +83,7 @@ export default function Markdown({ body, lang }: { body: string; lang: Locale })
       const quote: string[] = [];
       while (i < lines.length && lines[i].trim().startsWith("> ")) quote.push(lines[i++].trim().slice(2));
       blocks.push(
-        <aside key={k} className="mt-6 rounded-lg border-l-4 border-gold bg-gold-soft/50 px-5 py-4 leading-relaxed text-ink">
+        <aside key={k} className="mt-6 rounded-lg border-s-4 border-gold bg-gold-soft/50 px-5 py-4 leading-relaxed text-ink">
           {inline(quote.join(" "), lang)}
         </aside>,
       );

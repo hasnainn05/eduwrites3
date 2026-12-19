@@ -96,7 +96,7 @@ export function Deliveries({ deliveries }: { deliveries: Delivery[] }) {
           <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2.5 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
             <FileText size={14} className="text-gold" aria-hidden />
             {fill(p.earlierDeliveries, { n: earlier.length })}
-            <span className="ml-auto text-muted-foreground transition-transform group-open:rotate-180" aria-hidden>
+            <span className="ms-auto text-muted-foreground transition-transform group-open:rotate-180" aria-hidden>
               ▾
             </span>
           </summary>
@@ -121,7 +121,7 @@ export function RevisionHistory({ revisions }: { revisions: Revision[] }) {
       <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2.5 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
         <RotateCcw size={14} className="text-gold" aria-hidden />
         {fill(p.revisionHistory, { n: revisions.length })}
-        <span className="ml-auto text-muted-foreground transition-transform group-open:rotate-180" aria-hidden>
+        <span className="ms-auto text-muted-foreground transition-transform group-open:rotate-180" aria-hidden>
           ▾
         </span>
       </summary>

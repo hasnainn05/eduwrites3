@@ -63,13 +63,13 @@ export default function NotificationBell() {
       >
         <Bell size={18} aria-hidden />
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] sm:right-0.5 sm:top-0.5 items-center justify-center rounded-full bg-[#7c3aed] px-1 text-[11px] font-bold leading-none text-white">
+          <span className="absolute -end-0.5 -top-0.5 flex h-[18px] min-w-[18px] sm:end-0.5 sm:top-0.5 items-center justify-center rounded-full bg-[#7c3aed] px-1 text-[11px] font-bold leading-none text-white">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
       </button>
       {open && (
-        <div className="ew-pop fixed inset-x-3 top-16 z-50 overflow-hidden rounded-lg border border-border bg-white shadow-lg sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-96">
+        <div className="ew-pop fixed inset-x-3 top-16 z-50 overflow-hidden rounded-lg border border-border bg-white shadow-lg sm:absolute sm:inset-x-auto sm:end-0 sm:top-auto sm:mt-2 sm:w-96">
           <p className="border-b border-border px-4 py-3 text-sm font-semibold text-ink">{nt.title}</p>
           {items.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-muted-foreground">{nt.empty}</p>

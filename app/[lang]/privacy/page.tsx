@@ -2,7 +2,7 @@ import Link from "next/link";
 import LegalPage, { LegalList, type LegalSection } from "@/components/LegalPage";
 import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
-const UPDATED = "14 December 2026";
+const UPDATED = "19 December 2026";
 
 const sections: LegalSection[] = [
   {
@@ -28,7 +28,7 @@ const sections: LegalSection[] = [
           items={[
             "Your name and email address.",
             "Your password, which we store only in encrypted (hashed) form — we can never see it.",
-            "If you sign in with Google, the name and email address Google shares with us.",
+            "If you sign in with Google or Facebook, the name and email address they share with us.",
           ]}
         />
         <p>
@@ -179,6 +179,25 @@ const sections: LegalSection[] = [
           To make a request, contact us on WhatsApp ({WHATSAPP_DISPLAY}) or at info@eduwrites.com. You can also complain
           to your local data-protection authority.
         </p>
+      </>
+    ),
+  },
+  {
+    id: "data-deletion",
+    title: "Deleting your data",
+    body: (
+      <>
+        <p>
+          You can ask us to delete your EduWrites account and the personal information linked to it at any time,
+          including if you signed in with Google or Facebook:
+        </p>
+        <LegalList
+          items={[
+            "Email info@eduwrites.com from the address on your account, or message us on WhatsApp (" + WHATSAPP_DISPLAY + "), with the subject \u201cDelete my data\u201d.",
+            "We confirm the request and delete your account, orders, uploaded and delivered files within 30 days, except records we must keep by law (for example, payment and tax records).",
+            "If you signed in with Facebook, you can also remove EduWrites in Facebook: Settings & privacy \u2192 Settings \u2192 Apps and websites \u2192 EduWrites \u2192 Remove. This stops Facebook sharing your information with us; email us as above to delete what we already hold.",
+          ]}
+        />
       </>
     ),
   },

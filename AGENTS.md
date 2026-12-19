@@ -11,7 +11,8 @@ for settings, secrets and deployment.
 - Next.js 15 (App Router) + React 18 + TypeScript + Tailwind CSS 3
 - Cloudflare Workers via `@opennextjs/cloudflare`
 - D1 (SQLite) for data, R2 for order files, Resend for email
-- Auth: email/password (bcrypt) with 6-digit email codes, Google sign-in,
+- Auth: email/password (bcrypt) with 6-digit email codes, Google and Facebook
+  sign-in (`app/api/auth/google`, `app/api/auth/facebook`),
   JWT session cookies (`token` for students, `admin_token` for admins)
 - pnpm
 

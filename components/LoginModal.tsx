@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Eye, EyeOff, X } from "lucide-react";
 import { useUserContext } from "@/context/useUserContext";
-import { GoogleButton, OrDivider, googleHref, inputClass, labelClass } from "@/components/auth/AuthShell";
+import { OrDivider, SocialButtons, inputClass, labelClass } from "@/components/auth/AuthShell";
 import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 import { useI18n } from "@/components/i18n/I18n";
 
@@ -120,7 +120,7 @@ export default function LoginModal({
           </div>
         ) : (
           <div className="mt-6">
-            <GoogleButton onClick={() => (window.location.href = googleHref(href("/order")))} disabled={isLoading} />
+            <SocialButtons next={href("/order")} disabled={isLoading} />
             <OrDivider />
 
             <form onSubmit={handleSubmit} className="space-y-4">

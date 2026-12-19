@@ -49,7 +49,7 @@ export async function createUser(input: {
   name: string;
   email: string;
   passwordHash?: string | null;
-  provider?: "local" | "google";
+  provider?: "local" | "google" | "facebook";
   avatar?: string | null;
   role?: Role;
   emailVerified?: boolean;

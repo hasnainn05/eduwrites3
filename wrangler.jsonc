@@ -25,7 +25,7 @@
 
   // Public settings. Private ones are added in the Cloudflare dashboard
   // (Settings → Variables and Secrets) and kept across deploys:
-  //   JWT_SECRET, RESEND_API_KEY, GOOGLE_CLIENT_SECRET  (secrets)
+  //   JWT_SECRET, RESEND_API_KEY, GOOGLE_CLIENT_SECRET, FACEBOOK_APP_SECRET  (secrets)
   //   SUPER_ADMIN_EMAIL                                 (secret)
   // This repository is public, so never put private values in this file.
   "keep_vars": true,
@@ -34,6 +34,8 @@
     "EMAIL_FROM": "EduWrites <no-reply@eduwrites.com>",
     // Google sign-in client (public; the secret is in the dashboard)
     "GOOGLE_CLIENT_ID": "442840092694-bl8np6daimosrtmt6d4ngk0mvhvifljo.apps.googleusercontent.com",
+    // Facebook sign-in app (public; the secret FACEBOOK_APP_SECRET is in the dashboard)
+    "FACEBOOK_APP_ID": "1782536392843560",
     // Cloudflare Web Analytics for the admin Overview (not secret: the site tag
     // is in the page's analytics script). The token is CF_ANALYTICS_TOKEN.
     "CF_ACCOUNT_ID": "8bac596c25cb7bafa0a51c004737fec8",

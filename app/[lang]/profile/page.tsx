@@ -81,6 +81,7 @@ type TUser = {
   role: string;
   emailVerified?: boolean;
   hasPassword?: boolean;
+  provider?: string;
 };
 
 type Tab = "active" | "delivered" | "completed" | "cancelled" | "all";
@@ -1022,7 +1023,9 @@ export default function Profile() {
             ) : (
               <p className="mt-1 text-sm text-muted-foreground">
                 {user?.hasPassword === false
-                  ? p.googleOnly
+                  ? user.provider === "facebook"
+                    ? p.facebookOnly
+                    : p.googleOnly
                   : p.changeNote}
               </p>
             )}

@@ -20,14 +20,8 @@ export const POST = handle(async (req: Request) => {
   const ok = await bcrypt.compare(password, user?.password_hash ?? DUMMY_HASH);
 
   if (!user || !ok) {
-    if (user && !user.password_hash && user.provider === "google") {
-      return NextResponse.json(
-        {
-          message:
-            m.googleOnly,
-        },
-        { status: 401 },
-      );
+    if (user && !user.password_hash && (user.provider === "google" || user.provider === "facebook")) {
+      return NextResponse.json({ message: user.provider === "facebook" ? m.facebookOnly : m.googleOnly }, { status: 401 });
     }
     return NextResponse.json({ message: m.wrongLogin }, { status: 401 });
   }

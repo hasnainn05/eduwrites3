@@ -87,15 +87,18 @@ export const inputClass =
 
 export const labelClass = "mb-1.5 block text-sm font-medium text-ink";
 
-export function GoogleButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
+const socialClass =
+  "flex w-full items-center justify-center gap-2.5 rounded-md border border-input bg-white px-3 py-3 text-sm font-semibold text-ink transition-colors hover:bg-secondary disabled:opacity-60";
+
+/** "Continue with Google" and "Continue with Facebook", side by side. */
+export function SocialButtons({ next, disabled }: { next?: string | null; disabled?: boolean }) {
   const { t } = useI18n();
+  const go = (provider: "google" | "facebook") => {
+    window.location.href = next ? `/api/auth/${provider}?next=${encodeURIComponent(next)}` : `/api/auth/${provider}`;
+  };
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className="flex w-full items-center justify-center gap-3 rounded-md border border-input bg-white px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-secondary disabled:opacity-60"
-    >
+    <div className="grid grid-cols-2 gap-3">
+      <button type="button" onClick={() => go("google")} disabled={disabled} aria-label={t.auth.google} title={t.auth.google} className={socialClass}>
       <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" aria-hidden>
         <path
           d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -114,8 +117,25 @@ export function GoogleButton({ onClick, disabled }: { onClick: () => void; disab
           fill="#EA4335"
         />
       </svg>
-      {t.auth.google}
-    </button>
+        Google
+      </button>
+      <button
+        type="button"
+        onClick={() => go("facebook")}
+        disabled={disabled}
+        aria-label={t.auth.facebook}
+        title={t.auth.facebook}
+        className={socialClass}
+      >
+        <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" aria-hidden>
+          <path
+            fill="#1877F2"
+            d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"
+          />
+        </svg>
+        Facebook
+      </button>
+    </div>
   );
 }
 
@@ -128,11 +148,6 @@ export function OrDivider() {
       <span className="h-px flex-1 bg-border" />
     </div>
   );
-}
-
-/** Start "Continue with Google", coming back to `next` afterwards. */
-export function googleHref(next?: string | null) {
-  return next ? `/api/auth/google?next=${encodeURIComponent(next)}` : "/api/auth/google";
 }
 
 /** Only allow same-site paths as a post-login destination. */

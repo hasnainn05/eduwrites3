@@ -22,6 +22,7 @@ Set these in **Workers & Pages → eduwrites → Settings → Variables and Secr
 | `JWT_SECRET` | Secret | A long random string (signs login sessions) |
 | `RESEND_API_KEY` | Secret | From resend.com (sends verification and reset emails) |
 | `GOOGLE_CLIENT_SECRET` | Secret | From Google Cloud (Continue with Google) |
+| `FACEBOOK_APP_SECRET` | Secret | From Meta for Developers → App settings → Basic (Continue with Facebook) |
 | `APP_URL` | Variable | The live address, e.g. `https://eduwrites.com` |
 | `EMAIL_FROM` | Variable | e.g. `EduWrites <no-reply@eduwrites.com>` (domain verified in Resend) |
 | `SUPER_ADMIN_EMAIL` | Secret | The owner's email. That account becomes super admin once its email is verified. |
@@ -36,6 +37,9 @@ Set these in **Workers & Pages → eduwrites → Settings → Variables and Secr
 `GOOGLE_CLIENT_ID` is public and set in `wrangler.jsonc`.
 
 Google sign-in redirect URI: `<APP_URL>/api/auth/google/callback`.
+Facebook sign-in: `FACEBOOK_APP_ID` is public and set in `wrangler.jsonc`; the
+Meta app's Valid OAuth Redirect URI is `<APP_URL>/api/auth/facebook/callback`
+(permissions: public_profile, email; data deletion: `/privacy#data-deletion`).
 
 ### Stripe payments
 

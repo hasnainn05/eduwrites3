@@ -8,8 +8,7 @@ import { useUserContext } from "@/context/useUserContext";
 import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 import { useI18n } from "@/components/i18n/I18n";
 import AuthShell, {
-  GoogleButton,
-  googleHref,
+  SocialButtons,
   OrDivider,
   inputClass,
   labelClass,
@@ -104,7 +103,7 @@ export default function Signup() {
         />
       ) : (
         <>
-          <GoogleButton onClick={() => (window.location.href = googleHref(safeNext() ?? href("/")))} disabled={isLoading} />
+          <SocialButtons next={safeNext() ?? href("/")} disabled={isLoading} />
           <OrDivider />
 
           <form onSubmit={handleSubmit} className="space-y-5">

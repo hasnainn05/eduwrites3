@@ -9,8 +9,7 @@ import VerifyEmailForm from "@/components/auth/VerifyEmailForm";
 import type { TUser } from "@/context/UserContext";
 import { useI18n } from "@/components/i18n/I18n";
 import AuthShell, {
-  GoogleButton,
-  googleHref,
+  SocialButtons,
   OrDivider,
   inputClass,
   labelClass,
@@ -29,11 +28,13 @@ export default function Login() {
   const { t, href } = useI18n();
   const a = t.auth;
 
-  // Errors sent back from "Continue with Google".
+  // Errors sent back from "Continue with Google" / "Continue with Facebook".
   useEffect(() => {
     const code = new URLSearchParams(window.location.search).get("error");
     if (code === "google") setError(a.googleFailed);
     if (code === "google_unavailable") setError(a.googleUnavailable);
+    if (code === "facebook" || code === "facebook_unavailable") setError(a.facebookFailed);
+    if (code === "facebook_noemail") setError(a.facebookNoEmail);
   }, [a]);
 
   const goOn = (u: TUser) => {
@@ -110,7 +111,7 @@ export default function Login() {
         />
       ) : (
         <>
-          <GoogleButton onClick={() => (window.location.href = googleHref(safeNext() ?? href("/")))} disabled={isLoading} />
+          <SocialButtons next={safeNext() ?? href("/")} disabled={isLoading} />
           <OrDivider />
 
           <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
